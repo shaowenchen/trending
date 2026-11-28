@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-11-28T13:46:07.137Z",
+ "fetchedAt": "2026-11-28T16:01:47.452Z",
  "payload": [
   {
    "paper": {
@@ -849,7 +849,7 @@
      "name": "Skider"
     },
     "summary": "A foundation model for time series is pretrained once and then asked to forecast series it has never seen, so the evidence for it is its score on held-out datasets. Such datasets are scarce, and a few public leaderboards carry most comparisons, yet none of them states how small a difference its datasets can detect. We call that quantity the resolution of a board and introduce Vernier, a tool that computes it from the files a board already publishes. Vernier also reports which entries a board cannot separate from its leader and whether its order changes when unrelated parties submit. GIFT-Eval resolves 6.8 rank places, and its displayed neighbours sit 0.91 apart. The ten places of its top ten hold fewer than two resolvable steps. fev-bench, Chronos Benchmark II and TIME show the same pattern: their resolution is 3.6 to 19 times the gap between neighbours. With each of its 2,554 series as an independent source, BOOM is the one board that resolves its top ten. Below the resolution the order depends on who else submitted: across four boards, rules that rank against the pool reversed 43 top-ten pairs with neither entry rerun, in one update in seven. Boards also do not record how much history a model receives. On 70 configurations, shortening it raised the error of three of four open models, two of them by 15%. We release Vernier, which runs this report with one command on any leaderboard that publishes per-dataset scores: https://github.com/therealram18/vernier",
-    "upvotes": 58,
+    "upvotes": 59,
     "discussionId": "6b07cc6b0a42b5746a881b0f",
     "githubRepo": "https://github.com/therealram18/vernier",
     "githubRepoAddedBy": "user",
@@ -2101,7 +2101,7 @@
      "cross-shot consistency"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 49
+    "githubStars": 51
    },
    "publishedAt": "2026-11-24T19:00:00.000Z",
    "title": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
@@ -2476,7 +2476,7 @@
      "ProxyGenBench"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 8,
+    "githubStars": 9,
     "organization": {
      "_id": "66543b6e420092799d2f625c",
      "name": "tencent",
@@ -2611,7 +2611,7 @@
    "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
    "summary": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we propose , employing symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility. Theoretically, we establish an O(T) upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on ~1.6B parameter models show that  achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.34051.png",
-   "numComments": 3,
+   "numComments": 4,
    "submittedBy": {
     "_id": "6961488e27354abbd898529c",
     "avatarUrl": "/avatars/96fc0316b9c44cd9583a94b30652bb29.svg",
