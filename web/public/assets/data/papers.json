@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-11-29T23:31:06.301Z",
+ "fetchedAt": "2026-11-30T01:46:05.568Z",
  "payload": [
   {
    "paper": {
@@ -464,7 +464,7 @@
    "title": "Revisiting LLMs as Context Engineers",
    "summary": "As large language models (LLMs) are used in more and more new tasks, context engineering becomes a fundamental method to efficiently steer LLMs by constructing instruction prompts or metadata without intensive training. A growing number of LLM context engineering (LCE) approaches automate the task by casting the LLM itself as the engineer that draws generalizable instructions or experiences from offline trials as context. Although these methods resemble how humans learn from experiences, it remains unclear when and how LLMs can engineer effective context from data. To answer the question, we first establish a benchmark composed of datasets with different reasoning patterns. We compared different LCE methods with different LLM families in 8B size, showing that there is no single winner for all tasks, even compared with simple baselines like chain-of-thought. Even when scaling model capabilities via more parameters or generation iterations, LCEs do not consistently boost existing performance. Across all datasets and models, the performance gains of LCEs are negatively correlated (r=-0.5, ple 0.05) with the diversity of the failure modes of reasoning trajectories. Investigating how LCEs work, we find that (1) the improvement in instruction adherence can explain some success of LCEs; (2) one major bottleneck is whether LLMs can extract effective experiences out of natively diverse failures. Through this study, we uncover the limited capabilities of LCEs in abstracting principled contexts from diverse failure modes and understand how LCEs work, providing guidelines for future work.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.30494.png",
-   "numComments": 6,
+   "numComments": 7,
    "submittedBy": {
     "_id": "65d77be6ff1b654f2eee28a9",
     "avatarUrl": "/avatars/ebf68aed7ff68246012dd549078c7ff1.svg",
@@ -2144,7 +2144,18 @@
     "authors": [
      {
       "_id": "6b07c9c20a42b5746a881ac6",
+      "user": {
+       "_id": "67f8757be10940947f00a143",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/67f8757be10940947f00a143/-I4eDFs0uad2DAOvdSYr_.jpeg",
+       "isPro": false,
+       "fullname": "Dezhi Luo",
+       "user": "ihzedoul",
+       "type": "user",
+       "name": "ihzedoul"
+      },
       "name": "Dezhi Luo",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-11-30T00:45:04.476Z",
       "hidden": false
      },
      {
@@ -3422,7 +3433,7 @@
      "name": "Xiang-cd"
     },
     "summary": "In-context learning (ICL) enables foundation models to perform unseen tasks from context without parameter updates. In robotic manipulation, a human video provides the context that specifies how a task should be performed. However, scaling human-video ICL on world-action models (WAMs) faces two challenges: task-level human-robot pairs are not temporally aligned with robot actions, and standard action losses allow policies to rely on initial-scene or task-identity shortcuts rather than tracking the context. We present Entangle, an in-context world-action model that maps a single human video and current robot observations to future visual states and executable actions. To scale temporally aligned training data, we convert recorded robot videos into matched human contexts via video-to-video generation, supplemented by real paired recordings. For model training, we combine variable-length video windows with an intra-task contrastive objective that distinguishes the paired action trajectory from other executions of the same task, preventing task-identity shortcuts. Without task-specific fine-tuning, Entangle improves steadily as aligned training data scales, reaching an average score of 83.5/100 across six unseen tasks on an Astribot S1 robot, and achieves a 69.5% average success rate on seven unseen RoboTwin tasks, outperforming Zero-WAM by 22.6 percentage points. Under Context-OOD, although trained only on scene-aligned pairs, Entangle transfers context-specified behaviors across rearranged layouts and substituted tools. Project page at https://entangle-robotics.github.io/",
-    "upvotes": 34,
+    "upvotes": 35,
     "discussionId": "6b083a0467e0f9f483b61e54",
     "projectPage": "https://entangle-robotics.github.io/"
    },
