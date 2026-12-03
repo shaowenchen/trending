@@ -1,7 +1,7 @@
 {
  "key": "orApps",
  "name": "orApps",
- "fetchedAt": "2026-12-03T13:31:12.028Z",
+ "fetchedAt": "2026-12-03T15:46:03.650Z",
  "payload": [
   {
    "data": {
@@ -1363,6 +1363,74 @@
   {
    "data": [
     {
+     "id": "minimax/minimax-m4",
+     "canonical_slug": "minimax/minimax-m4-20261203",
+     "hugging_face_id": "",
+     "name": "MiniMax: MiniMax M4",
+     "created": 1796311489,
+     "description": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters. It is suited for demanding agentic workloads, including complex software engineering, long-horizon...",
+     "context_length": 1000000,
+     "architecture": {
+      "modality": "text+image+video->text",
+      "input_modalities": [
+       "text",
+       "image",
+       "video"
+      ],
+      "output_modalities": [
+       "text"
+      ],
+      "tokenizer": "Other",
+      "instruct_type": null
+     },
+     "pricing": {
+      "prompt": "0.0000008",
+      "completion": "0.0000031",
+      "input_cache_read": "0.00000005"
+     },
+     "top_provider": {
+      "context_length": 1000000,
+      "max_completion_tokens": 524288,
+      "is_moderated": false
+     },
+     "per_request_limits": null,
+     "supported_parameters": [
+      "include_reasoning",
+      "max_tokens",
+      "reasoning",
+      "reasoning_effort",
+      "response_format",
+      "temperature",
+      "tool_choice",
+      "tools",
+      "top_p"
+     ],
+     "default_parameters": {},
+     "supported_voices": null,
+     "knowledge_cutoff": null,
+     "expiration_date": null,
+     "links": {
+      "details": "/api/v1/models/minimax/minimax-m4-20261203/endpoints"
+     },
+     "endpoints": [
+      "/api/v1/chat/completions",
+      "/api/v1/completions",
+      "/api/v1/messages",
+      "/api/v1/responses"
+     ],
+     "reasoning": {
+      "mandatory": true,
+      "supported_efforts": [
+       "max",
+       "xhigh",
+       "high",
+       "medium",
+       "low"
+      ],
+      "default_effort": "max"
+     }
+    },
+    {
      "id": "~recursive/flint-latest:free",
      "canonical_slug": "~recursive/flint-latest",
      "alias_target": {
@@ -2049,7 +2117,7 @@
     {
      "id": "stepfun/step-5",
      "canonical_slug": "stepfun/step-5-20261130",
-     "hugging_face_id": null,
+     "hugging_face_id": "stepfun-ai/Step-5",
      "name": "StepFun: Step 5",
      "created": 1796019325,
      "description": "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total parameters. Compared with Step 5 Preview, it...",
@@ -7225,9 +7293,9 @@
       "instruct_type": null
      },
      "pricing": {
-      "prompt": "0.00000015",
-      "completion": "0.0000006",
-      "input_cache_read": "0.000000015",
+      "prompt": "0.000000075",
+      "completion": "0.0000003",
+      "input_cache_read": "0.0000000075",
       "overrides": [
        {
         "utc_start": 1500,
@@ -13617,9 +13685,9 @@
       "instruct_type": null
      },
      "pricing": {
-      "prompt": "0.0000002066",
+      "prompt": "0.000000133",
       "completion": "0.0000044",
-      "input_cache_read": "0.00000021"
+      "input_cache_read": "0.00000013"
      },
      "top_provider": {
       "context_length": 1048576,
@@ -18900,9 +18968,9 @@
       "instruct_type": null
      },
      "pricing": {
-      "prompt": "0.0000002066",
+      "prompt": "0.000000133",
       "completion": "0.0000044",
-      "input_cache_read": "0.00000021"
+      "input_cache_read": "0.00000013"
      },
      "top_provider": {
       "context_length": 1048576,
@@ -19476,13 +19544,13 @@
       "instruct_type": null
      },
      "pricing": {
-      "prompt": "0.00000005",
+      "prompt": "0.00000006",
       "completion": "0.00000016",
-      "input_cache_read": "0.00000001"
+      "input_cache_read": "0.00000003"
      },
      "top_provider": {
-      "context_length": 1048576,
-      "max_completion_tokens": 943718,
+      "context_length": 262144,
+      "max_completion_tokens": 32768,
       "is_moderated": false
      },
      "per_request_limits": null,
@@ -30664,9 +30732,9 @@
       "instruct_type": null
      },
      "pricing": {
-      "prompt": "0.000000107",
-      "completion": "0.000000804",
-      "input_cache_read": "0.000000096"
+      "prompt": "0.000000114",
+      "completion": "0.000000856",
+      "input_cache_read": "0.000000103"
      },
      "top_provider": {
       "context_length": 262144,
@@ -31483,8 +31551,8 @@
       "instruct_type": null
      },
      "pricing": {
-      "prompt": "0.00000086711",
-      "completion": "0.0000015228",
+      "prompt": "0.00000080627",
+      "completion": "0.0000015581",
       "input_cache_read": "0.0000002"
      },
      "top_provider": {
@@ -34822,9 +34890,9 @@
       "instruct_type": null
      },
      "pricing": {
-      "prompt": "0.000000085",
-      "completion": "0.000000125",
-      "input_cache_read": "0.0000000765"
+      "prompt": "0.000000081",
+      "completion": "0.000000119",
+      "input_cache_read": "0.000000073"
      },
      "top_provider": {
       "context_length": 262144,
@@ -47586,67 +47654,6 @@
      ]
     },
     {
-     "id": "tngtech/deepseek-r1t2-chimera",
-     "canonical_slug": "tngtech/deepseek-r1t2-chimera",
-     "hugging_face_id": "tngtech/DeepSeek-TNG-R1T2-Chimera",
-     "name": "TNG: DeepSeek R1T2 Chimera",
-     "created": 1751986985,
-     "description": "DeepSeek-TNG-R1T2-Chimera is the second-generation Chimera model from TNG Tech. It is a 671 B-parameter mixture-of-experts text-generation model assembled from DeepSeek-AI’s R1-0528, R1, and V3-0324 checkpoints with an Assembly-of-Experts merge. The...",
-     "context_length": 131072,
-     "architecture": {
-      "modality": "text->text",
-      "input_modalities": [
-       "text"
-      ],
-      "output_modalities": [
-       "text"
-      ],
-      "tokenizer": "DeepSeek",
-      "instruct_type": null
-     },
-     "pricing": {
-      "prompt": "0.000001",
-      "completion": "0.000002625",
-      "input_cache_read": "0.00000002"
-     },
-     "top_provider": {
-      "context_length": 131072,
-      "max_completion_tokens": 32768,
-      "is_moderated": false
-     },
-     "per_request_limits": null,
-     "supported_parameters": [
-      "frequency_penalty",
-      "include_reasoning",
-      "max_tokens",
-      "min_p",
-      "presence_penalty",
-      "reasoning",
-      "repetition_penalty",
-      "seed",
-      "stop",
-      "temperature",
-      "top_k",
-      "top_p"
-     ],
-     "default_parameters": {},
-     "supported_voices": null,
-     "knowledge_cutoff": "2024-07-31",
-     "expiration_date": null,
-     "links": {
-      "details": "/api/v1/models/tngtech/deepseek-r1t2-chimera/endpoints"
-     },
-     "endpoints": [
-      "/api/v1/chat/completions",
-      "/api/v1/completions",
-      "/api/v1/messages",
-      "/api/v1/responses"
-     ],
-     "reasoning": {
-      "mandatory": true
-     }
-    },
-    {
      "id": "morph/morph-v3-large",
      "canonical_slug": "morph/morph-v3-large",
      "hugging_face_id": "",
@@ -49555,12 +49562,7 @@
      "supported_parameters": [
       "frequency_penalty",
       "max_tokens",
-      "min_p",
-      "presence_penalty",
-      "repetition_penalty",
       "response_format",
-      "seed",
-      "stop",
       "structured_outputs",
       "temperature",
       "tool_choice",
