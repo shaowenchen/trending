@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-06T13:19:20.302Z",
+ "fetchedAt": "2026-12-06T21:23:54.374Z",
  "payload": [
   {
    "paper": {
@@ -56,7 +56,7 @@
      "name": "Leavingseason"
     },
     "summary": "Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their expanding research trajectories also make it difficult for researchers to assess progress, scrutinize evidence, and intervene effectively. To address these challenges, we propose three core principles for Trustworthy Auto-Research: Self-Improvement, Auditability, and Human Agency. Guided by these principles, we introduce Copanion, an AI research agent that combines autonomous exploration with effective, intermittent human participation. Copanion integrates experience-driven method evolution, structured evidence contracts, and interactive Generative-UI Reports, alongside proactive and reactive human steering and budget-aware execution. Across open-ended scientific research, ML engineering, and LLM post-training tasks, Copanion improves paper-review scores by 7.0% over the strongest baseline, develops recommender models surpassing human-designed SOTA and Codex-developed methods, and achieves 25% higher reasoning accuracy than Codex on post-training. Evidence audits show greater artifact completeness with 51.7% fewer file reads per claim than the best baseline, while case studies demonstrate how human steering corrects goal drift and renews stalled exploration. Copanion provides a practical foundation for trustworthy autonomous research, uniting sustained scientific progress with auditable evidence and human agency.",
-    "upvotes": 2,
+    "upvotes": 3,
     "discussionId": "6b13759b6b47ddc4e3d41b9b"
    },
    "publishedAt": "2026-12-02T19:00:00.000Z",
@@ -1232,7 +1232,7 @@
      "name": "francescoortame"
     },
     "summary": "Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process. To address this, we introduce Atomic Proposition Embeddings (APE) to dynamically discover and encode atomic propositions in sentences as variable-size bags of vectors. We use a slot mechanism, inspired by object detection in computer vision, over an encoder backbone. APE is trained on a proposition-decomposed version of WikiSplit, and matches or outperforms sentence encoders up to 15x its size on PAWS-Wiki and SNLI with no task-specific fine-tuning, using proposition-level scoring rules at inference time. We further introduce PropSearch, a retrieval benchmark for proposition-level embeddings in which models must retrieve source sentences given atomic propositions. APE leads on PropSearch over proposition-level alternatives, with its advantage growing with sentence complexity. Ablations confirm the gains are architectural rather than data-driven and that APE can generalize over its training signal. We release our code, data and models for research purposes at https://github.com/SapienzaNLP/APE.",
-    "upvotes": 9,
+    "upvotes": 10,
     "discussionId": "6b118dba1337e7a8a145bf3f",
     "projectPage": "https://huggingface.co/sapienzanlp/ape-bge-small",
     "githubRepo": "https://github.com/SapienzaNLP/APE",
@@ -1580,7 +1580,7 @@
     "projectPage": "https://samynhn.github.io/LiteCa/",
     "githubRepo": "https://github.com/samynhn/LiteCa",
     "githubRepoAddedBy": "user",
-    "githubStars": 12,
+    "githubStars": 13,
     "organization": {
      "_id": "63e39e6499a032b1c950403d",
      "name": "NYCU",
@@ -1672,7 +1672,7 @@
      "CARLA"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 3
+    "githubStars": 5
    },
    "publishedAt": "2026-12-02T19:00:00.000Z",
    "title": "Nostos: Towards Place Permanence in Interactive World Generation",
@@ -1971,7 +1971,7 @@
      "name": "kabachuha"
     },
     "summary": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a token becomes decodable from its noisy embedding. With this recipe, we train FLUNG 8B with variational flow matching on roughly 1T text tokens and on open-source data only. In a controlled comparison at 1B scale, with identical data, tokenizer and training budget, the flow model keeps its quality under parallel decoding far better than discrete diffusion. Our 8B model is competitive with open-source discrete diffusion baselines in mathematical reasoning, code generation and instruction following, while preserving its quality under aggressive parallel decoding. Furthermore, it can be distilled to reach speed-ups of up to 13x compared to the full model. The aim of this work is to take language flow beyond the proof-of-concept stage and demonstrate that it is a viable option for general-purpose language modeling.",
-    "upvotes": 7,
+    "upvotes": 8,
     "discussionId": "6b1285cf7e1cedfd32db73c2",
     "projectPage": "https://huggingface.co/black-forest-labs/flung-8b",
     "ai_summary": "A scalable training recipe for language flow models enables an 8B model to retain quality under parallel decoding and be distilled for speed-ups, showing viability for general-purpose language modeling.",
@@ -3458,12 +3458,12 @@
      "name": "Skywalker0410"
     },
     "summary": "Representations matter. Frontier LLMs increasingly solve complex tasks by writing and executing code, raising the question of how visual inputs can be represented in the same medium. Reconstructing images and videos as executable programs makes appearance, geometry, and temporal dynamics explicit, yielding compositional representations that LLMs can directly inspect, reason over, and edit. Existing vision-to-code methods largely emphasize single-pass generation or inference-time refinement, leaving a gap between using visual feedback and learning from it. We introduce CodingDINO, a unified agentic reinforcement learning (RL) framework for learning internal visual representations through code-based reconstruction. Inspired by DINO, our approach uses observation-to-render consistency as a general learning principle across 2D and 3D images and videos. A unified harness executes and renders SVG, HTML, Three.js, Blender, and animation programs, returning visual renders alongside execution diagnostics. Starting from supervised fine-tuning on verified teacher trajectories, multi-turn RL trains the agent to write, render, inspect, and revise code in this harness. Each trajectory is rewarded by execution validity and visual consistency with the target, measured using frozen DINO features and relative depth. Across six image-to-code and video-to-code benchmarks, CodingDINO rivals frontier LLMs such as Opus 5.5 and GPT-6 Astra, ranking first on 10 of 12 headline metrics and in the top three on 10. With no rendering feedback at all, its single-pass variant CodingDINO-Single retains 85.4% of this quality on average. These results position code-based reconstruction as a route to learning reusable internal visual representations, extending DINO's representational ambition to language models that reason and act through code.",
-    "upvotes": 22,
+    "upvotes": 23,
     "discussionId": "6b0e88d9becd2691b83768ae",
     "projectPage": "https://skywalker-yqz.github.io/CodingDINO/",
     "githubRepo": "https://github.com/Skywalker-yqz/CodingDINO",
     "githubRepoAddedBy": "user",
-    "githubStars": 61,
+    "githubStars": 63,
     "organization": {
      "_id": "6aa24a85fc727b9188a95572",
      "name": "XPENG-AI",
@@ -3608,7 +3608,7 @@
     "projectPage": "https://www.lumine2-ai.org/",
     "githubRepo": "https://github.com/LumineResearch/Lumine2",
     "githubRepoAddedBy": "user",
-    "githubStars": 673
+    "githubStars": 891
    },
    "publishedAt": "2026-11-30T19:00:00.000Z",
    "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
@@ -3999,7 +3999,7 @@
      "name": "frankjiang"
     },
     "summary": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) in which every action alters scene state and shapes what follows. We present ABot-World-0.5, pairing Iris-5B for action-conditioned video with Halo-30B for native audiovisual generation, to establish how physical intelligence scales with interaction data and model capacity. Scaling from 150K to 1.2M samples more than doubles physical reliability for both models, lifting previously near-failing dynamics such as gravity into consistent behavior. At 1.2M, data alone brings both models together on local contact, whereas multi-agent reactions and long-term memory plateau at 5B and are unlocked by Halo-30B, which also surpasses Iris-5B's 1.2M score with 37.5% less data. Sustaining this scaling requires a closed-loop stack across data, training, and live interaction: PhysTracer curates temporally annotated causal events, EventAlign binds local prompts to audiovisual latents across shared context, and physics-guided recursive self-improvement turns rollout failures into targeted training data. At inference, few-step causal distillation and FantasyDecoder stream Halo at 720p and 24 FPS with synchronized audio, while FantasyEvo refines offline prompt harnesses for single-pass live steering. Together, these advances chart a full-stack path toward Reliable Physical Intelligence in worlds where users can anticipate the effects of every action.",
-    "upvotes": 23,
+    "upvotes": 24,
     "discussionId": "6b126b507e1cedfd32db725a",
     "projectPage": "https://amap-cvlab.github.io/ABot-World/",
     "organization": {
@@ -4179,7 +4179,7 @@
      "name": "haopt"
     },
     "summary": "Modern video editing models are typically built upon pretrained video generation models, inheriting their substantial computational demands while introducing additional overhead to process the source video. This creates a paradoxical compute regime: editing requires additional computation to process the source video, even though source tokens encode content that is given and need not be synthesized from scratch. In this work, we uncover a consistent computational asymmetry between the source and target tokens, finding that source features are more redundant than target features across both denoising steps and neighboring frames. Motivated by this observation, we introduce DnA, a training-free, role-aware acceleration framework that independently optimizes feature caching and temporal token reduction for source and target tokens under a given compute budget. Across diverse video editors, editing tasks, and acceleration methods, our approach consistently improves the quality-compute trade-off, preserving visual fidelity even at aggressive acceleration rates of up to 10x in FLOPs.",
-    "upvotes": 34,
+    "upvotes": 35,
     "discussionId": "6b125c287e1cedfd32db714f",
     "projectPage": "https://cornell-vailab.github.io/DnA/",
     "ai_summary": "A training-free role-aware acceleration framework reduces computation for video editing by separately optimizing source and target token processing, improving quality-compute trade-offs up to 10x FLOPs reduction.",
@@ -4306,7 +4306,7 @@
     "projectPage": "https://huggingface.co/spaces/MeissonFlow/Mei",
     "githubRepo": "https://github.com/viiika/DDMD-V",
     "githubRepoAddedBy": "user",
-    "githubStars": 5,
+    "githubStars": 6,
     "organization": {
      "_id": "66e2b9f926ea157c05d514f4",
      "name": "MeissonFlow",
@@ -4437,7 +4437,7 @@
      "name": "ThomasGao"
     },
     "summary": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints and raise false alarms, while slow autoregressive decoding hardcodes one blocking policy. We present PrismGuard, a runtime protection framework built around structured risk signals rather than monolithic verdicts. A State Tracker incrementally summarizes confirmed history into two isolated, verdict-free fields: Task Intent (user goals and restrictions) and Execution Environment (action progress and source-tagged observations), keeping pending tool arguments literal. A question-conditioned Signal Guard reads this state, the pending call, and typed safety questions in one forward pass, scoring all legal answer options in parallel with zero decoded tokens. Deterministic rules combine these signals, letting operators tune blocking strictness or append questions for unseen domains without retraining. Across four offline action-safety benchmarks, PrismGuard reaches up to 91.02% F1 and outperforms baselines by up to 10.60 F1 points on multi-step STAC attacks, while generative state compression cuts false-positive rates (FPR) on every benchmark by up to 22.95 percentage points over fixed truncation. On unseen contextual privacy risks (PrivacyLens), appending three questions to the frozen TS-Bench Guard yields 75.13% F1 at 10.73% FPR, outperforming prompt-adapted baselines by 3.89 to 49.75 F1 points with 57.63 points lower FPR than persistent security memory. In closed-loop deployments with host replanning, the same frozen Guard cuts Qwen3.6 attack success from 36.58% to 8.26% on AgentDojo and 36.36% to 15.19% on AgentDyn, retaining 89.41% AgentDojo benign utility at 138.7 ms mean Guard wait time, 5.2x to 115x faster than baselines.",
-    "upvotes": 37,
+    "upvotes": 39,
     "discussionId": "6b1264147e1cedfd32db71a2",
     "organization": {
      "_id": "6a3d24fc88983913ab3c2f1b",
@@ -4732,7 +4732,7 @@
      "name": "guyuchao"
     },
     "summary": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss. We attribute this to insufficient guidance within large transitions and the application of trajectory and distribution supervision to different states. To address these limitations, we introduce AnyFlow 2.0, a single-stage diffusion distillation framework trained with distributional trajectory regression (DTR). The key idea of DTR is that trajectory and distribution supervision complement each other when applied to the same on-policy student states. Specifically, we continuously parameterize the student's output trajectory within each large transition and jointly apply trajectory and distribution supervision to the same intermediate states along this trajectory. By narrowing the gap between student and teacher state distributions, DTR enables more accurate teacher velocity feedback and yields more stable generation than pure velocity regression. We further introduce a parameterized fake score to mitigate distribution mixing in standard fake-score estimation, providing more accurate distributional supervision. Experiments demonstrate the benefits of joint supervision in AnyFlow 2.0, which outperforms pure trajectory-based and distribution-based methods as well as prior joint distillation baselines, achieving state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models ranging from 5.6B to 33B parameters. When extended to autoregressive video diffusion post-training, AnyFlow 2.0 demonstrates superior trajectory initialization in video world models and streaming generative rendering.",
-    "upvotes": 49,
+    "upvotes": 50,
     "discussionId": "6b1238c97e1cedfd32db6ec6",
     "projectPage": "https://nvlabs.github.io/AnyFlow/2.0/",
     "ai_summary": "AnyFlow 2.0 uses distributional trajectory regression to jointly apply trajectory and distribution supervision on the same on-policy student states, improving diversity and stability in few-step diffusion distillation and achieving state-of-the-art data-free distillation across image, video, and omnimodal models.",
@@ -5181,7 +5181,7 @@
      "name": "cmhungsteve"
     },
     "summary": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies. Existing methods, whether feed-forward, optimization-based, or their combination, follow inference procedures designed in advance, limiting their ability to handle unexpected inputs and to correct errors. We introduce Agentic Geometric Perception, a formulation in which an agent uses test-time computation to search over the inference procedure itself. We instantiate this formulation with an off-the-shelf coding agent that, given images or video, a natural language task description, and existing methods as tools, writes and executes a program tailored to each sample without task-specific training. Across 12 tasks spanning camera and object pose estimation, point tracking, and view synthesis, this minimal instantiation outperforms the strongest existing method in 15 of 16 benchmark settings, with accuracy improvements of up to 5.8x. Beyond improving accuracy, the programs constructed by the agent reveal useful combinations of information and geometric reasoning, suggesting directions for future geometric perception methods.",
-    "upvotes": 78,
+    "upvotes": 80,
     "discussionId": "6b1258657e1cedfd32db7084",
     "projectPage": "https://agentic-geometric-perception.github.io/",
     "ai_summary": "An AI agent that writes and executes sample-specific programs at test time improves geometric perception tasks such as pose estimation, point tracking, and view synthesis without task-specific training.",
@@ -5276,7 +5276,7 @@
      "name": "sam-motamed"
     },
     "summary": "Many visual question answering (VQA) tasks on video depend on how specific objects move, change and interact, such as which one moved, what hit it, how many landed in a basket, or whether what happened was physically plausible. A person could answer such questions from a clip that shows only the objects, with everything else blanked out. Is that enough for a video language model (VLM), and if not, what else does it need to see? To address this question, we analyze object-centric reasoning in VLMs, tracing which visual tokens carry information about individual objects. For this analysis, we build two synthetic video benchmarks with training splits and exact per-object masks, one on physical plausibility, and one on causes, counterfactuals and counts. We train two state-of-the-art VLMs, Qwen3-VL-8B and InternVL3.5-8B, on the training splits of both benchmarks with a single recipe, varying only which visual tokens they see. We find that object tokens alone fall short of the full-token counterparts, but adding the halo of tokens around each object closes the gap. Our analysis shows that the vision encoder places object information in surrounding tokens, selected by position rather than image content, through their direct attention to the object. Building on these findings, we propose HaloTok, a token pruning method that uses a small trained head to predict object locations, keeps those tokens with their halo, and drops all other patches before the vision encoder. Across both synthetic benchmarks and real videos from Perception Test, HaloTok performs comparably to the full-token models for both VLMs, with no significant loss in any setting, using about half the tokens and up to twice the training speed.",
-    "upvotes": 3,
+    "upvotes": 4,
     "discussionId": "6b1257817e1cedfd32db7071",
     "projectPage": "https://halotok.insait.ai/",
     "githubRepo": "https://github.com/insait-institute/halotok",
@@ -5320,7 +5320,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6475c37b04c82116f9bb2356/X3Bsb7zdS-Xx2x0C-JR4V.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.06293.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "6475c37b04c82116f9bb2356",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6475c37b04c82116f9bb2356/nfBllBSa0Vr_QvUEC84t3.jpeg",
@@ -5406,7 +5406,7 @@
     "projectPage": "https://complete-3d.github.io/",
     "githubRepo": "https://github.com/Ziruiwang409/Complete3D",
     "githubRepoAddedBy": "user",
-    "githubStars": 11
+    "githubStars": 17
    },
    "publishedAt": "2026-12-01T19:00:00.000Z",
    "title": "Complete3D: Unified 3D Scene Reconstruction and Completion",
@@ -5638,7 +5638,7 @@
      "name": "zhehuderek"
     },
     "summary": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when to invoke them, how to combine their outputs, and how to respond to execution feedback. We introduce EviPilot, a VLM trained through a unified code-based harness that connects visual reasoning and environment interaction. A persistent Python workspace enables the model to compose tools, compute over their outputs, and reuse intermediate results. Training combines cold-start supervised fine-tuning with agentic reinforcement learning guided by verifiable answer rewards. Visual inputs remain fixed during training, but reasoning is interactive: the model executes code, inspects feedback, and revises its computations. The resulting policy transfers to VIGIL and EmbodiedBench without simulator rollouts during post-training. Across 12 visual benchmarks and closed-loop embodied evaluations, EviPilot improves results over the base VLM using the same harness. Trajectory analyses reveal task-dependent tool use, feedback-guided revision, and evidence acquisition from updated observations. Additional RL on VIGIL training tasks further improves performance. These results establish visual-question training as a practical route to learning evidence-use capabilities for embodied execution.",
-    "upvotes": 39,
+    "upvotes": 42,
     "discussionId": "6b1254427e1cedfd32db706a",
     "projectPage": "https://xpeng-robotics.github.io/EviPilot",
     "organization": {
@@ -5655,7 +5655,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/63999a6fe657365725d0d0a4/dVZ_O8xli0SIeA7Rneat-.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.05163.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "63999a6fe657365725d0d0a4",
     "avatarUrl": "/avatars/491373e25fa9b985e82a6103be090022.svg",
