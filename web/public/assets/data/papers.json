@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-06T04:09:27.349Z",
+ "fetchedAt": "2026-12-06T13:19:20.302Z",
  "payload": [
   {
    "paper": {
@@ -234,7 +234,7 @@
     "projectPage": "https://nicolasugrinovic.github.io/ARC3D/",
     "githubRepo": "https://github.com/nicolasugrinovic/ARC3D",
     "githubRepoAddedBy": "user",
-    "githubStars": 24,
+    "githubStars": 27,
     "organization": {
      "_id": "6362c6c180c1a705a6ed0d57",
      "name": "CMU-SCS",
@@ -341,7 +341,7 @@
     "projectPage": "https://inverse-physics-engine.github.io",
     "githubRepo": "https://github.com/phai-lab/IPE",
     "githubRepoAddedBy": "user",
-    "githubStars": 3,
+    "githubStars": 4,
     "organization": {
      "_id": "6abfd191c01545d2c6f01a7d",
      "name": "PHAILab",
@@ -464,7 +464,7 @@
      "ViewNeXt"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 88,
+    "githubStars": 94,
     "organization": {
      "_id": "6abfd191c01545d2c6f01a7d",
      "name": "PHAILab",
@@ -1362,7 +1362,7 @@
      "lightweight supervision"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 2,
+    "githubStars": 3,
     "organization": {
      "_id": "613f73de0114f8ef5242f012",
      "name": "Graphcore",
@@ -1862,7 +1862,7 @@
      "name": "hyunsoolee"
     },
     "summary": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate token-level uncertainty without additional training. Each probabilistic token is modeled as a Gaussian centered at its original deterministic representation, with variance characterizing its uncertainty. We then analytically propagate this uncertainty through pretrained Transformer blocks as an auxiliary state while preserving the original deterministic operations. In visual generation, this propagated uncertainty enables fine-grained control across three tasks: image refinement, video refinement, and image diversification. Empirically, we observe that high-uncertainty regions closely align with visible artifacts, suggesting that token-level uncertainty faithfully captures localized instability. ProbFormer consistently outperforms state-of-the-art baselines across diverse benchmarks, confirming that its propagated uncertainty provides informative signals beyond deterministic features.",
-    "upvotes": 13,
+    "upvotes": 14,
     "discussionId": "6b123a687e1cedfd32db6efd",
     "projectPage": "https://hleephilip.github.io/ProbFormer/",
     "githubRepo": "https://github.com/Hleephilip/ProbFormer_public",
@@ -1889,7 +1889,7 @@
      "deterministic features"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 5,
+    "githubStars": 7,
     "organization": {
      "_id": "66d54dc8033492801db2bf5a",
      "name": "SeoulNatlUniv",
@@ -2394,7 +2394,7 @@
      "name": "gwkrsrch"
     },
     "summary": "Robots, drones and web agents act by pointing, yet vision-language models (VLMs) point by generating coordinate tokens one at a time: each point costs a chain of dependent forward passes, and its token probabilities are only a rough guide to whether it is right. A decision model instead scores every answer in one forward pass and acts on the best one, but today's decision models for grounding choose among coarse options or need a round of questions for each finer level. We show that a VLM that writes coordinates as digits is already an accurate pointing decision model. Each axis has only 111 digit prefixes, all known before anything is generated. Read together as short continuations of the same image and instruction, their next-digit probabilities give each axis a distribution over all its values, and so a probability map on a 1000x1000 grid or any coarser one, with no new head. Off the shelf, this read is as accurate as the generated point and, for Qwen3.5, 2.4 to 2.8 times faster. Fine-tuning then makes the read one pass, by asking each axis as its own question, and more accurate, by training each box as a set that contains the answer rather than as its centre. The same pass also reads a self-check, the model's yes or no on whether it can point precisely. Across twelve VLMs of up to 4B parameters, the resulting model is 1.9 to 4.4 pp more accurate than the same VLM fine-tuned to write its point, and makes fewer confident errors than that model ranked by its own probabilities. To test at on-device speed, we hold each decision to its measured Raspberry Pi 5 time in a drone simulator, where our 0.8B model reaches the most targets; on web tasks, its self-check leaves fewer confident wrong clicks.",
-    "upvotes": 12,
+    "upvotes": 13,
     "discussionId": "6b12747c7e1cedfd32db72c1",
     "projectPage": "https://naver-ai.github.io/ReadPoint/",
     "githubRepo": "https://github.com/naver-ai/ReadPoint",
@@ -3046,7 +3046,7 @@
     "projectPage": "https://shadow-weave.github.io/PMM/",
     "githubRepo": "https://github.com/Shadow-Weave/PMM",
     "githubRepoAddedBy": "user",
-    "githubStars": 21,
+    "githubStars": 24,
     "organization": {
      "_id": "6b0da61ddaea9541047e51f7",
      "name": "Shadow-Weave",
@@ -3458,7 +3458,7 @@
      "name": "Skywalker0410"
     },
     "summary": "Representations matter. Frontier LLMs increasingly solve complex tasks by writing and executing code, raising the question of how visual inputs can be represented in the same medium. Reconstructing images and videos as executable programs makes appearance, geometry, and temporal dynamics explicit, yielding compositional representations that LLMs can directly inspect, reason over, and edit. Existing vision-to-code methods largely emphasize single-pass generation or inference-time refinement, leaving a gap between using visual feedback and learning from it. We introduce CodingDINO, a unified agentic reinforcement learning (RL) framework for learning internal visual representations through code-based reconstruction. Inspired by DINO, our approach uses observation-to-render consistency as a general learning principle across 2D and 3D images and videos. A unified harness executes and renders SVG, HTML, Three.js, Blender, and animation programs, returning visual renders alongside execution diagnostics. Starting from supervised fine-tuning on verified teacher trajectories, multi-turn RL trains the agent to write, render, inspect, and revise code in this harness. Each trajectory is rewarded by execution validity and visual consistency with the target, measured using frozen DINO features and relative depth. Across six image-to-code and video-to-code benchmarks, CodingDINO rivals frontier LLMs such as Opus 5.5 and GPT-6 Astra, ranking first on 10 of 12 headline metrics and in the top three on 10. With no rendering feedback at all, its single-pass variant CodingDINO-Single retains 85.4% of this quality on average. These results position code-based reconstruction as a route to learning reusable internal visual representations, extending DINO's representational ambition to language models that reason and act through code.",
-    "upvotes": 21,
+    "upvotes": 22,
     "discussionId": "6b0e88d9becd2691b83768ae",
     "projectPage": "https://skywalker-yqz.github.io/CodingDINO/",
     "githubRepo": "https://github.com/Skywalker-yqz/CodingDINO",
@@ -3608,7 +3608,7 @@
     "projectPage": "https://www.lumine2-ai.org/",
     "githubRepo": "https://github.com/LumineResearch/Lumine2",
     "githubRepoAddedBy": "user",
-    "githubStars": 653
+    "githubStars": 673
    },
    "publishedAt": "2026-11-30T19:00:00.000Z",
    "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
@@ -4306,7 +4306,7 @@
     "projectPage": "https://huggingface.co/spaces/MeissonFlow/Mei",
     "githubRepo": "https://github.com/viiika/DDMD-V",
     "githubRepoAddedBy": "user",
-    "githubStars": 4,
+    "githubStars": 5,
     "organization": {
      "_id": "66e2b9f926ea157c05d514f4",
      "name": "MeissonFlow",
@@ -4899,7 +4899,7 @@
      "name": "shellygolan"
     },
     "summary": "Creativity is commonly understood as the production of content that is both novel and meaningful. While existing diffusion models can synthesize images that appear to generalize beyond the training data, their creative capacity remains limited. In this paper, we present a method for fine-tuning a diffusion model to generate highly creative image samples that extend beyond its initial output distribution. This is achieved by rewarding the model for generating images that are perceptually distant from its original outputs, using a distance function derived from the model itself. At the same time, we keep its distribution close to the pre-trained one through a KL penalty. Despite using no external supervision or reward functions, our model preserves the pre-trained model's image quality while producing highly novel samples. We further show that existing reinforcement-learning methods for diffusion-model post-training can fine-tune such models directly, as they optimize KL-regularized reward objectives of the same form. These off-the-shelf methods can therefore use the model's own novelty signal to amplify its creative capacity, making the process self-reinforcing. We demonstrate our method across settings ranging from a simple two-dimensional distribution and unconditional MNIST generation to a large-scale text-to-image model. Across these domains, the fine-tuned models produce outputs that depart from the typical generations of their pretrained counterparts while preserving coherent structure. The resulting models generate such outputs through standard sampling, eliminating the need for per-sample optimization or specialized inference-time steering.",
-    "upvotes": 4,
+    "upvotes": 5,
     "discussionId": "6b1260f37e1cedfd32db716d",
     "projectPage": "https://mayavishnevsky.github.io/reinforcing-creativity/",
     "ai_summary": "Diffusion models can be fine-tuned to produce more creative images by rewarding outputs that are perceptually distant from their pretrained generations while a KL penalty preserves image quality, with existing reinforcement-learning post-training methods able to apply the same self-derived novelty signal.",
@@ -5181,7 +5181,7 @@
      "name": "cmhungsteve"
     },
     "summary": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies. Existing methods, whether feed-forward, optimization-based, or their combination, follow inference procedures designed in advance, limiting their ability to handle unexpected inputs and to correct errors. We introduce Agentic Geometric Perception, a formulation in which an agent uses test-time computation to search over the inference procedure itself. We instantiate this formulation with an off-the-shelf coding agent that, given images or video, a natural language task description, and existing methods as tools, writes and executes a program tailored to each sample without task-specific training. Across 12 tasks spanning camera and object pose estimation, point tracking, and view synthesis, this minimal instantiation outperforms the strongest existing method in 15 of 16 benchmark settings, with accuracy improvements of up to 5.8x. Beyond improving accuracy, the programs constructed by the agent reveal useful combinations of information and geometric reasoning, suggesting directions for future geometric perception methods.",
-    "upvotes": 77,
+    "upvotes": 78,
     "discussionId": "6b1258657e1cedfd32db7084",
     "projectPage": "https://agentic-geometric-perception.github.io/",
     "ai_summary": "An AI agent that writes and executes sample-specific programs at test time improves geometric perception tasks such as pose estimation, point tracking, and view synthesis without task-specific training.",
@@ -5406,7 +5406,7 @@
     "projectPage": "https://complete-3d.github.io/",
     "githubRepo": "https://github.com/Ziruiwang409/Complete3D",
     "githubRepoAddedBy": "user",
-    "githubStars": 10
+    "githubStars": 11
    },
    "publishedAt": "2026-12-01T19:00:00.000Z",
    "title": "Complete3D: Unified 3D Scene Reconstruction and Completion",
