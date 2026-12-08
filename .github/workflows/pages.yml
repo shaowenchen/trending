@@ -14,6 +14,11 @@ on:
   push:
     branches: [dev]
   workflow_dispatch:
+  # 外部兜底：GitHub 对公开仓库的 schedule 投放极不稳定（实测每天 1–4 次、整点档
+  # 常整档丢失），所以由本机 Hermes 每小时调一次 repository_dispatch 叫醒。
+  # 抓取与构建仍全部在 Actions 里跑。
+  repository_dispatch:
+    types: [refresh]
   schedule:
     - cron: '0 * * * *'
 
