@@ -6,9 +6,8 @@
 # 触发方式：
 #   · push 到 dev        —— 开发完成推送即构建发布
 #   · workflow_dispatch  —— 手动跑（ref: dev）
-#   · schedule           —— 每 10 分钟一档刷数据（默认分支是 dev，cron 会被注册；
-#                           但 GitHub 对公开仓库的 schedule 是尽力而为：2026-11-23
-#                           至 12-07 实测每天只被叫起 1–4 次，别假设它准时）
+#   · schedule           —— 每小时整点刷数据（默认分支是 dev，cron 会被注册；
+#                           但 GitHub 对公开仓库的 schedule 是尽力而为，可能延迟或丢档）
 name: Deploy to GitHub Pages
 
 on:
@@ -16,7 +15,7 @@ on:
     branches: [dev]
   workflow_dispatch:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '0 * * * *'
 
 permissions:
   contents: write
