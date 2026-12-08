@@ -1,8 +1,410 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-08T18:34:47.383Z",
+ "fetchedAt": "2026-12-08T20:36:48.452Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2612.04778",
+    "authors": [
+     {
+      "_id": "6b12901f7e1cedfd32db73f5",
+      "name": "Bomin Wei",
+      "hidden": false
+     },
+     {
+      "_id": "6b12901f7e1cedfd32db73f6",
+      "name": "Junwei Yu",
+      "hidden": false
+     },
+     {
+      "_id": "6b12901f7e1cedfd32db73f7",
+      "name": "Yiming Qin",
+      "hidden": false
+     },
+     {
+      "_id": "6b12901f7e1cedfd32db73f8",
+      "name": "Konstantinos Kallidromitis",
+      "hidden": false
+     },
+     {
+      "_id": "6b12901f7e1cedfd32db73f9",
+      "name": "Jiaxin Ge",
+      "hidden": false
+     },
+     {
+      "_id": "6b12901f7e1cedfd32db73fa",
+      "name": "Trevor Darrell",
+      "hidden": false
+     },
+     {
+      "_id": "6b12901f7e1cedfd32db73fb",
+      "name": "XuDong Wang",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/66faef14520864fefc7524bd/B5vWekn0CUvkA_NkDcnAb.mp4"
+    ],
+    "publishedAt": "2026-12-03T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
+    "title": "Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning",
+    "submittedOnDailyBy": {
+     "_id": "66faef14520864fefc7524bd",
+     "avatarUrl": "/avatars/8b52086dc574574e828564320807ecec.svg",
+     "isPro": true,
+     "fullname": "Junwei Yu",
+     "user": "yujunwei04",
+     "type": "user",
+     "name": "yujunwei04"
+    },
+    "summary": "Textual chain-of-thought (CoT) helps language models solve complex problems through intermediate reasoning steps expressed in words, but visual details such as depth and object boundaries are difficult to describe precisely in text. Latent visual CoT can encode these details in continuous visual tokens, though gains in perception can come at the cost of analytical reasoning. We introduce Chain-of-Multimodal-Thought (CoMT), which interleaves free-form text with continuous visual thoughts to improve perceptual reasoning while preserving the analytical strengths of textual CoT. The model begins with a visual summary of the scene and generates object-level visual latents as it refers to individual objects in the text. During supervised warm-up, we distill knowledge from three frozen vision experts into these latents. DINOv2 and Depth Anything V2 supervise scene semantics and depth, respectively, while SAM 3 provides instance-level supervision for localizing individual objects. To encourage the model to use its visual latents, we block direct attention from text tokens to image patches on a random subset of warm-up examples. We then post-train CoMT with reinforcement learning (RL). The sequence-level reward includes depth and object-grounding terms only for correctly answered natural-image questions, while on-policy distillation from a text-only teacher guides the textual reasoning steps on math and chart questions. Across 16 multimodal benchmarks, CoMT outperforms CoVT-4B by 4.8 points on average. Compared with Vero, a text-only RL baseline trained from the same base model on the same RL data, CoMT improves average accuracy on perception-centric benchmarks by 2.0 points and maintains comparable average scores on text reasoning-centric benchmarks.",
+    "upvotes": 3,
+    "discussionId": "6b12901f7e1cedfd32db73fc",
+    "projectPage": "https://david-bominwei.github.io/CoMT-Project-Page/",
+    "githubRepo": "https://github.com/David-BominWei/CoMT",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "Chain-of-Multimodal-Thought interleaves text with continuous visual latents, using frozen vision experts and reinforcement learning to improve perceptual reasoning while preserving textual analytical reasoning.",
+    "ai_keywords": [
+     "chain-of-thought (CoT)",
+     "latent visual CoT",
+     "continuous visual tokens",
+     "Chain-of-Multimodal-Thought (CoMT)",
+     "continuous visual thoughts",
+     "object-level visual latents",
+     "supervised warm-up",
+     "frozen vision experts",
+     "DINOv2",
+     "Depth Anything V2",
+     "SAM 3",
+     "instance-level supervision",
+     "direct attention",
+     "text tokens",
+     "image patches",
+     "reinforcement learning (RL)",
+     "sequence-level reward",
+     "object-grounding",
+     "on-policy distillation",
+     "text-only teacher",
+     "CoVT-4B",
+     "Vero",
+     "text-only RL baseline",
+     "perception-centric benchmarks",
+     "text reasoning-centric benchmarks"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 3,
+    "organization": {
+     "_id": "61f20a9ce108f2cba2dc0730",
+     "name": "Berkeley",
+     "fullname": "UC Berkeley",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/61ac8f8a00d01045fca0ad2f/0FjsTg2txEZZ4dEgmMnQL.png"
+    }
+   },
+   "publishedAt": "2026-12-02T19:00:00.000Z",
+   "title": "Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning",
+   "summary": "Textual chain-of-thought (CoT) helps language models solve complex problems through intermediate reasoning steps expressed in words, but visual details such as depth and object boundaries are difficult to describe precisely in text. Latent visual CoT can encode these details in continuous visual tokens, though gains in perception can come at the cost of analytical reasoning. We introduce Chain-of-Multimodal-Thought (CoMT), which interleaves free-form text with continuous visual thoughts to improve perceptual reasoning while preserving the analytical strengths of textual CoT. The model begins with a visual summary of the scene and generates object-level visual latents as it refers to individual objects in the text. During supervised warm-up, we distill knowledge from three frozen vision experts into these latents. DINOv2 and Depth Anything V2 supervise scene semantics and depth, respectively, while SAM 3 provides instance-level supervision for localizing individual objects. To encourage the model to use its visual latents, we block direct attention from text tokens to image patches on a random subset of warm-up examples. We then post-train CoMT with reinforcement learning (RL). The sequence-level reward includes depth and object-grounding terms only for correctly answered natural-image questions, while on-policy distillation from a text-only teacher guides the textual reasoning steps on math and chart questions. Across 16 multimodal benchmarks, CoMT outperforms CoVT-4B by 4.8 points on average. Compared with Vero, a text-only RL baseline trained from the same base model on the same RL data, CoMT improves average accuracy on perception-centric benchmarks by 2.0 points and maintains comparable average scores on text reasoning-centric benchmarks.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/66faef14520864fefc7524bd/B5vWekn0CUvkA_NkDcnAb.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.04778.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "66faef14520864fefc7524bd",
+    "avatarUrl": "/avatars/8b52086dc574574e828564320807ecec.svg",
+    "fullname": "Junwei Yu",
+    "name": "yujunwei04",
+    "type": "user",
+    "isPro": true,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 3,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "61f20a9ce108f2cba2dc0730",
+    "name": "Berkeley",
+    "fullname": "UC Berkeley",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/61ac8f8a00d01045fca0ad2f/0FjsTg2txEZZ4dEgmMnQL.png"
+   },
+   "isAuthorParticipating": false
+  },
+  {
+   "paper": {
+    "id": "2612.11656",
+    "authors": [
+     {
+      "_id": "6b17d9da53c974385567e2fe",
+      "user": {
+       "_id": "6768862eca4d48a3b8dba5c9",
+       "avatarUrl": "/avatars/0dd69e5546f6fae5e8dea75c85b2cf7f.svg",
+       "isPro": false,
+       "fullname": "Yikun Miao",
+       "user": "joshmiao",
+       "type": "user",
+       "name": "joshmiao"
+      },
+      "name": "Yikun Miao",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.225Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b17d9da53c974385567e2ff",
+      "name": "Hongrui Yin",
+      "hidden": false
+     },
+     {
+      "_id": "6b17d9da53c974385567e300",
+      "name": "Zhiming Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b17d9da53c974385567e301",
+      "name": "Teng Xi",
+      "hidden": false
+     },
+     {
+      "_id": "6b17d9da53c974385567e302",
+      "name": "Xiaoyi Pang",
+      "hidden": false
+     },
+     {
+      "_id": "6b17d9da53c974385567e303",
+      "name": "Quanxin Shou",
+      "hidden": false
+     },
+     {
+      "_id": "6b17d9da53c974385567e304",
+      "name": "Ziyu Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b17d9da53c974385567e305",
+      "name": "Bohai Gu",
+      "hidden": false
+     },
+     {
+      "_id": "6b17d9da53c974385567e306",
+      "name": "Haodong Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b17d9da53c974385567e307",
+      "name": "Guoxin Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b17d9da53c974385567e308",
+      "name": "Pengfei Wan",
+      "hidden": false
+     },
+     {
+      "_id": "6b17d9da53c974385567e309",
+      "name": "Song Guo",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/6768862eca4d48a3b8dba5c9/XShB97RHC-T0aC8a6dO9u.mp4"
+    ],
+    "publishedAt": "2026-12-07T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
+    "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
+    "submittedOnDailyBy": {
+     "_id": "6768862eca4d48a3b8dba5c9",
+     "avatarUrl": "/avatars/0dd69e5546f6fae5e8dea75c85b2cf7f.svg",
+     "isPro": false,
+     "fullname": "Yikun Miao",
+     "user": "joshmiao",
+     "type": "user",
+     "name": "joshmiao"
+    },
+    "summary": "World Action Models (WAMs) have emerged as a promising paradigm for embodied intelligence by leveraging video models to capture physical dynamics and guide robot behavior. However, the representation gap between video and robot actions often requires additional inverse dynamics models (IDMs) or action experts to translate generated videos into executable actions, leaving visual prediction and robot control loosely coupled. Recent approaches seek to bridge this gap by rendering actions directly in pixel space, enabling a shared representation for video generation and robot control. However, these methods typically rely on camera-dependent, multi-view generation capabilities acquired through specialized pretraining to recover 3D actions, limiting their generality across different robotic settings. Moreover, the high computational cost of multi-view video generation introduces substantial inference latency, making these methods impractical for closed-loop control. In this paper, we present UniWAVE (Unifying World As Video for Embodied Intelligence), a general, video-only framework for efficient and accurate closed-loop robot control. Specifically, we propose a robot-centric, compact, and camera-decoupled action video representation that enables direct action prediction through video models without imposing specific requirements on observation or action configurations. Other input modalities, such as point maps, can also be directly incorporated into our framework in video form. UniWAVE also supports policy generation, action-conditioned world modeling, and inverse dynamics modeling within a unified architecture, significantly outperforming respective baselines.",
+    "upvotes": 1,
+    "discussionId": "6b17d9db53c974385567e30a",
+    "projectPage": "https://joshmiao.github.io/UniWAVE/",
+    "githubRepo": "https://github.com/joshmiao/UniWAVE",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "UniWAVE is a video-only framework that uses a robot-centric, camera-decoupled action video representation to enable efficient closed-loop robot control and unified policy generation, action-conditioned world modeling, and inverse dynamics modeling.",
+    "ai_keywords": [
+     "World Action Models (WAMs)",
+     "embodied intelligence",
+     "video models",
+     "inverse dynamics models (IDMs)",
+     "action experts",
+     "pixel space",
+     "shared representation",
+     "multi-view video generation",
+     "specialized pretraining",
+     "3D actions",
+     "inference latency",
+     "closed-loop control",
+     "UniWAVE",
+     "robot-centric action video representation",
+     "camera-decoupled action video representation",
+     "direct action prediction",
+     "point maps",
+     "policy generation",
+     "action-conditioned world modeling",
+     "inverse dynamics modeling",
+     "unified architecture"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 1,
+    "organization": {
+     "_id": "662c559b322afcbae51b3c8b",
+     "name": "KlingTeam",
+     "fullname": "KlingAI Research",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/60e272ca6c78a8c122b12127/ZQV1aKLUDPf2rUcxxAqj6.jpeg"
+    }
+   },
+   "publishedAt": "2026-12-06T19:00:00.000Z",
+   "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
+   "summary": "World Action Models (WAMs) have emerged as a promising paradigm for embodied intelligence by leveraging video models to capture physical dynamics and guide robot behavior. However, the representation gap between video and robot actions often requires additional inverse dynamics models (IDMs) or action experts to translate generated videos into executable actions, leaving visual prediction and robot control loosely coupled. Recent approaches seek to bridge this gap by rendering actions directly in pixel space, enabling a shared representation for video generation and robot control. However, these methods typically rely on camera-dependent, multi-view generation capabilities acquired through specialized pretraining to recover 3D actions, limiting their generality across different robotic settings. Moreover, the high computational cost of multi-view video generation introduces substantial inference latency, making these methods impractical for closed-loop control. In this paper, we present UniWAVE (Unifying World As Video for Embodied Intelligence), a general, video-only framework for efficient and accurate closed-loop robot control. Specifically, we propose a robot-centric, compact, and camera-decoupled action video representation that enables direct action prediction through video models without imposing specific requirements on observation or action configurations. Other input modalities, such as point maps, can also be directly incorporated into our framework in video form. UniWAVE also supports policy generation, action-conditioned world modeling, and inverse dynamics modeling within a unified architecture, significantly outperforming respective baselines.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/6768862eca4d48a3b8dba5c9/XShB97RHC-T0aC8a6dO9u.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11656.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "6768862eca4d48a3b8dba5c9",
+    "avatarUrl": "/avatars/0dd69e5546f6fae5e8dea75c85b2cf7f.svg",
+    "fullname": "Yikun Miao",
+    "name": "joshmiao",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "662c559b322afcbae51b3c8b",
+    "name": "KlingTeam",
+    "fullname": "KlingAI Research",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/60e272ca6c78a8c122b12127/ZQV1aKLUDPf2rUcxxAqj6.jpeg"
+   },
+   "isAuthorParticipating": true
+  },
+  {
+   "paper": {
+    "id": "2612.11686",
+    "authors": [
+     {
+      "_id": "6b184358e7297d64182f9c5f",
+      "name": "Jiahan Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b184358e7297d64182f9c60",
+      "name": "Shaoteng Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b184358e7297d64182f9c61",
+      "name": "Tianyu Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b184358e7297d64182f9c62",
+      "name": "Chongjian Ge",
+      "hidden": false
+     },
+     {
+      "_id": "6b184358e7297d64182f9c63",
+      "name": "Soo Ye Kim",
+      "hidden": false
+     },
+     {
+      "_id": "6b184358e7297d64182f9c64",
+      "name": "Yijun Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b184358e7297d64182f9c65",
+      "name": "Yuqian Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b184358e7297d64182f9c66",
+      "name": "Zhifei Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b184358e7297d64182f9c67",
+      "name": "Haodong Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b184358e7297d64182f9c68",
+      "name": "Zhe Lin",
+      "hidden": false
+     },
+     {
+      "_id": "6b184358e7297d64182f9c69",
+      "name": "Anand Bhattad",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/641d211e353524fe41f16387/vNTjkh_uceqOFNCiVz27-.mp4"
+    ],
+    "publishedAt": "2026-12-07T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
+    "title": "WorldBind: Explicit Correspondence Makes 4D Composition Easy",
+    "submittedOnDailyBy": {
+     "_id": "641d211e353524fe41f16387",
+     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/641d211e353524fe41f16387/r4erwZIexBhjE6LHLtqvR.jpeg",
+     "isPro": false,
+     "fullname": "Haodong Li",
+     "user": "haodongli",
+     "type": "user",
+     "name": "haodongli"
+    },
+    "summary": "4D composition places subjects from image and video references in a shared scene and controls their motion and the camera. Existing methods address these tasks with separate models. We observe that a pretrained video model renders reference appearance well but often struggles to match each region of a guidance video to the correct reference. Building on this observation, we introduce WorldBind, a single model for 4D composition that makes this correspondence explicit. Paired RGB and XYZ inputs make this correspondence explicit: RGB provides appearance, while shared world coordinates encoded as colors link guidance videos to reference images. We train the model on monocular videos alone with cross-time reprojection, which renders each guidance frame from content observed at other frames. This removes the copying shortcut and needs no authored controls or paired editing data. At inference, an LLM agent helps users author the 4D scene in Blender. One model performs six tasks, surpasses specialized methods on camera retargeting and motion editing, and outperforms standard fine-tuning with fewer training iterations. Our project website is https://worldbind.github.io/.",
+    "upvotes": 2,
+    "discussionId": "6b184359e7297d64182f9c6a",
+    "projectPage": "https://worldbind.github.io/",
+    "ai_summary": "WorldBind is a single model for 4D composition that uses paired RGB and XYZ inputs to explicitly link guidance videos to reference images and is trained on monocular videos with cross-time reprojection.",
+    "ai_keywords": [
+     "4D composition",
+     "pretrained video model",
+     "RGB and XYZ inputs",
+     "shared world coordinates",
+     "monocular videos",
+     "cross-time reprojection",
+     "LLM agent",
+     "camera retargeting",
+     "motion editing",
+     "standard fine-tuning"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash"
+   },
+   "publishedAt": "2026-12-06T19:00:00.000Z",
+   "title": "WorldBind: Explicit Correspondence Makes 4D Composition Easy",
+   "summary": "4D composition places subjects from image and video references in a shared scene and controls their motion and the camera. Existing methods address these tasks with separate models. We observe that a pretrained video model renders reference appearance well but often struggles to match each region of a guidance video to the correct reference. Building on this observation, we introduce WorldBind, a single model for 4D composition that makes this correspondence explicit. Paired RGB and XYZ inputs make this correspondence explicit: RGB provides appearance, while shared world coordinates encoded as colors link guidance videos to reference images. We train the model on monocular videos alone with cross-time reprojection, which renders each guidance frame from content observed at other frames. This removes the copying shortcut and needs no authored controls or paired editing data. At inference, an LLM agent helps users author the 4D scene in Blender. One model performs six tasks, surpasses specialized methods on camera retargeting and motion editing, and outperforms standard fine-tuning with fewer training iterations. Our project website is https://worldbind.github.io/.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/641d211e353524fe41f16387/vNTjkh_uceqOFNCiVz27-.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11686.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "641d211e353524fe41f16387",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/641d211e353524fe41f16387/r4erwZIexBhjE6LHLtqvR.jpeg",
+    "fullname": "Haodong Li",
+    "name": "haodongli",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 41,
+    "isUserFollowing": false
+   },
+   "isAuthorParticipating": false
+  },
   {
    "paper": {
     "id": "2612.10113",
@@ -332,7 +734,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 92,
+    "followerCount": 93,
     "isUserFollowing": false
    },
    "organization": {
@@ -2185,7 +2587,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 92,
+    "followerCount": 93,
     "isUserFollowing": false
    },
    "organization": {
@@ -2633,7 +3035,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 92,
+    "followerCount": 93,
     "isUserFollowing": false
    },
    "organization": {
@@ -3572,7 +3974,7 @@
      "name": "dyfan"
     },
     "summary": "We present a large-scale study of agentic memory on DejaVuBench, our new benchmark of six ultra-long-horizon task suites spanning data science, financial and API workflows, operational ticketing, algorithmic optimization, and software engineering. We evaluate two forms of experience transfer: continual learning across streams of related tasks that process 6--35M new tokens per run (far exceeding a 1M-token context window), with mid-stream policy changes and irrelevant interruptions; and self-improvement through repeated attempts at the same task. We compare in-context learning against external memory systems across nine frontier and open-weight models. Our findings are sobering. The memory mechanisms that we evaluated are unreliable for long-running task streams: success rates vary widely across seeds, as differences in retained lessons lead to persistent performance gaps across runs. External memory reduces exploration cost but does not consistently improve task success. And memory-based self-improvement is not guaranteed: retaining experience does not consistently outperform independent sampling, and its benefits depend on model capability and on the detail and frequency of verifier feedback.",
-    "upvotes": 18,
+    "upvotes": 19,
     "discussionId": "6b17e30953c974385567e351",
     "ai_summary": "A large-scale benchmark study of agentic memory across long-horizon tasks finds that evaluated memory mechanisms are unreliable for continual learning and that memory-based self-improvement is not guaranteed.",
     "ai_keywords": [
@@ -4419,7 +4821,10 @@
     "summary": "Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robotics, an agentic evolutionary framework for the automated development, refinement, and reuse of robot controllers. The framework combines coding agents, rollout-driven program refinement, and quality-diversity search to evolve executable closed-loop controllers operating on RGB or RGB-D observations and proprioception. Evaluating each offspring and its parent on identical task configurations yields paired rollouts that reveal improvements and regressions and guide evolutionary selection. Experience accumulated during search is distilled into a persistent library of executable skills, textual insights, and complete planners, allowing subsequent searches to build upon previously developed solutions. We conduct an extensive evaluation of GigaEvo-Robotics on long-horizon mobile manipulation, with evolved planners achieving a mean task-level Q-score of 0.689 across the 14 reported BEHAVIOR-1K tasks and perform manipulation tasks in previously unseen RoboCasa365 kitchens without further adaptation. We also evaluate real-to-sim-to-real transfer across different robot embodiments and test the controllers on memory-intensive tabletop tasks, where they achieve 98.36% success across 90 MIKASA-Robo-VLA tasks and 99.63% on RoboMME Original. Project website: https://gigaevo-robotics.com/",
     "upvotes": 30,
     "discussionId": "6b17cd9a8e1feba890ddd55e",
-    "projectPage": "https://gigaevo-robotics.com/"
+    "projectPage": "https://gigaevo-robotics.com/",
+    "githubRepo": "https://github.com/CognitiveAISystems/GigaEvo-Robotics",
+    "githubRepoAddedBy": "user",
+    "githubStars": 1
    },
    "publishedAt": "2026-12-06T19:00:00.000Z",
    "title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
@@ -4490,7 +4895,7 @@
      "name": "leduy99"
     },
     "summary": "A code world model keeps its world as code and renders it with a video model through a proxy of depth and semantic classes. Structure persists in the code, but appearance exists only in the frames the renderer generated, and the renderer sees only a few seconds of them: when the camera returns to a facade, the proxy says where it is, but not what it looked like. A code world model needs no estimated geometry to remember: the proxy gives depth for every pixel, and the camera is part of the state. MemCWM lifts each pixel of the frame being rendered with its proxy depth, projects it into keyframes the renderer generated, and keeps the colour where a keyframe saw the same surface. The result is written into the reference channel the renderer already reads: no added attention tokens, no trainable module, no per-scene optimization. A revisit gate shows memory only on surfaces that have left the recent past or are now seen from much farther. We build it into a causal, four-step renderer on LTX-2.3 and render CARLA-Revisit with ground truth for both visits. There, memory lowers the renderer's LPIPS to its own first visits from .542 to .474 at 8% extra cost and keeps it closer to ground truth than every runnable baseline. Reading memory through the coarse proxy does nearly as well as through exact depth, and memory does better than doubling the renderer's history at about a seventh of the extra time. Back at the start of a walk round a block, memory restores the close view the renderer drew two minutes earlier, which its recent, distant views of the place could not keep.",
-    "upvotes": 0,
+    "upvotes": 1,
     "discussionId": "6b17c9358e1feba890ddd53d",
     "projectPage": "https://leduy99.github.io/MemCWM/",
     "githubRepo": "https://github.com/leduy99/MemCWM",
@@ -5154,7 +5559,7 @@
     "projectPage": "https://luocfprime.github.io/WorldRender/",
     "githubRepo": "https://github.com/TencentARC/WorldRender",
     "githubRepoAddedBy": "user",
-    "githubStars": 2
+    "githubStars": 6
    },
    "publishedAt": "2026-12-06T19:00:00.000Z",
    "title": "WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling",
@@ -5440,7 +5845,7 @@
      "LoopSpec"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 5,
+    "githubStars": 29,
     "organization": {
      "_id": "6508ab2b349930913196378b",
      "name": "NationalUniversityofSingapore",
@@ -5466,7 +5871,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 9,
+    "followerCount": 11,
     "isUserFollowing": false
    },
    "organization": {
@@ -5597,7 +6002,7 @@
     "projectPage": "https://cvlab-kaist.github.io/ManyUp/",
     "githubRepo": "https://github.com/cvlab-kaist/ManyUp",
     "githubRepoAddedBy": "user",
-    "githubStars": 8,
+    "githubStars": 14,
     "organization": {
      "_id": "6475760c33192631bad2bb38",
      "name": "kaist-ai",
@@ -5720,7 +6125,7 @@
     "projectPage": "https://dagroup-pku.github.io/ReEmbody.github.io/",
     "githubRepo": "https://github.com/DAGroup-PKU/ReEmbody",
     "githubRepoAddedBy": "user",
-    "githubStars": 15
+    "githubStars": 18
    },
    "publishedAt": "2026-12-06T19:00:00.000Z",
    "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
@@ -6159,7 +6564,7 @@
      "what-if requests"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 10,
+    "githubStars": 40,
     "organization": {
      "_id": "64ffe603efd273eec7768bde",
      "name": "naver-ai",
@@ -6373,7 +6778,7 @@
     "projectPage": "https://motion-plan.github.io/",
     "githubRepo": "https://github.com/yangruoliu/MoPlan",
     "githubRepoAddedBy": "user",
-    "githubStars": 13,
+    "githubStars": 22,
     "organization": {
      "_id": "64374111a701a7e744c02b0e",
      "name": "princetonu",
@@ -6670,417 +7075,6 @@
     "name": "Shanghai-Jiao-Tong-University-SAI",
     "fullname": "Shanghai Jiao Tong University SAI",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/686cc925516900c6865a1d56/KmvImL_J2ZEHdVFumR3pO.jpeg"
-   },
-   "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.10066",
-    "authors": [
-     {
-      "_id": "6b17935e8e1feba890ddd2c0",
-      "user": {
-       "_id": "6320c537a023aad6a7680c8b",
-       "avatarUrl": "/avatars/ddc324d29051becb2996e7742affdd69.svg",
-       "isPro": false,
-       "fullname": "Agneet Chatterjee",
-       "user": "agneet",
-       "type": "user",
-       "name": "agneet"
-      },
-      "name": "Agneet Chatterjee",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-08T08:45:05.377Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b17935e8e1feba890ddd2c1",
-      "name": "Chitta Baral",
-      "hidden": false
-     },
-     {
-      "_id": "6b17935e8e1feba890ddd2c2",
-      "name": "Yezhou Yang",
-      "hidden": false
-     },
-     {
-      "_id": "6b17935e8e1feba890ddd2c3",
-      "name": "Radomír Měch",
-      "hidden": false
-     },
-     {
-      "_id": "6b17935e8e1feba890ddd2c4",
-      "name": "Kevin Blackburn-Matzen",
-      "hidden": false
-     },
-     {
-      "_id": "6b17935e8e1feba890ddd2c5",
-      "name": "Matheus Gadelha",
-      "hidden": false
-     },
-     {
-      "_id": "6b17935e8e1feba890ddd2c6",
-      "name": "Oindrila Saha",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/6320c537a023aad6a7680c8b/cLnnxei0OEJUcHmUhno0i.mp4"
-    ],
-    "publishedAt": "2026-12-06T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
-    "title": "MoTIF: Motion, Trajectory, and Identity Factorization for Multi-Subject Video Generation",
-    "submittedOnDailyBy": {
-     "_id": "6320c537a023aad6a7680c8b",
-     "avatarUrl": "/avatars/ddc324d29051becb2996e7742affdd69.svg",
-     "isPro": false,
-     "fullname": "Agneet Chatterjee",
-     "user": "agneet",
-     "type": "user",
-     "name": "agneet"
-    },
-    "summary": "Controllable video generation methods typically specify motion through references aligned to the output video, coupling articulation to the placement, scale and viewpoint of the reference. This complicates reusing a performance for different characters or composing independently sourced motions in one scene. To address this, we present MoTIF, a multi-subject video generation framework that decouples identity, trajectory and motion, allowing each to be specified independently for every subject. Since paired data for such controls does not exist, we develop an automatic data pipeline that extracts factorized controls from in-the-wild videos, together with modeling representations that keep each control disentangled and bound to its subject. Trained on these controls, MoTIF composes motion videos and pose keyframes along a timeline, and generates coherent motion through intervals without motion control. Compared with state-of-the-art omni video models, MoTIF performs consistently across identity, trajectory and motion control in reconstruction, composition and multi-subject generation. In multi-subject temporal composition, it reduces pose error by 17\\% and achieves 2.5times the identity accuracy of the best baseline. Additionally, MoTIF transfers motion in spatially unaligned settings and maintains its performance as the number of subjects increases. Overall, MoTIF enables a compositional workflow for reusing motion references across characters and over time, without requiring spatial alignment with the generated video.",
-    "upvotes": 1,
-    "discussionId": "6b17935e8e1feba890ddd2c7",
-    "projectPage": "https://motif-video.github.io/",
-    "ai_summary": "MoTIF decouples identity, trajectory, and motion for multi-subject video generation, enabling independent control and composition of motion references without spatial alignment.",
-    "ai_keywords": [
-     "controllable video generation",
-     "multi-subject video generation",
-     "identity-trajectory-motion decoupling",
-     "factorized controls",
-     "disentangled representations",
-     "pose keyframes",
-     "motion control",
-     "trajectory control",
-     "identity control",
-     "omni video models",
-     "multi-subject temporal composition",
-     "pose error",
-     "identity accuracy",
-     "spatially unaligned motion transfer",
-     "motion references",
-     "compositional workflow"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "organization": {
-     "_id": "637b318856db0404b7c5a0c2",
-     "name": "adobe-research",
-     "fullname": "Adobe Research",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1669033410364-624bebf604abc7ebb01789af.png"
-    }
-   },
-   "publishedAt": "2026-12-05T19:00:00.000Z",
-   "title": "MoTIF: Motion, Trajectory, and Identity Factorization for Multi-Subject Video Generation",
-   "summary": "Controllable video generation methods typically specify motion through references aligned to the output video, coupling articulation to the placement, scale and viewpoint of the reference. This complicates reusing a performance for different characters or composing independently sourced motions in one scene. To address this, we present MoTIF, a multi-subject video generation framework that decouples identity, trajectory and motion, allowing each to be specified independently for every subject. Since paired data for such controls does not exist, we develop an automatic data pipeline that extracts factorized controls from in-the-wild videos, together with modeling representations that keep each control disentangled and bound to its subject. Trained on these controls, MoTIF composes motion videos and pose keyframes along a timeline, and generates coherent motion through intervals without motion control. Compared with state-of-the-art omni video models, MoTIF performs consistently across identity, trajectory and motion control in reconstruction, composition and multi-subject generation. In multi-subject temporal composition, it reduces pose error by 17\\% and achieves 2.5times the identity accuracy of the best baseline. Additionally, MoTIF transfers motion in spatially unaligned settings and maintains its performance as the number of subjects increases. Overall, MoTIF enables a compositional workflow for reusing motion references across characters and over time, without requiring spatial alignment with the generated video.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/6320c537a023aad6a7680c8b/cLnnxei0OEJUcHmUhno0i.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10066.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "6320c537a023aad6a7680c8b",
-    "avatarUrl": "/avatars/ddc324d29051becb2996e7742affdd69.svg",
-    "fullname": "Agneet Chatterjee",
-    "name": "agneet",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 3,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "637b318856db0404b7c5a0c2",
-    "name": "adobe-research",
-    "fullname": "Adobe Research",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1669033410364-624bebf604abc7ebb01789af.png"
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.10424",
-    "authors": [
-     {
-      "_id": "6b1794518e1feba890ddd2ca",
-      "user": {
-       "_id": "65ce28c6340c3e914285aa58",
-       "avatarUrl": "/avatars/6e60d30e055968bb594c9b1b23d404de.svg",
-       "isPro": false,
-       "fullname": "Keda TAO",
-       "user": "KD-TAO",
-       "type": "user",
-       "name": "KD-TAO"
-      },
-      "name": "Keda Tao",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-08T16:45:05.110Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b1794518e1feba890ddd2cb",
-      "name": "Yuxuan Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b1794518e1feba890ddd2cc",
-      "name": "Zhenghao Xing",
-      "hidden": false
-     },
-     {
-      "_id": "6b1794518e1feba890ddd2cd",
-      "name": "Minghao Han",
-      "hidden": false
-     },
-     {
-      "_id": "6b1794518e1feba890ddd2ce",
-      "name": "Wenjie Du",
-      "hidden": false
-     },
-     {
-      "_id": "6b1794518e1feba890ddd2cf",
-      "name": "Qize Yang",
-      "hidden": false
-     },
-     {
-      "_id": "6b1794518e1feba890ddd2d0",
-      "name": "Yunfei Chu",
-      "hidden": false
-     },
-     {
-      "_id": "6b1794518e1feba890ddd2d1",
-      "name": "Yangze Li",
-      "hidden": false
-     },
-     {
-      "_id": "6b1794518e1feba890ddd2d2",
-      "name": "Pheng-Ann Heng",
-      "hidden": false
-     },
-     {
-      "_id": "6b1794518e1feba890ddd2d3",
-      "name": "Jin Xu",
-      "hidden": false
-     },
-     {
-      "_id": "6b1794518e1feba890ddd2d4",
-      "user": {
-       "_id": "62b624f3b52bef716e248fd7",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/62b624f3b52bef716e248fd7/AllcccKH-eBWduA8KVnOQ.png",
-       "isPro": false,
-       "fullname": "Huan Wang",
-       "user": "Huan-WhoRegisteredMyName",
-       "type": "user",
-       "name": "Huan-WhoRegisteredMyName"
-      },
-      "name": "Huan Wang",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-08T16:45:05.120Z",
-      "hidden": false
-     }
-    ],
-    "publishedAt": "2026-12-07T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
-    "title": "ParaOmniAgent: Towards Native Omnimodal Agent with Active Tool Use and Parallel Collaboration",
-    "submittedOnDailyBy": {
-     "_id": "65ce28c6340c3e914285aa58",
-     "avatarUrl": "/avatars/6e60d30e055968bb594c9b1b23d404de.svg",
-     "isPro": false,
-     "fullname": "Keda TAO",
-     "user": "KD-TAO",
-     "type": "user",
-     "name": "KD-TAO"
-    },
-    "summary": "Long-form video understanding requires localizing and integrating sparse evidence within a constrained context budget, where passive perception offers limited flexibility for acquiring query-relevant observations. Although video agents inspired by \"thinking with images\" introduce interactive visual tools, many still rely on coarse initial frame scans to localize candidate regions, which has challenged the resolution of the fundamental trade-off between temporal coverage and sampling density. To this end, we introduce ParaOmniAgent, a native omnimodal agent that synergizes active media exploration with parallel sub-agent delegation. ParaOmniAgent actively interrogates audio-visual streams, dynamically modulating sampling density and spatial resolution according to reasoning demands while retaining directly acquired raw media for cross-round reasoning. To alleviate the context memory bottleneck, we design a SubAgent tool that executes delegated subtasks in parallel within isolated contexts, guided by task-specific prompts from the main agent, and returns concise textual findings. To operationalize this framework, we couple mixed agentic supervised fine-tuning with Joint Main--Sub Group Sequence Policy Optimization (JMS-GSPO). By propagating trajectory-level advantages from the main agent, JMS-GSPO jointly optimizes main agent orchestration and sub-agent perception without requiring auxiliary subtask rewards. Extensive experiments demonstrate that ParaOmniAgent achieves state-of-the-art performance, consistently outperforming the agentic and static models. Compared with the end-to-end baseline, ParaOmniAgent delivers average absolute gains of 8.3, 16.2, 5.8, and 12.4 percentage points on the VQA, TG, AVQA, and L-AVQA tasks, respectively, while using fewer total tokens.",
-    "upvotes": 14,
-    "discussionId": "6b1794528e1feba890ddd2d5",
-    "projectPage": "https://kd-tao.github.io/ParaOmniAgent/",
-    "githubRepo": "https://github.com/KD-TAO/ParaOmniAgent",
-    "githubRepoAddedBy": "user",
-    "ai_summary": "ParaOmniAgent combines active audio-visual exploration, parallel sub-agent delegation, and joint main-sub policy optimization to improve long-form video understanding under constrained context.",
-    "ai_keywords": [
-     "long-form video understanding",
-     "video agents",
-     "thinking with images",
-     "interactive visual tools",
-     "temporal coverage",
-     "sampling density",
-     "spatial resolution",
-     "omnimodal agent",
-     "active media exploration",
-     "parallel sub-agent delegation",
-     "audio-visual streams",
-     "cross-round reasoning",
-     "context memory bottleneck",
-     "SubAgent tool",
-     "isolated contexts",
-     "mixed agentic supervised fine-tuning",
-     "Joint Main--Sub Group Sequence Policy Optimization",
-     "JMS-GSPO",
-     "trajectory-level advantages",
-     "main agent orchestration",
-     "sub-agent perception",
-     "auxiliary subtask rewards",
-     "VQA",
-     "TG",
-     "AVQA",
-     "L-AVQA"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 15
-   },
-   "publishedAt": "2026-12-06T19:00:00.000Z",
-   "title": "ParaOmniAgent: Towards Native Omnimodal Agent with Active Tool Use and Parallel Collaboration",
-   "summary": "Long-form video understanding requires localizing and integrating sparse evidence within a constrained context budget, where passive perception offers limited flexibility for acquiring query-relevant observations. Although video agents inspired by \"thinking with images\" introduce interactive visual tools, many still rely on coarse initial frame scans to localize candidate regions, which has challenged the resolution of the fundamental trade-off between temporal coverage and sampling density. To this end, we introduce ParaOmniAgent, a native omnimodal agent that synergizes active media exploration with parallel sub-agent delegation. ParaOmniAgent actively interrogates audio-visual streams, dynamically modulating sampling density and spatial resolution according to reasoning demands while retaining directly acquired raw media for cross-round reasoning. To alleviate the context memory bottleneck, we design a SubAgent tool that executes delegated subtasks in parallel within isolated contexts, guided by task-specific prompts from the main agent, and returns concise textual findings. To operationalize this framework, we couple mixed agentic supervised fine-tuning with Joint Main--Sub Group Sequence Policy Optimization (JMS-GSPO). By propagating trajectory-level advantages from the main agent, JMS-GSPO jointly optimizes main agent orchestration and sub-agent perception without requiring auxiliary subtask rewards. Extensive experiments demonstrate that ParaOmniAgent achieves state-of-the-art performance, consistently outperforming the agentic and static models. Compared with the end-to-end baseline, ParaOmniAgent delivers average absolute gains of 8.3, 16.2, 5.8, and 12.4 percentage points on the VQA, TG, AVQA, and L-AVQA tasks, respectively, while using fewer total tokens.",
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10424.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "65ce28c6340c3e914285aa58",
-    "avatarUrl": "/avatars/6e60d30e055968bb594c9b1b23d404de.svg",
-    "fullname": "Keda TAO",
-    "name": "KD-TAO",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 4,
-    "isUserFollowing": false
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.10354",
-    "authors": [
-     {
-      "_id": "6b1791268e1feba890ddd2aa",
-      "name": "Yukang Chen",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2ab",
-      "name": "Weian Mao",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2ac",
-      "name": "Yi Ge",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2ad",
-      "name": "Tianhe Ren",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2ae",
-      "name": "Wei Huang",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2af",
-      "name": "Bohan Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2b0",
-      "name": "Shuai Yang",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2b1",
-      "name": "Zhengqin Li",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2b2",
-      "name": "Shaoteng Liu",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2b3",
-      "name": "Zeming Li",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2b4",
-      "name": "Haotong Lin",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2b5",
-      "name": "Xihui Liu",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2b6",
-      "name": "Xiaojuan Qi",
-      "hidden": false
-     },
-     {
-      "_id": "6b1791268e1feba890ddd2b7",
-      "name": "Song Han",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/656db3f53dc1d277e5a64410/4RgfpQ9gTbcxYoxtdpMm2.mp4"
-    ],
-    "publishedAt": "2026-12-07T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
-    "title": "Nanolize Code with Agents",
-    "submittedOnDailyBy": {
-     "_id": "656db3f53dc1d277e5a64410",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/656db3f53dc1d277e5a64410/9kiY2K3MCRcBDk7MrkTBK.png",
-     "isPro": false,
-     "fullname": "Wei Huang",
-     "user": "AaronHuangWei",
-     "type": "user",
-     "name": "AaronHuangWei"
-    },
-    "summary": "Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth. This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code. Simply compressing line counts does not remove this structural clutter. We present nanolize, which rewrites software repositories across diverse domains and programming languages (preserving all features or a selected subset) into compact, behavior-preserving implementations that cut downstream token cost. nanolize separates rewriting from verification. An agent rewrites the repository from scratch using a behavioral specification of the original. Tests and baseline outputs on the original repository are strengthened and frozen as behavior checks before testing any new code, verifying that the rewrite preserves the selected behavior. Across nine open-source repositories, including Detectron2, a well-known, large-scale computer vision framework, nanolize reduces code size measured in tokens by 45.3% on average while passing all 715 frozen behavior checks. Across 14 additional repositories spanning seven languages (including C, C++, Rust and Go), code size falls by 58.8% on average, passing all 603 frozen checks. On separate downstream Detectron2 understanding tasks, agents use 36.5% fewer tokens with the rewrite than with the original.",
-    "upvotes": 17,
-    "discussionId": "6b1791278e1feba890ddd2b8",
-    "projectPage": "https://nvlabs.github.io/nanolize/",
-    "githubRepo": "https://github.com/NVlabs/nanolize",
-    "githubRepoAddedBy": "user",
-    "githubStars": 397,
-    "organization": {
-     "_id": "60262b67268c201cdc8b7d43",
-     "name": "nvidia",
-     "fullname": "NVIDIA",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png"
-    }
-   },
-   "publishedAt": "2026-12-06T19:00:00.000Z",
-   "title": "Nanolize Code with Agents",
-   "summary": "Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth. This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code. Simply compressing line counts does not remove this structural clutter. We present nanolize, which rewrites software repositories across diverse domains and programming languages (preserving all features or a selected subset) into compact, behavior-preserving implementations that cut downstream token cost. nanolize separates rewriting from verification. An agent rewrites the repository from scratch using a behavioral specification of the original. Tests and baseline outputs on the original repository are strengthened and frozen as behavior checks before testing any new code, verifying that the rewrite preserves the selected behavior. Across nine open-source repositories, including Detectron2, a well-known, large-scale computer vision framework, nanolize reduces code size measured in tokens by 45.3% on average while passing all 715 frozen behavior checks. Across 14 additional repositories spanning seven languages (including C, C++, Rust and Go), code size falls by 58.8% on average, passing all 603 frozen checks. On separate downstream Detectron2 understanding tasks, agents use 36.5% fewer tokens with the rewrite than with the original.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/656db3f53dc1d277e5a64410/4RgfpQ9gTbcxYoxtdpMm2.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10354.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "656db3f53dc1d277e5a64410",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/656db3f53dc1d277e5a64410/9kiY2K3MCRcBDk7MrkTBK.png",
-    "fullname": "Wei Huang",
-    "name": "AaronHuangWei",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 22,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "60262b67268c201cdc8b7d43",
-    "name": "nvidia",
-    "fullname": "NVIDIA",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png"
    },
    "isAuthorParticipating": false
   }
