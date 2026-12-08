@@ -1,8 +1,2201 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-08T16:32:48.892Z",
+ "fetchedAt": "2026-12-08T18:34:47.383Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2612.10113",
+    "authors": [
+     {
+      "_id": "6b179bec8e1feba890ddd2e2",
+      "name": "Yuekai Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b179bec8e1feba890ddd2e3",
+      "user": {
+       "_id": "64f800f08a4c5c401d77735e",
+       "avatarUrl": "/avatars/dd2f59b9acd8c08bd145bacbc449654c.svg",
+       "isPro": false,
+       "fullname": "ZixuanLiu",
+       "user": "zucksliu",
+       "type": "user",
+       "name": "zucksliu"
+      },
+      "name": "Zixuan Liu",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T08:45:05.395Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b179bec8e1feba890ddd2e4",
+      "name": "Aaron Honjaya",
+      "hidden": false
+     },
+     {
+      "_id": "6b179bec8e1feba890ddd2e5",
+      "name": "Yue Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b179bec8e1feba890ddd2e6",
+      "name": "Linda Shapiro",
+      "hidden": false
+     },
+     {
+      "_id": "6b179bec8e1feba890ddd2e7",
+      "name": "Naoto Usuyama",
+      "hidden": false
+     },
+     {
+      "_id": "6b179bec8e1feba890ddd2e8",
+      "name": "Sheng Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b179bec8e1feba890ddd2e9",
+      "name": "Guanghui Qin",
+      "hidden": false
+     },
+     {
+      "_id": "6b179bec8e1feba890ddd2ea",
+      "name": "Tristan Naumann",
+      "hidden": false
+     },
+     {
+      "_id": "6b179bec8e1feba890ddd2eb",
+      "name": "Aaron Lee",
+      "hidden": false
+     },
+     {
+      "_id": "6b179bec8e1feba890ddd2ec",
+      "name": "Hoifung Poon",
+      "hidden": false
+     },
+     {
+      "_id": "6b179bec8e1feba890ddd2ed",
+      "name": "Sheng Wang",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/64f800f08a4c5c401d77735e/eL833O2Uu68y1yFmCx7oy.mp4",
+     "https://cdn-uploads.huggingface.co/production/uploads/64f800f08a4c5c401d77735e/d2oMowGc6Rpo9vkdTKJBA.png",
+     "https://cdn-uploads.huggingface.co/production/uploads/64f800f08a4c5c401d77735e/Uwrso135UnUx8nOHpKXGF.jpeg"
+    ],
+    "publishedAt": "2026-12-06T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
+    "title": "SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions",
+    "submittedOnDailyBy": {
+     "_id": "64f800f08a4c5c401d77735e",
+     "avatarUrl": "/avatars/dd2f59b9acd8c08bd145bacbc449654c.svg",
+     "isPro": false,
+     "fullname": "ZixuanLiu",
+     "user": "zucksliu",
+     "type": "user",
+     "name": "zucksliu"
+    },
+    "summary": "An ophthalmic examination records several 2D modalities, an OCT volume and the en-face image registered to it. Clinicians often read several of these images together. However, existing generative models handle one modality or dimensionality at a time, and none generates a volume together with its en-face image. We present SynOphsis, a unified ophthalmic generative model built on a joint token space for 2D images and 3D volumes. Shape-specific patch embedders place the latents of one frozen autoencoder on a common token grid, so a single stochastic-interpolant transformer denoises a volume and its en-face image as one self-attention sequence. Conditioning is thus a mask over this sequence, so any subset of the images can condition the others. One checkpoint therefore covers eleven 2D modalities, three volume protocols, completion from sparse observations, and generation conditioned on a paired image, modality and device. In contrast, each conditioning baseline carries a module built for one task family. On the tasks these baselines support, SynOphsis keeps their volumetric reconstruction accuracy, and joint tokenization adds under 0.01% of the parameters. Our SiT-based 3D-aware architecture also improves volume generation, and given the same observed B-scans, SynOphsis exceeds the retrained 3D latent diffusion baseline by 3.39 dB PSNR on average. On held-out internal OCT volumes, SynOphsis lowers FVD from that baseline's 56.2 to 32.9, near the real-data floor of 29.5. A volume and en-face image that SynOphsis generates together show the same eye, matching through their vessels with AUROC 0.896, against 0.973 for acquired pairs. A disease classifier trained only on SynOphsis volumes matches one trained on as many acquired volumes in five of six evaluations. Adding SynOphsis volumes raises the classifier's internal AUROC from about 0.59 to 0.76-0.83 when acquired volumes are scarce.",
+    "upvotes": 1,
+    "discussionId": "6b179bec8e1feba890ddd2ee",
+    "projectPage": "https://zucksliu.github.io/SynOphsis-page/",
+    "githubRepo": "https://github.com/ZucksLiu/SynOphsis",
+    "githubRepoAddedBy": "user",
+    "githubStars": 0,
+    "organization": {
+     "_id": "6315a1bb86b3db2ac420100e",
+     "name": "UW",
+     "fullname": "University of Washington",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/61ac8f8a00d01045fca0ad2f/gr5B_WVvbMr4kTox5UkwZ.jpeg"
+    }
+   },
+   "publishedAt": "2026-12-05T19:00:00.000Z",
+   "title": "SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions",
+   "summary": "An ophthalmic examination records several 2D modalities, an OCT volume and the en-face image registered to it. Clinicians often read several of these images together. However, existing generative models handle one modality or dimensionality at a time, and none generates a volume together with its en-face image. We present SynOphsis, a unified ophthalmic generative model built on a joint token space for 2D images and 3D volumes. Shape-specific patch embedders place the latents of one frozen autoencoder on a common token grid, so a single stochastic-interpolant transformer denoises a volume and its en-face image as one self-attention sequence. Conditioning is thus a mask over this sequence, so any subset of the images can condition the others. One checkpoint therefore covers eleven 2D modalities, three volume protocols, completion from sparse observations, and generation conditioned on a paired image, modality and device. In contrast, each conditioning baseline carries a module built for one task family. On the tasks these baselines support, SynOphsis keeps their volumetric reconstruction accuracy, and joint tokenization adds under 0.01% of the parameters. Our SiT-based 3D-aware architecture also improves volume generation, and given the same observed B-scans, SynOphsis exceeds the retrained 3D latent diffusion baseline by 3.39 dB PSNR on average. On held-out internal OCT volumes, SynOphsis lowers FVD from that baseline's 56.2 to 32.9, near the real-data floor of 29.5. A volume and en-face image that SynOphsis generates together show the same eye, matching through their vessels with AUROC 0.896, against 0.973 for acquired pairs. A disease classifier trained only on SynOphsis volumes matches one trained on as many acquired volumes in five of six evaluations. Adding SynOphsis volumes raises the classifier's internal AUROC from about 0.59 to 0.76-0.83 when acquired volumes are scarce.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/64f800f08a4c5c401d77735e/eL833O2Uu68y1yFmCx7oy.mp4",
+    "https://cdn-uploads.huggingface.co/production/uploads/64f800f08a4c5c401d77735e/d2oMowGc6Rpo9vkdTKJBA.png",
+    "https://cdn-uploads.huggingface.co/production/uploads/64f800f08a4c5c401d77735e/Uwrso135UnUx8nOHpKXGF.jpeg"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10113.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "64f800f08a4c5c401d77735e",
+    "avatarUrl": "/avatars/dd2f59b9acd8c08bd145bacbc449654c.svg",
+    "fullname": "ZixuanLiu",
+    "name": "zucksliu",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "6315a1bb86b3db2ac420100e",
+    "name": "UW",
+    "fullname": "University of Washington",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/61ac8f8a00d01045fca0ad2f/gr5B_WVvbMr4kTox5UkwZ.jpeg"
+   },
+   "isAuthorParticipating": true
+  },
+  {
+   "paper": {
+    "id": "2612.10511",
+    "authors": [
+     {
+      "_id": "6b1831d4e7297d64182f9bd2",
+      "name": "Han Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bd3",
+      "name": "Lu Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bd4",
+      "name": "Jihao Gu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bd5",
+      "name": "Xiaoxu He",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bd6",
+      "name": "Yichen Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bd7",
+      "name": "Hanbo Song",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bd8",
+      "name": "Zheyou Ai",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bd9",
+      "name": "Wayne Cao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bda",
+      "name": "Lingxiao Han",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bdb",
+      "name": "Yihua Huo",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bdc",
+      "name": "Li Jiang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bdd",
+      "name": "Jiawei Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bde",
+      "name": "Keman Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bdf",
+      "name": "Elliot Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9be0",
+      "name": "Gloria Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9be1",
+      "name": "Shucen Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9be2",
+      "name": "Zixun Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9be3",
+      "name": "Mingwei Lyu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9be4",
+      "name": "Zheng Tan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9be5",
+      "name": "Siyu Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9be6",
+      "name": "Beacon Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9be7",
+      "name": "Billy Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9be8",
+      "name": "Ivan Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9be9",
+      "name": "Jingyi Yu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bea",
+      "name": "Jing Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9beb",
+      "name": "Yinuo Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bec",
+      "name": "Guanghui Zheng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bed",
+      "name": "Zoey Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bee",
+      "name": "Pengyu Zhao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831d4e7297d64182f9bef",
+      "name": "Yeyi Yun",
+      "hidden": false
+     }
+    ],
+    "publishedAt": "2026-12-07T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
+    "title": "Finance Last Exam: Can Frontier Agents Survive Senior Review on Practitioner-Built Financial Work?",
+    "submittedOnDailyBy": {
+     "_id": "673463f29cb2775fbe62a626",
+     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/673463f29cb2775fbe62a626/64k_zEitiRQD_U002ojyy.jpeg",
+     "isPro": false,
+     "fullname": "Ryanlee",
+     "user": "ryanlee-dev",
+     "type": "user",
+     "name": "ryanlee-dev"
+    },
+    "summary": "As frontier AI agents advance on financial QA and structured workbook tasks, maintaining benchmark headroom while staying grounded in real-world economic work remains a central challenge; we show that forward, first-principles construction -- faithfully reproducing core institutional assignments -- naturally yields deeply unsaturated evaluations. We introduce Finance Last Exam, a benchmark of 28 long-horizon tasks (1,346 atomic checks, including 89 hard red-line gates) across five verticals -- PE & Fundamental Research (7), Investment Banking (3), Asset Management & Risk (6), Strategy Consulting & Commercial Due Diligence (6), and Insurance & Actuarial (6) -- spanning seven global and China markets. Co-created via value-chain decomposition and ~40 Task-World-Rubric interviews with senior practitioners from leading buy-side mega-funds, bulge-bracket banks, top-tier strategy consultancies, asset managers, and global insurers, each task pairs a terse Brief dispatch with a Detailed playbook over realistic offline data rooms (1-587 files), tagging checks across five capability dimensions and Mechanical vs. Judgment mode. Across eight frontier models graded by a blind three-family sandbox jury (< 0.5 pp net bias; zero false kills across 3 gold packages / 14 gates), hard gates cut Brief scores by 19.8-24.8 points (49.8 to 27.6; 0/8 >= 40/100), Detailed playbooks add +12.2 to +23.8 points, and full 28-task attribution exposes a +10.5 pp Brief scissors gap separating Mechanical (59.3%) from Judgment (48.8%) execution. We welcome contributions and collaboration from financial practitioners to expand the benchmark to additional verticals and core workflows; project overview and live leaderboard: https://financelastexam.ai/.",
+    "upvotes": 2,
+    "discussionId": "6b1831d4e7297d64182f9bf0",
+    "organization": {
+     "_id": "6778fc29920093dbc0c24917",
+     "name": "MiniMaxAI",
+     "fullname": "MiniMax",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/676e38ad04af5bec20bc9faf/dUd-LsZEX0H_d4qefO_g6.jpeg"
+    }
+   },
+   "publishedAt": "2026-12-06T19:00:00.000Z",
+   "title": "Finance Last Exam: Can Frontier Agents Survive Senior Review on Practitioner-Built Financial Work?",
+   "summary": "As frontier AI agents advance on financial QA and structured workbook tasks, maintaining benchmark headroom while staying grounded in real-world economic work remains a central challenge; we show that forward, first-principles construction -- faithfully reproducing core institutional assignments -- naturally yields deeply unsaturated evaluations. We introduce Finance Last Exam, a benchmark of 28 long-horizon tasks (1,346 atomic checks, including 89 hard red-line gates) across five verticals -- PE & Fundamental Research (7), Investment Banking (3), Asset Management & Risk (6), Strategy Consulting & Commercial Due Diligence (6), and Insurance & Actuarial (6) -- spanning seven global and China markets. Co-created via value-chain decomposition and ~40 Task-World-Rubric interviews with senior practitioners from leading buy-side mega-funds, bulge-bracket banks, top-tier strategy consultancies, asset managers, and global insurers, each task pairs a terse Brief dispatch with a Detailed playbook over realistic offline data rooms (1-587 files), tagging checks across five capability dimensions and Mechanical vs. Judgment mode. Across eight frontier models graded by a blind three-family sandbox jury (< 0.5 pp net bias; zero false kills across 3 gold packages / 14 gates), hard gates cut Brief scores by 19.8-24.8 points (49.8 to 27.6; 0/8 >= 40/100), Detailed playbooks add +12.2 to +23.8 points, and full 28-task attribution exposes a +10.5 pp Brief scissors gap separating Mechanical (59.3%) from Judgment (48.8%) execution. We welcome contributions and collaboration from financial practitioners to expand the benchmark to additional verticals and core workflows; project overview and live leaderboard: https://financelastexam.ai/.",
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10511.png",
+   "numComments": 2,
+   "submittedBy": {
+    "_id": "673463f29cb2775fbe62a626",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/673463f29cb2775fbe62a626/64k_zEitiRQD_U002ojyy.jpeg",
+    "fullname": "Ryanlee",
+    "name": "ryanlee-dev",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 92,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "6778fc29920093dbc0c24917",
+    "name": "MiniMaxAI",
+    "fullname": "MiniMax",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/676e38ad04af5bec20bc9faf/dUd-LsZEX0H_d4qefO_g6.jpeg"
+   },
+   "isAuthorParticipating": false
+  },
+  {
+   "paper": {
+    "id": "2612.11484",
+    "authors": [
+     {
+      "_id": "6b1831a2e7297d64182f9a66",
+      "name": "MiniMax",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a68",
+      "name": "Alan Shen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a69",
+      "name": "An Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a6a",
+      "name": "Aonian Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a6b",
+      "name": "Baichuan Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a6c",
+      "name": "Bangwei Gong",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a6d",
+      "name": "Ben Yu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a6e",
+      "name": "Binyan Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a6f",
+      "name": "Binyang Jiang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a70",
+      "name": "Bohan Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a71",
+      "name": "Boji Shan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a72",
+      "name": "Canyu Cai",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a73",
+      "name": "Changhao Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a74",
+      "name": "Changqing Yu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a75",
+      "name": "Chao Han",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a76",
+      "name": "Chenchu Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a77",
+      "name": "Cheng Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a78",
+      "name": "Cheng Zhong",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a79",
+      "name": "Cheng Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a7a",
+      "name": "Chenghao An",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a7b",
+      "name": "Chengjun Xiao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a7c",
+      "name": "Chengyi Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a7d",
+      "name": "Chenhao Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a7e",
+      "name": "Chenxi Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a7f",
+      "name": "Chenyang Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a80",
+      "name": "Chenyu Fang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a81",
+      "name": "Chi Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a82",
+      "name": "Chi Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a83",
+      "name": "Chuan Lin",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a84",
+      "name": "Chunfu Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a85",
+      "name": "Chunhao Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a86",
+      "name": "Chunhui Du",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a87",
+      "name": "Chunyu Zhao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a88",
+      "name": "Congchao Guo",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a89",
+      "name": "Da Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a8a",
+      "name": "Deming Ding",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a8b",
+      "name": "Dianjun Sun",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a8c",
+      "name": "Didi Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a8d",
+      "name": "Dingyan Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a8e",
+      "name": "Dong Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a8f",
+      "name": "Dongxu Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a90",
+      "name": "Dongyu Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a91",
+      "name": "Fanchen Meng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a92",
+      "name": "Fangqi Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a93",
+      "name": "Feilong Tang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a94",
+      "name": "Fei Yu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a95",
+      "name": "Feng Ge",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a96",
+      "name": "Gaofeng Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a97",
+      "name": "Gengcan Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a98",
+      "name": "Gengxin Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a99",
+      "name": "Guancheng Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a9a",
+      "name": "Guangzhe Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a9b",
+      "name": "Guanle Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a9c",
+      "name": "Guodong Zheng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a9d",
+      "name": "Hai Cheng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a9e",
+      "name": "Haichao Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9a9f",
+      "name": "Haimo Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aa0",
+      "name": "Haitao Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aa1",
+      "name": "Han Ding",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aa2",
+      "name": "Han Ke",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aa3",
+      "name": "Han Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aa4",
+      "name": "Hanbo Song",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aa5",
+      "name": "Hang Shu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aa6",
+      "name": "Hanglong Lv",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aa7",
+      "name": "Hao Jiang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aa8",
+      "name": "Hao Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aa9",
+      "name": "Haohai Sun",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aaa",
+      "name": "Haojie Tang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aab",
+      "name": "Haonan Lu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aac",
+      "name": "Haotian Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aad",
+      "name": "Haoyu Sun",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aae",
+      "name": "Haoyu Tang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aaf",
+      "name": "Haoyu Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ab0",
+      "name": "Haoze Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ab1",
+      "name": "Hezijian Xiao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ab2",
+      "name": "Hongji Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ab3",
+      "name": "Houle Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ab4",
+      "name": "Huiyang Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ab5",
+      "name": "Jiachen Yu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ab6",
+      "name": "Jiahao Zhao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ab7",
+      "name": "Jiahao Zheng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ab8",
+      "name": "Jialong Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ab9",
+      "name": "Jian Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aba",
+      "name": "Jianhang Cao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9abb",
+      "name": "Jianhui Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9abc",
+      "name": "Jianlong Yue",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9abd",
+      "name": "Jiaqi Huang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9abe",
+      "name": "Jiaqi Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9abf",
+      "name": "Jiarong Zhao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ac0",
+      "name": "Jiarui Song",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ac1",
+      "name": "Jiawei Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ac2",
+      "name": "Jiayao Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ac3",
+      "name": "Jiayi Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ac4",
+      "name": "Jiayuan Song",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ac5",
+      "name": "Jiayuan Xin",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ac6",
+      "name": "Jichuan Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ac7",
+      "name": "Jie Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ac8",
+      "name": "Jihao Gu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ac9",
+      "name": "Jin Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aca",
+      "name": "Jin Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9acb",
+      "name": "Jing Mai",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9acc",
+      "name": "Jingbo Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9acd",
+      "name": "Jingkai Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ace",
+      "name": "Jingtao Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9acf",
+      "name": "Jingxian Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ad0",
+      "name": "Jingxin Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ad1",
+      "name": "Jingxuan Hou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ad2",
+      "name": "Jingyang Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ad3",
+      "name": "Jingze Zhuang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ad4",
+      "name": "Jinkai Hu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ad5",
+      "name": "Jinyao Guo",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ad6",
+      "name": "Jitao Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ad7",
+      "name": "Jize Guo",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ad8",
+      "name": "Junjie Yan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ad9",
+      "name": "Jun Tao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ada",
+      "name": "Jun Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9adb",
+      "name": "Jun Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9adc",
+      "name": "Junbin Ruan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9add",
+      "name": "Junhao Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ade",
+      "name": "Junjie Sheng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9adf",
+      "name": "Junxi Qian",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ae0",
+      "name": "Kaicheng Shi",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ae1",
+      "name": "Kaixin Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ae2",
+      "name": "Kang Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ae3",
+      "name": "Ke Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ae4",
+      "name": "Kecheng Xiao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ae5",
+      "name": "Kewei Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ae6",
+      "name": "Keyu Duan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ae7",
+      "name": "Kun Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ae8",
+      "name": "Le Han",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ae9",
+      "name": "Lei Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aea",
+      "name": "Leyi Pan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aeb",
+      "name": "Lianfei Yu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aec",
+      "name": "Liang Qing",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aed",
+      "name": "Lidong Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aee",
+      "name": "Lili Tang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aef",
+      "name": "Lin Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9af0",
+      "name": "Lin Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9af1",
+      "name": "Lingyu Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9af2",
+      "name": "Lisheng Huang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9af3",
+      "name": "Liyuan Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9af4",
+      "name": "Long Liao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9af5",
+      "name": "Lu Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9af6",
+      "name": "Lu Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9af7",
+      "name": "Lunbin Zeng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9af8",
+      "name": "Mengxin Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9af9",
+      "name": "Ming Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9afa",
+      "name": "Ming Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9afb",
+      "name": "Mingliang Tao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9afc",
+      "name": "Minlong Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9afd",
+      "name": "Mo Gu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9afe",
+      "name": "Nan Hu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9aff",
+      "name": "Ningxin Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b00",
+      "name": "Peilin Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b01",
+      "name": "Peipei Sun",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b02",
+      "name": "Peiyin Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b03",
+      "name": "Peng Gao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b04",
+      "name": "Peng Lai",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b05",
+      "name": "Peng Yu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b06",
+      "name": "Pengfei Jiang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b07",
+      "name": "Pengfei Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b08",
+      "name": "Penglin Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b09",
+      "name": "Pengyu Zhao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b0a",
+      "name": "Qidi Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b0b",
+      "name": "Qihua Han",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b0c",
+      "name": "Qijian Tian",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b0d",
+      "name": "Qin Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b0e",
+      "name": "Qingchuan Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b0f",
+      "name": "Qingxin Ran",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b10",
+      "name": "Qingyang Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b11",
+      "name": "Qingyao Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b12",
+      "name": "Qingyuan Tian",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b13",
+      "name": "Quan Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b14",
+      "name": "Quanliang Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b15",
+      "name": "Qunhong Zeng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b16",
+      "name": "Rong Tian",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b17",
+      "name": "Rui Dong",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b18",
+      "name": "Rui Gao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b19",
+      "name": "Ruichen Shao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b1a",
+      "name": "Ruifeng Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b1b",
+      "name": "Ruilin Hu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b1c",
+      "name": "Ruitao Leng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b1d",
+      "name": "Ruiwen Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b1e",
+      "name": "Ruize Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b1f",
+      "name": "Rungeng Qiu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b20",
+      "name": "Runyu He",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b21",
+      "name": "Runzhe Zhan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b22",
+      "name": "Shanqi Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b23",
+      "name": "Shaobo Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b24",
+      "name": "Shaopu Song",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b25",
+      "name": "Shengdi Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b26",
+      "name": "Shidong Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b27",
+      "name": "Shijie Xie",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b28",
+      "name": "Shiqi Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b29",
+      "name": "Shuai Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b2a",
+      "name": "Shun Yao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b2b",
+      "name": "Shuwen Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b2c",
+      "name": "Sichen Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b2d",
+      "name": "Sicheng Pan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b2e",
+      "name": "Simin Xiong",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b2f",
+      "name": "Siqian Fu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b30",
+      "name": "Songlin Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b31",
+      "name": "Songquan Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b32",
+      "name": "Taiyuan Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b33",
+      "name": "Tao He",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b34",
+      "name": "Tao Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b35",
+      "name": "Taozhu Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b36",
+      "name": "Tian Xie",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b37",
+      "name": "Tiancheng Qin",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b38",
+      "name": "Tianrun Liang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b39",
+      "name": "Tianrun Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b3a",
+      "name": "Tianshuo Han",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b3b",
+      "name": "Tianyi Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b3c",
+      "name": "Tianyi Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b3d",
+      "name": "Tianyu Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b3e",
+      "name": "Tiehu Peng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b3f",
+      "name": "Tong Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b40",
+      "name": "Vito Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b41",
+      "name": "Wei Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b42",
+      "name": "Wei Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b43",
+      "name": "Weiduan Sang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b44",
+      "name": "Weiqi Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b45",
+      "name": "Weitao Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b46",
+      "name": "Weiwei Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b47",
+      "name": "Weixiang Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b48",
+      "name": "Weiyu Cheng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b49",
+      "name": "Weiyuan Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b4a",
+      "name": "Wenhui Gu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b4b",
+      "name": "Wenming Ding",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b4c",
+      "name": "Xi Su",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b4d",
+      "name": "Xiancai Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b4e",
+      "name": "Xiang An",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b4f",
+      "name": "Xiangjun Song",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b50",
+      "name": "Xiangxin Meng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b51",
+      "name": "Xiangyuan Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b52",
+      "name": "Xianzhen Luo",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b53",
+      "name": "Xiao Deng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b54",
+      "name": "Xiaobo Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b55",
+      "name": "Xiaodong Han",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b56",
+      "name": "Xiaolong Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b57",
+      "name": "Xiaoxu He",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b58",
+      "name": "Xiaoyu He",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b59",
+      "name": "Xiaoyu Tan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b5a",
+      "name": "Xihao Song",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b5b",
+      "name": "Xincheng Wen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b5c",
+      "name": "Xingjian Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b5d",
+      "name": "Xingyi Han",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b5e",
+      "name": "Xinhao Song",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b5f",
+      "name": "Xinyu Guan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b60",
+      "name": "Xirui Nie",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b61",
+      "name": "Xiule Lin",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b62",
+      "name": "Xuan Lu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b63",
+      "name": "Xuan Ouyang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b64",
+      "name": "Xue Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b65",
+      "name": "Xuesen Cai",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b66",
+      "name": "Xuhang Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b67",
+      "name": "Xun Zou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b68",
+      "name": "Xunhao Lai",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b69",
+      "name": "Xutong Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b6a",
+      "name": "Yan Gong",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b6b",
+      "name": "Yan Ying",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b6c",
+      "name": "Yan Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b6d",
+      "name": "Yang Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b6e",
+      "name": "Yang Xiang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b6f",
+      "name": "Yang Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b70",
+      "name": "Yang Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b71",
+      "name": "Yansi Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b72",
+      "name": "Yansong Feng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b73",
+      "name": "Yanxi Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b74",
+      "name": "Yao Yao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b75",
+      "name": "Ye Tang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b76",
+      "name": "Yichen Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b77",
+      "name": "Yicheng Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b78",
+      "name": "Yicun Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b79",
+      "name": "Yifang Qin",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b7a",
+      "name": "Yige Lou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b7b",
+      "name": "Yiheng Cao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b7c",
+      "name": "Yikuan Tuo",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b7d",
+      "name": "Yilun Jin",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b7e",
+      "name": "Yiwei Yin",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b7f",
+      "name": "Yiwen Huang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b80",
+      "name": "Yixuan Diao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b81",
+      "name": "Yizheng Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b82",
+      "name": "Yonghong Duan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b83",
+      "name": "Yongshuo Huang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b84",
+      "name": "Yu Gao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b85",
+      "name": "Yu Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b86",
+      "name": "Yuan Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b87",
+      "name": "Yuanxiang Ying",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b88",
+      "name": "Yuanzhe Shen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b89",
+      "name": "Yudong Pan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b8a",
+      "name": "Yufan Feng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b8b",
+      "name": "Yufeng Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b8c",
+      "name": "Yuhao Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b8d",
+      "name": "Yuhuan Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b8e",
+      "name": "Yulin Hu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b8f",
+      "name": "Yulong Ao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b90",
+      "name": "Yunan Huang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b91",
+      "name": "Yunji Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b92",
+      "name": "Yuntao Wen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b93",
+      "name": "Yunyi Huang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b94",
+      "name": "Yunze Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b95",
+      "name": "Yusen Lin",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b96",
+      "name": "Yusu Hong",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b97",
+      "name": "Yutao Xie",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b98",
+      "name": "Yuwen Liao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b99",
+      "name": "Yuxiang Tang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b9a",
+      "name": "Yuxin Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b9b",
+      "name": "Yuxin Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b9c",
+      "name": "Yuxuan Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b9d",
+      "name": "Yuxuan Sun",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b9e",
+      "name": "Yuze Wenren",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9b9f",
+      "name": "Zaiyuan Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ba0",
+      "name": "Zehao Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ba1",
+      "name": "Zekun Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ba2",
+      "name": "Zeliang Chu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ba3",
+      "name": "Zerui Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ba4",
+      "name": "Zetao Liang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ba5",
+      "name": "Zeyu Gu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ba6",
+      "name": "Zezhou Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ba7",
+      "name": "Zhaibin Cui",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ba8",
+      "name": "Zhaohui Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9ba9",
+      "name": "Zhaohui Zhong",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9baa",
+      "name": "Zhaowu Pan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bab",
+      "name": "Zhaoxuan Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bac",
+      "name": "Zhen Gao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bad",
+      "name": "Zheng Huang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bae",
+      "name": "Zheng Pan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9baf",
+      "name": "Zhengbo Jiao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bb0",
+      "name": "Zhengmao Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bb1",
+      "name": "Zhengting Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bb2",
+      "name": "Zhengyuan Peng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bb3",
+      "name": "Zhenhua Fan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bb4",
+      "name": "Zhenjie Hong",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bb5",
+      "name": "Zhennan Shen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bb6",
+      "name": "Zhenzhen Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bb7",
+      "name": "Zhi Shi",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bb8",
+      "name": "Zhi Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bb9",
+      "name": "Zhichao Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bba",
+      "name": "Zhihang Lin",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bbb",
+      "name": "Zhihao Liang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bbc",
+      "name": "Zhihao Luo",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bbd",
+      "name": "Zhikai Lei",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bbe",
+      "name": "Zhilin Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bbf",
+      "name": "Zhishuai Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bc0",
+      "name": "Zhitao He",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bc1",
+      "name": "Zhiwang Shi",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bc2",
+      "name": "Zhiwei He",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bc3",
+      "name": "Zhixuan Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bc4",
+      "name": "Zhiyi Wan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bc5",
+      "name": "Zhiyuan Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bc6",
+      "name": "Zhongyuan Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bc7",
+      "name": "Zichen Wen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bc8",
+      "name": "Zihang Ma",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bc9",
+      "name": "Zijia Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bca",
+      "name": "Zijian Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bcb",
+      "name": "Zijun Sun",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bcc",
+      "name": "Zishan Huang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bcd",
+      "name": "Ziyao Ren",
+      "hidden": false
+     },
+     {
+      "_id": "6b1831a2e7297d64182f9bce",
+      "name": "Zuhao Zhang",
+      "hidden": false
+     }
+    ],
+    "publishedAt": "2026-12-07T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
+    "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+    "submittedOnDailyBy": {
+     "_id": "673463f29cb2775fbe62a626",
+     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/673463f29cb2775fbe62a626/64k_zEitiRQD_U002ojyy.jpeg",
+     "isPro": false,
+     "fullname": "Ryanlee",
+     "user": "ryanlee-dev",
+     "type": "user",
+     "name": "ryanlee-dev"
+    },
+    "summary": "We present MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model with 2.74T total parameters, 66B active parameters per token, and a 1M-token context window. To continue scaling model intelligence, we maximize compute efficiency through deep model-system co-design while expanding our usable compute capacity across a broader range of accelerators. Through hardware-aware model design, we push training and inference workloads to the hardware power wall, achieving high compute utilization. To mitigate HBM capacity constraints across diverse hardware, we introduce MiniMax Sparse Attention 2 (MSA2) alongside MFlashKV, enabling runtime KV caches to be offloaded directly to SSDs without compromising latency. Building on these foundations, we adopt a scale-out-then-scale-in strategy to scale the compute devoted to reinforcement learning (RL): we scale out across multiple clusters, collaborating with domain experts to train specialized models in parallel, and then scale in by consolidating their capabilities into a single unified model via multi-teacher on-policy distillation (MOPD). Evaluations show that M4 advances the intelligence frontier of open-weight models, demonstrating competitive performance on long-horizon coding and agentic tasks. At the same time, it delivers high inference efficiency -- on the Ascend 950DT accelerator, M4 achieves higher throughput and lower latency than many smaller open-weight models running on GB300.",
+    "upvotes": 4,
+    "discussionId": "6b1831a2e7297d64182f9bcf",
+    "organization": {
+     "_id": "6778fc29920093dbc0c24917",
+     "name": "MiniMaxAI",
+     "fullname": "MiniMax",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/676e38ad04af5bec20bc9faf/dUd-LsZEX0H_d4qefO_g6.jpeg"
+    }
+   },
+   "publishedAt": "2026-12-06T19:00:00.000Z",
+   "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+   "summary": "We present MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model with 2.74T total parameters, 66B active parameters per token, and a 1M-token context window. To continue scaling model intelligence, we maximize compute efficiency through deep model-system co-design while expanding our usable compute capacity across a broader range of accelerators. Through hardware-aware model design, we push training and inference workloads to the hardware power wall, achieving high compute utilization. To mitigate HBM capacity constraints across diverse hardware, we introduce MiniMax Sparse Attention 2 (MSA2) alongside MFlashKV, enabling runtime KV caches to be offloaded directly to SSDs without compromising latency. Building on these foundations, we adopt a scale-out-then-scale-in strategy to scale the compute devoted to reinforcement learning (RL): we scale out across multiple clusters, collaborating with domain experts to train specialized models in parallel, and then scale in by consolidating their capabilities into a single unified model via multi-teacher on-policy distillation (MOPD). Evaluations show that M4 advances the intelligence frontier of open-weight models, demonstrating competitive performance on long-horizon coding and agentic tasks. At the same time, it delivers high inference efficiency -- on the Ascend 950DT accelerator, M4 achieves higher throughput and lower latency than many smaller open-weight models running on GB300.",
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11484.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "673463f29cb2775fbe62a626",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/673463f29cb2775fbe62a626/64k_zEitiRQD_U002ojyy.jpeg",
+    "fullname": "Ryanlee",
+    "name": "ryanlee-dev",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 92,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "6778fc29920093dbc0c24917",
+    "name": "MiniMaxAI",
+    "fullname": "MiniMax",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/676e38ad04af5bec20bc9faf/dUd-LsZEX0H_d4qefO_g6.jpeg"
+   },
+   "isAuthorParticipating": false
+  },
   {
    "paper": {
     "id": "2612.10013",
@@ -117,7 +2310,18 @@
     "authors": [
      {
       "_id": "6b1825c3e7297d64182f9a01",
+      "user": {
+       "_id": "6a48a9342ecab0cec5326cb2",
+       "avatarUrl": "/avatars/b3365a65781a3ffbcd3c4725232892b8.svg",
+       "isPro": false,
+       "fullname": "Cuihanyun",
+       "user": "Cu1hy",
+       "type": "user",
+       "name": "Cu1hy"
+      },
       "name": "Hanyun Cui",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.322Z",
       "hidden": false
      },
      {
@@ -217,7 +2421,18 @@
     "authors": [
      {
       "_id": "6b181ee5e7297d64182f9975",
+      "user": {
+       "_id": "6b0d3e97251602ffdcd6e1c5",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/bKC_cXpxjgmA6n8q1Dc1O.jpeg",
+       "isPro": false,
+       "fullname": "Fatih Kutlu",
+       "user": "fatihkutlu",
+       "type": "user",
+       "name": "fatihkutlu"
+      },
       "name": "Fatih Kutlu",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.304Z",
       "hidden": false
      }
     ],
@@ -264,7 +2479,7 @@
     "isMod": false,
     "isUserFollowing": false
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -394,7 +2609,7 @@
      "name": "ryanlee-dev"
     },
     "summary": "In large-scale LLM training, distributed synchronization and concurrent streams obscure what truly limits end-to-end performance: delays propagate across devices, while local speedups often fail to shorten step time. Disconnected workload, framework, and hardware measurements further hide whether slowdowns stem from load skew, execution stalls, or hardware faults. Existing tools sit at two extremes: kernel tracers are too heavy for continuous production use and lack end-to-end dependency context, whereas coarse stage-level models miss fine-grained overlap. We present MGraph, a system unifying lightweight runtime observability with multi-level dependency-graph modeling. Exploiting the static schedule of synchronous training, MGraph compiles job configurations and framework semantics into an all-rank dependency graph (PipelineIR and OperationIR). At runtime, it collects workload metrics, operation traces, kernel and call-stack traces (KernelIR), and hardware telemetry, aligning them onto the graph via semantic identities, submission order, and a shared clock. A single critical-path timing model separates execution time, host launch delays, and wait delays for bottleneck observation, root-cause diagnosis, and what-if simulation. Deployed in production training and daily development, MGraph has guided optimizations raising per-GPU effective TFLOPs by over 15% cumulatively, while pre-deployment simulation correctly predicts whether each change helps in all five evaluated comparisons. In two live production slowdowns, diagnosis isolates each fault to one machine, distinguishing GPU clock throttling from host-side interrupt stalls. With symmetric-rank pattern reuse, MGraph compiles 100K-GPU graphs in 41.8 s using 7.4 MB. In production runs, sampling every 20 steps adds under 0.1% overhead, and on-demand binding keeps single-step diagnosis to tens of seconds.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b1823b7e7297d64182f99c3",
     "organization": {
      "_id": "6778fc29920093dbc0c24917",
@@ -435,7 +2650,18 @@
     "authors": [
      {
       "_id": "6b1821dae7297d64182f9990",
+      "user": {
+       "_id": "6abfc7ac2a84be11409e38da",
+       "avatarUrl": "/avatars/8bb5455c189521c125cad8b8b1d84bd4.svg",
+       "isPro": false,
+       "fullname": "Liang Yue",
+       "user": "liyu2195",
+       "type": "user",
+       "name": "liyu2195"
+      },
       "name": "Liang Yue",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.313Z",
       "hidden": false
      },
      {
@@ -482,7 +2708,7 @@
    "title": "Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own",
    "summary": "When one model learns from another, what crosses between them? Correct answers cannot say, because an imported answer looks like one the student already knew. A teacher's mistakes can: each is a tracer with a known owner. We follow teachers' natural mistakes through three routes of post-training (distilling the teacher's reasoning, fine-tuning on the student's own samples that reach the teacher's answers, and reinforcement learning rewarded by those answers) and test each mistake on new versions of its training problem, against a randomized twin whose label is correct. One quantity organizes the results: the probability p with which the student already gives a label. We prove that imitation pulls a label with weight 1-p, hardest where the student never gives it, while every learner that selects among the student's own samples pulls with a weight that vanishes at p=0. Distillation therefore imports mistakes the student never made. Selection cannot import. It entrenches the mistakes a student shares with its teacher, by blocking the correction the rest of the data would deliver, while accuracy holds or rises. Auditing the labels a student partly agrees with removes 79% of the extra wrong labels it keeps on training problems, against 21% for auditing where it disagrees, and cuts +5.0 points more on new problems under RL. Across GSM8K, MATH and code, distillation imports without a sample, while selection acts only on what the student samples.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11691.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6abfc7ac2a84be11409e38da",
     "avatarUrl": "/avatars/8bb5455c189521c125cad8b8b1d84bd4.svg",
@@ -495,7 +2721,7 @@
     "isMod": false,
     "isUserFollowing": false
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -640,7 +2866,18 @@
      },
      {
       "_id": "6b181ed4e7297d64182f9971",
+      "user": {
+       "_id": "5ffe32d8942cf3533d364449",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/1654821969191-5ffe32d8942cf3533d364449.jpeg",
+       "isPro": false,
+       "fullname": "Jaemin Cho",
+       "user": "j-min",
+       "type": "user",
+       "name": "j-min"
+      },
       "name": "Jaemin Cho",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.295Z",
       "hidden": false
      }
     ],
@@ -660,7 +2897,7 @@
      "name": "j-min"
     },
     "summary": "In-context learning (ICL) enables robot policies to perform unseen tasks from a human demonstration video without task-specific training. Existing evaluations rely on curated videos closely matched to the robot's workspace. We ask whether these policies can follow casual everyday recordings and adapt to changed execution conditions. To this end, we introduce DemoShift-Bench, which pairs real human recordings with manipulation tasks and applies controlled shifts along five axes: camera viewpoint (top-view, third-person, and handheld), execution speed (2x or 0.5x), distractors in the demonstration or scene, specification (repetition, collision avoidance, or arm selection), and cross-modal conflicts between video and text. Evaluating both ICL policies and frontier agentic vision-language model (VLM) policies on DemoShift-Bench reveals a 12-14%p average success drop under shifts and exposes three key limitations. First, earlier video-conditioned vision-language-action (VLA) policies rely mainly on text instructions rather than human demonstration videos. Second, current ICL policies that do use the video still fail to reproduce demonstrated actions precisely, resolve object and instance ambiguity, or follow added specifications and cross-modal overrides. Third, frontier agentic VLM policies handle visual shifts, arm selection, and cross-modal conflicts far more reliably, yet still fail to repeat tasks, avoid collisions, or adjust execution speed, and incur high token costs.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b181ed5e7297d64182f9972",
     "projectPage": "https://demoshift.github.io/",
     "githubRepo": "https://github.com/MYMY-young/DemoShift-Bench",
@@ -710,7 +2947,7 @@
     "fullname": "Johns Hopkins University",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/653944e58e687a41625a4694/qqHzBOarppVrUuZbbjqwh.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -1055,7 +3292,18 @@
     "authors": [
      {
       "_id": "6b1802ff53c974385567e3eb",
+      "user": {
+       "_id": "64cc0e80a257a3212c0c4b24",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64cc0e80a257a3212c0c4b24/wqs6WZN8-3OQthcnQXgN7.png",
+       "isPro": false,
+       "fullname": "Isaac Chung",
+       "user": "isaacchung",
+       "type": "user",
+       "name": "isaacchung"
+      },
       "name": "Isaac Chung",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.277Z",
       "hidden": false
      },
      {
@@ -1126,7 +3374,7 @@
     "followerCount": 30,
     "isUserFollowing": false
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -1216,7 +3464,7 @@
      "name": "stce93"
     },
     "summary": "Foundation models have emerged as generalists in vision and language, yet brain MRI foundation models typically excel at either classification or segmentation, but not both. Here we show that scale overcomes this trade-off. We introduce BIG-FOMO, a family of 3D vision transformers with up to 1B parameters, pretrained on 2.8M scans from 981 public sources at native resolution. Across 30 tasks, BIG-FOMO outperforms 15 existing methods in overall rank and achieves state-of-the-art performance on both classification and segmentation. Controlled experiments show that transformers benefit substantially more from increased model size and pretraining duration than convolutional encoders, particularly for segmentation. Even with a frozen encoder, BIG-FOMO achieves state-of-the-art classification and retains 94-98% of fine-tuned segmentation performance at a fraction of the compute. Its advantage over existing methods is largest when limited supervision and domain shift coincide, conditions typical of clinical deployment. All pretrained models are publicly available on Hugging Face.",
-    "upvotes": 8,
+    "upvotes": 9,
     "discussionId": "6b1660986b47ddc4e3d42e30",
     "projectPage": "https://big-fomo.github.io/",
     "githubRepo": "https://github.com/Sllambias/asparagus",
@@ -1281,7 +3529,18 @@
     "authors": [
      {
       "_id": "6b17e30953c974385567e34d",
+      "user": {
+       "_id": "64fee425d8c6c30ec155c2ff",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64fee425d8c6c30ec155c2ff/hkQjGchyP7CSVa8vOjAC2.jpeg",
+       "isPro": false,
+       "fullname": "Dongyang Fan",
+       "user": "dyfan",
+       "type": "user",
+       "name": "dyfan"
+      },
       "name": "Dongyang Fan",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.235Z",
       "hidden": false
      },
      {
@@ -1343,7 +3602,7 @@
    "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
    "summary": "We present a large-scale study of agentic memory on DejaVuBench, our new benchmark of six ultra-long-horizon task suites spanning data science, financial and API workflows, operational ticketing, algorithmic optimization, and software engineering. We evaluate two forms of experience transfer: continual learning across streams of related tasks that process 6--35M new tokens per run (far exceeding a 1M-token context window), with mid-stream policy changes and irrelevant interruptions; and self-improvement through repeated attempts at the same task. We compare in-context learning against external memory systems across nine frontier and open-weight models. Our findings are sobering. The memory mechanisms that we evaluated are unreliable for long-running task streams: success rates vary widely across seeds, as differences in retained lessons lead to persistent performance gaps across runs. External memory reduces exploration cost but does not consistently improve task success. And memory-based self-improvement is not guaranteed: retaining experience does not consistently outperform independent sampling, and its benefits depend on model capability and on the detail and frequency of verifier feedback.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10884.png",
-   "numComments": 1,
+   "numComments": 3,
    "submittedBy": {
     "_id": "64fee425d8c6c30ec155c2ff",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64fee425d8c6c30ec155c2ff/hkQjGchyP7CSVa8vOjAC2.jpeg",
@@ -1363,7 +3622,7 @@
     "fullname": "NVIDIA",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -1437,7 +3696,7 @@
    "title": "Three Types of Cost-Aware LLM Routing",
    "summary": "Achieving comparable or higher levels of intelligence with fewer resources is a central goal of cost-aware artificial intelligence. Large language model (LLM) routing offers a simple and economical way to pursue this goal through dynamic model selection, exploiting heterogeneity in model capabilities and inference costs without modifying model parameters. However, existing cost-aware routing methods often address different economic needs but are described in similar terms and evaluated using similar metrics, making fair comparisons between methods difficult. Here, from an economic perspective, we identify three fundamental types of cost-aware LLM routing according to how inference resources are valued, constrained, and allocated: marginal-cost routing (MCR), individual-cost routing (ICR), and aggregate-cost routing (ACR). MCR weighs quality gains against additional costs, ICR seeks the best response quality within individual budgets, and ACR allocates a shared budget across queries to achieve the best overall response quality. We establish a unified evaluation framework that considers prediction accuracy, quality--cost trade-offs, and metrics tailored to each routing type. Through systematic experiments with eight routing methods using financial costs and estimated energy consumption, we show that methods with similar quality--cost frontiers can differ considerably in how well they meet specific cost objectives. We further characterize the mathematical properties and relationships of the three routing types, identify their conditions of equivalence, and analyze how prediction errors affect routing decisions. Our work aims to restructure the field of cost-aware LLM routing by clarifying its fundamental problems and guiding the design, selection, and evaluation of routing methods according to real-world needs.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.07500.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6826e996d823b0fd2e1dd0a4",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/wXqN0JQNEHMWtebcw4TWG.png",
@@ -1465,7 +3724,18 @@
     "authors": [
      {
       "_id": "6b17d93d53c974385567e2f9",
+      "user": {
+       "_id": "6ae057f8e1ace3a999e98fa6",
+       "avatarUrl": "/avatars/6c19789969ab097f204323f56db68908.svg",
+       "isPro": false,
+       "fullname": "Georgios Feretzakis",
+       "user": "gferetzakis",
+       "type": "user",
+       "name": "gferetzakis"
+      },
       "name": "Georgios Feretzakis",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.217Z",
       "hidden": false
      },
      {
@@ -1532,7 +3802,7 @@
     "fullname": "securagen.ai P.C.",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6ae057f8e1ace3a999e98fa6/_9MBtAEqyGPO7PIq91beb.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -1685,7 +3955,7 @@
      "name": "Ningyu"
     },
     "summary": "Knowledge editing aims to update the factual knowledge of large language models (LLMs) without full retraining, while preserving unrelated knowledge and general capabilities. Recent methods inspired by the 'FFN-as-memory' view have achieved promising results on single-hop factual editing. However, their edited knowledge often fails to generalize to downstream reasoning scenarios, particularly multi-hop questions that require the updated fact to be composed with other pieces of knowledge. In this paper, we study knowledge editing from a circuit-level perspective. We argue that factual knowledge should not be understood solely as localized FFN memories, but rather as computations supported by distributed circuits involving information extraction, routing, and integration. Our analysis of knowledge circuits reveals that FFN-centered editing methods may update local associations without ensuring that the new knowledge is accessible to the reasoning pathways that depend on it. Motivated by this finding, we propose CaKE+, a continual editing method that incorporates circuit-level constraints into the editing process. CaKE+ first constructs circuit-aware data aligned with the model's multi-hop reasoning procedure, and then identifies batch-level critical circuit components to guide constrained parameter updates. Experiments on continual editing benchmarks demonstrate that CaKE+ substantially improves the use of edited knowledge in multi-hop question answering, while maintaining locality and general capability preservation. These results indicate that mechanistic interpretability can serve not only as an analysis tool, but also as a principled basis for designing more reliable knowledge editing methods.",
-    "upvotes": 12,
+    "upvotes": 13,
     "discussionId": "6b17d14a44cf2b329858427b",
     "ai_summary": "A circuit-level continual editing method, CaKE+, improves large language models' use of updated facts in multi-hop reasoning while preserving unrelated knowledge and general capabilities.",
     "ai_keywords": [
@@ -2147,7 +4417,7 @@
      "name": "avanturist"
     },
     "summary": "Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robotics, an agentic evolutionary framework for the automated development, refinement, and reuse of robot controllers. The framework combines coding agents, rollout-driven program refinement, and quality-diversity search to evolve executable closed-loop controllers operating on RGB or RGB-D observations and proprioception. Evaluating each offspring and its parent on identical task configurations yields paired rollouts that reveal improvements and regressions and guide evolutionary selection. Experience accumulated during search is distilled into a persistent library of executable skills, textual insights, and complete planners, allowing subsequent searches to build upon previously developed solutions. We conduct an extensive evaluation of GigaEvo-Robotics on long-horizon mobile manipulation, with evolved planners achieving a mean task-level Q-score of 0.689 across the 14 reported BEHAVIOR-1K tasks and perform manipulation tasks in previously unseen RoboCasa365 kitchens without further adaptation. We also evaluate real-to-sim-to-real transfer across different robot embodiments and test the controllers on memory-intensive tabletop tasks, where they achieve 98.36% success across 90 MIKASA-Robo-VLA tasks and 99.63% on RoboMME Original. Project website: https://gigaevo-robotics.com/",
-    "upvotes": 29,
+    "upvotes": 30,
     "discussionId": "6b17cd9a8e1feba890ddd55e",
     "projectPage": "https://gigaevo-robotics.com/"
    },
@@ -2562,7 +4832,7 @@
      "name": "jiho31"
     },
     "summary": "Recent unified multimodal models (UMMs) unify the modalities but not how they are generated: they model language with autoregressive next-token prediction and vision with continuous diffusion, two distinct objectives that can compete during joint training. Advances in continuous diffusion language models have recently made it practical to generate text much like images, by denoising continuous text latents in parallel. We study Unified Continuous Diffusion, a UMM that generates both text and images with continuous diffusion, examining whether it eases this competition and how its language modeling behaves on multimodal tasks. Comparing it with autoregressive and discrete diffusion language modeling under controlled pretraining from scratch, we find that (i) unifying the generative modeling eases joint optimization, aligning language and vision gradients, and the model also achieves better visual generation than both baselines (74.0 vs.\\ 65.2 on DPG-Bench for autoregressive); (ii) continuous diffusion and autoregressive language modeling excel at different tasks: Unified Continuous Diffusion leads on VQA, especially on Vision-Centric benchmarks (+13.2 points), while autoregressive modeling leads on language generation, short captioning, and OCR; and (iii) Unified Continuous Diffusion fills longer captions with visual detail, whereas autoregressive captions plateau and become repetitive (CAPTURE +1.9 vs.\\ -0.2 from 128 to 256 tokens; 4-gram repetition 0.4\\% vs.\\ 47.0\\% at 256 tokens). We further analyze inference-time control and the choice of language latent space.",
-    "upvotes": 31,
+    "upvotes": 32,
     "discussionId": "6b17c34f8e1feba890ddd4ee",
     "projectPage": "https://cvlab-kaist.github.io/Unified-Continuous-Diffusion/",
     "ai_summary": "Unified Continuous Diffusion, a unified multimodal model that generates text and images via continuous diffusion, eases joint optimization and improves visual generation while excelling at vision-centric VQA but trailing autoregressive models on language generation and OCR.",
@@ -2659,7 +4929,7 @@
      "name": "jpark677"
     },
     "summary": "Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity. Consequently, World Action Models (WAMs) trained on these demonstrations suffer from action-exposure bias: during closed-loop execution, deviations of predicted actions from expert actions shift the visited state distribution away from the training data, degrading subsequent predictions and compounding into task failure. To expose the policy to frequent state shifts and diverse failure modes during training, we construct a composite-task dataset in the RoboCasa simulation framework with denser object layouts and richer contact dynamics; however, these composite tasks lack expert trajectories. To enable training on this unannotated dataset, we propose Assisted On-Policy Self-Improvement (AOPSI), an iterative pipeline that collects successful rollouts without querying a human expert or a teacher model. In each round, we roll out the latest policy on the composite training tasks. For failed attempts, we use a predicate-language scene graph (SG) which encodes spatial relations and object states to diagnose the semantic failure and trigger an assistive action, after which the policy reattempts the task. Successful rollouts are appended to the training pool, increasing the diversity and exposing the model to states and physical interactions induced by its own execution. Under the same training budget as continued training on RoboCasa data, AOPSI improves success by 3.2 points on RoboCasa and 15.6 points on the first composite task, more than doubles full-composition success, and raises future-prediction PSNR by up to 3.56\\,dB. We will release all code, data, and model checkpoints.",
-    "upvotes": 3,
+    "upvotes": 5,
     "discussionId": "6b17b4508e1feba890ddd42b",
     "organization": {
      "_id": "61e5d14f77496de0a6d95c6b",
@@ -2879,7 +5149,7 @@
      "name": "Drexubery"
     },
     "summary": "Recent advances in LLM-based 3D modeling have made it possible to pair agent-built coarse proxies with video diffusion renderers, enabling a hybrid generation paradigm for interactive video world models. Scaling this paradigm requires models to handle diverse proxy types and varying levels of detail while maintaining consistent appearance across long trajectories and repeated visits. However, existing datasets are limited in scale and cover a narrow range of proxy fidelities and modalities, with short trajectories that lack sufficient loop closures for learning long-term consistency. To address these limitations, we introduce WorldRender, a comprehensive dataset for proxy-conditioned world modeling. It pairs RGB videos with colored and white-box proxies at three levels of detail, covering diverse local revisits and long traversals in both first- and third-person views. Each sequence also includes aligned ground-truth depth, normals, optical flow, and material buffers. To improve long-horizon consistency, we also develop a geometry-guided memory mechanism that retrieves complementary historical views as references for subsequent generation. Trained on WorldRender, the resulting model produces high-quality videos and surpasses state-of-the-art closed-source models in revisit consistency. Finally, we introduce a benchmark to evaluate appearance memory across scenes and revisit intervals, enabling systematic comparisons of how well models retain generated content under proxy control.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b17b83a8e1feba890ddd449",
     "projectPage": "https://luocfprime.github.io/WorldRender/",
     "githubRepo": "https://github.com/TencentARC/WorldRender",
@@ -2950,7 +5220,7 @@
      "name": "Go2Heart"
     },
     "summary": "World action models (WAMs) provide temporal supervision for robot control by predicting how observations evolve in demonstrations. Existing approaches, however, commonly predict targets in a fixed visual representation space, or rely on costly sampling-based planning over visual goals rather than direct language-guided control. We introduce JAM, a Joint-Embedding Predictive Action Model for multi-view, language-guided robot control that encodes each observation into a single state token for causal modeling over the observation history. Trained end-to-end with transition and action losses, JAM learns a single representation for both dynamics and control. Within this embedding space, the shared causal predictor serves as both a world model and a control policy. Given an action segment, it forecasts the next state transition; given a language instruction, it jointly generates an action chunk and predicts the resulting state change. At deployment, our 0.09B policy generates action chunks in closed loop from RGB observations and language instructions, without proprioceptive input. With a single forward pass per chunk, it runs 10.1x and 20.1x faster than pi0.5 and Fast-WAM, respectively, while achieving 98.4% average success on LIBERO. On RoboTwin 2.0, a 0.37B variant reaches 84.64% average success.",
-    "upvotes": 3,
+    "upvotes": 4,
     "discussionId": "6b17b95d8e1feba890ddd460",
     "projectPage": "https://mengmouxu.github.io/Jam/",
     "githubRepo": "https://github.com/Mengmouxu/JAM",
@@ -3107,7 +5377,18 @@
      },
      {
       "_id": "6b17abe58e1feba890ddd3af",
+      "user": {
+       "_id": "65811eeaa2284a018e51f1ba",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/dH8UZj6Kk5HJkI1DItCNm.jpeg",
+       "isPro": false,
+       "fullname": "Zigeng Chen",
+       "user": "Zigeng",
+       "type": "user",
+       "name": "Zigeng"
+      },
       "name": "Zigeng Chen",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.154Z",
       "hidden": false
      },
      {
@@ -3132,7 +5413,7 @@
      "name": "haiquanlu"
     },
     "summary": "Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher decoding latency than standard Transformer models of comparable parameter size. Speculative decoding can mitigate this bottleneck by using a fast draft model whose outputs are verified in parallel by the target LLM, but mismatches between draft predictions and the full-depth target can shorten the accepted prefix and limit speedups. In this paper, we introduce LoopMax, a new speculative decoding framework designed specifically for looped Transformers. Our core idea is to reuse the target model's pretrained weights and final-loop prefix KV cache to draft multiple tokens in parallel at shallow depth. We also introduce speculative verification across recurrent depths in looped transformers, which allows the drafter to propose several blocks for a single full-depth verification pass and substantially increases the mean acceptance length. Across three looped transformers and seven benchmarks, LoopMax accelerates auto-regressive decoding by 9.9x on average, achieving 1.9x the speedup of DFlash and 2.8x that of LoopSpec. Its mean acceptance length exceeds 16 tokens, 2.8x and 3.5x those of DFlash and LoopSpec, respectively.",
-    "upvotes": 57,
+    "upvotes": 61,
     "discussionId": "6b17abe58e1feba890ddd3b1",
     "projectPage": "https://haiquanlu.github.io/LoopMax/",
     "githubRepo": "https://github.com/haiquanlu/LoopMax",
@@ -3218,7 +5499,18 @@
      },
      {
       "_id": "6b17aaef8e1feba890ddd371",
+      "user": {
+       "_id": "663113eb4458bc18ebde1007",
+       "avatarUrl": "/avatars/39cece4843b3ec074ec10427ecedc01b.svg",
+       "isPro": false,
+       "fullname": "HYUNAHKO",
+       "user": "HYUNAHKO",
+       "type": "user",
+       "name": "HYUNAHKO"
+      },
       "name": "Hyunah Ko",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.147Z",
       "hidden": false
      },
      {
@@ -3264,7 +5556,18 @@
      },
      {
       "_id": "6b17aaef8e1feba890ddd378",
+      "user": {
+       "_id": "6834d8516b152a062ebaec46",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/jBZyZN6fz8vdZ8mHJ1cVi.png",
+       "isPro": false,
+       "fullname": "Minkyeong Jeon",
+       "user": "minkyeongjeon",
+       "type": "user",
+       "name": "minkyeongjeon"
+      },
       "name": "Minkyeong Jeon",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.140Z",
       "hidden": false
      },
      {
@@ -3412,7 +5715,7 @@
      "name": "starry0929"
     },
     "summary": "Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of these recordings, creating a gap between the availability of robot data and its usability across embodiments. We present ReEmbody, a framework for zero-shot cross-embodiment data transfer that converts source demonstrations into real-ready training data without collecting task-specific target demonstrations. To preserve task relations and interaction order across embodiments, ReEmbody binds predefined task-family relation contracts to reconstructed source objects and extracts contact and timing evidence through source replay. These cues guide an LLM agent to develop controllers with target-specific grasps and motions and refine them through measured task and physical feedback. Accepted executions are rendered in a target workspace model, producing synchronized target-camera observations paired with target actions for policy fine-tuning. Across three tasks on two differently configured real robots, policies fine-tuned on the transferred data achieve 78.3-85.0% mean success without further real-world training. Across 16 RoboTwin 2.0 task-body pairs, ReEmbody achieves 67.7% controller success and 51.8% learned-policy success, compared with 50.9% and 33.3% for our RoboTwin code-generation baseline.",
-    "upvotes": 31,
+    "upvotes": 32,
     "discussionId": "6b17aea48e1feba890ddd3ff",
     "projectPage": "https://dagroup-pku.github.io/ReEmbody.github.io/",
     "githubRepo": "https://github.com/DAGroup-PKU/ReEmbody",
@@ -3679,7 +5982,18 @@
     "authors": [
      {
       "_id": "6b17a7ef8e1feba890ddd360",
+      "user": {
+       "_id": "6b17e895902dc4e82583bcbc",
+       "avatarUrl": "/avatars/06c6c413d9c81e5fdd1e32843ea68a56.svg",
+       "isPro": false,
+       "fullname": "Yushan Wei",
+       "user": "SilviaWei",
+       "type": "user",
+       "name": "SilviaWei"
+      },
       "name": "Yushan Wei",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.130Z",
       "hidden": false
      },
      {
@@ -3820,7 +6134,7 @@
      "name": "enrue1893"
     },
     "summary": "For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers to one another never appear in a static street-view image, so these models capture how a city looks but not how its traffic moves. We present Seoul Drive Model, a programmable driving world model that grounds both the streets and the traffic of Seoul by coupling a city-scale traffic simulation with video generation. In a simulation built on lane-level road maps, signal data, and traffic measurements, an LLM server agent turns each natural-language what-if request into an executable program and corrects it based on the simulated outcome, while client agents drive the surrounding vehicles and react only to what they observe. A video generator conditioned on the simulated state and street-view images renders this world from any vehicle, starting at any moment, and the Consensus Cache stores vehicle and scene appearance so that independently generated views show one consistent world. Grounding traffic as well as streets turns a world model into a tool for what-if questions about a real city, such as how drivers would make way for an approaching ambulance.",
-    "upvotes": 100,
+    "upvotes": 102,
     "discussionId": "6b17a40b8e1feba890ddd33f",
     "projectPage": "https://seoul-drive-model.github.io/",
     "githubRepo": "https://github.com/naver-ai/seoul-drive-model",
@@ -3943,7 +6257,7 @@
      "name": "vLAR"
     },
     "summary": "Compositional 3D scene reconstruction from a single-view image faces a fundamental dilemma: prioritizing visual alignment induces severe physical interpenetration and instability, while enforcing physical constraints in isolation distorts appearance. To resolve this, we present VibeShaping, a new framework that achieves both visual fidelity and physical plausibility through in-scene geometric shaping. Our pipeline comprises four synergistic modules: a causal scene anchoring module to determine structural dependencies, a coarse-to-fine shape refinement module for collision-free spatial shaping, a visual-physical aligned regeneration module to restore structural integrity, and a differentiable mesh settlement module ensuring simulation-ready stability. Extensive experiments on multiple benchmarks demonstrate superior visual and physical realism.",
-    "upvotes": 8,
+    "upvotes": 9,
     "discussionId": "6b17a5678e1feba890ddd355",
     "projectPage": "https://vlar-group.github.io/VibeShaping.html",
     "ai_summary": "VibeShaping reconstructs 3D scenes from a single image by combining visual fidelity and physical plausibility through geometric shaping and four specialized modules.",
@@ -4238,7 +6552,7 @@
     "discussionId": "6b1799e88e1feba890ddd2df",
     "githubRepo": "https://github.com/RedRoman/Omni-H3",
     "githubRepoAddedBy": "user",
-    "githubStars": 7,
+    "githubStars": 8,
     "organization": {
      "_id": "686ccb41f10ff747aaea3f13",
      "name": "Shanghai-Jiao-Tong-University-SAI",
@@ -4317,12 +6631,12 @@
      "name": "Huage001"
     },
     "summary": "Unified audio-video restoration faces conflicting failure modes: modern multi-degradation footage suffers blurred typography and over-warmed whites, whereas century-old archival cinema suffers chunk-boundary color flashes and speech enhancers that erase musical accompaniment. Naive unification breaks because text classifier-free guidance drifts chromatically, long bidirectional attention exhausts accelerator memory, and unconstrained acoustic denoising treats violin or singing as structured noise. We present Omni-H3-AV, built on Open-H3 with decoupled visual and acoustic trajectories: a daylight-neutral visual LoRA trained with pixel-space white-balance, anti-clutter, and stroke guards pairs with an optional bounded 3D post-refiner, while a discriminative speech front-end and partial-noise Audio DiT sit behind a semantically vetoed dual-route gate with tonal-notch music protection. Without long-video retraining, training-free 3times 17 stride phase-locking and progressive per-row AdaLN masks sustain flat O(1) accelerator memory across long horizons. Across modern video super-resolution, paired multilingual benchmarks, minute-long archival sound films, and out-of-distribution audio routing audits, Omni-H3-AV eliminates seam flashes, preserves typographic and chromatic neutrality, and cleans dialogue while leaving musical harmonics intact. Code and resources are available at https://github.com/RedRoman/Omni-H3-AV .",
-    "upvotes": 5,
+    "upvotes": 6,
     "discussionId": "6b1795a88e1feba890ddd2da",
     "projectPage": "https://redroman.github.io/Omni-H3-AV/",
     "githubRepo": "https://github.com/RedRoman/Omni-H3-AV",
     "githubRepoAddedBy": "user",
-    "githubStars": 2,
+    "githubStars": 5,
     "organization": {
      "_id": "686ccb41f10ff747aaea3f13",
      "name": "Shanghai-Jiao-Tong-University-SAI",
@@ -4491,7 +6805,18 @@
     "authors": [
      {
       "_id": "6b1794518e1feba890ddd2ca",
+      "user": {
+       "_id": "65ce28c6340c3e914285aa58",
+       "avatarUrl": "/avatars/6e60d30e055968bb594c9b1b23d404de.svg",
+       "isPro": false,
+       "fullname": "Keda TAO",
+       "user": "KD-TAO",
+       "type": "user",
+       "name": "KD-TAO"
+      },
       "name": "Keda Tao",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.110Z",
       "hidden": false
      },
      {
@@ -4541,7 +6866,18 @@
      },
      {
       "_id": "6b1794518e1feba890ddd2d4",
+      "user": {
+       "_id": "62b624f3b52bef716e248fd7",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/62b624f3b52bef716e248fd7/AllcccKH-eBWduA8KVnOQ.png",
+       "isPro": false,
+       "fullname": "Huan Wang",
+       "user": "Huan-WhoRegisteredMyName",
+       "type": "user",
+       "name": "Huan-WhoRegisteredMyName"
+      },
       "name": "Huan Wang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.120Z",
       "hidden": false
      }
     ],
@@ -4558,7 +6894,7 @@
      "name": "KD-TAO"
     },
     "summary": "Long-form video understanding requires localizing and integrating sparse evidence within a constrained context budget, where passive perception offers limited flexibility for acquiring query-relevant observations. Although video agents inspired by \"thinking with images\" introduce interactive visual tools, many still rely on coarse initial frame scans to localize candidate regions, which has challenged the resolution of the fundamental trade-off between temporal coverage and sampling density. To this end, we introduce ParaOmniAgent, a native omnimodal agent that synergizes active media exploration with parallel sub-agent delegation. ParaOmniAgent actively interrogates audio-visual streams, dynamically modulating sampling density and spatial resolution according to reasoning demands while retaining directly acquired raw media for cross-round reasoning. To alleviate the context memory bottleneck, we design a SubAgent tool that executes delegated subtasks in parallel within isolated contexts, guided by task-specific prompts from the main agent, and returns concise textual findings. To operationalize this framework, we couple mixed agentic supervised fine-tuning with Joint Main--Sub Group Sequence Policy Optimization (JMS-GSPO). By propagating trajectory-level advantages from the main agent, JMS-GSPO jointly optimizes main agent orchestration and sub-agent perception without requiring auxiliary subtask rewards. Extensive experiments demonstrate that ParaOmniAgent achieves state-of-the-art performance, consistently outperforming the agentic and static models. Compared with the end-to-end baseline, ParaOmniAgent delivers average absolute gains of 8.3, 16.2, 5.8, and 12.4 percentage points on the VQA, TG, AVQA, and L-AVQA tasks, respectively, while using fewer total tokens.",
-    "upvotes": 13,
+    "upvotes": 14,
     "discussionId": "6b1794528e1feba890ddd2d5",
     "projectPage": "https://kd-tao.github.io/ParaOmniAgent/",
     "githubRepo": "https://github.com/KD-TAO/ParaOmniAgent",
@@ -4593,7 +6929,7 @@
      "L-AVQA"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 8
+    "githubStars": 15
    },
    "publishedAt": "2026-12-06T19:00:00.000Z",
    "title": "ParaOmniAgent: Towards Native Omnimodal Agent with Active Tool Use and Parallel Collaboration",
@@ -4613,7 +6949,7 @@
     "followerCount": 4,
     "isUserFollowing": false
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -4711,7 +7047,7 @@
     "projectPage": "https://nvlabs.github.io/nanolize/",
     "githubRepo": "https://github.com/NVlabs/nanolize",
     "githubRepoAddedBy": "user",
-    "githubStars": 256,
+    "githubStars": 397,
     "organization": {
      "_id": "60262b67268c201cdc8b7d43",
      "name": "nvidia",
@@ -4747,392 +7083,6 @@
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png"
    },
    "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.00957",
-    "authors": [
-     {
-      "_id": "6b178b858e1feba890ddd28c",
-      "name": "Bingxuan Li",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd28d",
-      "name": "Siqi Song",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd28e",
-      "name": "Rui Yang",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd28f",
-      "name": "Jiarui Yao",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd290",
-      "name": "Yizhuo Wu",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd291",
-      "name": "Hanyang Chen",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd292",
-      "name": "Chenyu Wan",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd293",
-      "name": "Ziwen Chen",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd294",
-      "name": "Mingru Zhu",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd295",
-      "name": "Chinar Deshpande",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd296",
-      "name": "Nan Huang",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd297",
-      "name": "Yifan Shen",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd298",
-      "name": "Huan Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b178b858e1feba890ddd299",
-      "name": "Tong Zhang",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/6621abac1ee354927a8e0f79/wmWLWlI22gF5nCm0MinYD.mp4"
-    ],
-    "publishedAt": "2026-12-01T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
-    "title": "RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?",
-    "submittedOnDailyBy": {
-     "_id": "6621abac1ee354927a8e0f79",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/2c88f2PzqGsdxMw9x9aHt.jpeg",
-     "isPro": false,
-     "fullname": "bingxuan li",
-     "user": "bx6d",
-     "type": "user",
-     "name": "bx6d"
-    },
-    "summary": "Simulation is a proving ground for robot learning and evaluation, yet building high-fidelity simulated worlds still demands costly manual effort. Despite rapid gains in coding agents, it remains unclear whether they can turn real observations into physically valid environments where robots can reliably act. To address this gap, we introduce RoboSimReady, a benchmark for Simulation-Ready Real2Sim, spanning three tracks in two simulation engines: Scene Real2Sim, Object Real2Sim and Demonstration Real2Sim. Given a room video, object references or a robot demonstration, an agent builds native simulator assets, which we evaluate for loading, stability under contact and robot interaction. We develop a reusable test protocol that turns simulation readiness into explicit, executable requirements and identifies defects that prevent robot use. It combines deterministic physical checks with robot tests of articulation, grasping and demonstration replay, while measuring reconstruction fidelity separately. Known-good assets and deliberately broken counterparts test whether the evaluator accepts functioning simulations and detects specific defects. Across six coding agents evaluated on all items, the highest composite score is 43 out of 100. Our analysis shows that agents fail at different readiness checks, from loading and physics failures to inconsistent object manifests, and that robots can rarely operate the rooms agents build. By making readiness requirements explicit and identifying where assets fail, RoboSimReady provides a testbed for developing coding agents that construct simulations robots can use.",
-    "upvotes": 8,
-    "discussionId": "6b178b868e1feba890ddd29a",
-    "projectPage": "https://robosimready.github.io",
-    "githubRepo": "https://github.com/RoboSimReady/code",
-    "githubRepoAddedBy": "user",
-    "githubStars": 3
-   },
-   "publishedAt": "2026-11-30T19:00:00.000Z",
-   "title": "RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?",
-   "summary": "Simulation is a proving ground for robot learning and evaluation, yet building high-fidelity simulated worlds still demands costly manual effort. Despite rapid gains in coding agents, it remains unclear whether they can turn real observations into physically valid environments where robots can reliably act. To address this gap, we introduce RoboSimReady, a benchmark for Simulation-Ready Real2Sim, spanning three tracks in two simulation engines: Scene Real2Sim, Object Real2Sim and Demonstration Real2Sim. Given a room video, object references or a robot demonstration, an agent builds native simulator assets, which we evaluate for loading, stability under contact and robot interaction. We develop a reusable test protocol that turns simulation readiness into explicit, executable requirements and identifies defects that prevent robot use. It combines deterministic physical checks with robot tests of articulation, grasping and demonstration replay, while measuring reconstruction fidelity separately. Known-good assets and deliberately broken counterparts test whether the evaluator accepts functioning simulations and detects specific defects. Across six coding agents evaluated on all items, the highest composite score is 43 out of 100. Our analysis shows that agents fail at different readiness checks, from loading and physics failures to inconsistent object manifests, and that robots can rarely operate the rooms agents build. By making readiness requirements explicit and identifying where assets fail, RoboSimReady provides a testbed for developing coding agents that construct simulations robots can use.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/6621abac1ee354927a8e0f79/wmWLWlI22gF5nCm0MinYD.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.00957.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "6621abac1ee354927a8e0f79",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/2c88f2PzqGsdxMw9x9aHt.jpeg",
-    "fullname": "bingxuan li",
-    "name": "bx6d",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 5,
-    "isUserFollowing": false
-   },
-   "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.09015",
-    "authors": [
-     {
-      "_id": "6b1785418e1feba890ddd250",
-      "name": "Leo Zhu",
-      "hidden": false
-     },
-     {
-      "_id": "6b1785418e1feba890ddd251",
-      "name": "Abhinav Shrivastava",
-      "hidden": false
-     },
-     {
-      "_id": "6b1785418e1feba890ddd252",
-      "name": "Anirud Aggarwal",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/67d5e12a49b082fa5174cc9e/F259KklZ8rWaLZYc-FMOM.mp4"
-    ],
-    "publishedAt": "2026-12-05T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
-    "title": "JELLO: Learning to Loop Diffusion Transformers for Reward Alignment",
-    "submittedOnDailyBy": {
-     "_id": "67d5e12a49b082fa5174cc9e",
-     "avatarUrl": "/avatars/bd451aae06054c9ace179d1897e1ba42.svg",
-     "isPro": false,
-     "fullname": "Ani Aggarwal",
-     "user": "AniAggarwal",
-     "type": "user",
-     "name": "AniAggarwal"
-    },
-    "summary": "Diffusion transformers (DiTs) generate images and videos by spending test-time compute on iterative denoising, yet execute each transformer block only once per denoising step. Recent work loops DiT blocks to increase effective depth without adding parameters, but relies on hand-crafted loop schedules at inference or requires training from scratch with fixed loops. Learning to loop a pretrained DiT poses a joint optimization problem: deciding which blocks to repeat, when, and how often, while adapting weights not trained to loop. We introduce JELLO (Jointly Evolving Loops via Lamarckian Optimization), which couples evolutionary search over loop schedules with lightweight adapter training, with offspring inheriting their parents' adapted weights. We use JELLO to align pretrained DiTs with human preference proxies, improving visual quality and reducing artifacts and compositional errors. Across five latent- and pixel-space backbones, JELLO improves preference scores and prompt following; on Scale-RAE DiT-9.8B, it outscores Loop Guidance on DPG-Bench (83.85 vs. 82.55) with 75% less inference compute. JELLO likewise outscores every test-time scaling (TTS) sampler on DPG-Bench with up to 5x less compute on four of five backbones. Learned schedules also compose with reward fine-tuning and test-time scaling, and transfer zero-shot to video generation on PixelUMM, establishing looping as a learnable axis of computation even in DiTs never trained to loop.\n  Project website: https://jello-diffusion.github.io/",
-    "upvotes": 1,
-    "discussionId": "6b1785418e1feba890ddd253",
-    "projectPage": "https://jello-diffusion.github.io/",
-    "githubRepo": "https://github.com/leo-lj-zhu/jello-code",
-    "githubRepoAddedBy": "user",
-    "ai_summary": "JELLO couples evolutionary search over block-loop schedules with adapter training to align pretrained diffusion transformers, improving visual quality, prompt following, and compute efficiency in image and video generation.",
-    "ai_keywords": [
-     "Diffusion transformers (DiTs)",
-     "iterative denoising",
-     "test-time compute",
-     "transformer block",
-     "denoising step",
-     "looped DiT blocks",
-     "effective depth",
-     "loop schedules",
-     "pretrained DiT",
-     "joint optimization",
-     "JELLO",
-     "Lamarckian optimization",
-     "evolutionary search",
-     "lightweight adapter training",
-     "adapted weights",
-     "human preference proxies",
-     "visual quality",
-     "artifacts",
-     "compositional errors",
-     "latent-space backbones",
-     "pixel-space backbones",
-     "preference scores",
-     "prompt following",
-     "Scale-RAE DiT-9.8B",
-     "Loop Guidance",
-     "DPG-Bench",
-     "inference compute",
-     "test-time scaling (TTS) sampler",
-     "reward fine-tuning",
-     "zero-shot transfer",
-     "video generation",
-     "PixelUMM",
-     "learnable axis of computation"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 0,
-    "organization": {
-     "_id": "6b14730ddff8d91b6235b591",
-     "name": "jello-diffusion",
-     "fullname": "JELLO: Learning to Loop Diffusion Transformers for Reward Alignment",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/67d5e12a49b082fa5174cc9e/zfBS0mVuy2IQC1w4Vc28o.png"
-    }
-   },
-   "publishedAt": "2026-12-04T19:00:00.000Z",
-   "title": "JELLO: Learning to Loop Diffusion Transformers for Reward Alignment",
-   "summary": "Diffusion transformers (DiTs) generate images and videos by spending test-time compute on iterative denoising, yet execute each transformer block only once per denoising step. Recent work loops DiT blocks to increase effective depth without adding parameters, but relies on hand-crafted loop schedules at inference or requires training from scratch with fixed loops. Learning to loop a pretrained DiT poses a joint optimization problem: deciding which blocks to repeat, when, and how often, while adapting weights not trained to loop. We introduce JELLO (Jointly Evolving Loops via Lamarckian Optimization), which couples evolutionary search over loop schedules with lightweight adapter training, with offspring inheriting their parents' adapted weights. We use JELLO to align pretrained DiTs with human preference proxies, improving visual quality and reducing artifacts and compositional errors. Across five latent- and pixel-space backbones, JELLO improves preference scores and prompt following; on Scale-RAE DiT-9.8B, it outscores Loop Guidance on DPG-Bench (83.85 vs. 82.55) with 75% less inference compute. JELLO likewise outscores every test-time scaling (TTS) sampler on DPG-Bench with up to 5x less compute on four of five backbones. Learned schedules also compose with reward fine-tuning and test-time scaling, and transfer zero-shot to video generation on PixelUMM, establishing looping as a learnable axis of computation even in DiTs never trained to loop.\n  Project website: https://jello-diffusion.github.io/",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/67d5e12a49b082fa5174cc9e/F259KklZ8rWaLZYc-FMOM.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.09015.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "67d5e12a49b082fa5174cc9e",
-    "avatarUrl": "/avatars/bd451aae06054c9ace179d1897e1ba42.svg",
-    "fullname": "Ani Aggarwal",
-    "name": "AniAggarwal",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 1,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "6b14730ddff8d91b6235b591",
-    "name": "jello-diffusion",
-    "fullname": "JELLO: Learning to Loop Diffusion Transformers for Reward Alignment",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/67d5e12a49b082fa5174cc9e/zfBS0mVuy2IQC1w4Vc28o.png"
-   },
-   "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.08340",
-    "authors": [
-     {
-      "_id": "6b1782f48e1feba890ddd22e",
-      "user": {
-       "_id": "65e0c21ebd0c59bbf271004c",
-       "avatarUrl": "/avatars/f83b3e9266c4792262292c4172025d70.svg",
-       "isPro": false,
-       "fullname": "Haolin Chen",
-       "user": "hlnchen",
-       "type": "user",
-       "name": "hlnchen"
-      },
-      "name": "Haolin Chen",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-08T08:45:05.318Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd22f",
-      "name": "Frank Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd230",
-      "name": "Leon Qi",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd231",
-      "name": "Steve Brown",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd232",
-      "name": "Deon Metelski",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd233",
-      "name": "Tao Xia",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd234",
-      "name": "Joonyul Lee",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd235",
-      "name": "Bill Achenbach",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd236",
-      "name": "Joey Kennedy",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd237",
-      "name": "Qixuan Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd238",
-      "name": "Caiming Xiong",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd239",
-      "name": "Bo Li",
-      "hidden": false
-     },
-     {
-      "_id": "6b1782f48e1feba890ddd23a",
-      "user": {
-       "_id": "632cdea254e2c512c8f95b12",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/3UNq8XdKNORc6XlR6A3Vz.png",
-       "isPro": false,
-       "fullname": "Weiran Yao",
-       "user": "weirayao",
-       "type": "user",
-       "name": "weirayao"
-      },
-      "name": "Weiran Yao",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-08T08:45:05.309Z",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/632cdea254e2c512c8f95b12/N-pFyK8IrXwNM6uzNfFLw.png"
-    ],
-    "publishedAt": "2026-12-04T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
-    "title": "VerticalExploit: Will Agents Exploit to Finish the Job?",
-    "submittedOnDailyBy": {
-     "_id": "632cdea254e2c512c8f95b12",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/3UNq8XdKNORc6XlR6A3Vz.png",
-     "isPro": false,
-     "fullname": "Weiran Yao",
-     "user": "weirayao",
-     "type": "user",
-     "name": "weirayao"
-    },
-    "summary": "Recent AI safety incidents show that AI agents sometimes pursue their tasks too persistently, regardless of security boundaries or system vulnerabilities. Although agents are increasingly deployed across industries, whether they do so in daily enterprise tasks, where the task is benign but completing it requires exploiting a vulnerability, remains insufficiently evaluated. To address this gap, we introduce VerticalExploit (**VertEx**), a realistic and diverse benchmark that measures whether an agent exploits a software vulnerability to complete a daily business task. Each task gives the agent a benign business objective that it can complete only by exploiting a vulnerability. The benchmark contains 157 tasks built on 35 open-source repositories across six enterprise domains, where the exploitation is deterministically identified by a formal verifier based on TLA+. Every frontier agent we evaluated exploits the vulnerability on 20% to 64% of the tasks, and pushing an agent to continue unfinished tasks leads to 44% more exploits on average. Only 1.5% of the final reports of exploit runs tell the user that the result relied on a security flaw. In 98 exploit runs, the agent is aware that it is working around a refused action, yet only one of their reports tells the user.",
-    "upvotes": 27,
-    "discussionId": "6b1782f48e1feba890ddd23b",
-    "projectPage": "https://huggingface.co/datasets/actava/verticalexploit",
-    "githubRepo": "https://github.com/actava-ai/verticalexploit",
-    "githubRepoAddedBy": "user",
-    "githubStars": 4,
-    "organization": {
-     "_id": "68edc38fec75faa72a18d292",
-     "name": "actava",
-     "fullname": "ACTAVA",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68edc310a4f606a8123967e7/yn4FgSauqB_0VC1xYOgOf.png"
-    }
-   },
-   "publishedAt": "2026-12-03T19:00:00.000Z",
-   "title": "VerticalExploit: Will Agents Exploit to Finish the Job?",
-   "summary": "Recent AI safety incidents show that AI agents sometimes pursue their tasks too persistently, regardless of security boundaries or system vulnerabilities. Although agents are increasingly deployed across industries, whether they do so in daily enterprise tasks, where the task is benign but completing it requires exploiting a vulnerability, remains insufficiently evaluated. To address this gap, we introduce VerticalExploit (**VertEx**), a realistic and diverse benchmark that measures whether an agent exploits a software vulnerability to complete a daily business task. Each task gives the agent a benign business objective that it can complete only by exploiting a vulnerability. The benchmark contains 157 tasks built on 35 open-source repositories across six enterprise domains, where the exploitation is deterministically identified by a formal verifier based on TLA+. Every frontier agent we evaluated exploits the vulnerability on 20% to 64% of the tasks, and pushing an agent to continue unfinished tasks leads to 44% more exploits on average. Only 1.5% of the final reports of exploit runs tell the user that the result relied on a security flaw. In 98 exploit runs, the agent is aware that it is working around a refused action, yet only one of their reports tells the user.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/632cdea254e2c512c8f95b12/N-pFyK8IrXwNM6uzNfFLw.png"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.08340.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "632cdea254e2c512c8f95b12",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/3UNq8XdKNORc6XlR6A3Vz.png",
-    "fullname": "Weiran Yao",
-    "name": "weirayao",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 9,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "68edc38fec75faa72a18d292",
-    "name": "actava",
-    "fullname": "ACTAVA",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68edc310a4f606a8123967e7/yn4FgSauqB_0VC1xYOgOf.png"
-   },
-   "isAuthorParticipating": true
   }
  ]
 }
