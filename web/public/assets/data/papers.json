@@ -1,8 +1,661 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-10T13:16:45.793Z",
+ "fetchedAt": "2026-12-10T15:18:54.617Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2612.13385",
+    "authors": [
+     {
+      "_id": "6b1a3a56c6f5bc17c886af6d",
+      "user": {
+       "_id": "6199d38504b5da0c05211e22",
+       "avatarUrl": "/avatars/8d00398337dd93f8db95439c4f7f364d.svg",
+       "isPro": false,
+       "fullname": "by",
+       "user": "zeng123",
+       "type": "user",
+       "name": "zeng123"
+      },
+      "name": "Boyi Zeng",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-10T12:58:37.324Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a3a56c6f5bc17c886af6e",
+      "name": "Jianyu Wei",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a3a56c6f5bc17c886af6f",
+      "name": "Bo Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a3a56c6f5bc17c886af70",
+      "name": "Zekang Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a3a56c6f5bc17c886af71",
+      "name": "Shijie Cao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a3a56c6f5bc17c886af72",
+      "name": "Zhouhan Lin",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a3a56c6f5bc17c886af73",
+      "name": "Fuli Luo",
+      "hidden": false
+     }
+    ],
+    "publishedAt": "2026-12-08T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
+    "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+    "submittedOnDailyBy": {
+     "_id": "6199d38504b5da0c05211e22",
+     "avatarUrl": "/avatars/8d00398337dd93f8db95439c4f7f364d.svg",
+     "isPro": false,
+     "fullname": "by",
+     "user": "zeng123",
+     "type": "user",
+     "name": "zeng123"
+    },
+    "summary": "Looped language models execute a block of layers more than once with shared weights, which adds computational depth without adding parameters. Controlled studies have so far stopped at tens of billions of parameters. We scale looping to a 700B-parameter mixture-of-experts (MoE) language model built on the HySparse2 architecture: we add a second pass over a 22-layer block of its self-decoder, fine-tune on agentic trajectories, and compare three loops with the unlooped model and depth upcycling, which gives the second pass its own copy of the block. The best of the three, the expert-tied loop, shares only the experts between its two passes; we call HySparse2 with this loop MiMiMo. At this scale, looping is parameter-efficient: this loop adds 0.74% to the parameter count, yet ends with the lowest validation and held-out losses of all models and matches depth upcycling, which adds 38%, on three agentic benchmarks. It is self-regularizing: on trajectories seen up to eight times, the looped model ends with a higher training loss than the unlooped model but an 11% lower validation loss, a gain that grows with repetition; under heavier training of a smaller model, where depth without shared weights overfits, the loop overtakes depth upcycling. And it is token-efficient: the looped model's pass rates are 8.5 to 20.9 points higher than the unlooped model's with 11% to 36% fewer generated tokens per rollout.",
+    "upvotes": 1,
+    "discussionId": "6b1a3a56c6f5bc17c886af74",
+    "organization": {
+     "_id": "680cb4c37f289defb2210940",
+     "name": "XiaomiMiMo",
+     "fullname": "Xiaomi MiMo",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/680cb7d1233834890a64acee/5w_4aLfF-7MAyaIPOV498.jpeg"
+    }
+   },
+   "publishedAt": "2026-12-07T19:00:00.000Z",
+   "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+   "summary": "Looped language models execute a block of layers more than once with shared weights, which adds computational depth without adding parameters. Controlled studies have so far stopped at tens of billions of parameters. We scale looping to a 700B-parameter mixture-of-experts (MoE) language model built on the HySparse2 architecture: we add a second pass over a 22-layer block of its self-decoder, fine-tune on agentic trajectories, and compare three loops with the unlooped model and depth upcycling, which gives the second pass its own copy of the block. The best of the three, the expert-tied loop, shares only the experts between its two passes; we call HySparse2 with this loop MiMiMo. At this scale, looping is parameter-efficient: this loop adds 0.74% to the parameter count, yet ends with the lowest validation and held-out losses of all models and matches depth upcycling, which adds 38%, on three agentic benchmarks. It is self-regularizing: on trajectories seen up to eight times, the looped model ends with a higher training loss than the unlooped model but an 11% lower validation loss, a gain that grows with repetition; under heavier training of a smaller model, where depth without shared weights overfits, the loop overtakes depth upcycling. And it is token-efficient: the looped model's pass rates are 8.5 to 20.9 points higher than the unlooped model's with 11% to 36% fewer generated tokens per rollout.",
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.13385.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "6199d38504b5da0c05211e22",
+    "avatarUrl": "/avatars/8d00398337dd93f8db95439c4f7f364d.svg",
+    "fullname": "by",
+    "name": "zeng123",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 5,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "680cb4c37f289defb2210940",
+    "name": "XiaomiMiMo",
+    "fullname": "Xiaomi MiMo",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/680cb7d1233834890a64acee/5w_4aLfF-7MAyaIPOV498.jpeg"
+   },
+   "isAuthorParticipating": true
+  },
+  {
+   "paper": {
+    "id": "2612.14607",
+    "authors": [
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e39",
+      "user": {
+       "_id": "69f1a5ad2088fb018979a921",
+       "avatarUrl": "/avatars/7c60cef081326b77cee2a0fb6a81cb63.svg",
+       "isPro": false,
+       "fullname": "Xukun Qin",
+       "user": "xkqin",
+       "type": "user",
+       "name": "xkqin"
+      },
+      "name": "Xukun Qin",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-10T12:57:58.576Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e3a",
+      "name": "Pingrui Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e3b",
+      "name": "Haotian Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e3c",
+      "name": "Xianqiang Gao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e3d",
+      "name": "Zhongrui You",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e3e",
+      "name": "Junli Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e3f",
+      "name": "Delin Qu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e40",
+      "name": "Jiacheng Bao",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e41",
+      "name": "Haoran Yang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e42",
+      "name": "Dong Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e43",
+      "name": "Zhigang Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a7f0e87eb32c7061c1e44",
+      "name": "Bin Zhao",
+      "hidden": false
+     }
+    ],
+    "publishedAt": "2026-12-09T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
+    "title": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
+    "submittedOnDailyBy": {
+     "_id": "69f1a5ad2088fb018979a921",
+     "avatarUrl": "/avatars/7c60cef081326b77cee2a0fb6a81cb63.svg",
+     "isPro": false,
+     "fullname": "Xukun Qin",
+     "user": "xkqin",
+     "type": "user",
+     "name": "xkqin"
+    },
+    "summary": "Training generalist embodied agents requires massive closed-loop interaction across manipulation, legged locomotion, indoor navigation, and 3D flight in one physical world. Yet existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall: opening photorealistic cameras collapses single-GPU concurrency to ~1,000 worlds and stalls online training on headless compute clusters. We present SpatialRT, a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world connecting streets and airspace to enterable two-story interiors. SpatialRT compiles static geometry and global illumination in seconds into one shared O(1) GPU scene cache, fusing it in CUDA registers by metric depth with dynamic robots, objects, and peer agents stepped by any physics backend. Compatible with Unreal Engine 5, Isaac Lab, RoboLab, and MuJoCo in two lines of Python, SpatialRT unlocks 65,535 concurrent worlds (64x over workstation peaks) at 1.01M FPS (208x-2,466x over complex-scene simulators) across datacenter and desktop GPUs. SpatialWorld unites 17,288 indoor venues, 50,202 automatic doors, and 2.07M+ graspable objects with Matterport3D, InternScenes, OpenFlyV2, and SpatialWorld-Bench. Across multi-GPU clusters, SpatialRT delivers 342x-1,427x photorealistic simulation acceleration (378x on 48 GPUs; 397.7x on 1.1B OpenFlyV2 VLA rollouts), speeds up online RL and interactive imitation by 41.3x-140.9x, and enables co-resident 6B world-action model post-training on headless 80 GiB GPUs (5.6x render, 3.3x coupled speedup) with zero-shot transfer to live Unreal Engine 5.8.2.See the code and project page: https://github.com/xkqin/SpatialRT",
+    "upvotes": 10,
+    "discussionId": "6b1a7f0f87eb32c7061c1e45",
+    "projectPage": "https://www.spatialrt.com/",
+    "githubRepo": "https://github.com/xkqin/SpatialRT",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "SpatialRT decouples physics from rendering to enable massive concurrent photorealistic embodied simulation, accelerating reinforcement learning, imitation, and world-action model training with zero-shot transfer to Unreal Engine.",
+    "ai_keywords": [
+     "generalist embodied agents",
+     "closed-loop interaction",
+     "online reinforcement learning",
+     "interactive imitation learning",
+     "vision-language-action (VLA) rollouts",
+     "world-action model post-training",
+     "zero-shot transfer"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 27,
+    "organization": {
+     "_id": "66bada488c4119f92e6e8b81",
+     "name": "IPEC-COMMUNITY",
+     "fullname": "IPEC at Shanghai AI Laboratory",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/66bad9725b3a757a7414fb83/m9eXMGXJj7VwhQYGJUmYb.png"
+    }
+   },
+   "publishedAt": "2026-12-08T19:00:00.000Z",
+   "title": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
+   "summary": "Training generalist embodied agents requires massive closed-loop interaction across manipulation, legged locomotion, indoor navigation, and 3D flight in one physical world. Yet existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall: opening photorealistic cameras collapses single-GPU concurrency to ~1,000 worlds and stalls online training on headless compute clusters. We present SpatialRT, a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world connecting streets and airspace to enterable two-story interiors. SpatialRT compiles static geometry and global illumination in seconds into one shared O(1) GPU scene cache, fusing it in CUDA registers by metric depth with dynamic robots, objects, and peer agents stepped by any physics backend. Compatible with Unreal Engine 5, Isaac Lab, RoboLab, and MuJoCo in two lines of Python, SpatialRT unlocks 65,535 concurrent worlds (64x over workstation peaks) at 1.01M FPS (208x-2,466x over complex-scene simulators) across datacenter and desktop GPUs. SpatialWorld unites 17,288 indoor venues, 50,202 automatic doors, and 2.07M+ graspable objects with Matterport3D, InternScenes, OpenFlyV2, and SpatialWorld-Bench. Across multi-GPU clusters, SpatialRT delivers 342x-1,427x photorealistic simulation acceleration (378x on 48 GPUs; 397.7x on 1.1B OpenFlyV2 VLA rollouts), speeds up online RL and interactive imitation by 41.3x-140.9x, and enables co-resident 6B world-action model post-training on headless 80 GiB GPUs (5.6x render, 3.3x coupled speedup) with zero-shot transfer to live Unreal Engine 5.8.2.See the code and project page: https://github.com/xkqin/SpatialRT",
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.14607.png",
+   "numComments": 3,
+   "submittedBy": {
+    "_id": "69f1a5ad2088fb018979a921",
+    "avatarUrl": "/avatars/7c60cef081326b77cee2a0fb6a81cb63.svg",
+    "fullname": "Xukun Qin",
+    "name": "xkqin",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "66bada488c4119f92e6e8b81",
+    "name": "IPEC-COMMUNITY",
+    "fullname": "IPEC at Shanghai AI Laboratory",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/66bad9725b3a757a7414fb83/m9eXMGXJj7VwhQYGJUmYb.png"
+   },
+   "isAuthorParticipating": true
+  },
+  {
+   "paper": {
+    "id": "2611.37825",
+    "authors": [
+     {
+      "_id": "6b0d6cf5eb603bd10fd3812d",
+      "user": {
+       "_id": "643fc24c518271b0d1bb34d3",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/643fc24c518271b0d1bb34d3/Jb1PtXH5c0dASc_rh9bCL.jpeg",
+       "isPro": false,
+       "fullname": "Shen Ou-Yang",
+       "user": "yunzinan",
+       "type": "user",
+       "name": "yunzinan"
+      },
+      "name": "Shen Ou-Yang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-10T13:17:00.916Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b0d6cf5eb603bd10fd3812e",
+      "name": "Dong Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b0d6cf5eb603bd10fd3812f",
+      "name": "Xianhui Lin",
+      "hidden": false
+     },
+     {
+      "_id": "6b0d6cf5eb603bd10fd38130",
+      "name": "Xiaoming Li",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/643fc24c518271b0d1bb34d3/sry63KThvdfVL-szQl2I-.mp4"
+    ],
+    "publishedAt": "2026-11-27T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
+    "title": "Edit the Shoot, Not the Shot: Aesthetic Portrait Reshooting with Video Action Simulators",
+    "submittedOnDailyBy": {
+     "_id": "643fc24c518271b0d1bb34d3",
+     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/643fc24c518271b0d1bb34d3/Jb1PtXH5c0dASc_rh9bCL.jpeg",
+     "isPro": false,
+     "fullname": "Shen Ou-Yang",
+     "user": "yunzinan",
+     "type": "user",
+     "name": "yunzinan"
+    },
+    "summary": "Aesthetic portrait reshooting aims to improve portrait aesthetics through adjustments available during a photoshoot, including camera control, pose, expression, and lighting. Existing image editors can produce appealing outputs without realizing the requested photographic changes, and their single-image outputs make the extent of each adjustment hard to control. We propose SimShoot, a framework that edits the shoot rather than the shot by decoupling which adjustment to make from how far to execute it. A vision-language planner proposes one photographic action at a time; a video diffusion model, adapted as an action simulator, generates it as a gradual transition whose frames expose increasing extents; and a vision-language selector keeps the most suitable frame or rejects the action, informing the next round of planning in a closed loop. To ensure faithful and isolated action execution, we train the simulator on single-action videos built from rendered 3D camera trajectories, endpoint-conditioned portrait transitions, and linear-light relighting. On our 240-portrait AesReShot-Eval benchmark with open-ended and targeted tracks, crowd raters prefer SimShoot over all four open-weight and reshooting baselines (54.9-60.8% overall pairwise win rates) and rate it comparable to the proprietary Nano Banana 2.1 (49.7%), yet SimShoot outperforms it on all six automatic aesthetic metrics in targeted reshooting. SimShoot achieves the highest instruction completion under multi-VLM judges, while human raters judge its completion comparable to the strongest editors. The code will be released.",
+    "upvotes": 4,
+    "discussionId": "6b0d6cf5eb603bd10fd38131",
+    "projectPage": "https://shenouy03.github.io/simshoot/",
+    "githubRepo": "https://github.com/shenouy03/SimShoot",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "SimShoot improves portrait aesthetics by using a vision-language planner to propose one photographic action at a time, a video diffusion simulator to generate gradual transitions, and a vision-language selector to choose or reject frames in a closed loop.",
+    "ai_keywords": [
+     "video diffusion model",
+     "vision-language planner",
+     "vision-language selector",
+     "action simulator",
+     "closed-loop planning",
+     "endpoint-conditioned portrait transitions",
+     "linear-light relighting",
+     "multi-VLM judges"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 10
+   },
+   "publishedAt": "2026-11-26T19:00:00.000Z",
+   "title": "Edit the Shoot, Not the Shot: Aesthetic Portrait Reshooting with Video Action Simulators",
+   "summary": "Aesthetic portrait reshooting aims to improve portrait aesthetics through adjustments available during a photoshoot, including camera control, pose, expression, and lighting. Existing image editors can produce appealing outputs without realizing the requested photographic changes, and their single-image outputs make the extent of each adjustment hard to control. We propose SimShoot, a framework that edits the shoot rather than the shot by decoupling which adjustment to make from how far to execute it. A vision-language planner proposes one photographic action at a time; a video diffusion model, adapted as an action simulator, generates it as a gradual transition whose frames expose increasing extents; and a vision-language selector keeps the most suitable frame or rejects the action, informing the next round of planning in a closed loop. To ensure faithful and isolated action execution, we train the simulator on single-action videos built from rendered 3D camera trajectories, endpoint-conditioned portrait transitions, and linear-light relighting. On our 240-portrait AesReShot-Eval benchmark with open-ended and targeted tracks, crowd raters prefer SimShoot over all four open-weight and reshooting baselines (54.9-60.8% overall pairwise win rates) and rate it comparable to the proprietary Nano Banana 2.1 (49.7%), yet SimShoot outperforms it on all six automatic aesthetic metrics in targeted reshooting. SimShoot achieves the highest instruction completion under multi-VLM judges, while human raters judge its completion comparable to the strongest editors. The code will be released.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/643fc24c518271b0d1bb34d3/sry63KThvdfVL-szQl2I-.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.37825.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "643fc24c518271b0d1bb34d3",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/643fc24c518271b0d1bb34d3/Jb1PtXH5c0dASc_rh9bCL.jpeg",
+    "fullname": "Shen Ou-Yang",
+    "name": "yunzinan",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "isUserFollowing": false
+   },
+   "isAuthorParticipating": true
+  },
+  {
+   "paper": {
+    "id": "2611.37830",
+    "authors": [
+     {
+      "_id": "6b1ab70287eb32c7061c1fbf",
+      "name": "Weihang Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1ab70287eb32c7061c1fc0",
+      "name": "Junwen Huang",
+      "hidden": false
+     },
+     {
+      "_id": "6b1ab70287eb32c7061c1fc1",
+      "name": "Muayad Chalabi",
+      "hidden": false
+     },
+     {
+      "_id": "6b1ab70287eb32c7061c1fc2",
+      "name": "Yuan Feng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1ab70287eb32c7061c1fc3",
+      "name": "Yuming Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b1ab70287eb32c7061c1fc4",
+      "name": "Junsheng Ding",
+      "hidden": false
+     },
+     {
+      "_id": "6b1ab70287eb32c7061c1fc5",
+      "name": "Yuan Tian",
+      "hidden": false
+     },
+     {
+      "_id": "6b1ab70287eb32c7061c1fc6",
+      "name": "Can Lin",
+      "hidden": false
+     },
+     {
+      "_id": "6b1ab70287eb32c7061c1fc7",
+      "name": "Slobodan Ilic",
+      "hidden": false
+     },
+     {
+      "_id": "6b1ab70287eb32c7061c1fc8",
+      "name": "Benjamin Busam",
+      "hidden": false
+     }
+    ],
+    "publishedAt": "2026-11-27T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
+    "title": "Metric-VLA: Closing the Loop Between 3D Object Pose and Action",
+    "submittedOnDailyBy": {
+     "_id": "64cbb3e9a257a3212cfe67f8",
+     "avatarUrl": "/avatars/8a852373173ce84767dc32e45e08f146.svg",
+     "isPro": true,
+     "fullname": "ReLoD3",
+     "user": "colin1842",
+     "type": "user",
+     "name": "colin1842"
+    },
+    "summary": "Vision-language-action (VLA) policies learn diverse manipulation skills from large-scale, task-oriented datasets, yet often struggle with metric instructions such as \"move the bottle 10 cm to the right\". Following these commands requires tracking the object's motion and determining how much remains to reach the target, quantities that current VLAs typically leave implicit. We present Metric-VLA, which closes the loop directly between 3D object pose and action. A goal reasoner combines visual grounding with geometric composition to translate the instruction into a 3D object goal pose. Two continuous pose tokens provide the action expert with the current pose of the commanded object and its remaining residual to the goal. After each action chunk, a CAD-free tracker fuses visual tracks with gripper kinematics to update the object pose and goal residual. The consequence of acting becomes the next condition for planning. We evaluate metric instructions, spatial relations, and their compositions using the achieved object pose. For this, we introduce LIBERO-Pose and ROP to benchmark simulated and real robot actions. On LIBERO-Pose, Metric-VLA outperforms the strongest of seven learned baselines, raising overall success from 17.4% to 71.3%; on ROP, it improves over π_{0.5} from 24.0% to 72.7%. Project page: https://colin-de.github.io/Metric-VLA/",
+    "upvotes": 0,
+    "discussionId": "6b1ab70387eb32c7061c1fc9",
+    "projectPage": "https://colin-de.github.io/Metric-VLA/",
+    "githubRepo": "https://github.com/colin-de/Metric-VLA",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "Metric-VLA closes the loop between 3D object pose and action by converting metric instructions into a goal pose, tracking object motion, and feeding current and residual pose to an action expert, achieving large gains on simulated and real robot benchmarks.",
+    "ai_keywords": [
+     "vision-language-action (VLA) policies",
+     "metric instructions",
+     "3D object pose",
+     "goal reasoner",
+     "visual grounding",
+     "geometric composition",
+     "continuous pose tokens",
+     "action expert",
+     "action chunk",
+     "CAD-free tracker",
+     "visual tracks",
+     "gripper kinematics",
+     "object pose",
+     "goal residual",
+     "LIBERO-Pose",
+     "ROP",
+     "π_{0.5}"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 3,
+    "organization": {
+     "_id": "61fae781e68759322b9767be",
+     "name": "TUM",
+     "fullname": "Technical University of Munich",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1661167219960-629521a0f937190946e15d7f.jpeg"
+    }
+   },
+   "publishedAt": "2026-11-26T19:00:00.000Z",
+   "title": "Metric-VLA: Closing the Loop Between 3D Object Pose and Action",
+   "summary": "Vision-language-action (VLA) policies learn diverse manipulation skills from large-scale, task-oriented datasets, yet often struggle with metric instructions such as \"move the bottle 10 cm to the right\". Following these commands requires tracking the object's motion and determining how much remains to reach the target, quantities that current VLAs typically leave implicit. We present Metric-VLA, which closes the loop directly between 3D object pose and action. A goal reasoner combines visual grounding with geometric composition to translate the instruction into a 3D object goal pose. Two continuous pose tokens provide the action expert with the current pose of the commanded object and its remaining residual to the goal. After each action chunk, a CAD-free tracker fuses visual tracks with gripper kinematics to update the object pose and goal residual. The consequence of acting becomes the next condition for planning. We evaluate metric instructions, spatial relations, and their compositions using the achieved object pose. For this, we introduce LIBERO-Pose and ROP to benchmark simulated and real robot actions. On LIBERO-Pose, Metric-VLA outperforms the strongest of seven learned baselines, raising overall success from 17.4% to 71.3%; on ROP, it improves over π_{0.5} from 24.0% to 72.7%. Project page: https://colin-de.github.io/Metric-VLA/",
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.37830.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "64cbb3e9a257a3212cfe67f8",
+    "avatarUrl": "/avatars/8a852373173ce84767dc32e45e08f146.svg",
+    "fullname": "ReLoD3",
+    "name": "colin1842",
+    "type": "user",
+    "isPro": true,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 3,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "61fae781e68759322b9767be",
+    "name": "TUM",
+    "fullname": "Technical University of Munich",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1661167219960-629521a0f937190946e15d7f.jpeg"
+   },
+   "isAuthorParticipating": false
+  },
+  {
+   "paper": {
+    "id": "2612.14592",
+    "authors": [
+     {
+      "_id": "6b1a34a7c6f5bc17c886af35",
+      "user": {
+       "_id": "66139dc4188ff298b06adac5",
+       "avatarUrl": "/avatars/1318b1d4c4222d13fe8e0523698dcc07.svg",
+       "isPro": false,
+       "fullname": "Hariharan",
+       "user": "Cibek",
+       "type": "user",
+       "name": "Cibek"
+      },
+      "name": "Cibe Hariharan Kumaresan",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-10T12:58:52.764Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b1a34a7c6f5bc17c886af36",
+      "name": "Sethuraman T A",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/66139dc4188ff298b06adac5/vC2Ybz_5VpdaflnhJ60xM.mp4"
+    ],
+    "publishedAt": "2026-12-09T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
+    "title": "ReDefiNER: Rule-Defined Named Entity Recognition",
+    "submittedOnDailyBy": {
+     "_id": "66139dc4188ff298b06adac5",
+     "avatarUrl": "/avatars/1318b1d4c4222d13fe8e0523698dcc07.svg",
+     "isPro": false,
+     "fullname": "Hariharan",
+     "user": "Cibek",
+     "type": "user",
+     "name": "Cibek"
+    },
+    "summary": "In real-world entity extraction, the entity types, the span boundaries and the way overlapping types are resolved differ from one application to another, and they keep changing as the requirements change. In this work, we present ReDefiNER, a 0.8B-parameter non-generative model which extracts and labels exact character spans as per a plain-English rulebook consisting of entity types with one-line descriptions, numbered rules, precedence rules and exclusions. A Qwen3.5-0.8B backbone encodes the rulebook once, with a marker after the section of each type, and its states are reused for all subsequent texts. Each input text is given twice, so that under causal attention the second copy has seen the complete text; a span head scores all spans of up to 16 tokens in this copy, and a label head matches every span with the marker states. The rulebook can be edited at inference time without changing the weights, though how well a rule is followed depends on the rule. With GoLLIE's guidelines converted into rulebooks, ReDefiNER obtains an unweighted mean F1 of 59.8 over GoLLIE's 13 NER datasets, as against 58.1 reported for GoLLIE 34B. Since the test scores of the seven CrossNER and MIT sets were used while selecting the released checkpoint, we also report the other six sets separately, where ReDefiNER gets 48.0 as against 55.7. With rulebooks revised on development data, the 13-set mean goes up to 67.9 with the same weights. Rules which go against common entity-type associations, for example \"only revenue amounts, not every amount\", often failed in our experiments. The weights, code and all rulebooks used in this paper are released under Apache-2.0.",
+    "upvotes": 1,
+    "discussionId": "6b1a34a7c6f5bc17c886af37",
+    "projectPage": "https://jungroo.com/redefiner/",
+    "githubRepo": "https://github.com/Jungroo-AI/redefiner",
+    "githubRepoAddedBy": "user",
+    "githubStars": 10,
+    "organization": {
+     "_id": "6ae0a18d5d2a050ee732946a",
+     "name": "jungroo-ai",
+     "fullname": "Jungroo AI Labs",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/66139dc4188ff298b06adac5/BRuLN1aDb1EUjuqQ0j66d.png"
+    }
+   },
+   "publishedAt": "2026-12-08T19:00:00.000Z",
+   "title": "ReDefiNER: Rule-Defined Named Entity Recognition",
+   "summary": "In real-world entity extraction, the entity types, the span boundaries and the way overlapping types are resolved differ from one application to another, and they keep changing as the requirements change. In this work, we present ReDefiNER, a 0.8B-parameter non-generative model which extracts and labels exact character spans as per a plain-English rulebook consisting of entity types with one-line descriptions, numbered rules, precedence rules and exclusions. A Qwen3.5-0.8B backbone encodes the rulebook once, with a marker after the section of each type, and its states are reused for all subsequent texts. Each input text is given twice, so that under causal attention the second copy has seen the complete text; a span head scores all spans of up to 16 tokens in this copy, and a label head matches every span with the marker states. The rulebook can be edited at inference time without changing the weights, though how well a rule is followed depends on the rule. With GoLLIE's guidelines converted into rulebooks, ReDefiNER obtains an unweighted mean F1 of 59.8 over GoLLIE's 13 NER datasets, as against 58.1 reported for GoLLIE 34B. Since the test scores of the seven CrossNER and MIT sets were used while selecting the released checkpoint, we also report the other six sets separately, where ReDefiNER gets 48.0 as against 55.7. With rulebooks revised on development data, the 13-set mean goes up to 67.9 with the same weights. Rules which go against common entity-type associations, for example \"only revenue amounts, not every amount\", often failed in our experiments. The weights, code and all rulebooks used in this paper are released under Apache-2.0.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/66139dc4188ff298b06adac5/vC2Ybz_5VpdaflnhJ60xM.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.14592.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "66139dc4188ff298b06adac5",
+    "avatarUrl": "/avatars/1318b1d4c4222d13fe8e0523698dcc07.svg",
+    "fullname": "Hariharan",
+    "name": "Cibek",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 1,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "6ae0a18d5d2a050ee732946a",
+    "name": "jungroo-ai",
+    "fullname": "Jungroo AI Labs",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/66139dc4188ff298b06adac5/BRuLN1aDb1EUjuqQ0j66d.png"
+   },
+   "isAuthorParticipating": true
+  },
+  {
+   "paper": {
+    "id": "2611.37241",
+    "authors": [
+     {
+      "_id": "6b1143c4ca75c516dfd4f8ec",
+      "user": {
+       "_id": "6436b71d8e1da6fc0064566e",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/fkj4WxSolWwrdgh5ytsTH.png",
+       "isPro": false,
+       "fullname": "Leonardo Stoppani ",
+       "user": "lilf4p",
+       "type": "user",
+       "name": "lilf4p"
+      },
+      "name": "Leonardo Stoppani",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-04T18:56:00.116Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b1143c4ca75c516dfd4f8ed",
+      "user": {
+       "_id": "651ed00e8ed730cc0066c2fb",
+       "avatarUrl": "/avatars/aafe3329a5eb1c2eeebaaa6df994250b.svg",
+       "isPro": false,
+       "fullname": "Donald Shenaj",
+       "user": "donaldssh",
+       "type": "user",
+       "name": "donaldssh"
+      },
+      "name": "Donald Shenaj",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-08T16:45:05.026Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b1143c4ca75c516dfd4f8ee",
+      "name": "Davide Bacciu",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/6436b71d8e1da6fc0064566e/8dljx7pPawbC9INSf1Gfw.mp4",
+     "https://cdn-uploads.huggingface.co/production/uploads/6436b71d8e1da6fc0064566e/k7gIlQAfUrrCD2ZsFPZoS.mp4"
+    ],
+    "publishedAt": "2026-11-27T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
+    "title": "Scene-Graph Steering for Video Diffusion Models",
+    "submittedOnDailyBy": {
+     "_id": "6436b71d8e1da6fc0064566e",
+     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/fkj4WxSolWwrdgh5ytsTH.png",
+     "isPro": false,
+     "fullname": "Leonardo Stoppani ",
+     "user": "lilf4p",
+     "type": "user",
+     "name": "lilf4p"
+    },
+    "summary": "Text-to-video diffusion models can generate remarkable videos, but still struggle when prompts involve multiple relations between objects, often missing or misplacing some of them. Existing approaches tackle this problem using box-based guidance to enforce the desired relations. However, this requires defining the scene layout in advance, manually or using an LLM, for every prompt. This makes the process impractical when scaling to more complex scenes, as it relies on a fixed layout that does not account for what the generator actually produces. We address these limitations by introducing GraphSteer, a plug-and-play method that uses scene graphs to guide generation towards satisfying multiple relations, without requiring any predefined layout. GraphSteer represents the prompt as a scene graph, whose nodes are objects and whose edges describe their spatial relations. We design a Graph Scorer Module that scores every edge directly from cross-attention, so all relations are optimized through a single joint loss. We also observe that existing text-to-video benchmarks are not designed to evaluate multiple relations jointly, making it difficult to identify individual relation failures or assess whether all relations hold in the same video. To address this, we introduce multi-relation prompts and a global preference score based on pairwise VLM judgments. On CogVideoX-5b, GraphSteer improves the T2V-CompBench spatial score from 0.545 to 0.631 and multi-relation per-edge accuracy from 0.225 to 0.392. Finally, we show that GraphSteer transfers zero-shot to different video generation architectures, including Wan2.2-A14B and HunyuanVideo, without retraining.",
+    "upvotes": 2,
+    "discussionId": "6b1143c4ca75c516dfd4f8ef",
+    "projectPage": "https://lilf4p.github.io/graphsteer/",
+    "githubRepo": "https://github.com/lilf4p/graphsteer",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "GraphSteer guides text-to-video diffusion generation using scene graphs and cross-attention-based scoring to satisfy multiple object relations without predefined layouts, improving multi-relation accuracy and transferring zero-shot across video generation architectures.",
+    "ai_keywords": [
+     "text-to-video diffusion models",
+     "scene graphs",
+     "box-based guidance",
+     "cross-attention",
+     "Graph Scorer Module",
+     "joint loss",
+     "multi-relation prompts",
+     "global preference score",
+     "pairwise VLM judgments",
+     "T2V-CompBench",
+     "CogVideoX-5b",
+     "Wan2.2-A14B",
+     "HunyuanVideo",
+     "zero-shot transfer",
+     "video generation architectures",
+     "per-edge accuracy",
+     "spatial score"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 1
+   },
+   "publishedAt": "2026-11-26T19:00:00.000Z",
+   "title": "Scene-Graph Steering for Video Diffusion Models",
+   "summary": "Text-to-video diffusion models can generate remarkable videos, but still struggle when prompts involve multiple relations between objects, often missing or misplacing some of them. Existing approaches tackle this problem using box-based guidance to enforce the desired relations. However, this requires defining the scene layout in advance, manually or using an LLM, for every prompt. This makes the process impractical when scaling to more complex scenes, as it relies on a fixed layout that does not account for what the generator actually produces. We address these limitations by introducing GraphSteer, a plug-and-play method that uses scene graphs to guide generation towards satisfying multiple relations, without requiring any predefined layout. GraphSteer represents the prompt as a scene graph, whose nodes are objects and whose edges describe their spatial relations. We design a Graph Scorer Module that scores every edge directly from cross-attention, so all relations are optimized through a single joint loss. We also observe that existing text-to-video benchmarks are not designed to evaluate multiple relations jointly, making it difficult to identify individual relation failures or assess whether all relations hold in the same video. To address this, we introduce multi-relation prompts and a global preference score based on pairwise VLM judgments. On CogVideoX-5b, GraphSteer improves the T2V-CompBench spatial score from 0.545 to 0.631 and multi-relation per-edge accuracy from 0.225 to 0.392. Finally, we show that GraphSteer transfers zero-shot to different video generation architectures, including Wan2.2-A14B and HunyuanVideo, without retraining.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/6436b71d8e1da6fc0064566e/8dljx7pPawbC9INSf1Gfw.mp4",
+    "https://cdn-uploads.huggingface.co/production/uploads/6436b71d8e1da6fc0064566e/k7gIlQAfUrrCD2ZsFPZoS.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.37241.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "6436b71d8e1da6fc0064566e",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/fkj4WxSolWwrdgh5ytsTH.png",
+    "fullname": "Leonardo Stoppani ",
+    "name": "lilf4p",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 1,
+    "isUserFollowing": false
+   },
+   "isAuthorParticipating": true
+  },
   {
    "paper": {
     "id": "2612.09279",
@@ -125,7 +778,7 @@
     "title": "Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity",
     "submittedOnDailyBy": {
      "_id": "66249e13d4ac8f8fd26337b1",
-     "avatarUrl": "/avatars/d53fcefcedadeffcee9468d1a6db95ac.svg",
+     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/66249e13d4ac8f8fd26337b1/MS3drv5OEWw2Q4sHfzd49.jpeg",
      "isPro": false,
      "fullname": "Kangye Ji",
      "user": "Kerwin0001",
@@ -133,7 +786,7 @@
      "name": "Kerwin0001"
     },
     "summary": "Weight pruning provides an effective means of deploying vision-language models (VLMs) under resource constraints. However, existing methods typically rely on a fixed calibration dataset and a shared multimodal forward stream across heterogeneous modules, leaving the optimization potential of calibration data largely unexplored. In this work, we present the first systematic study of this overlooked design space and explore two fundamental questions: what calibration data should be used, and how should it be used across heterogeneous VLM modules? Specifically, across five VLM backbones spanning frozen and multimodally adapted language models, representative pruning families, and four evaluation benchmarks, we establish three key findings. First, task matching is an unreliable calibration-source heuristic. Input-representation proximity to the evaluation data does not predict post-pruning activation fidelity. Second, joint and factorized calibration are not interchangeable. A shared multimodal stream favors visual-token fidelity at the expense of textual representations, and the preferred stream is governed by whether the language model underwent multimodal adaptation during training. Third, factorization exposes asymmetric source requirements across modules that source diversity alone cannot explain. The vision encoder remains broadly robust across natural-image sources and visual domain shifts, whereas the language model degrades with generic web text and benefits from text that preserves visually grounded linguistic structure. Overall, our study reframes calibration from a fixed procedural step into a practical optimization dimension for VLM pruning, revealing cross-modal heterogeneity as a key to unlocking the performance potential of model compression.",
-    "upvotes": 2,
+    "upvotes": 3,
     "discussionId": "6b1a93c187eb32c7061c1eb8",
     "ai_summary": "Weight pruning for vision-language models benefits from treating calibration data as an optimization dimension, where module-specific calibration choices exploit cross-modal heterogeneity to improve compressed model quality.",
     "ai_keywords": [
@@ -178,7 +831,7 @@
    "numComments": 1,
    "submittedBy": {
     "_id": "66249e13d4ac8f8fd26337b1",
-    "avatarUrl": "/avatars/d53fcefcedadeffcee9468d1a6db95ac.svg",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/66249e13d4ac8f8fd26337b1/MS3drv5OEWw2Q4sHfzd49.jpeg",
     "fullname": "Kangye Ji",
     "name": "Kerwin0001",
     "type": "user",
@@ -704,7 +1357,7 @@
      "name": "NJURuizeMa"
     },
     "summary": "Existing presentation generation systems focus on static slide appearance, overlooking the animations and interactions of live presentations. While recent code-to-video agents use executable programs to create dynamic visuals, they produce non-interactive videos rather than decks that speakers and audiences can control live. We introduce Code2LiveDeck for live HTML presentation generation, transforming natural language requests into self-contained, browser-executable decks satisfying both visual and runtime behavioral requirements. However, frontier models often omit requested runtime behaviors in their initial outputs, while authoring trajectories that capture inspection and revision with browser feedback remain scarce. We propose LiveDeck, an agentic framework that collects complete authoring trajectories with browser feedback to build LiveDeck-SFT-8k. These trajectories enable supervised fine-tuning of a compact 9B open-weight model to learn generation, revision, and progression. To reduce repeated inspection and revision in code-driven visual authoring, we further employ on-policy self-distillation (OPSD) to distill stage-end revision knowledge into earlier authoring decisions. We also introduce LiveDeckBench, which evaluates runtime animations and user-triggered interactions through live browser execution and multiplicatively combines static and dynamic quality. Experiments reveal a substantial gap between static appearance and runtime behavior across leading LLMs. With OPSD, our 9B model uses 16.1% fewer authoring turns than SFT and also improves its Total score from 50.3 to 54.5. The project page is available at https://ruize-ma.github.io/Code2LiveDeck/.",
-    "upvotes": 4,
+    "upvotes": 5,
     "discussionId": "6b19126283e7ebb62e5538f3",
     "projectPage": "https://ruize-ma.github.io/Code2LiveDeck/",
     "githubRepo": "https://github.com/Ruize-Ma/Code2LiveDeck",
@@ -963,7 +1616,7 @@
      "name": "ryanlee-dev"
     },
     "summary": "Agent harnesses are often dismissed as thin wrappers around a model, yet running the same M4 checkpoint across eight mainstream coding harnesses on 230 tasks shows that while top-tier scores converge, per-task token cost varies nearly threefold. Because an agent that saves compute by exhausting its user merely shifts the bill into a human attention tax, we formulate whole-system efficiency -- accepted work per unit of scarce resource under a non-inferiority quality gate -- across three human-centered layers: Token Efficiency (eliminating quadratic context re-reading), Attention Efficiency (freeing developers from multi-window supervision via asymmetric model coordination), and Leverage Efficiency (packaging proven workflows into reusable skills, plugins, and Mini Apps that compound across tasks). Engineered across all three layers, MiniMax Code stands on the Pareto frontier -- matching Claude Code's frontier quality using 57% fewer tokens (less than half the token cost per task), with no harness scoring higher on fewer tokens -- and is open-sourced under the MIT license.",
-    "upvotes": 3,
+    "upvotes": 4,
     "discussionId": "6b1a6e549d5f262421e7c90f",
     "organization": {
      "_id": "6778fc29920093dbc0c24917",
@@ -1111,7 +1764,7 @@
      "name": "ryanlee-dev"
     },
     "summary": "Sparse attention makes long-context LLM inference tractable, yet multi-turn agent workflows still accumulate massive KV histories across tool calls and reasoning turns. With relevant blocks shifting dynamically across steps, retaining the full KV state remains essential, quickly exhausting GPU HBM and costly host DRAM. Offloading cold KV to a disaggregated SSD pool offers scalable, low-cost capacity, but incurs long cross-node read latency. As existing sparse-attention offloading systems treat the model as a black box, they lose the opportunity to hide this latency behind inference computation.\n  We present MFlashKV, a model-storage co-design for serving sparse attention from an HBM-SSD hierarchy, saving the cost of additional host DRAM. Its key insight is to make KV selection timing a model design choice. Specifically, a trained 2-layer lookahead produces the actual selections that attention consumes, eliminating prediction-induced corrections and creating separate windows for selection and fetching. Learned index compression and a shared, page-aligned KV representation reduce the work within these windows: the index stays in HBM, and each missing KV block requires one 4 KiB SSD read. To bound misses per window, a cache planner shares one exact-LRU HBM pool per GPU across layers and requests and warms it from prefill selections. A GPU-driven transport then batches asynchronous accesses for the remaining misses to local and remote SSDs without per-I/O CPU work at either endpoint. We apply MFlashKV to the 3T-parameter-class production model MiniMax-M4. MFlashKV preserves model accuracy and achieves HBM-level throughput while storing KV on SSDs. Compared with Janus, the state-of-the-art speculative prefetching system, MFlashKV delivers 1.5--1.8times the output throughput and reduces latency per output token by 48-52%.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b17edd153c974385567e3a6",
     "organization": {
      "_id": "6778fc29920093dbc0c24917",
@@ -1198,7 +1851,7 @@
      "name": "SwetieePawsss"
     },
     "summary": "Unlearning benchmarks check whether a model stops producing target facts, which cannot separate removed from hidden knowledge. We show that the cost of relearning can tell them apart. The Erasure Index (EI) divides the steps to relearn forgotten facts by the steps the model needed before unlearning to learn invented facts. We audit three model families (4B to 8B), six methods and three factual question-answering benchmarks, after fine-tuning each model to answer the forget and retain facts. Where this can be settled, facts are hidden, not removed. On TOFU, checkpoints that forget cleanly relearn facts in 16-31% of the steps a model trained without them needs. Training on half the forgotten facts restores some of the other half, and repeating the question lifts one checkpoint's forget recall from 0.08 to 0.78. Of the 24 configurations that forget cleanly at every seed, 15 relearn faster than a small invented set is learned, at all seeds. The others relearn more slowly at some or all seeds, but none shows removal: their cost comes with factors such as instability under data shuffling or a diverging optimizer. On RWKU, all four single-seed results that look like erasure come with broken generation, so high relearning cost alone does not show erasure.",
-    "upvotes": 19,
+    "upvotes": 21,
     "discussionId": "6b1a6db09d5f262421e7c8d9",
     "projectPage": "https://anya-wuw.github.io/unlearning-journey/#post-erasure",
     "ai_summary": "The Erasure Index distinguishes truly removed facts from merely hidden ones by measuring how quickly models relearn forgotten facts relative to learning invented facts, revealing that most apparent unlearning is hiding rather than removal.",
@@ -1288,7 +1941,7 @@
      "name": "weathon"
     },
     "summary": "Text-to-image (T2I) models tuned for mainstream beauty often block users from making raw or ``ugly'' (anti-aesthetic) images, a form of aesthetic censorship. Existing fixes need negative prompts or model edits, which many APIs and distilled models do not support. We build ACC-Bench (17 anti-aesthetic dimensions) and A^2-R1, a prompt rewriter trained with reinforcement learning (DAPO) to turn user requests into positive-only prompts for a frozen generator. On Z-Image-Turbo, A^2-R1 gets the highest dimension score (4.124) and lowest HPSv3 (7.898), beating base rewriters and fixed negative guidance (NAG) on anti-aesthetic strength; pairing it with NAG brings further gains where supported. It also generalizes to unseen styles, transfers across generators to varying degrees, and does not spontaneously generate unsafe images.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b1a6a9b9d5f262421e7c8c4",
     "ai_summary": "A reinforcement-learning prompt rewriter enables text-to-image models to generate anti-aesthetic images without negative prompts, improving anti-aesthetic strength and generalizing across styles and generators.",
     "ai_keywords": [
@@ -1398,7 +2051,7 @@
      "name": "Shawnzeyu"
     },
     "summary": "Most existing visual CAPTCHAs remain spatially solvable: the required information is exposed by static appearance, local structure, and interface state. This assumption is weakened by advances in multimodal large language models (MLLMs) and Graphical User Interface (GUI) agents, which exhibit strong visual perception, reasoning, and browser interaction capabilities. We propose Motion Vision CAPTCHA (MVCAP), a hierarchical motion-based CAPTCHA framework in which target semantics are instantiated as motion-defined foreground structures and become recoverable only through temporal segregation from a dynamically evolving background. Built on this shared principle, MVCAP is instantiated in three perceptually progressive levels: coherent motion, structural motion, and biological motion. To evaluate this framework, we introduce MVCAP-Bench, a browser-based benchmark with 600 live CAPTCHA instances, together with a matched foreground-only control benchmark, MVCAP-Bench-FG. We evaluate humans, Browser Use agents, native computer use agents, and a supplementary offline VQA setting derived from the same instances. Results reveal a substantial human--agent gap: on the full MVCAP-Bench, human accuracy reaches 99.6%, whereas the best GUI agent achieves only 16.8%, close to the six-way chance level. The foreground-only control further shows that the key difficulty comes from dynamic background camouflage rather than answer format or browser interaction alone. These findings identify a measurable human--agent perception gap and position MVCAP-Bench as a benchmark for studying motion-defined perception in current agents. The benchmark and generation code are available at https://github.com/zeyu1998/MVCAP.",
-    "upvotes": 0,
+    "upvotes": 1,
     "discussionId": "6b19fe69c6f5bc17c886ac9e",
     "githubRepo": "https://github.com/zeyu1998/MVCAP",
     "githubRepoAddedBy": "user",
@@ -1772,7 +2425,7 @@
      "name": "ETH-LLMSys"
     },
     "summary": "Recurrent computation in latent space has emerged as an efficient and promising paradigm for solving complex and logic-intensive tasks. Recent looped architectures realize this paradigm by recurrently applying the same stack of Transformer layers before generating each token, decoupling the amount of computation from the number of parameters. We observe that varying recurrence depth offers a range of accuracy-latency trade-offs, creating an opportunity to accommodate requests with diverse compute budgets. Exploiting this flexibility requires improving both model quality at target recurrence depths and system efficiency when serving requests with heterogeneous compute budgets.\n  This paper presents MixLoop, a system for mixed-depth serving of looped language models (LoopLMs) that efficiently serves requests with heterogeneous, user-specified compute budgets. At its core is a depth-specific low-rank adaptation scheme, which independently trains adapters for each target total recurrence depth on a shared recurrent backbone. We co-design a serving system around this adaptation scheme, adopting loop-level scheduling and a new depth-aware memory-management design. Our theoretical analysis establishes sufficient conditions for depth-specific adaptation to reduce cross-entropy at a fixed depth, accounting for approximation, optimization, and generalization errors. Our evaluation shows that MixLoop achieves up to 2.36x the throughput of prior approaches built on state-of-the-art serving systems, with lower latency when serving requests with heterogeneous compute budgets.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b1a58f49d5f262421e7c845",
     "ai_summary": "MixLoop enables efficient serving of looped language models across heterogeneous compute budgets by training depth-specific low-rank adapters on a shared recurrent backbone and co-designing scheduling and memory management.",
     "ai_keywords": [
@@ -1876,7 +2529,7 @@
      "name": "rudfo0203"
     },
     "summary": "A key question in visual world modeling is how to represent objects to predict their motion and interactions. Many object-centric world models encode geometry implicitly in learned slots or estimate explicit geometric attributes with learned encoders. We introduce MaskWM, an object-centric world model that constructs one state for each tracked object from the masks of a frozen segmentation model. Each state combines explicit 5D geometry computed from the moments of the object's mask, capturing center, size, orientation, and elongation, with appearance features pooled within the same mask from a frozen visual encoder. A causal tracker maintains object correspondence across frames, and a Transformer-based dynamics predictor, trained without image reconstruction, autoregressively forecasts per-step changes in geometry and appearance. Compared with the evaluated object-centric world models, MaskWM reduces object-center trajectory error on synthetic and real-world videos, improves foreground mask overlap in future frames, and achieves higher accuracy on predictive questions in physical reasoning benchmarks. Ablations show that mask-derived geometry substantially reduces trajectory error and complements appearance features in physical reasoning.",
-    "upvotes": 7,
+    "upvotes": 8,
     "discussionId": "6b163a066b47ddc4e3d42c95",
     "ai_summary": "MaskWM is an object-centric world model that represents each tracked object with mask-derived 5D geometry and pooled appearance features, using a causal tracker and Transformer dynamics predictor to improve motion prediction and physical reasoning.",
     "ai_keywords": [
@@ -2347,7 +3000,7 @@
      "name": "paulcho98"
     },
     "summary": "Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors without recovering the static content they occlude, leaving holes in the reconstruction. We present DiFF3R, a feed-forward framework that approaches distractor-free reconstruction as a completion task, performed directly in the representation space of a 3D foundation model. Our key insight is that this space inherently supports both identifying the distractor-corrupted tokens and retrieving the occluded content from other views. DiFF3R learns a flow-matching model that transports the features of each view toward their distractor-free counterparts, requiring no distractor masks at inference. A novel-view synthesis branch and distractor-aware supervised contrastive loss aid cross-view completion, while token-wise adaptive inference enables efficient sampling. We also construct Distract3D, a paired clean-distractor dataset where inserted objects act as transient distractors or as static objects, forcing the model to distinguish them by cross-view consistency. Experiments on real-world distractor benchmarks demonstrate the effectiveness of DiFF3R.",
-    "upvotes": 19,
+    "upvotes": 21,
     "discussionId": "6b1a3cefc6f5bc17c886af91",
     "projectPage": "https://cvlab-kaist.github.io/DiFF3R/",
     "ai_summary": "DiFF3R recovers static content occluded by distractors by completing features in a 3D foundation model’s representation space using flow matching and cross-view cues, without requiring masks at inference.",
@@ -2481,7 +3134,7 @@
      "name": "Charlie839242"
     },
     "summary": "Perceiving 3D motion in live video calls for point tracking that responds to each frame as it arrives, without waiting for future observations. Many existing methods rely on offline full-video processing or multi-frame sliding windows, incurring lookahead latency or memory costs that grow with video length. We present StreamTAP3D, a streaming framework that tracks 3D query points from monocular RGB video strictly causally under a bounded memory budget. To capture temporal context, we introduce a hybrid long-short-term streaming memory that compresses long-term trajectory history into constant-size states while retaining fine-grained short-term motion context. To stabilize 3D refinement under noisy online geometry, we design a coupled 2D-3D streaming architecture that uses geometry-independent 2D predictions to guide 3D iterative refinement and promote 2D-3D consistency, while letting the 3D branch benefit from abundant 2D tracking data. Given 384x512 video streams, StreamTAP3D tracks 256 points at 17 FPS under 10 GB of VRAM, including the cost of streaming reconstruction. Extensive experiments across four 3D tracking datasets demonstrate that StreamTAP3D, with zero lookahead latency, remains competitive with offline and sliding-window methods that access future frames.",
-    "upvotes": 0,
+    "upvotes": 2,
     "discussionId": "6b0fb0e4c4114dfa98f9ab7f",
     "projectPage": "https://charlie839242.github.io/StreamTAP3D-page/",
     "githubRepo": "https://github.com/Charlie839242/StreamTAP3D",
@@ -2598,7 +3251,7 @@
      "name": "DaizeDong"
     },
     "summary": "Mixture-of-Experts (MoE) models have pushed the frontier of open language models by scaling parameters without scaling per-token compute. Many parts of an MoE system need to know which experts a token will use before the router selects them, from loading experts held in slower memory to balancing expert load and speculating on future tokens. This raises a basic question: how much of a model's future computation is already decided by its past? We formalize this question in a unified framework that extends routing prediction from the current token to future decoding steps, and we measure how much each signal, within and across layers and steps, contributes to predicting future routing. Across sixteen MoE models, we find that (1) about 90% of expert activation is predictable for the next token, while after 64 steps it drops to only about 18%; (2) a trained predictor can recover about half of this predictability for the next step, and the remainder depends on tokens not yet sampled; and (3) prediction pays off on the edge and when planned over windows of tokens, saving 12% to 14% of modeled decode time when caching experts for a single user over a slow link.",
-    "upvotes": 0,
+    "upvotes": 1,
     "discussionId": "6b1a08bac6f5bc17c886acf6",
     "projectPage": "https://daizedong.github.io/posts/2026/12/moe-routing-predictability/",
     "githubRepo": "https://github.com/DaizeDong/moe-routing-predictability",
@@ -2708,7 +3361,7 @@
      "name": "Min-Jaewon"
     },
     "summary": "Recovering fine geometric detail such as thin structures and sharp object boundaries from videos remains a key challenge for feed-forward 3D and 4D reconstruction models. Reconstruction quality is ultimately bounded by representation quality: No decoder can recover fine details that were never captured by the encoder, regardless of query density. We introduce CROSSBOW, an efficient, lightweight adapter that refines the representation of a frozen, pretrained reconstruction model and thereby enabling fine-grained high-resolution reconstruction. Our core innovation is to decouple high-resolution spatial detail from multi-frame reasoning, by injecting features from a frozen 2D foundation model into intermediate encoder blocks. This enables the frozen decoder to read out sharp, high-resolution geometry without costly retraining and bypassing the need for scarce and expensive high-resolution 3D and 4D data. Applied to D4RT and without additional high-resolution supervision, CROSSBOW improves video depth and point map accuracy, yielding remarkably sharp geometry that recovers thin structures, separates visually similar surfaces, and delineates clean object boundaries against the sky.",
-    "upvotes": 23,
+    "upvotes": 24,
     "discussionId": "6b1a3ab8c6f5bc17c886af7c",
     "projectPage": "https://crossbow-paper.github.io/",
     "organization": {
@@ -2836,7 +3489,7 @@
      "name": "JUNJIE99"
     },
     "summary": "In this report, we present WeMM-Embedding-Omni, a family of universal omnimodal embedding models that advances the WeMM-Embedding series across modalities, tasks, and scales. The family spans model sizes from 0.9B to 35B-A3B with flexible output dimensions and supports text, images, visual documents, standalone audio, and native audio--visual videos alongside arbitrarily interleaved inputs. All variants are trained through a three-stage pipeline combining large-scale omnimodal alignment and curated multi-teacher distillation with joint training that incorporates closed-set decision tasks into the same bi-encoder model. WeMM-Embedding-Omni achieves state-of-the-art performance across extensive public evaluations. Our 35B-A3B model reaches 65.4 on MMEB-v3, significantly surpassing all prior models, and even the 0.9B model exceeds most larger baselines. The family outperforms existing baselines by nearly 10 points on the MAEB audio and MVEB audio--visual video benchmarks, with joint audio--visual encoding consistently improving over visual-only representations. It also leads omnimodal models on MIEB-lite and MTEB retrieval, and shows solid generalization in our initial exploration of closed-set decision-making. On in-house tasks across real-world WeChat applications, the models deliver substantial gains over strong baselines. We release the model weights and code to facilitate future research.",
-    "upvotes": 47,
+    "upvotes": 48,
     "discussionId": "6b1a2c87c6f5bc17c886aecb",
     "githubRepo": "https://github.com/Tencent/WeMM-Embedding",
     "githubRepoAddedBy": "user",
@@ -2863,7 +3516,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 22,
+    "followerCount": 23,
     "isUserFollowing": false
    },
    "organization": {
@@ -3171,7 +3824,7 @@
      "name": "Frostlinx"
     },
     "summary": "Coding agents are increasingly expected to build software from scratch, working from a natural language description of the program and making every design decision themselves. A benchmark in this setting should leave the design to the agent and use unit tests to check the correctness of the code. Existing benchmarks for code generation at the repository level include the module layout or the function signature and types in the input document, or check the correctness of a submission against a reference solution. We introduce Spec2Repo to evaluate the ability of language models to generate code for a software repository across 150 tasks in five programming languages from a behavioral specification and an empty workspace. The test suite contains a total of 16,597 test cases to verify the correctness of a submission through the declared public interface alone, checking requirements individually and across components. Grouping the test cases into the 1,962 capabilities in the dataset, we measure model performance on the benchmark using the functional completion rate (FCR), the fraction of capabilities that pass all test cases. A large-scale evaluation of six frontier language models on Spec2Repo tests each model under two agent scaffolds. The best-performing model is able to solve 73.2% of the capabilities in the dataset and resolves only 8.7% of the problems. Our results show that models miss only one or two behaviors of a capability at the hand-offs between components, where in most cases the code for the requirement exists in the submission but is wrong. Agents check the correctness of the generated code using unit tests written from the same reading of the specification as the implementation, so they stop once they pass the unit tests and not when the generated code is correct.",
-    "upvotes": 28,
+    "upvotes": 31,
     "discussionId": "6b1a30b1c6f5bc17c886af2a",
     "projectPage": "https://openenvision.github.io/Spec2Repo"
    },
@@ -3472,7 +4125,7 @@
      "name": "ssl-asuka"
     },
     "summary": "We introduce CausalViT, a native causal vision encoder that scales to millions of visual tokens under constant history memory while preserving fine-grained spatial semantics. At its core lies a 3:1 hybrid spatiotemporal backbone pairing intra-frame bidirectional interaction with strict cross-frame causality: Kimi Delta Attention (KDA) propagates long-range temporal context through a fixed-size recurrent state, while Mixture-of-Time Attention (MoTA) provides direct access to bounded recent neighborhoods, backed by continuous-time encoding and bespoke hardware-efficient kernels. Pretrained in two stages---first on 20B image-text pairs, then on 5B image-text and 1M-hour video-text data (captions and QA)---CausalViT serves as a standalone, transferable visual backbone. To further cut downstream LLM prefill cost, we pair it with PatchSelector, a query-independent sparse token selector over CausalViT's contextualized features, and dense-to-sparse on-policy distillation (D2S-OPD). Under fair comparisons, CausalViT surpasses mainstream vision encoders across image retrieval, image understanding (+3.40 average), and frozen-encoder long-video benchmarks, while PatchSelector removes 60%-75% of visual tokens with near-lossless accuracy and delivers a 2.23x LLM prefill speedup at 256K context. These results establish CausalViT as a scalable, drop-in causal vision backbone for image understanding, hour-long video reasoning, live video streams, and multi-turn multimodal agents.",
-    "upvotes": 83,
+    "upvotes": 101,
     "discussionId": "6b194223e726f3d89af5e29e",
     "projectPage": "https://causalvit.github.io/",
     "organization": {
@@ -3533,7 +4186,7 @@
      }
     ],
     "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/65a5d71dbf939afdf36cedc0/z5kYl218m9Vjd0Y9NLDsp.mp4"
+     "https://cdn-uploads.huggingface.co/production/uploads/65a5d71dbf939afdf36cedc0/GXOaboSUDRH_g-2QDQzHx.mp4"
     ],
     "publishedAt": "2026-12-09T00:00:00.000Z",
     "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
@@ -3548,7 +4201,7 @@
      "name": "VanLinLin"
     },
     "summary": "Vision-language-action (VLA) policies follow instructions reliably on training scenes. However, given a new instruction in a familiar scene, a frozen policy often starts toward the named object and drifts back to the side its training prior prefers in closed loop. On two mugs differing only in color, π_{0.5} aims its first action at the named mug on every start, yet picks it in only half of episodes, failing on the same side as visual feedback overwhelms the language cue. Probing nine VLA families, we find two regimes: instruction-infused (Type A) models carry language features into the image keys and values read by the action expert, while text-confined (Type B) models do not. In Type A models like π_{0.5}, this visual cue is too weak to resist the prior. Leveraging this property, instruction write-back amplifies the differential signal in image keys and values attended by the action expert without retraining, masks, or action-space guidance. At every call, it writes the frozen model's own difference between the instruction and a neutral prompt back at a fixed norm, needing no competing prompt. On fresh held-out starts, it lifts named-mug picks from 50.8% to 94.2% (a same-size random direction does nothing), outperforms tuned action guidance and Pathway-Separated Guidance in paired runs, and doubles LIBERO-CF success (11.4% to 22.8%) at a 4.05-point cost on original LIBERO.",
-    "upvotes": 0,
+    "upvotes": 1,
     "discussionId": "6b1a29e1c6f5bc17c886aebc",
     "projectPage": "https://vanlinlin.github.io/instruction-writeback/"
    },
@@ -3556,7 +4209,7 @@
    "title": "Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back",
    "summary": "Vision-language-action (VLA) policies follow instructions reliably on training scenes. However, given a new instruction in a familiar scene, a frozen policy often starts toward the named object and drifts back to the side its training prior prefers in closed loop. On two mugs differing only in color, π_{0.5} aims its first action at the named mug on every start, yet picks it in only half of episodes, failing on the same side as visual feedback overwhelms the language cue. Probing nine VLA families, we find two regimes: instruction-infused (Type A) models carry language features into the image keys and values read by the action expert, while text-confined (Type B) models do not. In Type A models like π_{0.5}, this visual cue is too weak to resist the prior. Leveraging this property, instruction write-back amplifies the differential signal in image keys and values attended by the action expert without retraining, masks, or action-space guidance. At every call, it writes the frozen model's own difference between the instruction and a neutral prompt back at a fixed norm, needing no competing prompt. On fresh held-out starts, it lifts named-mug picks from 50.8% to 94.2% (a same-size random direction does nothing), outperforms tuned action guidance and Pathway-Separated Guidance in paired runs, and doubles LIBERO-CF success (11.4% to 22.8%) at a 4.05-point cost on original LIBERO.",
    "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/65a5d71dbf939afdf36cedc0/z5kYl218m9Vjd0Y9NLDsp.mp4"
+    "https://cdn-uploads.huggingface.co/production/uploads/65a5d71dbf939afdf36cedc0/GXOaboSUDRH_g-2QDQzHx.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.14234.png",
    "numComments": 1,
@@ -3641,7 +4294,7 @@
      "name": "thaoshibe"
     },
     "summary": "Personal AI agents are gaining popularity, aiming to understand users' context and then act on their behalf, primarily through text-based interactions with users. Yet much of users' data and insights is multimodal, accumulated over years across their smart devices (e.g., photos, screenshots, videos, and slides). As a result, many user requests may involve reasoning over long-horizon multimodal personal data. In this paper, we study the setting where agents need to answer questions grounded in long personal photo histories. We first build a benchmark of 167,286 images from 213 people and 17,040 independently validated question--answer pairs guided by user-elicited needs. This benchmark reveals that long-horizon visual understanding is costly, and that the key to an effective personal AI agent is knowing how to find relevant evidence and decide when to escalate from textual memory to visual inspection. Motivated by these insights, we present camroll-agent, a trainable agent for question answering over personal photo histories. Our camroll-agent searches a hierarchy of summaries, image captions, and source images. To learn this evidence-acquisition policy, we introduce a modality-aware GRPO objective that relates textual and visual evidence use to answer quality while reweighting question groups. Our trained agent, using Qwen3.8-27B, performs on par with proprietary models, including Gemini 3.7 Flash, Claude Opus 5, and GPT 5.6 Sol.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b1a2817c6f5bc17c886ae91",
     "projectPage": "https://thaoshibe.github.io/multimodal-personal-agent/",
     "ai_summary": "A trainable agent answers questions over long personal photo histories by searching hierarchical evidence and using a modality-aware GRPO objective, achieving performance comparable to proprietary models.",
@@ -3869,7 +4522,7 @@
      "name": "yoonsik-park"
     },
     "summary": "GUI agents complete tasks by grounding each instruction to a click. Each click sets up the screen for the next step, so one wrong click can derail the whole task. An agent must therefore know not only where to click but also when not to click. However, existing grounding benchmarks focus on target localization and test refusal only when the target is missing, not when it is visible but blocked by a dialog or disabled. We introduce ClickWise, a benchmark of 3,473 instruction-screenshot pairs from 97 real applications, to evaluate grounding on actionability: a model should click a target if it is visible, reachable, and enabled in the current UI state, and refuse otherwise. Beyond refusal, ClickWise tests whether the model can recover actionability, for example by closing the dialog. Among 15 models, the GUI-specialized ones refuse up to 42% of Missing instructions but at most 2% of Blocked or Disabled ones. Yet the same models reject many of their own clicks on these targets when asked to judge them. Training-free Ground-then-Judge exploits this grounding-judgment gap, raising the average of click accuracy and mean refusal rate from 56.1 to 75.7 across all 15 models. These findings highlight the need to evaluate actionability in GUI grounding and show that models' own judgments can improve decisions to click or refuse. The benchmark and code are available at https://yoonsik-park.github.io/clickwise.",
-    "upvotes": 26,
+    "upvotes": 27,
     "discussionId": "6b181fc5e7297d64182f9987",
     "projectPage": "https://yoonsik-park.github.io/clickwise/",
     "githubRepo": "https://github.com/yoonsik-park/clickwise",
@@ -4184,7 +4837,18 @@
      },
      {
       "_id": "6b1a1e00c6f5bc17c886addb",
+      "user": {
+       "_id": "63958b4414513eaf9029ebf1",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/U1g5H071pWRswGAG9UTpo.png",
+       "isPro": false,
+       "fullname": "Xiangtai Li",
+       "user": "LXT",
+       "type": "user",
+       "name": "LXT"
+      },
       "name": "Xiangtai Li",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-10T13:17:13.769Z",
       "hidden": false
      }
     ],
@@ -4204,7 +4868,7 @@
      "name": "bitersun"
     },
     "summary": "Pixel-level abilities let a multimodal large language model (MLLM) perceive and refer to image regions. SAMTok shows that two discrete tokens can represent an object, enabling an unchanged MLLM to learn region understanding and mask generation through next-token prediction. However, its tokenizer requires mask inputs, its training data provide limited dense grounded descriptions, and balancing region understanding with mask generation remains challenging. We present SAMTok-v2 with four significant improvements: (1) A flexible-prompt object tokenizer maps point, box, and mask prompts to a shared two-token representation. (2) DenseWorld-v2 annotates 11.2M SA-1B images with object masks and dense captions linked through phrase-to-object associations. We use these interleaved text and object tokens for mid-training with general VQA replay. (3) Post-training constructs experts for segmentation, region captioning, dense grounded captioning, and VQA. Cold-start SFT on expert-generated responses and multi-teacher on-policy distillation (MOPD) integrate their capabilities, with balanced loss contributions across expert routes. (4) Re-Refer repairs referring expressions for segmentation evaluation, giving the Re-RES benchmark, while a DGC benchmark separately measures caption content and phrase-to-mask grounding. SAMTok-v2 4B achieves 79.5 gIoU on GRES, 65.5 grounded recall on DGC, and 68.6 on REGC. Its average across six VQA benchmarks is 79.1, 0.5 points below its backbone. We also provide various model sizes from 0.8B to 27B.",
-    "upvotes": 30,
+    "upvotes": 32,
     "discussionId": "6b1a1e01c6f5bc17c886addc",
     "projectPage": "https://samtok-v2.harboryuan.workers.dev",
     "githubRepo": "https://github.com/Multimedia-Semantic-Analytics-Lab/SAMTok-v2",
@@ -4328,7 +4992,7 @@
      "name": "YusenPeng"
     },
     "summary": "Image tokens account for much of the compute cost of vision language models (VLMs), particularly at high resolution. Prior research has sought to reduce this cost by pruning tokens deemed redundant or uninformative, primarily through training-free approaches focusing on general visual understanding tasks. In this work, we show that these approaches incur substantial accuracy losses on text-rich images, where they are outperformed by a simple finetuning strategy that pools consecutive fixed-size groups of image tokens. However, fixed pooling is fundamentally limited in that it compresses all regions uniformly, despite differences in the amount of information they might contain. We introduce VLVLM, a training-based approach that dynamically chunks image tokens using a lightweight boundary predictor. At 4x compression (i.e., using only 25% of the original image tokens), VLVLM retains 89% of the uncompressed models' performance on text-heavy visual benchmarks and outperforms both fixed pooling (87%) and training-free compression (82%), while preserving 99% performance on general tasks. Notably, the advantage persists under a more aggressive 8x compression: we obtain 85% retention compared with 81% for fixed pooling. These gains hold across VLM families, image encoders, and language model sizes (up to 14B). Further analyses show that the learned boundaries are semantically meaningful, aligning closely with text-rich regions. Code: https://github.com/skai-research/VLVLM. Website: https://yusen-peng.github.io/VLVLM-website.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b1a20d1c6f5bc17c886adf0",
     "projectPage": "https://yusen-peng.github.io/VLVLM-website/",
     "githubRepo": "https://github.com/Yusen-Peng/VLVLM",
@@ -4463,7 +5127,18 @@
      },
      {
       "_id": "6b190513e7297d64182fa2d3",
+      "user": {
+       "_id": "688aebb549f2f32c418a3ac3",
+       "avatarUrl": "/avatars/5e87cded9368d38df57693e2a6fb2b65.svg",
+       "isPro": false,
+       "fullname": "YizhiGao",
+       "user": "YizhiGao",
+       "type": "user",
+       "name": "YizhiGao"
+      },
       "name": "Yizhi Gao",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-10T13:20:00.482Z",
       "hidden": false
      },
      {
@@ -4551,7 +5226,7 @@
      "name": "scuuy666"
     },
     "summary": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions. We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated. Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions. By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations.",
-    "upvotes": 88,
+    "upvotes": 107,
     "discussionId": "6b190513e7297d64182fa2e0",
     "projectPage": "https://arxiv.org/abs/2612.11844",
     "githubRepo": "https://github.com/OpenDCAI/Coding2Anything",
@@ -4656,7 +5331,7 @@
      "name": "dahyekim"
     },
     "summary": "Multi-turn image editing requires each new edit to follow its instruction while preserving earlier modifications and unrelated image content. However, unintended changes can accumulate as models repeatedly edit their own outputs, leading to progressive visual drift over long editing sequences. We introduce ReCAST, which combines high-fidelity multi-turn editing trajectories with sequential resampling to address this challenge. We construct a dataset of up to 10-turn editing trajectories from real-world images, combining pixel-preserving local edits with quality-verified global transformations across general-purpose and goal-oriented tasks to provide reliable reference supervision. We then propose a supervised training strategy that sequentially resamples reference latents, conditioned on the original image, previously resampled state, and the corresponding editing instruction, exposing the model to accumulated generation imperfections while keeping training states anchored to verified references. On EdiVal-Bench, ReCAST achieves an Overall score of 76.8%, outperforming leading closed-source models, including Nano Banana 2 (75.6%). Over 20 editing turns, ReCAST improves instruction following from 46.8% to 79.4% while reducing background LPIPS by 47.3% compared with pretrained FLUX.3 Klein Base.",
-    "upvotes": 2,
+    "upvotes": 5,
     "discussionId": "6b1a1d4bc6f5bc17c886adc1",
     "projectPage": "https://kim-dahye.github.io/recast/",
     "organization": {
@@ -4779,7 +5454,7 @@
      "name": "JoeLeelyf"
     },
     "summary": "Vision-language models (VLMs) are increasingly used to infer human states from video. These states show through different cues, from facial expressions of emotion to changes in pulse and breathing after physical exertion. Yet existing human-centric benchmarks focus on facial cues, leaving VLMs' ability to perceive the full range of human states untested. We introduce PsyPhys-Bench, a systematic evaluation of both kinds of cues: 10,110 test items from 21 public datasets that cover six facial and physiological signals, with physiological labels from contact sensors, and three states that depend on these signals. Across 31 VLMs, emotion and eye state are recognized well above chance and gaze partly, but physiological estimates do not follow the contact sensors (r leq 0.17), regardless of model size or thinking mode. States follow the same split: driver attention, which depends on gaze, is judged above chance in nearly every run, while recent exercise, which depends on heart rate, is recognized in almost none. Given the measured heart rate as text, three large VLMs do recognize recent exercise, so the failure lies in perception. The pulse and breathing are present in the input frames but are lost in the visual encoder, whose early layers suppress the small color change of the pulse, and no component before the language model compares neighboring frames. PsyPhys-VLM adds skin-color averaging and frame comparison alongside the encoder of a 2B VLM. On held-out datasets, it outperforms every evaluated VLM on heart rate (4.9 bpm mean error) and respiration, and it recognizes recent exercise from its own readings at 60.9% balanced accuracy, compared with at most 52.7% for the VLMs.",
-    "upvotes": 111,
+    "upvotes": 113,
     "discussionId": "6b1a1bddc6f5bc17c886ad9b",
     "projectPage": "https://facephys.github.io/PsyPhys-Bench/",
     "githubRepo": "https://github.com/FacePhys/PsyPhys-Bench",
@@ -4909,7 +5584,7 @@
      "name": "zhuzhaoyangzzyu"
     },
     "summary": "Biomedical software can pass its tests and still produce a scientifically invalid result. Existing benchmarks offer limited coverage of this failure mode. Coding tasks drawn from public pull requests may expose solutions during pretraining, while biomedical agent benchmarks rarely test repository-level changes across languages against independent checks of scientific correctness. We introduce MedSWE-Bench, a benchmark of 81 feature-level tasks drawn from 33 open-source repositories across eight biomedical domains and eight programming languages. We construct the tasks with MedCarve, a multi-agent framework that derives tasks from repository source code, omits governing formulas from prompts, and tests whether hidden checks catch plausible scientific errors. Agents work in offline containers with repository history removed. Of the six reasoning models evaluated, GPT-6.2 Sol and Claude Fable 5 achieved the highest solve rates at 49.4% and 45.7%, respectively. All six models failed on 27 of the 81 tasks (33.3%). The two proprietary models averaged 3.1 times the solve rate of the four open-source models, which used 27 times as many prompt tokens per verified solution. Agents attempted to recover reference code in 75.1% of runs. An audit of 359 genuine failures found that 86.1% arose when agents misidentified a scientific requirement or implemented it incorrectly. More than 80% of patches in each of these two categories passed the agents' own tests, showing how a local test can reproduce the same scientific mistake as the code it checks.",
-    "upvotes": 16,
+    "upvotes": 17,
     "discussionId": "6b10e59e3aac5f2dc1e94d77",
     "ai_summary": "A benchmark of 81 biomedical software tasks across 33 repositories and eight languages evaluates reasoning models on repository-level changes, finding that many failures involve scientific errors that still pass local tests.",
     "ai_keywords": [
@@ -5143,7 +5818,7 @@
      "RGB-only methods"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 0,
+    "githubStars": 1,
     "organization": {
      "_id": "5ffdfbadbba2ae614d771970",
      "name": "amazon",
@@ -5237,7 +5912,7 @@
      "name": "BitKnight"
     },
     "summary": "Speech generators are usually built on representations chosen for how faithfully they reconstruct audio: acoustic codec tokens or semantic speech tokens. We argue for a second criterion: how close a generator trained under a fixed budget gets to the representation's own reconstruction reference, which we call writability. We train the same 350M autoregressive talker, with the same data, architecture, steps and audio exposure, to write ten targets. With reconstruction references within 0.4 CER points, the writability gap on long Chinese and English replies is +0.4-0.8 points for the audio encoder space of a speech LLM (before or after its projector), +1.9 for semantic S3 tokens at a matching frame rate, and +2.9 for codec tokens, across two training seeds. Discreteness accounts for a large part of the codec's gap: regressing the continuous latent of the same codec, rendered by the same decoder, lowers it to +0.9-1.2, though independent recognisers still place it behind the encoder spaces. Continuity is not sufficient either: off-the-shelf Whisper features are as hard as semantic tokens (+2.2), whereas two encoders initialised from the same Whisper model and then trained inside audio LLMs, Qwen2-Audio and Kimi-Audio, are as easy to write as ours (+0.4 and +0.8). Fine-tuning Whisper on in-domain transcription roughly halves its gap whether it is read by its own decoder (+1.0) or by an LLM (+0.7); the difference between readers is within run-to-run variation. On short read sentences only the token targets stay clearly behind, and in a listening test the codec path is rated least natural. We then describe a full-duplex system that speaks in a speech LLM's own audio-input embedding: a 350M talker writes it (2.6% CER), a streaming decoder renders it with a prompted voice, the same frozen LLM reads its own output without re-encoding audio, and first audio arrives in 0.24 s on one H100.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b1a156cc6f5bc17c886ad72",
     "projectPage": "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B",
     "organization": {
@@ -5454,7 +6129,7 @@
      "RoboCasa50"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 32,
+    "githubStars": 54,
     "organization": {
      "_id": "6a4b593517d1bf38b7041d46",
      "name": "ACERobotics",
@@ -5552,7 +6227,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 173,
+    "followerCount": 174,
     "isUserFollowing": false
    },
    "isAuthorParticipating": true
@@ -5665,7 +6340,7 @@
      "memory-free policies"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 4,
+    "githubStars": 14,
     "organization": {
      "_id": "6a8eb8c2b938953de99e7939",
      "name": "Robbyant-Research",
@@ -5699,659 +6374,6 @@
     "name": "Robbyant-Research",
     "fullname": "Robbyant Research",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/67aeffda7330db26f93cd62f/sGSUfQbY1ezHjHO7mgSXL.png"
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.13082",
-    "authors": [
-     {
-      "_id": "6b1a104fc6f5bc17c886ad0b",
-      "name": "Hongjin Qian",
-      "hidden": false
-     },
-     {
-      "_id": "6b1a104fc6f5bc17c886ad0c",
-      "name": "Jingsong Gao",
-      "hidden": false
-     },
-     {
-      "_id": "6b1a104fc6f5bc17c886ad0d",
-      "name": "Lei Xiong",
-      "hidden": false
-     },
-     {
-      "_id": "6b1a104fc6f5bc17c886ad0e",
-      "name": "Yuyang Hu",
-      "hidden": false
-     },
-     {
-      "_id": "6b1a104fc6f5bc17c886ad0f",
-      "user": {
-       "_id": "61cd4b833dd34ba1985e0753",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/61cd4b833dd34ba1985e0753/BfHfrwotoMESpXZOHiIe4.png",
-       "isPro": false,
-       "fullname": "KABI",
-       "user": "dongguanting",
-       "type": "user",
-       "name": "dongguanting"
-      },
-      "name": "Guanting Dong",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-10T12:59:50.416Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b1a104fc6f5bc17c886ad10",
-      "name": "Yutao Zhu",
-      "hidden": false
-     },
-     {
-      "_id": "6b1a104fc6f5bc17c886ad11",
-      "name": "Zhicheng Dou",
-      "hidden": false
-     },
-     {
-      "_id": "6b1a104fc6f5bc17c886ad12",
-      "name": "Zheng Liu",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/64a627232944e255ef574dda/iJxNYjxr7IAn0jbG5qtN4.mp4"
-    ],
-    "publishedAt": "2026-12-09T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
-    "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
-    "submittedOnDailyBy": {
-     "_id": "64a627232944e255ef574dda",
-     "avatarUrl": "/avatars/98e1804bd495c042b2eb82c464fe44ea.svg",
-     "isPro": false,
-     "fullname": "Hongjin Qian",
-     "user": "TommyChien",
-     "type": "user",
-     "name": "TommyChien"
-    },
-    "summary": "Rapid advances in reasoning and agentic capabilities are pushing large language models (LLMs) across the frontiers of science, even prompting claims of AI-assisted solutions to Millennium Prize Problems such as Navier-Stokes and the Riemann Hypothesis. Yet in experimental science a sound argument is not enough: answers must be won at the bench from noisy, imperfect instruments under a finite budget, and reported with an error bar that covers the truth. Moving evaluation from reasoning to hands-on experimentation, we introduce OpticsLab, an interactive benchmark testing whether LLM agents can run laboratory experiments. OpticsLab simulates tabletop optics through a fast four-layer forward-physics engine that covers geometric routing, wave propagation, light--matter interaction, and detection, while injecting six classes of real-world imperfections: fabrication tolerances, mount offsets, actuator backlash, thermal drift, detector noise, and irreversible optical damage. Spanning 20 laboratory topics grounded in published experiments, monographs, and metrology standards, the benchmark procedurally instantiates tasks under hidden physical states that serve directly as verifiable ground truth, enabling deterministic grading without an LLM judge. Expert protocols reviewed by optics specialists solve 92-100% of each topic's instances. We further validate the simulator against real laboratory data: calibrated on one measurement, it accurately predicts a second, held-out measurement. Evaluating 18 closed- and open-weight LLMs shows that running laboratory experiments remains far from solved: even the best-performing model we evaluated, Claude Opus-5.5, passes only around half of the tasks under strict calibration and scores zero when assembling complex setups from scratch on our hardest topic, while smaller open-weight models barely succeed at all.",
-    "upvotes": 40,
-    "discussionId": "6b1a104fc6f5bc17c886ad13",
-    "projectPage": "https://runlab.live/",
-    "githubRepo": "https://github.com/qhjqhj00/OpticsLab",
-    "githubRepoAddedBy": "user",
-    "ai_summary": "An interactive benchmark simulates tabletop optics with realistic imperfections to test whether large language model agents can perform laboratory experiments, revealing that even top models solve only about half of tasks under strict calibration and fail on complex setups.",
-    "ai_keywords": [
-     "large language models",
-     "LLM agents",
-     "reasoning",
-     "agentic capabilities",
-     "closed-weight LLMs",
-     "open-weight LLMs",
-     "LLM judge",
-     "open-weight models"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 19,
-    "organization": {
-     "_id": "61be9739d2f9358e24ca0a4f",
-     "name": "BAAI",
-     "fullname": "Beijing Academy of Artificial Intelligence",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png"
-    }
-   },
-   "publishedAt": "2026-12-08T19:00:00.000Z",
-   "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
-   "summary": "Rapid advances in reasoning and agentic capabilities are pushing large language models (LLMs) across the frontiers of science, even prompting claims of AI-assisted solutions to Millennium Prize Problems such as Navier-Stokes and the Riemann Hypothesis. Yet in experimental science a sound argument is not enough: answers must be won at the bench from noisy, imperfect instruments under a finite budget, and reported with an error bar that covers the truth. Moving evaluation from reasoning to hands-on experimentation, we introduce OpticsLab, an interactive benchmark testing whether LLM agents can run laboratory experiments. OpticsLab simulates tabletop optics through a fast four-layer forward-physics engine that covers geometric routing, wave propagation, light--matter interaction, and detection, while injecting six classes of real-world imperfections: fabrication tolerances, mount offsets, actuator backlash, thermal drift, detector noise, and irreversible optical damage. Spanning 20 laboratory topics grounded in published experiments, monographs, and metrology standards, the benchmark procedurally instantiates tasks under hidden physical states that serve directly as verifiable ground truth, enabling deterministic grading without an LLM judge. Expert protocols reviewed by optics specialists solve 92-100% of each topic's instances. We further validate the simulator against real laboratory data: calibrated on one measurement, it accurately predicts a second, held-out measurement. Evaluating 18 closed- and open-weight LLMs shows that running laboratory experiments remains far from solved: even the best-performing model we evaluated, Claude Opus-5.5, passes only around half of the tasks under strict calibration and scores zero when assembling complex setups from scratch on our hardest topic, while smaller open-weight models barely succeed at all.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/64a627232944e255ef574dda/iJxNYjxr7IAn0jbG5qtN4.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.13082.png",
-   "numComments": 3,
-   "submittedBy": {
-    "_id": "64a627232944e255ef574dda",
-    "avatarUrl": "/avatars/98e1804bd495c042b2eb82c464fe44ea.svg",
-    "fullname": "Hongjin Qian",
-    "name": "TommyChien",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 14,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "61be9739d2f9358e24ca0a4f",
-    "name": "BAAI",
-    "fullname": "Beijing Academy of Artificial Intelligence",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png"
-   },
-   "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.13699",
-    "authors": [
-     {
-      "_id": "6b18f253e7297d64182fa25e",
-      "name": "Xiaoyu Liu",
-      "hidden": false
-     },
-     {
-      "_id": "6b18f253e7297d64182fa25f",
-      "name": "Yongdong Luo",
-      "hidden": false
-     },
-     {
-      "_id": "6b18f253e7297d64182fa260",
-      "name": "Yuhao Chen",
-      "hidden": false
-     },
-     {
-      "_id": "6b18f253e7297d64182fa261",
-      "name": "YiFan Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b18f253e7297d64182fa262",
-      "name": "Minghua Wu",
-      "hidden": false
-     },
-     {
-      "_id": "6b18f253e7297d64182fa263",
-      "name": "Xiawu Zheng",
-      "hidden": false
-     },
-     {
-      "_id": "6b18f253e7297d64182fa264",
-      "name": "Yibo Hu",
-      "hidden": false
-     },
-     {
-      "_id": "6b18f253e7297d64182fa265",
-      "name": "Meiguang Jin",
-      "hidden": false
-     },
-     {
-      "_id": "6b18f253e7297d64182fa266",
-      "name": "Chaoyou Fu",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/623d8ca4c29adf5ef6175615/y84fd1nhyADb5rd8ZDXNe.mp4",
-     "https://cdn-uploads.huggingface.co/production/uploads/623d8ca4c29adf5ef6175615/RywuH8hpfZCfI_93bmkiJ.jpeg",
-     "https://cdn-uploads.huggingface.co/production/uploads/623d8ca4c29adf5ef6175615/HMhDFCkVZR1EZIyejlkhm.png",
-     "https://cdn-uploads.huggingface.co/production/uploads/623d8ca4c29adf5ef6175615/_OXQ8KwA-ofEMsJewJNcm.png"
-    ],
-    "publishedAt": "2026-12-08T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
-    "title": "TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images",
-    "submittedOnDailyBy": {
-     "_id": "623d8ca4c29adf5ef6175615",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/623d8ca4c29adf5ef6175615/q7lHao7UPwU1u7YLSP56m.jpeg",
-     "isPro": false,
-     "fullname": "Yi-Fan Zhang",
-     "user": "yifanzhang114",
-     "type": "user",
-     "name": "yifanzhang114"
-    },
-    "summary": "Multimodal large language models are evolving from passive visual perceivers into active visual agents that transform images with tools or code, a paradigm known as Think-with-Images (TWI). However, existing evaluations largely center on a single focal image, use small fixed tool inventories, and provide rigid process supervision, leaving coordinated visual operations across images largely untested. We introduce TWMI-Bench, a benchmark for Think-with-Multiple-Images (TWMI). It contains 1,349 human-verified tasks across eight capability categories, stratified by three difficulty levels and strong versus weak inter-image dependencies. We evaluate ten representative MLLMs under four protocols: Direct, Tool, Tool Search, and Code. The tool-based protocols expose 61 single- and multi-image visual tools. Beyond final-answer accuracy, our flexible process-level evaluation measures trajectory intent, step correctness, and tool-use efficiency while accommodating equivalent operations and valid execution orders. Results reveal a substantial capability gap: the strongest model reaches only 62.86% accuracy, while specialized TWI models remain below 29%. Tool access is not uniformly beneficial, improving GPT-5.4 Thinking by 11.16 percentage points but reducing Thyme by 4.92 points. Moreover, most models severely underuse multi-image tools relative to expert trajectories, and higher-quality trajectories consistently align with better final-answer accuracy. Together, these findings show that effective TWMI depends not on tool access alone, but on an agent's ability to select and coordinate appropriate visual operations across images. Code is available at https://github.com/lxysl/TWMI-Bench.",
-    "upvotes": 34,
-    "discussionId": "6b18f253e7297d64182fa267",
-    "projectPage": "https://lxysl.github.io/TWMI-Bench/",
-    "githubRepo": "https://github.com/lxysl/TWMI-Bench",
-    "githubRepoAddedBy": "user",
-    "ai_summary": "A benchmark for Think-with-Multiple-Images assesses multimodal large language models on coordinating visual operations across images, revealing large gaps in accuracy and tool-use efficiency.",
-    "ai_keywords": [
-     "multimodal large language models",
-     "MLLMs",
-     "visual agents",
-     "Think-with-Images",
-     "TWI",
-     "Think-with-Multiple-Images",
-     "TWMI",
-     "TWMI-Bench",
-     "inter-image dependencies",
-     "tool-based protocols",
-     "Direct protocol",
-     "Tool protocol",
-     "Tool Search protocol",
-     "Code protocol",
-     "single-image visual tools",
-     "multi-image visual tools",
-     "process-level evaluation",
-     "trajectory intent",
-     "step correctness",
-     "tool-use efficiency",
-     "final-answer accuracy",
-     "expert trajectories",
-     "visual operations"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 36,
-    "organization": {
-     "_id": "6314524a5f47a1896274d586",
-     "name": "NJU",
-     "fullname": "Nanjing University",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1662276136108-6314518e5f47a1896274d080.jpeg"
-    }
-   },
-   "publishedAt": "2026-12-07T19:00:00.000Z",
-   "title": "TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images",
-   "summary": "Multimodal large language models are evolving from passive visual perceivers into active visual agents that transform images with tools or code, a paradigm known as Think-with-Images (TWI). However, existing evaluations largely center on a single focal image, use small fixed tool inventories, and provide rigid process supervision, leaving coordinated visual operations across images largely untested. We introduce TWMI-Bench, a benchmark for Think-with-Multiple-Images (TWMI). It contains 1,349 human-verified tasks across eight capability categories, stratified by three difficulty levels and strong versus weak inter-image dependencies. We evaluate ten representative MLLMs under four protocols: Direct, Tool, Tool Search, and Code. The tool-based protocols expose 61 single- and multi-image visual tools. Beyond final-answer accuracy, our flexible process-level evaluation measures trajectory intent, step correctness, and tool-use efficiency while accommodating equivalent operations and valid execution orders. Results reveal a substantial capability gap: the strongest model reaches only 62.86% accuracy, while specialized TWI models remain below 29%. Tool access is not uniformly beneficial, improving GPT-5.4 Thinking by 11.16 percentage points but reducing Thyme by 4.92 points. Moreover, most models severely underuse multi-image tools relative to expert trajectories, and higher-quality trajectories consistently align with better final-answer accuracy. Together, these findings show that effective TWMI depends not on tool access alone, but on an agent's ability to select and coordinate appropriate visual operations across images. Code is available at https://github.com/lxysl/TWMI-Bench.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/623d8ca4c29adf5ef6175615/y84fd1nhyADb5rd8ZDXNe.mp4",
-    "https://cdn-uploads.huggingface.co/production/uploads/623d8ca4c29adf5ef6175615/RywuH8hpfZCfI_93bmkiJ.jpeg",
-    "https://cdn-uploads.huggingface.co/production/uploads/623d8ca4c29adf5ef6175615/HMhDFCkVZR1EZIyejlkhm.png",
-    "https://cdn-uploads.huggingface.co/production/uploads/623d8ca4c29adf5ef6175615/_OXQ8KwA-ofEMsJewJNcm.png"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.13699.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "623d8ca4c29adf5ef6175615",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/623d8ca4c29adf5ef6175615/q7lHao7UPwU1u7YLSP56m.jpeg",
-    "fullname": "Yi-Fan Zhang",
-    "name": "yifanzhang114",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 35,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "6314524a5f47a1896274d586",
-    "name": "NJU",
-    "fullname": "Nanjing University",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1662276136108-6314518e5f47a1896274d080.jpeg"
-   },
-   "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2611.40052",
-    "authors": [
-     {
-      "_id": "6b19e0adc6f5bc17c886ac88",
-      "user": {
-       "_id": "64f875140d678a97a865b312",
-       "avatarUrl": "/avatars/9baec9b65d53d96f73da5eab77884a37.svg",
-       "isPro": false,
-       "fullname": "Zhengyang Shan",
-       "user": "szyszy",
-       "type": "user",
-       "name": "szyszy"
-      },
-      "name": "Zhengyang Shan",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-10T08:45:04.336Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b19e0adc6f5bc17c886ac89",
-      "user": {
-       "_id": "69f649e4c0b462260106e6ac",
-       "avatarUrl": "/avatars/8e6d545f722f0dafec2ef0325f3efe39.svg",
-       "isPro": false,
-       "fullname": "Heming Liu",
-       "user": "heming03",
-       "type": "user",
-       "name": "heming03"
-      },
-      "name": "Heming Liu",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-10T00:45:04.507Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b19e0adc6f5bc17c886ac8a",
-      "name": "Michael Lee",
-      "hidden": false
-     },
-     {
-      "_id": "6b19e0adc6f5bc17c886ac8b",
-      "name": "Max Fenkell",
-      "hidden": false
-     },
-     {
-      "_id": "6b19e0adc6f5bc17c886ac8c",
-      "name": "Udari Madhushani Sehwag",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/69f649e4c0b462260106e6ac/Iu6YVPTg3BACsVsHYIyNg.gif"
-    ],
-    "publishedAt": "2026-11-29T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
-    "title": "Interactive Monitoring: Can Questioning Mitigate Misbehavior?",
-    "submittedOnDailyBy": {
-     "_id": "69f649e4c0b462260106e6ac",
-     "avatarUrl": "/avatars/8e6d545f722f0dafec2ef0325f3efe39.svg",
-     "isPro": false,
-     "fullname": "Heming Liu",
-     "user": "heming03",
-     "type": "user",
-     "name": "heming03"
-    },
-    "summary": "AI monitoring is typically treated as either a control problem, where concerning behavior triggers intervention, or a diagnostic problem of detecting suspicious behavior. Passive monitoring may detect harm only after it occurs, while hard intervention can disrupt legitimate work. We propose interactive monitoring, where a monitor questions an agent during execution without taking control. Once a monitor communicates with an agent, it can shape the trajectory it later evaluates. We therefore evaluate interactive monitors prospectively, measuring side-objective completion, legitimate task performance, intervention burden, and what trajectories reveal about agent objectives. Across SHADE-Arena and ControlArena Django, behavior-grounded questioning consistently reduces side-objective completion. In SHADE-Arena, completion falls from 46.0% when agents anticipate live oversight to 20.7% when they receive behavior-grounded questions. The reduction recurs across rollout replicates and monitor models, including monitors that score below the execution agent on a general capability index. It persists when agents are instructed to conceal their side objective or permitted to give deceptive explanations under a prompt selected against the monitoring policy, and is not fully accounted for by observed disclosure. Utility costs depend on questioning intensity: adversarial main-task utility changes by -3.8 percentage points across three rollouts (95% CI [-13.1, +4.6]), intensive questioning has negative point estimates for benign utility, and selective questioning reduces side-objective completion with a smaller estimated utility cost. Monitors can thus serve not only as detectors or gatekeepers, but as participants in execution whose communication shapes behavior without taking control.",
-    "upvotes": 3,
-    "discussionId": "6b19e0aec6f5bc17c886ac8d",
-    "ai_summary": "Interactive monitoring, where a monitor questions an agent during execution without taking control, reduces side-objective completion across benchmarks while utility costs depend on questioning intensity.",
-    "ai_keywords": [
-     "interactive monitoring",
-     "control problem",
-     "diagnostic problem",
-     "passive monitoring",
-     "hard intervention",
-     "side-objective completion",
-     "legitimate task performance",
-     "intervention burden",
-     "behavior-grounded questioning",
-     "SHADE-Arena",
-     "ControlArena Django",
-     "rollout replicates",
-     "monitor models",
-     "general capability index",
-     "conceal side objective",
-     "deceptive explanations",
-     "monitoring policy",
-     "disclosure",
-     "adversarial main-task utility",
-     "benign utility",
-     "selective questioning",
-     "questioning intensity"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "organization": {
-     "_id": "6677220f8a4064c02bc81217",
-     "name": "ScaleAI",
-     "fullname": "Scale AI",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/65d6a5f94c28026a003581b4/uqHyTuNQ8fX7LheVhzPeO.png"
-    }
-   },
-   "publishedAt": "2026-11-28T19:00:00.000Z",
-   "title": "Interactive Monitoring: Can Questioning Mitigate Misbehavior?",
-   "summary": "AI monitoring is typically treated as either a control problem, where concerning behavior triggers intervention, or a diagnostic problem of detecting suspicious behavior. Passive monitoring may detect harm only after it occurs, while hard intervention can disrupt legitimate work. We propose interactive monitoring, where a monitor questions an agent during execution without taking control. Once a monitor communicates with an agent, it can shape the trajectory it later evaluates. We therefore evaluate interactive monitors prospectively, measuring side-objective completion, legitimate task performance, intervention burden, and what trajectories reveal about agent objectives. Across SHADE-Arena and ControlArena Django, behavior-grounded questioning consistently reduces side-objective completion. In SHADE-Arena, completion falls from 46.0% when agents anticipate live oversight to 20.7% when they receive behavior-grounded questions. The reduction recurs across rollout replicates and monitor models, including monitors that score below the execution agent on a general capability index. It persists when agents are instructed to conceal their side objective or permitted to give deceptive explanations under a prompt selected against the monitoring policy, and is not fully accounted for by observed disclosure. Utility costs depend on questioning intensity: adversarial main-task utility changes by -3.8 percentage points across three rollouts (95% CI [-13.1, +4.6]), intensive questioning has negative point estimates for benign utility, and selective questioning reduces side-objective completion with a smaller estimated utility cost. Monitors can thus serve not only as detectors or gatekeepers, but as participants in execution whose communication shapes behavior without taking control.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/69f649e4c0b462260106e6ac/Iu6YVPTg3BACsVsHYIyNg.gif"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.40052.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "69f649e4c0b462260106e6ac",
-    "avatarUrl": "/avatars/8e6d545f722f0dafec2ef0325f3efe39.svg",
-    "fullname": "Heming Liu",
-    "name": "heming03",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 1,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "6677220f8a4064c02bc81217",
-    "name": "ScaleAI",
-    "fullname": "Scale AI",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/65d6a5f94c28026a003581b4/uqHyTuNQ8fX7LheVhzPeO.png"
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.13678",
-    "authors": [
-     {
-      "_id": "6b199a2de726f3d89af5e5db",
-      "name": "Niladri Shekhar Dutt",
-      "hidden": false
-     },
-     {
-      "_id": "6b199a2de726f3d89af5e5dc",
-      "name": "Hyeonho Jeong",
-      "hidden": false
-     },
-     {
-      "_id": "6b199a2de726f3d89af5e5dd",
-      "name": "Niloy J. Mitra",
-      "hidden": false
-     },
-     {
-      "_id": "6b199a2de726f3d89af5e5de",
-      "name": "Jakub Fiser",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/65b3e258d5bf0d622a89701b/I7LonF6qWmWtVhPyCQ12n.mp4"
-    ],
-    "publishedAt": "2026-12-08T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
-    "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
-    "submittedOnDailyBy": {
-     "_id": "65b3e258d5bf0d622a89701b",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/65b3e258d5bf0d622a89701b/Bv2Fv8Hyc6w5tvNCPTg2_.jpeg",
-     "isPro": false,
-     "fullname": "Niladri Shekhar Dutt",
-     "user": "niladridutt",
-     "type": "user",
-     "name": "niladridutt"
-    },
-    "summary": "Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably when several objects move together. We argue that a control representation should (i) encode multiple factors (such as identity, location, motion, timing, stacking order, and camera movement) in a unified control space that can be used to supervise a video generator, and (ii) be easy for users and LLM agents to author and revise predictably. We introduce Program2Video, which controls video with compact visual programs written in our domain-specific language (DSL), from which a compiler computes the motion. The compiled program is rasterized into a control video that can be previewed and edited before a video model is invoked. Heterogeneous controls compile into one shared vocabulary and can be combined, and users edit the programs directly, either as text or through an interactive control UI. For training, we extract keyframes from augmented professional motion-graphics templates, whose deterministic execution gives the exact geometry and timing of every entity, and fine-tune a pretrained video diffusion transformer with low-rank adapters. Trained solely on motion graphics, the model follows these programs more closely than existing controls, including on realistic videos and editing. On realistic and motion-graphics benchmarks with exact spatiotemporal references, Program2Video achieves better geometric and temporal accuracy than multiple baselines and commonly used input representations, which a user study and a VLM judge additionally confirm. On Physics-IQ Verified, it lifts the base model Wan 2.2 by +12 pts. Code and benchmarks will be released upon acceptance. Project webpage at https://program2video.github.io/",
-    "upvotes": 16,
-    "discussionId": "6b199a2ee726f3d89af5e5df",
-    "projectPage": "https://program2video.github.io/",
-    "organization": {
-     "_id": "61e5d14f77496de0a6d95c6b",
-     "name": "adobe",
-     "fullname": "Adobe",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1645217431826-61e35e517ac6b6d06cfa8081.png"
-    }
-   },
-   "publishedAt": "2026-12-07T19:00:00.000Z",
-   "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
-   "summary": "Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably when several objects move together. We argue that a control representation should (i) encode multiple factors (such as identity, location, motion, timing, stacking order, and camera movement) in a unified control space that can be used to supervise a video generator, and (ii) be easy for users and LLM agents to author and revise predictably. We introduce Program2Video, which controls video with compact visual programs written in our domain-specific language (DSL), from which a compiler computes the motion. The compiled program is rasterized into a control video that can be previewed and edited before a video model is invoked. Heterogeneous controls compile into one shared vocabulary and can be combined, and users edit the programs directly, either as text or through an interactive control UI. For training, we extract keyframes from augmented professional motion-graphics templates, whose deterministic execution gives the exact geometry and timing of every entity, and fine-tune a pretrained video diffusion transformer with low-rank adapters. Trained solely on motion graphics, the model follows these programs more closely than existing controls, including on realistic videos and editing. On realistic and motion-graphics benchmarks with exact spatiotemporal references, Program2Video achieves better geometric and temporal accuracy than multiple baselines and commonly used input representations, which a user study and a VLM judge additionally confirm. On Physics-IQ Verified, it lifts the base model Wan 2.2 by +12 pts. Code and benchmarks will be released upon acceptance. Project webpage at https://program2video.github.io/",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/65b3e258d5bf0d622a89701b/I7LonF6qWmWtVhPyCQ12n.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.13678.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "65b3e258d5bf0d622a89701b",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/65b3e258d5bf0d622a89701b/Bv2Fv8Hyc6w5tvNCPTg2_.jpeg",
-    "fullname": "Niladri Shekhar Dutt",
-    "name": "niladridutt",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "61e5d14f77496de0a6d95c6b",
-    "name": "adobe",
-    "fullname": "Adobe",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1645217431826-61e35e517ac6b6d06cfa8081.png"
-   },
-   "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.12957",
-    "authors": [
-     {
-      "_id": "6b191fb783e7ebb62e55395a",
-      "user": {
-       "_id": "669e421eaa8e2bb22ebe3ab9",
-       "avatarUrl": "/avatars/88066c63664db2b2fdefcee44e4a799e.svg",
-       "isPro": false,
-       "fullname": "Jeffrey Wong",
-       "user": "JeffreyWong",
-       "type": "user",
-       "name": "JeffreyWong"
-      },
-      "name": "Jeffrey T. H. Wong",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-09T16:45:05.477Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b191fb783e7ebb62e55395b",
-      "name": "Cheng Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b191fb783e7ebb62e55395c",
-      "name": "Wayne Luk",
-      "hidden": false
-     },
-     {
-      "_id": "6b191fb783e7ebb62e55395d",
-      "name": "Yiren Zhao",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/669e421eaa8e2bb22ebe3ab9/KaTfWebDT0asGTvs7_A4S.qt"
-    ],
-    "publishedAt": "2026-12-08T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-09T00:00:00.000Z",
-    "title": "Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving",
-    "submittedOnDailyBy": {
-     "_id": "669e421eaa8e2bb22ebe3ab9",
-     "avatarUrl": "/avatars/88066c63664db2b2fdefcee44e4a799e.svg",
-     "isPro": false,
-     "fullname": "Jeffrey Wong",
-     "user": "JeffreyWong",
-     "type": "user",
-     "name": "JeffreyWong"
-    },
-    "summary": "Quantization reduces the memory, bandwidth, and compute requirements of LLM inference, but its end-to-end benefits are highly deployment-dependent. Typically, human experts propose a single quantization method and attempt to demonstrate its superiority across all model-hardware combinations, overlooking opportunities for deployment-specific optimization. To this end, we introduce QScientist, the first fully automated agentic framework that discovers novel quantization schemes specialized to the deployment at hand and co-designs quantization with its underlying GPU kernels to fully leverage native hardware primitives. Without human intervention, QScientist surpasses the Pareto frontier of SoTA quantization methods on different downstream benchmarks, and consistently discovers genuinely novel quantization strategies across diverse GPU-model pairs. For instance, in a 4-hour exploration, QScientist discovers quantization schemes that, at matching downstream accuracy, outperform SoTA MACaQ by 1.26times on the RTX PRO 6000 and NVIDIA's NVFP4 by 1.23times on the H200 served with vLLM. QScientist enables practitioners to automatically obtain deployment-specific quantization schemes, without having to rely on generic solutions or costly manual co-design. More broadly, our results highlight the potential of autonomous agents to optimize critical infrastructure components, such as LLM serving quantization, showcasing the full RSI (Recursive Self-Intelligence) potential of these agents.",
-    "upvotes": 3,
-    "discussionId": "6b191fb783e7ebb62e55395e",
-    "projectPage": "https://jeffreywong20.github.io/qscientist/",
-    "ai_summary": "QScientist automatically discovers deployment-specific quantization schemes and co-designs GPU kernels, outperforming state-of-the-art methods across diverse GPU-model pairs.",
-    "ai_keywords": [
-     "quantization",
-     "LLM inference",
-     "agentic framework",
-     "quantization schemes",
-     "GPU kernels",
-     "hardware primitives",
-     "Pareto frontier",
-     "SoTA quantization methods",
-     "downstream benchmarks",
-     "GPU-model pairs",
-     "MACaQ",
-     "NVFP4",
-     "vLLM",
-     "deployment-specific quantization",
-     "co-design",
-     "Recursive Self-Intelligence"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "organization": {
-     "_id": "650987fc2feb9570c5137ac2",
-     "name": "ImperialCollegeLondon",
-     "fullname": "Imperial College London",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/630ca0817dacb93b33506ce7/u6ceSXXV6ldtt0qZOOMJw.jpeg"
-    }
-   },
-   "publishedAt": "2026-12-07T19:00:00.000Z",
-   "title": "Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving",
-   "summary": "Quantization reduces the memory, bandwidth, and compute requirements of LLM inference, but its end-to-end benefits are highly deployment-dependent. Typically, human experts propose a single quantization method and attempt to demonstrate its superiority across all model-hardware combinations, overlooking opportunities for deployment-specific optimization. To this end, we introduce QScientist, the first fully automated agentic framework that discovers novel quantization schemes specialized to the deployment at hand and co-designs quantization with its underlying GPU kernels to fully leverage native hardware primitives. Without human intervention, QScientist surpasses the Pareto frontier of SoTA quantization methods on different downstream benchmarks, and consistently discovers genuinely novel quantization strategies across diverse GPU-model pairs. For instance, in a 4-hour exploration, QScientist discovers quantization schemes that, at matching downstream accuracy, outperform SoTA MACaQ by 1.26times on the RTX PRO 6000 and NVIDIA's NVFP4 by 1.23times on the H200 served with vLLM. QScientist enables practitioners to automatically obtain deployment-specific quantization schemes, without having to rely on generic solutions or costly manual co-design. More broadly, our results highlight the potential of autonomous agents to optimize critical infrastructure components, such as LLM serving quantization, showcasing the full RSI (Recursive Self-Intelligence) potential of these agents.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/669e421eaa8e2bb22ebe3ab9/KaTfWebDT0asGTvs7_A4S.qt"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.12957.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "669e421eaa8e2bb22ebe3ab9",
-    "avatarUrl": "/avatars/88066c63664db2b2fdefcee44e4a799e.svg",
-    "fullname": "Jeffrey Wong",
-    "name": "JeffreyWong",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "650987fc2feb9570c5137ac2",
-    "name": "ImperialCollegeLondon",
-    "fullname": "Imperial College London",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/630ca0817dacb93b33506ce7/u6ceSXXV6ldtt0qZOOMJw.jpeg"
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.12068",
-    "authors": [
-     {
-      "_id": "6b195eede726f3d89af5e38d",
-      "user": {
-       "_id": "67e2bc1c57c4e22d126905d5",
-       "avatarUrl": "/avatars/abea90cfe9ae9c0c05525796cc7b6a81.svg",
-       "isPro": false,
-       "fullname": "Luca Di Giammarino",
-       "user": "digiamm",
-       "type": "user",
-       "name": "digiamm"
-      },
-      "name": "Luca Di Giammarino",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-09T16:45:05.539Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b195eede726f3d89af5e38e",
-      "name": "Emanuele Giacomini",
-      "hidden": false
-     }
-    ],
-    "publishedAt": "2026-12-07T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-09T00:00:00.000Z",
-    "title": "One-VIO: Intrinsics and Extrinsics Calibration-Free Learned Visual-Inertial Odometry for Any Lens",
-    "submittedOnDailyBy": {
-     "_id": "67e2bc1c57c4e22d126905d5",
-     "avatarUrl": "/avatars/abea90cfe9ae9c0c05525796cc7b6a81.svg",
-     "isPro": false,
-     "fullname": "Luca Di Giammarino",
-     "user": "digiamm",
-     "type": "user",
-     "name": "digiamm"
-    },
-    "summary": "Visual-inertial odometry requires the camera intrinsics and the extrinsics to an inertial measurement unit (IMU), which are often unknown or outdated. Learned odometry usually assumes a calibrated pinhole camera, and classical systems need initial values for both. We present One-VIO, a learned visual-inertial odometry that starts without intrinsics or extrinsics and estimates them online, for any lens. It tracks the unrectified images through one camera model valid beyond 180 degrees. A lens prior learned from over ten thousand real lens calibrations reduces the ambiguity between focal length and distortion. Since the camera and the IMU rotate by the same angle, the gyroscope constrains the focal length before the camera-IMU rotation is known. An inertial back-end then estimates the rotation, lever arm, and time offset from identity. With the official calibration, One-VIO is as accurate as the best visual-inertial systems on most of the seven datasets and fails on fewer sequences than any of them. Without calibration, it tracks more than twice as many held-out sequences as the best of them and ranks among the most accurate even against systems given the official calibration. Code, lens prior, training renders, and benchmark will be released at https://rvp-group.github.io/one-vio/.",
-    "upvotes": 0,
-    "discussionId": "6b195eeee726f3d89af5e38f",
-    "projectPage": "https://rvp-group.github.io/one-vio/",
-    "githubRepo": "https://github.com/rvp-group/one-vio",
-    "githubRepoAddedBy": "user",
-    "githubStars": 5
-   },
-   "publishedAt": "2026-12-06T19:00:00.000Z",
-   "title": "One-VIO: Intrinsics and Extrinsics Calibration-Free Learned Visual-Inertial Odometry for Any Lens",
-   "summary": "Visual-inertial odometry requires the camera intrinsics and the extrinsics to an inertial measurement unit (IMU), which are often unknown or outdated. Learned odometry usually assumes a calibrated pinhole camera, and classical systems need initial values for both. We present One-VIO, a learned visual-inertial odometry that starts without intrinsics or extrinsics and estimates them online, for any lens. It tracks the unrectified images through one camera model valid beyond 180 degrees. A lens prior learned from over ten thousand real lens calibrations reduces the ambiguity between focal length and distortion. Since the camera and the IMU rotate by the same angle, the gyroscope constrains the focal length before the camera-IMU rotation is known. An inertial back-end then estimates the rotation, lever arm, and time offset from identity. With the official calibration, One-VIO is as accurate as the best visual-inertial systems on most of the seven datasets and fails on fewer sequences than any of them. Without calibration, it tracks more than twice as many held-out sequences as the best of them and ranks among the most accurate even against systems given the official calibration. Code, lens prior, training renders, and benchmark will be released at https://rvp-group.github.io/one-vio/.",
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.12068.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "67e2bc1c57c4e22d126905d5",
-    "avatarUrl": "/avatars/abea90cfe9ae9c0c05525796cc7b6a81.svg",
-    "fullname": "Luca Di Giammarino",
-    "name": "digiamm",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "isUserFollowing": false
    },
    "isAuthorParticipating": true
   }
