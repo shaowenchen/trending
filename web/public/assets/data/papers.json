@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-09T22:02:05.266Z",
+ "fetchedAt": "2026-12-10T01:04:47.744Z",
  "payload": [
   {
    "paper": {
@@ -184,7 +184,18 @@
     "authors": [
      {
       "_id": "6b163c4a6b47ddc4e3d42c98",
+      "user": {
+       "_id": "641d211e353524fe41f16387",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/641d211e353524fe41f16387/r4erwZIexBhjE6LHLtqvR.jpeg",
+       "isPro": false,
+       "fullname": "Haodong Li",
+       "user": "haodongli",
+       "type": "user",
+       "name": "haodongli"
+      },
       "name": "Haodong Li",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-10T00:45:04.248Z",
       "hidden": false
      },
      {
@@ -264,7 +275,7 @@
      "name": "haodongli"
     },
     "summary": "World action models (WAMs) use visual world modeling to guide action prediction from current observations. In the setting of next-action-chunk prediction on tasks seen during training, existing WAMs often use downstream visual fine-tuning, future imagination, and iterative action denoising to turn pretrained vision models into robot policies. But are these mechanisms necessary? We show that good pretrained visual features suffice. We introduce FAR (feature-to-action regression), a simple and fast WAM recipe that regresses actions directly from frozen visual features using only an L_1 loss. It generates action chunks in one forward pass without future imagination and keeps the vision backbones fixed during training. We implement FAR with seven pretrained visual encoders and evaluate it on LIBERO, RoboTwin 2.0, and real-world conveyor grasping tasks. Our best configurations achieve 98.50% success on LIBERO and 93.00% on RoboTwin 2.0, comparable to leading WAMs. On real-world conveyor grasping tasks, FAR achieves 60% success at 6.0 cm/s, compared with 0% for FastWAM and π_{0.5}. Thanks to FAR's algorithmic simplicity and hardware acceleration, our fastest configurations achieve median H100 latencies of 5.70 ms on LIBERO and 5.72 ms on RoboTwin 2.0 (I/O excluded). To our knowledge, in this setting, FAR is one of the simplest and fastest (when hardware accelerated) WAM recipes to date, with highly competitive performance. Project page: https://haodong2000.github.io/FAR/",
-    "upvotes": 11,
+    "upvotes": 12,
     "discussionId": "6b163c4b6b47ddc4e3d42ca5",
     "projectPage": "https://haodong2000.github.io/FAR/",
     "githubRepo": "https://github.com/adobe-research/ASimpleWAM",
@@ -331,7 +342,7 @@
     "fullname": "Adobe",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1645217431826-61e35e517ac6b6d06cfa8081.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -690,7 +701,7 @@
      "ChangeScan"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 7,
+    "githubStars": 19,
     "organization": {
      "_id": "626a9ca403e2e2796f24cdf8",
      "name": "NTUA",
@@ -737,7 +748,7 @@
        "_id": "6519ef7ba28f86d3e90cff44",
        "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6519ef7ba28f86d3e90cff44/jzHuQD9QYK_zynXZlpTgI.jpeg",
        "isPro": false,
-       "fullname": "Adrian Nenu",
+       "fullname": "Adrian Mircea Nenu",
        "user": "nenuadrian",
        "type": "user",
        "name": "nenuadrian"
@@ -800,7 +811,7 @@
      "_id": "6519ef7ba28f86d3e90cff44",
      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6519ef7ba28f86d3e90cff44/jzHuQD9QYK_zynXZlpTgI.jpeg",
      "isPro": false,
-     "fullname": "Adrian Nenu",
+     "fullname": "Adrian Mircea Nenu",
      "user": "nenuadrian",
      "type": "user",
      "name": "nenuadrian"
@@ -827,7 +838,7 @@
    "submittedBy": {
     "_id": "6519ef7ba28f86d3e90cff44",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6519ef7ba28f86d3e90cff44/jzHuQD9QYK_zynXZlpTgI.jpeg",
-    "fullname": "Adrian Nenu",
+    "fullname": "Adrian Mircea Nenu",
     "name": "nenuadrian",
     "type": "user",
     "isPro": false,
@@ -914,7 +925,7 @@
      "name": "carlofkl"
     },
     "summary": "Developing on-device image models requires considering practical user needs, task types and device resource constraints. However, existing benchmarks provide limited guidance on identifying capability gaps between on-device models and server-side models. We introduce MoI-Bench, a benchmark grounded in mobile user needs, comprising 64 subtasks and 1150 samples. It defines 16 operations, such as removal and replacement, and eight visual target categories covering content such as portraits and text. These form two orthogonal axes whose applicable combinations define specific tasks, such as removing facial makeup. To better guide model improvement, we further propose MoI-Eval, which introduces task-specific criteria covering instruction following, visual quality and detail preservation. We further construct sample-level evaluation questions and aggregate their scores into overall quality and capability profiles along the operation, target and criteria axes. We evaluate representative on-device and server-side models and measure mobile deployment costs. Results show that this decoupled Operation x Target design provides finer-grained guidance for improving compact models. For example, it highlights the need to prioritize specific capability gaps (e.g., text-replacement) over broad application-level goals (e.g., improving text editing). Unlike conventional benchmarks that rank models using a single score, we introduce a two-dimensional Quality-Deployability capability map to assess models for practical mobile use. The map shows that current on-device models can achieve efficient generation or editing but expanding their task coverage deserves greater attention than further improving deployment efficiency. Further progress requires improving editing quality, particularly identity preservation and text rendering, while broadening task coverage.",
-    "upvotes": 0,
+    "upvotes": 1,
     "discussionId": "6b1933b8e726f3d89af5e24a",
     "projectPage": "https://carlofkl.github.io/MoI-Bench-project/",
     "githubRepo": "https://github.com/Carlofkl/MoI-Bench",
@@ -1026,7 +1037,7 @@
      "name": "bf2harven"
     },
     "summary": "Feed-forward 3D Gaussian Splatting (3DGS) reconstructs a scene from a few input images in a single pass, but its novel-view renders often lack fine details that the nearby input views clearly capture. Many render enhancers rely on generative priors that are prone to hallucinations, and those that use the input views locate details by image matching or near a single depth per pixel, which can be unreliable where the reconstruction is inaccurate. Our key insight is that even there, the Gaussians tell us where to look in the input views: along each target ray, their compositing weights define a distribution over candidate depths that carries more information than any single depth. Building on this, we introduce Sample&Fuse, a single-pass, feed-forward enhancer that (1) samples the input views at several depths drawn from this distribution and (2) learns, for each target pixel, how to fuse the sampled colors with the render. Sample&Fuse achieves the highest PSNR among evaluated enhancers on the same renders. A single network trained on renders from one feed-forward model improves unseen backbones without retraining, reducing LPIPS by 38% on average at six input views. It transfers zero-shot to new datasets and 4K renders.",
-    "upvotes": 12,
+    "upvotes": 13,
     "discussionId": "6b190904e7297d64182fa324",
     "projectPage": "https://bf2harven.github.io/Sample-and-Fuse/",
     "githubRepo": "https://github.com/bf2harven/Sample-and-Fuse",
@@ -1048,7 +1059,7 @@
      "zero-shot transfer"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 1,
+    "githubStars": 4,
     "organization": {
      "_id": "615250af54cfe5db853ec856",
      "name": "AmazonScience",
@@ -1151,7 +1162,7 @@
      "teacher vectors"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 2
+    "githubStars": 3
    },
    "publishedAt": "2026-12-07T19:00:00.000Z",
    "title": "DoZero: Tiny Portuguese Embedding Models Trained from Scratch",
@@ -1531,7 +1542,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6468187f374fe5728d42dc9c/yfWc4cF-EaUnNZehhhlGm.png"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11322.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "6468187f374fe5728d42dc9c",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6468187f374fe5728d42dc9c/-W0ChydtCfwJTd1f75OKG.jpeg",
@@ -1605,7 +1616,7 @@
      "name": "chih-hao-lin"
     },
     "summary": "Image and video editors regenerate every token, even for a local edit, so unedited content drifts and every edit pays the cost of a whole new image. We find that a local edit lives in a few latent tokens: pasting only these tokens into the input latent preserves the edit and leaves everything else intact. Inspired by this, we present Revelio, which edits only the tokens that should change. A map predictor, repurposed from the editing diffusion transformer, predicts a sparse edit map in a single forward step, and a sparse editor, fine-tuned from the same model, denoises only the marked tokens and copies the rest from the input. Unedited tokens are thus kept exactly, and compute follows the edit. Experiments on few-step and many-step image editors and a video editor show high-quality edits with 2.8 to 3.9times less diffusion transformer compute, more than prior region-skipping methods and superior content preservation. The method further enables map-guided editing and drift-free multi-turn editing.",
-    "upvotes": 20,
+    "upvotes": 21,
     "discussionId": "6b17bf7a8e1feba890ddd49f",
     "projectPage": "https://chih-hao-lin.github.io/revelio-page/",
     "githubRepo": "https://github.com/chih-hao-lin/revelio",
@@ -1697,7 +1708,7 @@
      "name": "akshaynambi"
     },
     "summary": "Reinforcement learning with outcome rewards, as in GRPO, assigns the same scalar reward to every token in a trajectory, which gives a sparse and increasingly weak learning signal on long, multi-turn agentic tasks. On-policy distillation (OPD) supplies a dense, per-token signal from a teacher's log-probabilities. However, it requires a teacher trained in a separate run and a second set of student rollouts, roughly doubling training cost. We propose Off-Policy Hindsight Distillation (OPHD), which obtains a dense signal within a single GRPO run. A teacher trains with GRPO as usual, while the student generates no rollouts of its own and instead replays the teacher's batches in order, with importance weighting to correct for the off-policy data. At fixed intervals, the teacher checkpoint is frozen as a look-ahead teacher that has already trained on the batches the student replays. This teacher scores every token with a bounded, normalized advantage that can train the student on its own or shape the verifiable task reward without reversing its sign. We extend the method to multiple domains (MOPHD), with one online teacher per domain. On Qwen3-8B across instruction following, search QA, and τ^2-bench, MOPHD improves mean accuracy by +3.2 points (9% relative) over GRPO and +2.0 points (5% relative) over multi-teacher OPD, at 1.15x GRPO's training time versus 1.99x for MOPD. With a single teacher, verifier-shaped OPHD improves τ^2-bench multi-turn tool use by +8.5 points (28% relative) over GRPO in mixed-domain training at 1.19x its cost, and by +5.5 points (16% relative) in single-domain training at 1.24x its cost. OPHD is a drop-in replacement for GRPO that requires no pre-trained teacher to get dense rewards.",
-    "upvotes": 6,
+    "upvotes": 7,
     "discussionId": "6b190594e7297d64182fa301",
     "organization": {
      "_id": "68151d0f51add3813f3f7d1b",
@@ -1805,7 +1816,7 @@
      "name": "espen123"
     },
     "summary": "On-policy self-distillation (OPSD) provides dense token-level supervision on a student's own trajectories. Reward extrapolation strengthens this supervision by amplifying teacher--student log-probability gaps, producing more discriminative targets that can improve student learning. However, we observe that training with extrapolated targets can be highly unstable across random seeds, with some runs collapsing within only a few training steps. Further analysis reveals a consistent signature of these failures: the entropy of the student's generation drops abruptly, sampling becomes nearly deterministic, and the model produces short, degenerate outputs. To mitigate this instability, we introduce Exploration-Calibrated On-policy Self-distillation (ECOS). ECOS estimates each extrapolated target's effect on generation entropy, preserves targets whose entropy reduction remains consistent with the teacher, and recalibrates those that would reduce entropy too aggressively. Experiments across fifteen task--scale settings show that ECOS achieves superior task performance with improved cross-seed stability.",
-    "upvotes": 78,
+    "upvotes": 79,
     "discussionId": "6b18cfebe7297d64182fa028",
     "githubRepo": "https://github.com/AMAP-ML/ECOS",
     "githubRepoAddedBy": "user",
@@ -3424,7 +3435,7 @@
      "name": "jiyatai"
     },
     "summary": "Unified multimodal models aim to understand, generate, and edit visual content within a single network, so that the same visual knowledge can support perception, reasoning, and synthesis. In practice, however, understanding and generation place different demands on a shared backbone: understanding emphasizes high-level semantics, whereas generation requires fine-grained spatial detail. In our gradient analysis, the two tasks show little conflict in their optimization directions, as their gradients remain nearly orthogonal. The conflict lies instead in their competing demands on the shared network: the two tasks prefer different depths and compete for the same feed-forward capacity. Based on these observations, we present Fuxi, a unified model that coordinates the two tasks at three levels, keeping a shared backbone while giving understanding and generation tokens their own pathways. At the depth level, Role-Queried Attention Residuals let understanding and generation tokens adaptively fuse features from different depths for their respective functions. At the width level, Role-Pooled Mixture-of-Experts provide separate understanding and generation expert pools to allocate capacity to each task. At the representation level, an End-to-End Unified VAE trains the autoencoder inside the model, so that a single latent space shaped by understanding and reconstruction serves every task. With one backbone and shared visual representations, Fuxi handles image understanding, generation, and editing; each of the three modules improves both understanding and generation, and the full model achieves strong performance across a wide range of understanding and generation benchmarks.",
-    "upvotes": 17,
+    "upvotes": 24,
     "discussionId": "6b189ac8e7297d64182f9dbb",
     "projectPage": "https://fuxi-umm.github.io/",
     "githubRepo": "https://github.com/facebookresearch/fuxi",
@@ -4250,7 +4261,7 @@
      "name": "melissapan"
     },
     "summary": "Every coding agent runs a model inside a harness, yet we lack a principled understanding of what the harness adds and which of its components matter. We present the first systematic study of how production coding-agent harnesses and their individual components affect cost and success rate, and examine where the harness adds cost and when it changes what a model can solve. We evaluate eight models in three production harnesses (Claude Code, Codex, Pi) on four benchmarks: SWE-bench Lite, Terminal-Bench 2.0 and 4.0, and Terminal-Bench Science 0.1. For a fixed model, the harness has little effect on success rate but a much larger effect on cost, which we call the harness tax. With Claude Fable 5 on Terminal-Bench 4.0, for example, Claude Code costs 2.1times as much as Pi, with no statistically detectable gap in success rate. Pi, with only four tools, is on the cost-success Pareto frontier on every benchmark. Models also perform competitively outside their provider's harness, often at a lower cost. Much of the extra cost comes from the system prompt, tool definitions, and accumulated context that the harness re-sends with every model call, including definitions of tools the model never calls. Success rates rarely differ significantly across harnesses. When they do, part of the gap comes from system-level features such as handling large image inputs. We also modify five components one at a time to isolate the effects of harness design choices. Enabling subagents in Codex, for instance, increases the cost by 3.0times on Terminal-Bench 2.0 without improving the success rate. HarnessTax is a step toward understanding how each harness component affects cost and success rate, and we hope it guides future research on what matters in a coding-agent harness.",
-    "upvotes": 64,
+    "upvotes": 65,
     "discussionId": "6b1345ef6b47ddc4e3d41b11",
     "projectPage": "https://harnesstax.github.io/",
     "githubRepo": "https://github.com/HarnessTax/harnesstax",
@@ -4734,7 +4745,18 @@
      },
      {
       "_id": "6b18cc84e7297d64182f9fa1",
+      "user": {
+       "_id": "667f5b26a94430cd2e7b3f7e",
+       "avatarUrl": "/avatars/12ea9a855f913a18f5c933eaf6395394.svg",
+       "isPro": false,
+       "fullname": "Mingyu Chen",
+       "user": "MYC081",
+       "type": "user",
+       "name": "MYC081"
+      },
       "name": "Mingyu Chen",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-10T00:45:04.301Z",
       "hidden": false
      },
      {
@@ -4859,7 +4881,18 @@
      },
      {
       "_id": "6b18cc84e7297d64182f9fba",
+      "user": {
+       "_id": "67ad8f33b3633ca17942219f",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/jnbO4xsvASXnLKoBgE7Cj.png",
+       "isPro": false,
+       "fullname": "Zhi Li",
+       "user": "chrimerss",
+       "type": "user",
+       "name": "chrimerss"
+      },
       "name": "Zhi Li",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-10T00:45:04.291Z",
       "hidden": false
      },
      {
@@ -5110,7 +5143,18 @@
      },
      {
       "_id": "6b18cc84e7297d64182f9fea",
+      "user": {
+       "_id": "652ecb21ef2f7e417ac33282",
+       "avatarUrl": "/avatars/34c71c90e3a2c15c958250f3c1d4194a.svg",
+       "isPro": false,
+       "fullname": "Jie Zhu",
+       "user": "Paipile",
+       "type": "user",
+       "name": "Paipile"
+      },
       "name": "Jie Zhu",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-10T00:45:04.282Z",
       "hidden": false
      },
      {
@@ -5347,7 +5391,7 @@
      "name": "richardxp888"
     },
     "summary": "Large language model (LLM) agents can autonomously perform the research loop for hours, revising code, running experiments, and incorporating the results into the next revision. However, a loop that runs is not a loop that improves: an agent can increase the metric that it observes while producing a method that fails on unseen inputs. Existing evaluations largely assess whether an agent can complete a task from a specification, leaving open whether it can improve a method that already works such that the gain holds on unseen inputs. We introduce RSI-Exam 1.0, a benchmark of 80 research tasks in six domains, with 35 public and 45 private tasks. In each task, an agent has up to 12 hours to improve a working method with a self-check on visible inputs, and a separate verifier then executes the submitted method once on hidden inputs, so that the score measures whether the improvement generalizes. The tasks are contributed by more than 130 domain experts from 50 institutions, and each task passes four stages of review before it is admitted. Scores are reported on a common scale on which the starter scores 0, a measured reference solution scores 60, and a justified ceiling scores 100. Among the 19 model-harness systems that we evaluate, the strongest system, GPT-6.2 Astra with Codex, obtains a mean score of 48.7 out of 100, which leaves substantial room for improvement. Every system scores lower on the hidden inputs than on the visible ones, and the decrease is smallest for the Claude models. Stronger systems still improve many tasks even when starting from the strongest available submission, whereas a weaker system rarely does. Code, public tasks, and the leaderboard are available at https://rsi-exam.ai.",
-    "upvotes": 68,
+    "upvotes": 69,
     "discussionId": "6b18cc84e7297d64182fa017",
     "projectPage": "https://rsi-exam.ai/",
     "githubRepo": "https://github.com/aiming-lab/RSI-Exam",
@@ -6020,7 +6064,7 @@
      "name": "BitKnight"
     },
     "summary": "A voice assistant must start replying within a second, but a hard question needs seconds of reasoning. A live news anchor faces the same constraint: the anchor keeps the programme flowing without dead air, while an executive producer (EP) in the earpiece works out the facts, figures and conclusions. We build this division of labour into one full-duplex audio-language model: in Sophon-Realtime v2, a single 27B model on one GPU judges when the user has finished, reasons privately from the user's audio as the EP, and speaks as the anchor, clause by clause, reading whatever reasoning has arrived. The central question is when a spoken utterance may commit to an answer, since once heard it can only be retracted. Our commitment policy lets the anchor talk freely but not state a verdict or a number until the EP supports it. On the same weights and 1,000 Big Bench Audio questions, with thinking while speaking already in place, this policy alone raises the accuracy of the spoken answer from 83.1% to 97.6% and cuts retractions from 11.6% to 2.2% (159 questions corrected, 14 lost), for 0.34 s of extra delay to the first sound. Pacing, which lets the anchor write its next clause only when the queued speech is about to run out, holds its output to the speed of speech and leaves the compute to the EP. Against answering directly, the full structure raises Big Bench Audio from 52.7% to 97.6% (+40 to +51 points in each question type), VoiceBench BBH from 68.0 to 88.5 and MMSU from 59.2 to 82.3, and speaks 4.4 s earlier than thinking first. The released 29B system scores 97.1% judged on the audio it actually speaks, above every OpenAI realtime model on the public leaderboard. We also describe how the roles are trained to cooperate, where the structure helps and where it does not, and engineering lessons. Weights, code and evaluation scripts are released (Apache-2.0).",
-    "upvotes": 50,
+    "upvotes": 52,
     "discussionId": "6b18cc10e7297d64182f9f7c",
     "projectPage": "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B",
     "githubRepo": "https://github.com/adventists-ai/sophon-realtime",
@@ -6071,7 +6115,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 8,
+    "followerCount": 9,
     "isUserFollowing": false
    },
    "organization": {
