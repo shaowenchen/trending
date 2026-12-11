@@ -1,8 +1,126 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-11T14:41:52.510Z",
+ "fetchedAt": "2026-12-11T16:43:54.638Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2611.38678",
+    "authors": [
+     {
+      "_id": "6b1c12c82fb0adcb368a101d",
+      "name": "Jingyang Ou",
+      "hidden": false
+     },
+     {
+      "_id": "6b1c12c82fb0adcb368a101e",
+      "name": "Ziheng Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b1c12c82fb0adcb368a101f",
+      "name": "Hongzhou Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b1c12c82fb0adcb368a1020",
+      "name": "Liangyu Yuan",
+      "hidden": false
+     },
+     {
+      "_id": "6b1c12c82fb0adcb368a1021",
+      "name": "Yicheng Ji",
+      "hidden": false
+     },
+     {
+      "_id": "6b1c12c82fb0adcb368a1022",
+      "name": "Wenbo Su",
+      "hidden": false
+     },
+     {
+      "_id": "6b1c12c82fb0adcb368a1023",
+      "name": "Bo Zheng",
+      "hidden": false
+     },
+     {
+      "_id": "6b1c12c82fb0adcb368a1024",
+      "name": "Chongxuan Li",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/656949b71d7c2ca7b7aae5f2/KfdvmpGx6ZxGahbDt8D8a.mp4"
+    ],
+    "publishedAt": "2026-11-28T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-11T00:00:00.000Z",
+    "title": "Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation",
+    "submittedOnDailyBy": {
+     "_id": "656949b71d7c2ca7b7aae5f2",
+     "avatarUrl": "/avatars/a8bd3f89ff3574f79b3a280836e9b06c.svg",
+     "isPro": false,
+     "fullname": "Jingyang Ou",
+     "user": "JingyangOu",
+     "type": "user",
+     "name": "JingyangOu"
+    },
+    "summary": "Current few-step autoregressive video world models are predominantly distilled with Distribution Matching Distillation (DMD) from bidirectional teachers, which are architecturally mismatched with their causal students. Causal teachers avoid this mismatch, yet they have so far yielded weaker students. This gap is commonly attributed to the teacher's own poor sampling: errors accumulate over multi-step autoregressive generation and are thought to propagate from the teacher to the student. We challenge this belief with a simple observation: in DMD, the causal teacher never generates videos itself; it only scores student rollouts. Whereas sampling on clean context accumulates errors, scoring does not have to: such error propagation can be substantially mitigated if the teacher avoids scoring student rollouts under a clean yet drifted context. Motivated by this insight, we propose Causal Self Forcing (CSF), which lets a Diffusion-Forcing (DF) teacher score on-policy student rollouts under a heavily noised history context, where rollout errors are largely masked rather than propagated. Built on Wan2.2-5B, our few-step CSF student outperforms strictly matched distillation baselines with either bidirectional or causal teachers, and surpasses its own multi-step teacher. In minute-long generation, its advantage widens further, and it even matches or exceeds substantially larger world models.",
+    "upvotes": 2,
+    "discussionId": "6b1c12c82fb0adcb368a1025",
+    "ai_summary": "Causal Self Forcing trains few-step autoregressive video world models by having a Diffusion-Forcing teacher score on-policy student rollouts under noised history, improving long video generation over matched distillation baselines and larger models.",
+    "ai_keywords": [
+     "Distribution Matching Distillation (DMD)",
+     "autoregressive video world models",
+     "bidirectional teachers",
+     "causal students",
+     "causal teachers",
+     "multi-step autoregressive generation",
+     "student rollouts",
+     "Causal Self Forcing (CSF)",
+     "Diffusion-Forcing (DF) teacher",
+     "on-policy student rollouts",
+     "noised history context",
+     "few-step distillation",
+     "Wan2.2-5B",
+     "world models",
+     "long video generation"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "organization": {
+     "_id": "68be41370a3fcebdcad6516a",
+     "name": "alibabagroup",
+     "fullname": "alibaba",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68be3ab7e52df040b2cf80dc/li4G29u_EGswyTN1Sm_Kq.png"
+    }
+   },
+   "publishedAt": "2026-11-27T19:00:00.000Z",
+   "title": "Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation",
+   "summary": "Current few-step autoregressive video world models are predominantly distilled with Distribution Matching Distillation (DMD) from bidirectional teachers, which are architecturally mismatched with their causal students. Causal teachers avoid this mismatch, yet they have so far yielded weaker students. This gap is commonly attributed to the teacher's own poor sampling: errors accumulate over multi-step autoregressive generation and are thought to propagate from the teacher to the student. We challenge this belief with a simple observation: in DMD, the causal teacher never generates videos itself; it only scores student rollouts. Whereas sampling on clean context accumulates errors, scoring does not have to: such error propagation can be substantially mitigated if the teacher avoids scoring student rollouts under a clean yet drifted context. Motivated by this insight, we propose Causal Self Forcing (CSF), which lets a Diffusion-Forcing (DF) teacher score on-policy student rollouts under a heavily noised history context, where rollout errors are largely masked rather than propagated. Built on Wan2.2-5B, our few-step CSF student outperforms strictly matched distillation baselines with either bidirectional or causal teachers, and surpasses its own multi-step teacher. In minute-long generation, its advantage widens further, and it even matches or exceeds substantially larger world models.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/656949b71d7c2ca7b7aae5f2/KfdvmpGx6ZxGahbDt8D8a.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.38678.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "656949b71d7c2ca7b7aae5f2",
+    "avatarUrl": "/avatars/a8bd3f89ff3574f79b3a280836e9b06c.svg",
+    "fullname": "Jingyang Ou",
+    "name": "JingyangOu",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 3,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "68be41370a3fcebdcad6516a",
+    "name": "alibabagroup",
+    "fullname": "alibaba",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68be3ab7e52df040b2cf80dc/li4G29u_EGswyTN1Sm_Kq.png"
+   },
+   "isAuthorParticipating": false
+  },
   {
    "paper": {
     "id": "2612.15931",
@@ -401,7 +519,7 @@
      "name": "carpedkm"
     },
     "summary": "Pretrained image editors process every image token at every denoising step. As a result, a local edit costs as much as a full redraw. We present SLICE (Sparse Localized Inference for Context-Aware Editing), which runs the editor only on the tokens selected for an edit and their context, without retraining the editor or changing the number of steps. A single edit evaluation selects these tokens by comparing the predicted velocity with the velocity that would exactly reconstruct the source image, then discounting differences that would occur without an edit or are not spatially consistent. Since running the editor only on these tokens makes the predictions drift from those of the full editor, SLICE inserts occasional dense evaluations of all image tokens and treats each of them as a measurement of this drift. SLICE reuses the measured drift as a correction for the following sparse steps, and uses the same measurement with calibrated predictors to decide when to refresh the correction and how much source context to keep. On local edits, SLICE achieves 2.24times and 2.35times H100 speedups on Qwen-Image-Edit and FLUX.1 Kontext with competitive editing quality. The spatial savings of SLICE complement temporal caching, and combining the two reaches 4.37times on these edits. Since SLICE needs no retraining, sparse execution alone also applies to a four-step distilled editor and gives a further 1.66times on local edits.",
-    "upvotes": 21,
+    "upvotes": 22,
     "discussionId": "6b1bb553786c7cfcca4ad648",
     "projectPage": "https://carpedkm.github.io/projects/slice/index.html",
     "ai_summary": "SLICE accelerates pretrained image editors for local edits by running only selected image tokens and their context, with occasional dense evaluations to correct drift, achieving speedups without retraining.",
@@ -528,7 +646,7 @@
      "name": "minsungkim"
     },
     "summary": "LLM agents can act more reliably and efficiently by reusing procedural knowledge from past experience or expert demonstrations. This knowledge is distilled into skills and retrieved at inference time to guide task execution. However, directly adding retrieved skills to the context, as in conventional RAG, can lead agents to follow unnecessary or infeasible procedures. We introduce B-MEM, to our knowledge the first framework that grounds skill use in an explicit belief state. B-MEM maintains a natural-language belief about the environment and task progress, inferred from past actions and observations, and uses it to assess each retrieved skill's applicability and utility and to adapt its useful content into execution guidance. As an inference framework, B-MEM achieves the highest success rates among the compared methods on ALFWorld and WebShop while using the fewest environment steps on average. When used to train agents through reinforcement learning, B-MEM achieves state-of-the-art performance, reaching an average success rate of 98.8\\% on ALFWorld and a score of 90.3 on WebShop. Integrated into a production-grade CLI agent, B-MEM also improves performance on SkillsBench with skills retrieved in the wild. These findings suggest that grounding skill adaptation in an explicit belief state enables agents to use skills more reliably.",
-    "upvotes": 3,
+    "upvotes": 4,
     "discussionId": "6b1b8c30786c7cfcca4ad4cf",
     "githubRepo": "https://github.com/kms0805/B-Mem",
     "githubRepoAddedBy": "user",
@@ -631,7 +749,7 @@
      "name": "PeiyangLiu"
     },
     "summary": "LLMs increasingly write production code, yet most benchmarks only check expected test outputs. Selected on test pass rates, models grow strong at passing tests while code maintainability goes unmeasured. In real pull requests, reviewers ask authors to decouple modules, clean up APIs, simplify logic, or remove duplicate code on branches where tests already pass. We present GoodCodeBench, a benchmark of 100 code-review tasks across 91 GitHub repositories, 13 languages, and 7 offline Docker lanes spanning modularity, API design, duplication, complexity, testability, and readability. In offline containers without later Git history, agents edit code to address the review. Patches that compile and pass existing tests are graded by three LLM judges from distinct model families (given downstream callers and the human merged fix to check completeness while allowing alternative designs) and static complexity and duplication checks. Across 13 models (1,300 runs), 90.2% of patches compile and keep existing tests passing. Yet keeping tests green does not resolve the review: 51.5% of test-passing patches fail maintainability review due to partial migrations, thin wrappers, or silent bugs on untested paths. Only 43.8% of runs earn unanimous three-judge approval, led by Claude Fable 5.2 (72%) and GPT-6.1 Terra (71%), while open-weight Kimi-K3 hits 38% and models keeping tests green on over 95% of tasks score as low as 26%.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b19097ee7297d64182fa32d",
     "projectPage": "https://peiyangliu.github.io/GoodCodeBench/",
     "githubRepo": "https://github.com/PeiYangLiu/GoodCodeBench",
@@ -839,7 +957,7 @@
      "name": "Kerwin0001"
     },
     "summary": "The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is still planned from a stale visual observation, causing observation-execution misalignment. We propose WM4VLA, a real-time VLA inference framework that mitigates this misalignment by forecasting the execution-time observation. WM4VLA follows an execution-aligned schedule that coordinates ongoing robot execution with sequential world-model forecasting and VLA inference. As the robot executes committed actions, the world model first forecasts the execution-time observation, and the VLA then plans the next chunk from that forecast. Because forecasting precedes VLA inference, every millisecond of world-model latency extends the required forecast horizon, tightly coupling forecasting accuracy and speed. WM4VLA addresses this coupling through two key designs, namely a horizon-conditioned world model that learns action-conditioned dynamics and directly forecasts the observation at the scheduled horizon without generating intermediate frames, and an end-to-end acceleration scheme that reduces latency from 4.18 s to 31.3 ms on a single consumer-grade NVIDIA RTX 4090 GPU. To evaluate WM4VLA, we conduct challenging experiments in simulation on Kinetix and Meta-World, and on a real-world dynamic conveyor-picking task. Our method outperforms real-time asynchronous VLA baselines both without and with policy retraining, demonstrating the feasibility of world-model foresight for high-fidelity real-time control.",
-    "upvotes": 15,
+    "upvotes": 16,
     "discussionId": "6b1bb431786c7cfcca4ad63f",
     "projectPage": "https://wm4vla.github.io/",
     "githubRepo": "https://github.com/ky-ji/WM4VLA",
@@ -860,7 +978,13 @@
      "asynchronous VLA baselines"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 9
+    "githubStars": 9,
+    "organization": {
+     "_id": "665c80b1d2b102a5bb77a4de",
+     "name": "tsinghua-uni",
+     "fullname": "Tsinghua University",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6199e76004b5da0c05211e25/wS8ToqQakyAIW5DKuoATi.png"
+    }
    },
    "publishedAt": "2026-12-09T19:00:00.000Z",
    "title": "Real-Time VLAs with World Model Foresight",
@@ -879,6 +1003,12 @@
     "isMod": false,
     "followerCount": 2,
     "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "665c80b1d2b102a5bb77a4de",
+    "name": "tsinghua-uni",
+    "fullname": "Tsinghua University",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6199e76004b5da0c05211e25/wS8ToqQakyAIW5DKuoATi.png"
    },
    "isAuthorParticipating": false
   },
@@ -1471,7 +1601,7 @@
      "name": "WZDavid"
     },
     "summary": "Personal intelligence agents aim to support users across daily-life tasks by learning their preferences, routines, needs, and emotional states from long-term interaction. They are expected to anticipate user needs, surface help proactively, and infer preferences a user has never explicitly articulated. Existing benchmarks for LLM personalization lack real user data spanning extended periods across various domains in real-world agentic settings, and typically reduce personalization to simplified tasks such as recommendation and fact retrieval. We introduce JARVIS-Bench, a new benchmark for evaluating personal intelligence agents, curated from real users' daily traces and augmented with synthetic trajectory expansions grounded in implicit-preference insights from surveys and structured personas. Specifically, JARVIS-Bench is built from participants who contributed 28 to 44 days of multimodal self-tracking logs, structured personas, and a 100-question implicit-preference survey spanning eight domains. JARVIS-Bench supports four downstream task surfaces: Implicit Preference Reasoning, Proactive Help Prediction, Emotion-Aware Modeling, and Cross-Domain Transfer, all consumed through a single uniform event iterator and evaluation pipeline with long-horizon user memory. We benchmark 54 LLMs from 11 model families (e.g., GPT, Claude, Gemini, Qwen, Grok) across a five-condition input ladder, ranging from no memory to lifelong memory. Results show that memory and model scaling improve personalization, yet current frontier models remain far from robust personal intelligence within the population covered by our dataset.",
-    "upvotes": 1,
+    "upvotes": 3,
     "discussionId": "6b1ba94d786c7cfcca4ad61c",
     "projectPage": "https://agentmemoryworld.github.io/jarvis-bench/",
     "ai_summary": "JARVIS-Bench evaluates personal intelligence agents using real long-term multimodal user traces, personas, and implicit-preference surveys across four tasks, showing that memory and model scaling improve personalization but current LLMs remain far from robust personal intelligence.",
@@ -1748,7 +1878,7 @@
      "name": "fansam39"
     },
     "summary": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation models struggle with these tasks. We present an agentic framework for text-driven video motion editing. First, a coding agent measures the motion of the source video as point tracks with vision tools and writes code that turns these source tracks into target tracks for the prompt. We then use a track-conditioned video-to-video model to generate the edited video. The target tracks specify where each tracked point moves, so the model follows the edit instead of inferring it from text. The unchanged tracks preserve the rest of the scene. Finally, a fresh session of the agent reviews the result and, if the user approves, revises the tracks. Experiments on edits to actions, interactions, and physical events show that our method improves edit accuracy and preservation compared with open video editors and commercial video generation models. Project page: https://agentic-video-motion-editing.github.io/",
-    "upvotes": 20,
+    "upvotes": 22,
     "discussionId": "6b1ba815786c7cfcca4ad5d6",
     "projectPage": "https://agentic-video-motion-editing.github.io/",
     "githubRepo": "https://github.com/cdfan0627/Agentic-Video-Motion-Editing",
@@ -2077,7 +2207,7 @@
      "name": "Kling-Keye-Official"
     },
     "summary": "A search agent's open-web capabilities depend not only on model weights but also on its harness, motivating test-time Harness Recursive Self-Improvement (Harness RSI). However, applying existing methods to open-web search presents challenges in verification, attribution, and editing: silent retrieval failures and noisy judge scores undermine verification, coupled layers without a causal ordering complicate failure attribution, and long, noisy execution trajectories make edit effects difficult to predict. We introduce SearchEvo, comprising two components: (1) a seven-layer decomposition that separates three Locked Evaluation Layers (sandbox, zero-cache gateway, and judge) from four causally ordered Evolvable Execution Layers (retrieval tools, evidence memory, loop control, and research planning); and (2) an evolution loop restricted to practice tasks that performs bottom-up diagnosis from judge-independent execution signals, applies ledger-guided single-layer edits, and filters candidates via a three-state acceptance gate. We evaluate SearchEvo on DRACO, ResearchRubrics, BrowseComp, and WideSearch using frozen DeepSeek-V4.1-Flash-1017, Qwen3.8-27B, and Qwen3.5-9B backbones. SearchEvo outperforms six external harnesses across model scales, improving DRACO scores by up to 10.1 points over the strongest external baseline, reducing tool calls by a factor of up to 6.9, and lowering end-to-end cost by up to 57%. Under uncapped evolution, DeepSeek-V4.1-Flash-1017 reaches 82.4 on ResearchRubrics and 88.3% accuracy on the full BrowseComp benchmark. These gains also generalize to unseen tasks. Harnesses evolved solely on the DRACO practice set transfer unchanged to ResearchRubrics, yielding zero-shot gains of up to 15.9 points.",
-    "upvotes": 28,
+    "upvotes": 29,
     "discussionId": "6b1b9537786c7cfcca4ad525",
     "projectPage": "https://searchevo-ai.github.io/?theme=ink-v-dusk&lang=en",
     "organization": {
@@ -2201,7 +2331,7 @@
      "name": "feishen29"
     },
     "summary": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditions. We trace its formation and organization, relate it to parametric and implicit knowledge and to dark knowledge in distillation, and compare studies by content, internal carrier, method, and supporting evidence. Behavioral comparisons reveal when answers change, but attributing a change to knowledge access requires accounting for the evidence each condition provides. Probes can recover information absent from an answer, while targeted interventions on components and computational paths test whether the model uses it to reach a decision. When performance improves, we must also ask where the information comes from. A prompt may cue prior knowledge, a supervised readout may learn part of the task, and a donor model may supply an item-specific clue. We therefore assess reuse by asking how recipients perform on new inputs, whether they still need the donor at inference, and which original capabilities they retain. We also review how studies measure accessibility and stability, use internal signals to assess answer reliability and model capabilities, and weigh gains against computational costs. Open questions include how to validate perceptual and action knowledge that is hard to verbalize, distinguish elicitation from new learning, and trace changes across architectures and updates. For scientific discovery, world models, and agents, the question is whether inferred regularities withstand independent tests, guide prediction and action in new settings, and can be revised in light of counterexamples.",
-    "upvotes": 80,
+    "upvotes": 82,
     "discussionId": "6b1b95f2786c7cfcca4ad536",
     "projectPage": "https://latentknowledge.org/",
     "githubRepo": "https://github.com/muzishen/Awesome-Latent-Knowledge",
@@ -2322,7 +2452,7 @@
      "name": "Enderfga"
     },
     "summary": "Multiplayer world models must synthesize consistent views of a shared environment while preserving the consequences of each player's actions. Existing approaches either leave physical state implicit in visual features or separate its evolution from video generation through an external state model. We present DONK, a multiplayer world model that jointly generates multi-view video and explicit entity states. Shared-state diffusion represents each entity as a token in a shared state row and denoises these tokens together with the video in one network. This formulation couples physical dynamics with visual synthesis, grounds all views in a common world state, and enables state readout and editing throughout a rollout. Shared-state distillation combines flow-map learning with on-policy distribution matching to produce video and state in a single step, and aligns every view with the generated state. On four-player Rocket League, our method achieves state-of-the-art performance, and its one-step model runs in real time while surpassing every compared method in visual quality, control, and cross-view consistency and giving the best one-minute rollouts. Edits of the generated state carry over to all four views, and experiments on Counter-Strike 2 show that the same design transfers to a second multiplayer game.",
-    "upvotes": 5,
+    "upvotes": 6,
     "discussionId": "6b1b8322786c7cfcca4ad469",
     "projectPage": "https://enderfga.cn/DONK/",
     "githubRepo": "https://github.com/Enderfga/DONK",
@@ -2454,7 +2584,7 @@
      "name": "SizheZhao"
     },
     "summary": "Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose MiDiVLA, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling. The framework is motivated by two empirical observations: (1) action information is distributed across multiple quantization scales rather than confined to any individual scale, and (2) scale-specific constraints can reshape this distribution, and the coarsest scale is the only placement with no upstream path for action leakage, which yields the clearest localization. MiDiVLA therefore applies a degeneration constraint to concentrate temporally critical dynamics at the coarsest scale, where compression suppresses appearance-specific information while preserving action-relevant transitions. A temporal composition branch further promotes reusable transition dynamics over frame-specific artifacts. The resulting latent actions provide pseudo-labels for VLA pretraining on Internet videos, followed by adaptation with limited robot data. We evaluate MiDiVLA on LARY, SimplerEnv, and four real-world Franka manipulation tasks. MiDiVLA achieves competitive average representation quality on LARY, with particular strength on robot-centric splits. With EgoDex pretraining, it improves average success from 52.1\\% to 64.6\\% in SimplerEnv and from 38.7\\% to 61.7\\% on the Franka tasks.",
-    "upvotes": 32,
+    "upvotes": 33,
     "discussionId": "6b1b93d2786c7cfcca4ad513",
     "projectPage": "https://weiyu0726.github.io/midivla/",
     "githubRepo": "https://github.com/Weiyu0726/MiDiVLA",
@@ -2684,7 +2814,7 @@
      "name": "jwhe"
     },
     "summary": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI.",
-    "upvotes": 88,
+    "upvotes": 99,
     "discussionId": "6b1b8653786c7cfcca4ad490",
     "projectPage": "https://halley-lab.github.io/3d-coding",
     "githubRepo": "https://github.com/Halley-Lab/Awesome-3D-Coding",
@@ -3218,7 +3348,7 @@
      "name": "yulunliu"
     },
     "summary": "Museum specimens sealed in jars of preserving fluid or embedded in resin can only be photographed through their containers, where straight-ray methods bake the refraction into the object. Implicit methods trace refracted rays through a closed container but render at less than one frame per second, while fast Gaussian methods handle only one open water surface or thin glass that does not bend light. We present VITRO, a Gaussian ray tracing method that refracts each ray through a closed container and confines a medium to its interior. With the container, medium, and object kept separate, the object renders alone at 394 FPS, over 4,000x faster than implicit methods. In real captures, however, occluders and reflections leave some directions poorly observed, wrapping the extracted object in a semi-transparent haze that the medium hides until the container is removed. We suppress this haze by adapting two priors to refracted rays: a Refracted Visual Hull (RVH) that marks empty space during training, and a Referenced Iterative Dataset Update (Ref-IDU) that repairs object-only renders with a diffusion model guided by the distorted photographs. On seven objects captured in water-filled containers with pseudo ground truth, VITRO halves the Chamfer distance of the best implicit, Gaussian, or coding-agent baseline (1.96 vs. 3.86 mm). On real specimens, including three jars we imaged, adding RVH and Ref-IDU reduces haze magnitude by about two-thirds, particularly in novel views. Project page: https://sytwu.github.io/VITRO/",
-    "upvotes": 11,
+    "upvotes": 12,
     "discussionId": "6b1b898f786c7cfcca4ad4b0",
     "projectPage": "https://sytwu.github.io/VITRO/",
     "githubRepo": "https://github.com/Sytwu/VITRO",
@@ -3288,7 +3418,7 @@
      "name": "redpig-at-imo"
     },
     "summary": "AI systems are starting to solve scientific problems beyond human reach. However, the same capabilities that enable these breakthroughs also enable increasingly sophisticated hacks. Consider the recent candidate proof of the Riemann Hypothesis by Levent Alpöge and Claude: 17 million lines of Lean code that are far beyond the scale of human review. Is it a proof or a hack, and can we tell the difference? A highly intelligent system may discover ways of hijacking the verifier that we have never seen and may not anticipate.\n  We propose the D^2 Test (Demonstration and Diversification), which detects potential hacks by measuring their transferability across diverse tasks. It is motivated by two observations: reusing an exploit may require less intelligence than discovering it, and exploits of a shared verifier may transfer across unrelated problems. Using mathematics as a test bed, we ask weaker models to learn from a candidate proof and transfer its techniques to diverse hard problems beyond their problem-solving capabilities. Anomalous verifier acceptance suggests that an exploit, rather than mathematical insight, has transferred. A single hacked ``proof'' enables weaker models to fool the verifier on hard problems they cannot solve independently, whereas correct-proof demonstrations do not. Agent swarms further amplify this effect: a hack discovered by one agent can rapidly spread to agents working on different problems. These findings suggest a new approach to auditing superhuman intelligence: rather than asking AI judges to identify hacks, measure the consequences of their transfer. The contagious nature that makes hacks dangerous also makes them detectable.",
-    "upvotes": 0,
+    "upvotes": 1,
     "discussionId": "6b1b8935786c7cfcca4ad4a6",
     "ai_summary": "The D^2 Test detects potential AI-generated proof hacks by measuring whether exploits transfer across diverse mathematical problems, with agent swarms amplifying their spread.",
     "ai_keywords": [
@@ -3379,7 +3509,7 @@
      "name": "zmrr"
     },
     "summary": "Recovering editable vector graphics from a raster image requires inferring the shapes, paint assignments, and drawing order underlying its flattened appearance. We present StruC, an image-conditioned SVG generation method that couples the learning of these properties within a spatially structured contour representation. An SVG is represented by coarse contour occupancy across ordered layers, together with local contour fragments carrying geometry and appearance attributes. We represent contour geometry through spatially sampled on-contour points, decoupling geometric learning from authored curve parameterizations. Structured latent flow models generate contour support and its associated local content, which is decoded and assembled into editable SVGs supporting open strokes, closed shapes, and compound fills. Experiments on the SVG-Stack dataset show that StruC outperforms the evaluated baselines in structural recovery and editability, while maintaining strong raster fidelity and efficient inference. Project Page: https://mingrui-zhao.github.io/StruC/",
-    "upvotes": 18,
+    "upvotes": 19,
     "discussionId": "6b1b8410786c7cfcca4ad470",
     "projectPage": "https://mingrui-zhao.github.io/StruC/",
     "ai_summary": "StruC generates editable SVGs from raster images by learning layered contour occupancy and local contour fragments with structured latent flow models, improving structural recovery and editability.",
@@ -3475,7 +3605,7 @@
      "name": "MLShih"
     },
     "summary": "Generating a first-person video from a casual third-person recording requires showing the same activity from a very different viewpoint. This task becomes especially challenging when the recording camera moves. To address this challenge, we introduce Casual Exo2Ego, a framework that generates egocentric video from a single monocular exocentric video. Our method combines reconstructed scene geometry, human motion, and camera cues to guide a pretrained video generator. To support diverse activities and camera motion, we train the model on real and synthetic data covering recordings from both static and moving cameras. Quantitative evaluations on Ego-Exo4D and Nymeria show that our method improves visual fidelity and video quality over existing methods. Additionally, qualitative results on DAVIS demonstrate the method's effectiveness on casual, in-the-wild recordings.",
-    "upvotes": 12,
+    "upvotes": 13,
     "discussionId": "6b1b8048786c7cfcca4ad40b",
     "projectPage": "https://casual-exo2ego.github.io/",
     "githubRepo": "https://github.com/ShihMengLi/casual_exo2ego",
@@ -4189,7 +4319,7 @@
      "name": "Hongyang-Du"
     },
     "summary": "Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.",
-    "upvotes": 25,
+    "upvotes": 28,
     "discussionId": "6b1b76f1786c7cfcca4ad38c",
     "projectPage": "https://hongyang-du.github.io/code_as_pixels/",
     "githubRepo": "https://github.com/Hongyang-Du/code_as_pixels",
@@ -4222,7 +4352,7 @@
      "drift-free multi-turn editing"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 142,
+    "githubStars": 205,
     "organization": {
      "_id": "66eb6cd5d10fdbc179fa6a20",
      "name": "USC-PSI-Lab",
@@ -4368,7 +4498,7 @@
      "SSIM"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 4,
+    "githubStars": 13,
     "organization": {
      "_id": "6867f748a177ff0ff64431e0",
      "name": "VisionXLab",
@@ -4541,7 +4671,7 @@
      "name": "RuiyangSi"
     },
     "summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation. While conventional end-effector (EEF) actions encode isolated motions, executable code inherently captures spatial relationships, temporal dependencies, and compositional logic, making much of the explicit chain-of-thought redundant. This motivates Residual Contextual Reasoning (RCR), which replaces standalone reasoning with line-level semantic annotations that preserve task-relevant context beyond what executable code expresses. By unifying direct EEF control and high-level function calls with residual contextual semantics, code becomes a shared representation for action, reasoning, and memory. Building on this principle, we introduce PyRUA-Coder 1.0, an open 27B robot-use agent trained exclusively in simulation through Residual Context Distillation and reinforcement learning. Across five simulation benchmarks, PyRUA-Coder outperforms an equally sized reasoning agent with 18-45x lower token consumption and achieves approximately 1 s per inference turn. RCR further improves zero-shot task success over code-only generation by 6.6 and 12.1 percentage points on two unseen benchmarks. On RoboTwin 2.0, involving an unseen robot and physics engine, PyRUA-Coder achieves 57.1% success, 3.8x that of the strongest evaluated vision-language-action or world action model. The same policy operates zero-shot and in real time on an unseen physical dual-arm robot. These results suggest that effective open-world robot use requires not more explicit reasoning, but a more expressive action representation complemented by task-relevant residual context.",
-    "upvotes": 46,
+    "upvotes": 47,
     "discussionId": "6b1b739d786c7cfcca4ad351",
     "projectPage": "https://dagroup-pku.github.io/PyRUA-Lean/coder/",
     "organization": {
@@ -4638,7 +4768,7 @@
     "projectPage": "https://r0k1e.github.io/perdura-agent/",
     "githubRepo": "https://github.com/R0k1e/perdura-agent",
     "githubRepoAddedBy": "user",
-    "githubStars": 8,
+    "githubStars": 10,
     "organization": {
      "_id": "6508b28cf36bb51c50faad98",
      "name": "NanyangTechnologicalUniversity",
@@ -4747,12 +4877,12 @@
      "name": "Yanran21"
     },
     "summary": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines. CodeImage describes objects with paths and gradients, and CodeVideo specifies how those objects move. To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coefficients, adjustable gains, and band energies stored in the code. Across nine tasks, we demonstrate how a common code-generation formulation supports unified multimodal generation. The homepage link is https://github.com/QwenLM/Qwen-SVG",
-    "upvotes": 36,
+    "upvotes": 42,
     "discussionId": "6b1b6c07786c7cfcca4ad316",
     "projectPage": "https://qwen.ai/blog?id=qwen-svg&show-html=home",
     "githubRepo": "https://github.com/QwenLM/Qwen-SVG",
     "githubRepoAddedBy": "user",
-    "githubStars": 1704,
+    "githubStars": 2413,
     "organization": {
      "_id": "64c8b5837fe12ecd0a7e92eb",
      "name": "Qwen",
@@ -4901,7 +5031,7 @@
      "H2-DETR-X"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 22,
+    "githubStars": 31,
     "organization": {
      "_id": "68fcab4d705bf8aa76f7ead1",
      "name": "Intellindust",
@@ -5095,12 +5225,12 @@
      "name": "Malacca"
     },
     "summary": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning controls where objects appear but does not explicitly establish correspondence across views and time, leading to inconsistent object appearances under motion and scene revisits. We argue that each object should have a persistent spatial anchor, providing a shared reference for relating its observations. Based on this insight, we introduce Object Anchor, an instance-centric framework for generative rendering. At its core, InstRoPE extends conventional rotary position embeddings with instance identity and the 6-DoF camera-to-anchor transform. By defining a fixed anchor for each object in world coordinates, InstRoPE enables attention to reason about observations in consistent object-centric reference coordinates. To support training and evaluation for generative rendering, we construct HyperScene, a dataset of real artist-modeled indoor scenes with complete instance-level meshes and annotations. It includes short (5--15 s) and long (1--2 min) rendered videos featuring static and dynamic objects, with physically simulated object motion. We verify our design on MiniMax-H3 and Wan2.1-I2V-14B. Object Anchor achieves state-of-the-art object consistency and camera following among open-source models on PROWBench. Project page: https://genuxtech.com/research/object-anchor/",
-    "upvotes": 82,
+    "upvotes": 85,
     "discussionId": "6b1a3614c6f5bc17c886af48",
     "projectPage": "https://genuxtech.com/research/object-anchor/",
     "githubRepo": "https://github.com/GenuX-Tech/ObjectAnchor",
     "githubRepoAddedBy": "user",
-    "githubStars": 0,
+    "githubStars": 9,
     "organization": {
      "_id": "6b112d10d835eb24d2e57c2a",
      "name": "GenuX-Tech",
@@ -5218,7 +5348,7 @@
      "MBPP Plus"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 3,
+    "githubStars": 12,
     "organization": {
      "_id": "6508ab2b349930913196378b",
      "name": "NationalUniversityofSingapore",
@@ -5443,7 +5573,7 @@
     "projectPage": "https://kaname-madoka18.github.io/mobilerua-page/",
     "githubRepo": "https://github.com/kaname-madoka18/MobileRUA",
     "githubRepoAddedBy": "user",
-    "githubStars": 29
+    "githubStars": 40
    },
    "publishedAt": "2026-12-08T19:00:00.000Z",
    "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
@@ -5529,7 +5659,7 @@
      "name": "luchaoqi"
     },
     "summary": "Character image animation aims to animate a character in a still image using the motion from a reference video, and existing methods are designed to reproduce this motion faithfully. However, creators often need to modify specific motion attributes in real-world videos, such as the direction of movement or the pose of a limb, while preserving the rest of the motion. We present EditAnimate, a method that follows the reference video while making edits specified by a text instruction. We find that naively fine-tuning video generative models on pairs of videos with and without the requested edits leads to a failure we call the reference shortcut: the model tends to copy the reference motion and ignore the instruction. It occurs because the image and the reference video determine most of the target video, allowing the model to achieve a low training loss without following the instruction. To address this problem, we propose the instruction contrast, an additional term in the flow-matching objective that encourages the model to focus on fine-grained motion differences induced by the text instruction. Although fine-tuned only on rendered videos, EditAnimate generalizes to real people and filmed motions, as well as to cartoon and animal characters. On in-the-wild videos, it makes the requested edits while preserving the remaining reference motion better than all compared methods, including commercial systems.",
-    "upvotes": 24,
+    "upvotes": 21,
     "discussionId": "6b1b32da786c7cfcca4ad16e",
     "projectPage": "https://editanimate.github.io/",
     "ai_summary": "EditAnimate enables text-guided edits to motion attributes in character image animation while preserving the reference video's remaining motion, using instruction contrast in a flow-matching objective to avoid copying the reference motion.",
@@ -5699,7 +5829,7 @@
      "Gaussian correction"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 107,
+    "githubStars": 110,
     "organization": {
      "_id": "6609f50bf4ab651901ae4541",
      "name": "hongkongust",
@@ -5815,7 +5945,7 @@
      "SharedScene-Bench"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 7
+    "githubStars": 10
    },
    "publishedAt": "2026-12-05T19:00:00.000Z",
    "title": "Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors",
@@ -6451,134 +6581,6 @@
     "name": "ECNU",
     "fullname": "East China Normal University",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1656834075081-62c14609ac1b639c2d87192c.png"
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.04135",
-    "authors": [
-     {
-      "_id": "6b11e2e47e1cedfd32db6ced",
-      "user": {
-       "_id": "69ea860c2fa5b84f328e1e87",
-       "avatarUrl": "/avatars/2270286a45da5d1a397b5deaccf521e8.svg",
-       "isPro": false,
-       "fullname": "Shaoyang Zhang",
-       "user": "onionzsy",
-       "type": "user",
-       "name": "onionzsy"
-      },
-      "name": "Shaoyang Zhang",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-04T00:45:05.215Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b11e2e47e1cedfd32db6cee",
-      "name": "Haoran Dai",
-      "hidden": false
-     },
-     {
-      "_id": "6b11e2e47e1cedfd32db6cef",
-      "name": "Zhixin Liu",
-      "hidden": false
-     },
-     {
-      "_id": "6b11e2e47e1cedfd32db6cf0",
-      "name": "Boming Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b11e2e47e1cedfd32db6cf1",
-      "name": "Binghui Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b11e2e47e1cedfd32db6cf2",
-      "name": "Nuno Vasconcelos",
-      "hidden": false
-     },
-     {
-      "_id": "6b11e2e47e1cedfd32db6cf3",
-      "name": "Haozheng Luo",
-      "hidden": false
-     },
-     {
-      "_id": "6b11e2e47e1cedfd32db6cf4",
-      "name": "Xingyi Yang",
-      "hidden": false
-     },
-     {
-      "_id": "6b11e2e47e1cedfd32db6cf5",
-      "name": "Yijiang Li",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/69ea860c2fa5b84f328e1e87/yAQeCbehgHJwwniWZ7sN2.mp4"
-    ],
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-10T00:00:00.000Z",
-    "title": "Behavioral Hijacking of World Models",
-    "submittedOnDailyBy": {
-     "_id": "69ea860c2fa5b84f328e1e87",
-     "avatarUrl": "/avatars/2270286a45da5d1a397b5deaccf521e8.svg",
-     "isPro": false,
-     "fullname": "Shaoyang Zhang",
-     "user": "onionzsy",
-     "type": "user",
-     "name": "onionzsy"
-    },
-    "summary": "Video-generative world models have demonstrated remarkable capabilities in synthesizing realistic and physically plausible videos. Yet they can generate visually coherent futures that deviate from the conditioning instructions or control actions. We study targeted behavioral hijacking, in which an attacker exploits this vulnerability by altering only the initial observation with an imperceptible perturbation to induce an attacker-specified behavior, while the model weights and the original instruction or action sequence remain unchanged. We propose SPiCA (Semantic-Pixel Cascaded Attack), a two-stage framework that aligns semantic responses and denoiser predictions with the target behavior, followed by adversarial input synthesis. We also introduce BHBench, a benchmark of 78 paired source-target behaviors spanning language-conditioned robotic manipulation and action-conditioned gaming. SPiCA achieves targeted success rates of 76.9% on ViDAR and 89.7% on ForgeWM, and 71.8% on ViDAR when generated videos are executed in simulation through a frozen inverse-dynamics model. On ViDAR, it exceeds the strongest baseline, VPH, by 41.0 percentage points while reducing input mean squared error by 99.4%, despite imposing no norm constraint. The attacks transfer weakly to a further-trained derivative model, and input resizing suppresses them, although resizing-aware optimization partially restores their attack effectiveness. These results identify the initial observation as a security-critical interface of world models, even when model weights and task conditions are protected.",
-    "upvotes": 9,
-    "discussionId": "6b11e2e47e1cedfd32db6cf6",
-    "projectPage": "https://oniongreen123.github.io/SPiCA-project-page/",
-    "githubRepo": "https://github.com/OnionGreen123/SPiCA-prerelease",
-    "githubRepoAddedBy": "user",
-    "ai_summary": "A two-stage semantic-pixel adversarial attack can hijack video-generative world models into attacker-specified behaviors by perturbing only the initial observation, achieving high targeted success in robotic manipulation and gaming benchmarks.",
-    "ai_keywords": [
-     "video-generative world models",
-     "behavioral hijacking",
-     "imperceptible perturbation",
-     "SPiCA",
-     "Semantic-Pixel Cascaded Attack",
-     "semantic responses",
-     "denoiser predictions",
-     "adversarial input synthesis",
-     "BHBench",
-     "language-conditioned robotic manipulation",
-     "action-conditioned gaming",
-     "ViDAR",
-     "ForgeWM",
-     "inverse-dynamics model",
-     "VPH",
-     "norm constraint",
-     "input resizing",
-     "resizing-aware optimization"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 1
-   },
-   "publishedAt": "2026-12-01T19:00:00.000Z",
-   "title": "Behavioral Hijacking of World Models",
-   "summary": "Video-generative world models have demonstrated remarkable capabilities in synthesizing realistic and physically plausible videos. Yet they can generate visually coherent futures that deviate from the conditioning instructions or control actions. We study targeted behavioral hijacking, in which an attacker exploits this vulnerability by altering only the initial observation with an imperceptible perturbation to induce an attacker-specified behavior, while the model weights and the original instruction or action sequence remain unchanged. We propose SPiCA (Semantic-Pixel Cascaded Attack), a two-stage framework that aligns semantic responses and denoiser predictions with the target behavior, followed by adversarial input synthesis. We also introduce BHBench, a benchmark of 78 paired source-target behaviors spanning language-conditioned robotic manipulation and action-conditioned gaming. SPiCA achieves targeted success rates of 76.9% on ViDAR and 89.7% on ForgeWM, and 71.8% on ViDAR when generated videos are executed in simulation through a frozen inverse-dynamics model. On ViDAR, it exceeds the strongest baseline, VPH, by 41.0 percentage points while reducing input mean squared error by 99.4%, despite imposing no norm constraint. The attacks transfer weakly to a further-trained derivative model, and input resizing suppresses them, although resizing-aware optimization partially restores their attack effectiveness. These results identify the initial observation as a security-critical interface of world models, even when model weights and task conditions are protected.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/69ea860c2fa5b84f328e1e87/yAQeCbehgHJwwniWZ7sN2.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.04135.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "69ea860c2fa5b84f328e1e87",
-    "avatarUrl": "/avatars/2270286a45da5d1a397b5deaccf521e8.svg",
-    "fullname": "Shaoyang Zhang",
-    "name": "onionzsy",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "isUserFollowing": false
    },
    "isAuthorParticipating": true
   }
