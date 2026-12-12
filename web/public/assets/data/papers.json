@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-12T07:58:50.464Z",
+ "fetchedAt": "2026-12-12T10:01:07.529Z",
  "payload": [
   {
    "paper": {
@@ -212,7 +212,7 @@
      "joint planning"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 0,
+    "githubStars": 1,
     "organization": {
      "_id": "691d8e884bbe8df0d99462e2",
      "name": "newyorkuniversity",
@@ -563,7 +563,7 @@
      "name": "JingyangOu"
     },
     "summary": "Current few-step autoregressive video world models are predominantly distilled with Distribution Matching Distillation (DMD) from bidirectional teachers, which are architecturally mismatched with their causal students. Causal teachers avoid this mismatch, yet they have so far yielded weaker students. This gap is commonly attributed to the teacher's own poor sampling: errors accumulate over multi-step autoregressive generation and are thought to propagate from the teacher to the student. We challenge this belief with a simple observation: in DMD, the causal teacher never generates videos itself; it only scores student rollouts. Whereas sampling on clean context accumulates errors, scoring does not have to: such error propagation can be substantially mitigated if the teacher avoids scoring student rollouts under a clean yet drifted context. Motivated by this insight, we propose Causal Self Forcing (CSF), which lets a Diffusion-Forcing (DF) teacher score on-policy student rollouts under a heavily noised history context, where rollout errors are largely masked rather than propagated. Built on Wan2.2-5B, our few-step CSF student outperforms strictly matched distillation baselines with either bidirectional or causal teachers, and surpasses its own multi-step teacher. In minute-long generation, its advantage widens further, and it even matches or exceeds substantially larger world models.",
-    "upvotes": 11,
+    "upvotes": 20,
     "discussionId": "6b1c12c82fb0adcb368a1025",
     "ai_summary": "Causal Self Forcing trains few-step autoregressive video world models by having a Diffusion-Forcing teacher score on-policy student rollouts under noised history, improving long video generation over matched distillation baselines and larger models.",
     "ai_keywords": [
@@ -1729,6 +1729,7 @@
     "projectPage": "https://hanyangyu1021.github.io/Steer-S1/",
     "githubRepo": "https://github.com/hanyangyu1021/Steer-S1",
     "githubRepoAddedBy": "user",
+    "githubStars": 17,
     "organization": {
      "_id": "66543b6e420092799d2f625c",
      "name": "tencent",
@@ -2421,7 +2422,7 @@
      "instruction-based editors"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 25,
+    "githubStars": 27,
     "organization": {
      "_id": "63e39e6499a032b1c950403d",
      "name": "NYCU",
@@ -2888,7 +2889,7 @@
      "name": "feishen29"
     },
     "summary": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditions. We trace its formation and organization, relate it to parametric and implicit knowledge and to dark knowledge in distillation, and compare studies by content, internal carrier, method, and supporting evidence. Behavioral comparisons reveal when answers change, but attributing a change to knowledge access requires accounting for the evidence each condition provides. Probes can recover information absent from an answer, while targeted interventions on components and computational paths test whether the model uses it to reach a decision. When performance improves, we must also ask where the information comes from. A prompt may cue prior knowledge, a supervised readout may learn part of the task, and a donor model may supply an item-specific clue. We therefore assess reuse by asking how recipients perform on new inputs, whether they still need the donor at inference, and which original capabilities they retain. We also review how studies measure accessibility and stability, use internal signals to assess answer reliability and model capabilities, and weigh gains against computational costs. Open questions include how to validate perceptual and action knowledge that is hard to verbalize, distinguish elicitation from new learning, and trace changes across architectures and updates. For scientific discovery, world models, and agents, the question is whether inferred regularities withstand independent tests, guide prediction and action in new settings, and can be revised in light of counterexamples.",
-    "upvotes": 86,
+    "upvotes": 87,
     "discussionId": "6b1b95f2786c7cfcca4ad536",
     "projectPage": "https://latentknowledge.org/",
     "githubRepo": "https://github.com/muzishen/Awesome-Latent-Knowledge",
@@ -3404,7 +3405,7 @@
      "name": "jwhe"
     },
     "summary": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI.",
-    "upvotes": 125,
+    "upvotes": 126,
     "discussionId": "6b1b8653786c7cfcca4ad490",
     "projectPage": "https://halley-lab.github.io/3d-coding",
     "githubRepo": "https://github.com/Halley-Lab/Awesome-3D-Coding",
@@ -4498,7 +4499,7 @@
      "name": "hanhainebula"
     },
     "summary": "Can coding agents autonomously build effective and efficient search engines in real-world scenarios? To systematically investigate this question, we introduce Search-Engine Bench, the first benchmark for evaluating coding agents' capabilities in search engine development and optimization. Search-Engine Bench comprises 47 realistic tasks spanning the modern search stack, including building and optimizing search pipelines, training backbone models, and developing retrieval-augmented generation systems. Each task separates interactive development on public validation data from isolated evaluation on private held-out queries. We further evaluate representative proprietary and open-weight LLMs paired with widely used coding-agent harnesses. Our experimental results show that, although coding agents can produce executable solutions on most runs, substantial limitations remain in adapting to task-specific requirements, balancing search quality against latency and resource constraints, effectively leveraging validation feedback, and generalizing to unseen queries. These findings highlight key directions for advancing coding agents in autonomous search engine development. We publicly release the complete benchmark data and evaluation toolkit to facilitate future research, and welcome community contributions to continuously expand the benchmark.",
-    "upvotes": 30,
+    "upvotes": 31,
     "discussionId": "6b1b6fdd786c7cfcca4ad33a",
     "projectPage": "https://search-engine-bench.github.io",
     "githubRepo": "https://github.com/VectorSpaceLab/Search-Engine-Bench",
@@ -4944,7 +4945,7 @@
      "name": "Hongyang-Du"
     },
     "summary": "Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.",
-    "upvotes": 31,
+    "upvotes": 32,
     "discussionId": "6b1b76f1786c7cfcca4ad38c",
     "projectPage": "https://hongyang-du.github.io/code_as_pixels/",
     "githubRepo": "https://github.com/Hongyang-Du/code_as_pixels",
@@ -5276,7 +5277,18 @@
      },
      {
       "_id": "6b1b739d786c7cfcca4ad34b",
+      "user": {
+       "_id": "668d48ba835bf7e64b90476e",
+       "avatarUrl": "/avatars/ceb9e192d753078d382c1da7d63c5e9b.svg",
+       "isPro": false,
+       "fullname": "Shukai Gong",
+       "user": "ShukaiGong",
+       "type": "user",
+       "name": "ShukaiGong"
+      },
       "name": "Shukai Gong",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-12T08:45:04.130Z",
       "hidden": false
      },
      {
@@ -5318,7 +5330,7 @@
      "name": "RuiyangSi"
     },
     "summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation. While conventional end-effector (EEF) actions encode isolated motions, executable code inherently captures spatial relationships, temporal dependencies, and compositional logic, making much of the explicit chain-of-thought redundant. This motivates Residual Contextual Reasoning (RCR), which replaces standalone reasoning with line-level semantic annotations that preserve task-relevant context beyond what executable code expresses. By unifying direct EEF control and high-level function calls with residual contextual semantics, code becomes a shared representation for action, reasoning, and memory. Building on this principle, we introduce PyRUA-Coder 1.0, an open 27B robot-use agent trained exclusively in simulation through Residual Context Distillation and reinforcement learning. Across five simulation benchmarks, PyRUA-Coder outperforms an equally sized reasoning agent with 18-45x lower token consumption and achieves approximately 1 s per inference turn. RCR further improves zero-shot task success over code-only generation by 6.6 and 12.1 percentage points on two unseen benchmarks. On RoboTwin 2.0, involving an unseen robot and physics engine, PyRUA-Coder achieves 57.1% success, 3.8x that of the strongest evaluated vision-language-action or world action model. The same policy operates zero-shot and in real time on an unseen physical dual-arm robot. These results suggest that effective open-world robot use requires not more explicit reasoning, but a more expressive action representation complemented by task-relevant residual context.",
-    "upvotes": 50,
+    "upvotes": 51,
     "discussionId": "6b1b739d786c7cfcca4ad351",
     "projectPage": "https://dagroup-pku.github.io/PyRUA-Lean/coder/",
     "organization": {
@@ -5495,7 +5507,18 @@
      },
      {
       "_id": "6b1b6c07786c7cfcca4ad311",
+      "user": {
+       "_id": "642fd2988169f1dce23bed16",
+       "avatarUrl": "/avatars/e00b740c49d3cd73beaef4aeeb925c49.svg",
+       "isPro": false,
+       "fullname": "Kun Yan",
+       "user": "naykun",
+       "type": "user",
+       "name": "naykun"
+      },
       "name": "Kun Yan",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-12T08:45:04.116Z",
       "hidden": false
      },
      {
@@ -5535,7 +5558,7 @@
      "name": "Yanran21"
     },
     "summary": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines. CodeImage describes objects with paths and gradients, and CodeVideo specifies how those objects move. To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coefficients, adjustable gains, and band energies stored in the code. Across nine tasks, we demonstrate how a common code-generation formulation supports unified multimodal generation. The homepage link is https://github.com/QwenLM/Qwen-SVG",
-    "upvotes": 49,
+    "upvotes": 50,
     "discussionId": "6b1b6c07786c7cfcca4ad316",
     "projectPage": "https://qwen.ai/blog?id=qwen-svg&show-html=home",
     "githubRepo": "https://github.com/QwenLM/Qwen-SVG",
@@ -5883,7 +5906,7 @@
      "name": "Malacca"
     },
     "summary": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning controls where objects appear but does not explicitly establish correspondence across views and time, leading to inconsistent object appearances under motion and scene revisits. We argue that each object should have a persistent spatial anchor, providing a shared reference for relating its observations. Based on this insight, we introduce Object Anchor, an instance-centric framework for generative rendering. At its core, InstRoPE extends conventional rotary position embeddings with instance identity and the 6-DoF camera-to-anchor transform. By defining a fixed anchor for each object in world coordinates, InstRoPE enables attention to reason about observations in consistent object-centric reference coordinates. To support training and evaluation for generative rendering, we construct HyperScene, a dataset of real artist-modeled indoor scenes with complete instance-level meshes and annotations. It includes short (5--15 s) and long (1--2 min) rendered videos featuring static and dynamic objects, with physically simulated object motion. We verify our design on MiniMax-H3 and Wan2.1-I2V-14B. Object Anchor achieves state-of-the-art object consistency and camera following among open-source models on PROWBench. Project page: https://genuxtech.com/research/object-anchor/",
-    "upvotes": 88,
+    "upvotes": 89,
     "discussionId": "6b1a3614c6f5bc17c886af48",
     "projectPage": "https://genuxtech.com/research/object-anchor/",
     "githubRepo": "https://github.com/GenuX-Tech/ObjectAnchor",
@@ -5977,7 +6000,7 @@
      "name": "xyangzhou"
     },
     "summary": "Continuous diffusion language models refine partially resolved token representations across denoising steps, but learning this generation mechanism typically requires substantial training. We present Semi-Continuous Diffusion Language Model (SC-dLLM), the first low-data conversion of pretrained autoregressive (AR) LLMs to blockwise continuous-state generation. Joint endpoint reconstruction and interior denoising adapt the same predictor to MASK inputs, continuous states, and clean-token context. SC-dLLM starts each block from discrete masks, refines unresolved predictions through stochastic continuous states, and commits confident predictions to discrete tokens. This semi-continuous process lets unresolved positions retain and revise partial denoising states while completed tokens provide context for further generation. The 7B conversion uses approximately 1.1B additional training tokens, about 1/41 of ELF's OpenWebText training budget. Across seven benchmarks spanning code generation, mathematics, instruction following, and knowledge-intensive QA, our 1.5B and 7B models achieve overall scores of 46.8 and 63.89, outperforming their AR initializers, AR fine-tuning controls, Fast-dLLM v2, and Fast-dLLM v2-FT. On HumanEval Plus and MBPP Plus, the 7B model outperforms Fast-dLLM v2 by 1.83 and 8.47 points while achieving 1.27times and 1.14times throughput, respectively. Code: https://github.com/xyangzhou/SC-dLLM & Model: https://huggingface.co/xyangzhou/SC-dLLM",
-    "upvotes": 19,
+    "upvotes": 20,
     "discussionId": "6b1b6435786c7cfcca4ad2cf",
     "githubRepo": "https://github.com/xyangzhou/SC-dLLM",
     "githubRepoAddedBy": "user",
@@ -6317,7 +6340,7 @@
      "name": "luchaoqi"
     },
     "summary": "Character image animation aims to animate a character in a still image using the motion from a reference video, and existing methods are designed to reproduce this motion faithfully. However, creators often need to modify specific motion attributes in real-world videos, such as the direction of movement or the pose of a limb, while preserving the rest of the motion. We present EditAnimate, a method that follows the reference video while making edits specified by a text instruction. We find that naively fine-tuning video generative models on pairs of videos with and without the requested edits leads to a failure we call the reference shortcut: the model tends to copy the reference motion and ignore the instruction. It occurs because the image and the reference video determine most of the target video, allowing the model to achieve a low training loss without following the instruction. To address this problem, we propose the instruction contrast, an additional term in the flow-matching objective that encourages the model to focus on fine-grained motion differences induced by the text instruction. Although fine-tuned only on rendered videos, EditAnimate generalizes to real people and filmed motions, as well as to cartoon and animal characters. On in-the-wild videos, it makes the requested edits while preserving the remaining reference motion better than all compared methods, including commercial systems.",
-    "upvotes": 28,
+    "upvotes": 33,
     "discussionId": "6b1b32da786c7cfcca4ad16e",
     "projectPage": "https://editanimate.github.io/",
     "ai_summary": "EditAnimate enables text-guided edits to motion attributes in character image animation while preserving the reference video's remaining motion, using instruction contrast in a flow-matching objective to avoid copying the reference motion.",
