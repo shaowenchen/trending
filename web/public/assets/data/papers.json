@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-12T14:05:01.587Z",
+ "fetchedAt": "2026-12-12T17:48:50.413Z",
  "payload": [
   {
    "paper": {
@@ -563,7 +563,7 @@
      "name": "JingyangOu"
     },
     "summary": "Current few-step autoregressive video world models are predominantly distilled with Distribution Matching Distillation (DMD) from bidirectional teachers, which are architecturally mismatched with their causal students. Causal teachers avoid this mismatch, yet they have so far yielded weaker students. This gap is commonly attributed to the teacher's own poor sampling: errors accumulate over multi-step autoregressive generation and are thought to propagate from the teacher to the student. We challenge this belief with a simple observation: in DMD, the causal teacher never generates videos itself; it only scores student rollouts. Whereas sampling on clean context accumulates errors, scoring does not have to: such error propagation can be substantially mitigated if the teacher avoids scoring student rollouts under a clean yet drifted context. Motivated by this insight, we propose Causal Self Forcing (CSF), which lets a Diffusion-Forcing (DF) teacher score on-policy student rollouts under a heavily noised history context, where rollout errors are largely masked rather than propagated. Built on Wan2.2-5B, our few-step CSF student outperforms strictly matched distillation baselines with either bidirectional or causal teachers, and surpasses its own multi-step teacher. In minute-long generation, its advantage widens further, and it even matches or exceeds substantially larger world models.",
-    "upvotes": 26,
+    "upvotes": 27,
     "discussionId": "6b1c12c82fb0adcb368a1025",
     "ai_summary": "Causal Self Forcing trains few-step autoregressive video world models by having a Diffusion-Forcing teacher score on-policy student rollouts under noised history, improving long video generation over matched distillation baselines and larger models.",
     "ai_keywords": [
@@ -999,7 +999,18 @@
      },
      {
       "_id": "6b1bb553786c7cfcca4ad645",
+      "user": {
+       "_id": "6650773ca6acfdd2aba7d486",
+       "avatarUrl": "/avatars/1c59fe905103f1ff1be2e9e3b3a71af7.svg",
+       "isPro": false,
+       "fullname": "Takashi Shibuya",
+       "user": "TakashiShibuyaSony",
+       "type": "user",
+       "name": "TakashiShibuyaSony"
+      },
       "name": "Takashi Shibuya",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-12T16:45:03.946Z",
       "hidden": false
      },
      {
@@ -2115,7 +2126,7 @@
      "name": "WZDavid"
     },
     "summary": "Personal intelligence agents aim to support users across daily-life tasks by learning their preferences, routines, needs, and emotional states from long-term interaction. They are expected to anticipate user needs, surface help proactively, and infer preferences a user has never explicitly articulated. Existing benchmarks for LLM personalization lack real user data spanning extended periods across various domains in real-world agentic settings, and typically reduce personalization to simplified tasks such as recommendation and fact retrieval. We introduce JARVIS-Bench, a new benchmark for evaluating personal intelligence agents, curated from real users' daily traces and augmented with synthetic trajectory expansions grounded in implicit-preference insights from surveys and structured personas. Specifically, JARVIS-Bench is built from participants who contributed 28 to 44 days of multimodal self-tracking logs, structured personas, and a 100-question implicit-preference survey spanning eight domains. JARVIS-Bench supports four downstream task surfaces: Implicit Preference Reasoning, Proactive Help Prediction, Emotion-Aware Modeling, and Cross-Domain Transfer, all consumed through a single uniform event iterator and evaluation pipeline with long-horizon user memory. We benchmark 54 LLMs from 11 model families (e.g., GPT, Claude, Gemini, Qwen, Grok) across a five-condition input ladder, ranging from no memory to lifelong memory. Results show that memory and model scaling improve personalization, yet current frontier models remain far from robust personal intelligence within the population covered by our dataset.",
-    "upvotes": 5,
+    "upvotes": 6,
     "discussionId": "6b1ba94d786c7cfcca4ad61c",
     "projectPage": "https://agentmemoryworld.github.io/jarvis-bench/",
     "ai_summary": "JARVIS-Bench evaluates personal intelligence agents using real long-term multimodal user traces, personas, and implicit-preference surveys across four tasks, showing that memory and model scaling improve personalization but current LLMs remain far from robust personal intelligence.",
@@ -3010,7 +3021,7 @@
      "name": "Enderfga"
     },
     "summary": "Multiplayer world models must synthesize consistent views of a shared environment while preserving the consequences of each player's actions. Existing approaches either leave physical state implicit in visual features or separate its evolution from video generation through an external state model. We present DONK, a multiplayer world model that jointly generates multi-view video and explicit entity states. Shared-state diffusion represents each entity as a token in a shared state row and denoises these tokens together with the video in one network. This formulation couples physical dynamics with visual synthesis, grounds all views in a common world state, and enables state readout and editing throughout a rollout. Shared-state distillation combines flow-map learning with on-policy distribution matching to produce video and state in a single step, and aligns every view with the generated state. On four-player Rocket League, our method achieves state-of-the-art performance, and its one-step model runs in real time while surpassing every compared method in visual quality, control, and cross-view consistency and giving the best one-minute rollouts. Edits of the generated state carry over to all four views, and experiments on Counter-Strike 2 show that the same design transfers to a second multiplayer game.",
-    "upvotes": 6,
+    "upvotes": 7,
     "discussionId": "6b1b8322786c7cfcca4ad469",
     "projectPage": "https://enderfga.cn/DONK/",
     "githubRepo": "https://github.com/Enderfga/DONK",
@@ -3405,7 +3416,7 @@
      "name": "jwhe"
     },
     "summary": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI.",
-    "upvotes": 127,
+    "upvotes": 128,
     "discussionId": "6b1b8653786c7cfcca4ad490",
     "projectPage": "https://halley-lab.github.io/3d-coding",
     "githubRepo": "https://github.com/Halley-Lab/Awesome-3D-Coding",
@@ -3653,7 +3664,7 @@
      "name": "ahmedheakl"
     },
     "summary": "A video assistant on a phone or smart glasses must keep pace with the camera, retrieve events from long ago, and speak only when it should. Current streaming video LLMs miss at least one of these needs. Rebuilding the context at every step is slower than real time, keeping only recent frames forgets the past, and most models answer before the awaited event and keep answering after it. The fix for all three is to avoid redundant work, which a video assistant pays for at every chunk. We present EfficientStream, a streaming video LLM that does not rebuild its context at every step, stores each chunk once, and is trained to answer once per event. It caches the context and, in hybrid models, evicts old chunks only from the attention layers. Evicted keys and values go to disk, and a question about the past places them back without re-encoding any frame. We trace early and redundant answers to training streams that end at the answer and do not show the model its mistakes. Timing correction extends these streams past the answer and trains on the model's rollouts, relabeling only its wrong answers, which raises OVO-Timing F1 by 7.8%. By avoiding redundant work, EfficientStream sets a new accuracy-latency frontier among streaming video LLMs. On a GPU, caching makes EfficientStream-0.8B 2.6x faster than rebuilding its context, at comparable accuracy. On an iPhone 17 Pro, EfficientStream-0.8B streams live video for an hour on 8% of the battery, with a time to first token of 0.12 s. Code and models will be released. Code: https://github.com/ahmedheakl/EfficientStream",
-    "upvotes": 3,
+    "upvotes": 4,
     "discussionId": "6b1b8e87786c7cfcca4ad500",
     "projectPage": "https://ahmedheakl.github.io/EfficientStream/",
     "githubRepo": "https://github.com/ahmedheakl/EfficientStream",
@@ -3963,7 +3974,7 @@
      "name": "yulunliu"
     },
     "summary": "Museum specimens sealed in jars of preserving fluid or embedded in resin can only be photographed through their containers, where straight-ray methods bake the refraction into the object. Implicit methods trace refracted rays through a closed container but render at less than one frame per second, while fast Gaussian methods handle only one open water surface or thin glass that does not bend light. We present VITRO, a Gaussian ray tracing method that refracts each ray through a closed container and confines a medium to its interior. With the container, medium, and object kept separate, the object renders alone at 394 FPS, over 4,000x faster than implicit methods. In real captures, however, occluders and reflections leave some directions poorly observed, wrapping the extracted object in a semi-transparent haze that the medium hides until the container is removed. We suppress this haze by adapting two priors to refracted rays: a Refracted Visual Hull (RVH) that marks empty space during training, and a Referenced Iterative Dataset Update (Ref-IDU) that repairs object-only renders with a diffusion model guided by the distorted photographs. On seven objects captured in water-filled containers with pseudo ground truth, VITRO halves the Chamfer distance of the best implicit, Gaussian, or coding-agent baseline (1.96 vs. 3.86 mm). On real specimens, including three jars we imaged, adding RVH and Ref-IDU reduces haze magnitude by about two-thirds, particularly in novel views. Project page: https://sytwu.github.io/VITRO/",
-    "upvotes": 14,
+    "upvotes": 15,
     "discussionId": "6b1b898f786c7cfcca4ad4b0",
     "projectPage": "https://sytwu.github.io/VITRO/",
     "githubRepo": "https://github.com/Sytwu/VITRO",
@@ -4220,7 +4231,7 @@
      "name": "MLShih"
     },
     "summary": "Generating a first-person video from a casual third-person recording requires showing the same activity from a very different viewpoint. This task becomes especially challenging when the recording camera moves. To address this challenge, we introduce Casual Exo2Ego, a framework that generates egocentric video from a single monocular exocentric video. Our method combines reconstructed scene geometry, human motion, and camera cues to guide a pretrained video generator. To support diverse activities and camera motion, we train the model on real and synthetic data covering recordings from both static and moving cameras. Quantitative evaluations on Ego-Exo4D and Nymeria show that our method improves visual fidelity and video quality over existing methods. Additionally, qualitative results on DAVIS demonstrate the method's effectiveness on casual, in-the-wild recordings.",
-    "upvotes": 18,
+    "upvotes": 20,
     "discussionId": "6b1b8048786c7cfcca4ad40b",
     "projectPage": "https://casual-exo2ego.github.io/",
     "githubRepo": "https://github.com/ShihMengLi/casual_exo2ego",
@@ -4945,7 +4956,7 @@
      "name": "Hongyang-Du"
     },
     "summary": "Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.",
-    "upvotes": 34,
+    "upvotes": 36,
     "discussionId": "6b1b76f1786c7cfcca4ad38c",
     "projectPage": "https://hongyang-du.github.io/code_as_pixels/",
     "githubRepo": "https://github.com/Hongyang-Du/code_as_pixels",
@@ -4978,7 +4989,7 @@
      "drift-free multi-turn editing"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 229,
+    "githubStars": 249,
     "organization": {
      "_id": "66eb6cd5d10fdbc179fa6a20",
      "name": "USC-PSI-Lab",
@@ -5330,7 +5341,7 @@
      "name": "RuiyangSi"
     },
     "summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation. While conventional end-effector (EEF) actions encode isolated motions, executable code inherently captures spatial relationships, temporal dependencies, and compositional logic, making much of the explicit chain-of-thought redundant. This motivates Residual Contextual Reasoning (RCR), which replaces standalone reasoning with line-level semantic annotations that preserve task-relevant context beyond what executable code expresses. By unifying direct EEF control and high-level function calls with residual contextual semantics, code becomes a shared representation for action, reasoning, and memory. Building on this principle, we introduce PyRUA-Coder 1.0, an open 27B robot-use agent trained exclusively in simulation through Residual Context Distillation and reinforcement learning. Across five simulation benchmarks, PyRUA-Coder outperforms an equally sized reasoning agent with 18-45x lower token consumption and achieves approximately 1 s per inference turn. RCR further improves zero-shot task success over code-only generation by 6.6 and 12.1 percentage points on two unseen benchmarks. On RoboTwin 2.0, involving an unseen robot and physics engine, PyRUA-Coder achieves 57.1% success, 3.8x that of the strongest evaluated vision-language-action or world action model. The same policy operates zero-shot and in real time on an unseen physical dual-arm robot. These results suggest that effective open-world robot use requires not more explicit reasoning, but a more expressive action representation complemented by task-relevant residual context.",
-    "upvotes": 51,
+    "upvotes": 52,
     "discussionId": "6b1b739d786c7cfcca4ad351",
     "projectPage": "https://dagroup-pku.github.io/PyRUA-Lean/coder/",
     "organization": {
@@ -5558,12 +5569,12 @@
      "name": "Yanran21"
     },
     "summary": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines. CodeImage describes objects with paths and gradients, and CodeVideo specifies how those objects move. To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coefficients, adjustable gains, and band energies stored in the code. Across nine tasks, we demonstrate how a common code-generation formulation supports unified multimodal generation. The homepage link is https://github.com/QwenLM/Qwen-SVG",
-    "upvotes": 54,
+    "upvotes": 56,
     "discussionId": "6b1b6c07786c7cfcca4ad316",
     "projectPage": "https://qwen.ai/blog?id=qwen-svg&show-html=home",
     "githubRepo": "https://github.com/QwenLM/Qwen-SVG",
     "githubRepoAddedBy": "user",
-    "githubStars": 2667,
+    "githubStars": 2851,
     "organization": {
      "_id": "64c8b5837fe12ecd0a7e92eb",
      "name": "Qwen",
@@ -5578,7 +5589,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/661cfae9a853782abad2a495/o_4NtY-m1MvAH_ugvdffl.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.15631.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "661cfae9a853782abad2a495",
     "avatarUrl": "/avatars/4383618733e0df36de2996b3874540d5.svg",
@@ -5712,7 +5723,7 @@
      "H2-DETR-X"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 33,
+    "githubStars": 35,
     "organization": {
      "_id": "68fcab4d705bf8aa76f7ead1",
      "name": "Intellindust",
@@ -5906,12 +5917,12 @@
      "name": "Malacca"
     },
     "summary": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model. However, geometric conditioning controls where objects appear but does not explicitly establish correspondence across views and time, leading to inconsistent object appearances under motion and scene revisits. We argue that each object should have a persistent spatial anchor, providing a shared reference for relating its observations. Based on this insight, we introduce Object Anchor, an instance-centric framework for generative rendering. At its core, InstRoPE extends conventional rotary position embeddings with instance identity and the 6-DoF camera-to-anchor transform. By defining a fixed anchor for each object in world coordinates, InstRoPE enables attention to reason about observations in consistent object-centric reference coordinates. To support training and evaluation for generative rendering, we construct HyperScene, a dataset of real artist-modeled indoor scenes with complete instance-level meshes and annotations. It includes short (5--15 s) and long (1--2 min) rendered videos featuring static and dynamic objects, with physically simulated object motion. We verify our design on MiniMax-H3 and Wan2.1-I2V-14B. Object Anchor achieves state-of-the-art object consistency and camera following among open-source models on PROWBench. Project page: https://genuxtech.com/research/object-anchor/",
-    "upvotes": 92,
+    "upvotes": 93,
     "discussionId": "6b1a3614c6f5bc17c886af48",
     "projectPage": "https://genuxtech.com/research/object-anchor/",
     "githubRepo": "https://github.com/GenuX-Tech/ObjectAnchor",
     "githubRepoAddedBy": "user",
-    "githubStars": 10,
+    "githubStars": 13,
     "organization": {
      "_id": "6b112d10d835eb24d2e57c2a",
      "name": "GenuX-Tech",
@@ -6029,7 +6040,7 @@
      "MBPP Plus"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 13,
+    "githubStars": 14,
     "organization": {
      "_id": "6508ab2b349930913196378b",
      "name": "NationalUniversityofSingapore",
@@ -6254,7 +6265,7 @@
     "projectPage": "https://kaname-madoka18.github.io/mobilerua-page/",
     "githubRepo": "https://github.com/kaname-madoka18/MobileRUA",
     "githubRepoAddedBy": "user",
-    "githubStars": 41,
+    "githubStars": 44,
     "organization": {
      "_id": "61dcd8e344f59573371b5cb6",
      "name": "PekingUniversity",
@@ -6352,7 +6363,7 @@
      "name": "luchaoqi"
     },
     "summary": "Character image animation aims to animate a character in a still image using the motion from a reference video, and existing methods are designed to reproduce this motion faithfully. However, creators often need to modify specific motion attributes in real-world videos, such as the direction of movement or the pose of a limb, while preserving the rest of the motion. We present EditAnimate, a method that follows the reference video while making edits specified by a text instruction. We find that naively fine-tuning video generative models on pairs of videos with and without the requested edits leads to a failure we call the reference shortcut: the model tends to copy the reference motion and ignore the instruction. It occurs because the image and the reference video determine most of the target video, allowing the model to achieve a low training loss without following the instruction. To address this problem, we propose the instruction contrast, an additional term in the flow-matching objective that encourages the model to focus on fine-grained motion differences induced by the text instruction. Although fine-tuned only on rendered videos, EditAnimate generalizes to real people and filmed motions, as well as to cartoon and animal characters. On in-the-wild videos, it makes the requested edits while preserving the remaining reference motion better than all compared methods, including commercial systems.",
-    "upvotes": 38,
+    "upvotes": 42,
     "discussionId": "6b1b32da786c7cfcca4ad16e",
     "projectPage": "https://editanimate.github.io/",
     "ai_summary": "EditAnimate enables text-guided edits to motion attributes in character image animation while preserving the reference video's remaining motion, using instruction contrast in a flow-matching objective to avoid copying the reference motion.",
@@ -6522,7 +6533,7 @@
      "Gaussian correction"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 113,
+    "githubStars": 119,
     "organization": {
      "_id": "6609f50bf4ab651901ae4541",
      "name": "hongkongust",
