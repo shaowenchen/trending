@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-12T17:48:50.413Z",
+ "fetchedAt": "2026-12-13T07:22:49.600Z",
  "payload": [
   {
    "paper": {
@@ -105,7 +105,7 @@
     "projectPage": "https://omnidimm.epfl.ch/",
     "githubRepo": "https://github.com/EPFL-VILAB/omnidimm",
     "githubRepoAddedBy": "user",
-    "githubStars": 4,
+    "githubStars": 5,
     "organization": {
      "_id": "624dc4110ce29222ad66abab",
      "name": "EPFL-VILAB",
@@ -292,7 +292,7 @@
      "name": "rsyu"
     },
     "summary": "Task-generating recursive self-play enables language models to improve through iterative task generation and learning. However, its learning objective primarily focuses on performance over evolving curricula, without explicitly accounting for continued adherence to the principles governing valid reasoning and behavior. Models can improve overall task performance while becoming less reliable at following task principles they previously followed, a phenomenon we call principle forgetting. We operationalize adherence to these principles as Constraint Fidelity, covering Protocol, Grounding, and Representation. We propose Retention-Guided Self-Play (RGSP), a framework in which a Questioner generates reference tasks, a verification step validates candidate task-response pairs, and only tasks solvable by the current Solver are admitted into a dynamically refreshed reference bank. RGSP combines reference negative log-likelihood (NLL) with gradient projection to constrain learning updates that conflict with retained references. We evaluate RGSP on API-Bank, ZebraLogic, MATH, and DeepMath using Qwen and Gemma models. Results show improvements over Skill Self-Play across the evaluated domains. RGSP gains 4.61 percentage points on Qwen API-Bank and improves call-stage protocol adherence on BFCL. These findings highlight the importance of accounting for principle adherence alongside capability acquisition in recursive self-improvement.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b1c2f452fb0adcb368a1092",
     "projectPage": "https://yurunsheng1.github.io/RGSP/",
     "githubRepo": "https://github.com/yurunsheng1/RGSP",
@@ -563,7 +563,7 @@
      "name": "JingyangOu"
     },
     "summary": "Current few-step autoregressive video world models are predominantly distilled with Distribution Matching Distillation (DMD) from bidirectional teachers, which are architecturally mismatched with their causal students. Causal teachers avoid this mismatch, yet they have so far yielded weaker students. This gap is commonly attributed to the teacher's own poor sampling: errors accumulate over multi-step autoregressive generation and are thought to propagate from the teacher to the student. We challenge this belief with a simple observation: in DMD, the causal teacher never generates videos itself; it only scores student rollouts. Whereas sampling on clean context accumulates errors, scoring does not have to: such error propagation can be substantially mitigated if the teacher avoids scoring student rollouts under a clean yet drifted context. Motivated by this insight, we propose Causal Self Forcing (CSF), which lets a Diffusion-Forcing (DF) teacher score on-policy student rollouts under a heavily noised history context, where rollout errors are largely masked rather than propagated. Built on Wan2.2-5B, our few-step CSF student outperforms strictly matched distillation baselines with either bidirectional or causal teachers, and surpasses its own multi-step teacher. In minute-long generation, its advantage widens further, and it even matches or exceeds substantially larger world models.",
-    "upvotes": 27,
+    "upvotes": 29,
     "discussionId": "6b1c12c82fb0adcb368a1025",
     "ai_summary": "Causal Self Forcing trains few-step autoregressive video world models by having a Diffusion-Forcing teacher score on-policy student rollouts under noised history, improving long video generation over matched distillation baselines and larger models.",
     "ai_keywords": [
@@ -1270,7 +1270,7 @@
      "name": "PeiyangLiu"
     },
     "summary": "LLMs increasingly write production code, yet most benchmarks only check expected test outputs. Selected on test pass rates, models grow strong at passing tests while code maintainability goes unmeasured. In real pull requests, reviewers ask authors to decouple modules, clean up APIs, simplify logic, or remove duplicate code on branches where tests already pass. We present GoodCodeBench, a benchmark of 100 code-review tasks across 91 GitHub repositories, 13 languages, and 7 offline Docker lanes spanning modularity, API design, duplication, complexity, testability, and readability. In offline containers without later Git history, agents edit code to address the review. Patches that compile and pass existing tests are graded by three LLM judges from distinct model families (given downstream callers and the human merged fix to check completeness while allowing alternative designs) and static complexity and duplication checks. Across 13 models (1,300 runs), 90.2% of patches compile and keep existing tests passing. Yet keeping tests green does not resolve the review: 51.5% of test-passing patches fail maintainability review due to partial migrations, thin wrappers, or silent bugs on untested paths. Only 43.8% of runs earn unanimous three-judge approval, led by Claude Fable 5.2 (72%) and GPT-6.1 Terra (71%), while open-weight Kimi-K3 hits 38% and models keeping tests green on over 95% of tasks score as low as 26%.",
-    "upvotes": 2,
+    "upvotes": 5,
     "discussionId": "6b19097ee7297d64182fa32d",
     "projectPage": "https://peiyangliu.github.io/GoodCodeBench/",
     "githubRepo": "https://github.com/PeiYangLiu/GoodCodeBench",
@@ -1478,7 +1478,7 @@
      "name": "Kerwin0001"
     },
     "summary": "The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is still planned from a stale visual observation, causing observation-execution misalignment. We propose WM4VLA, a real-time VLA inference framework that mitigates this misalignment by forecasting the execution-time observation. WM4VLA follows an execution-aligned schedule that coordinates ongoing robot execution with sequential world-model forecasting and VLA inference. As the robot executes committed actions, the world model first forecasts the execution-time observation, and the VLA then plans the next chunk from that forecast. Because forecasting precedes VLA inference, every millisecond of world-model latency extends the required forecast horizon, tightly coupling forecasting accuracy and speed. WM4VLA addresses this coupling through two key designs, namely a horizon-conditioned world model that learns action-conditioned dynamics and directly forecasts the observation at the scheduled horizon without generating intermediate frames, and an end-to-end acceleration scheme that reduces latency from 4.18 s to 31.3 ms on a single consumer-grade NVIDIA RTX 4090 GPU. To evaluate WM4VLA, we conduct challenging experiments in simulation on Kinetix and Meta-World, and on a real-world dynamic conveyor-picking task. Our method outperforms real-time asynchronous VLA baselines both without and with policy retraining, demonstrating the feasibility of world-model foresight for high-fidelity real-time control.",
-    "upvotes": 20,
+    "upvotes": 21,
     "discussionId": "6b1bb431786c7cfcca4ad63f",
     "projectPage": "https://wm4vla.github.io/",
     "githubRepo": "https://github.com/ky-ji/WM4VLA",
@@ -1499,7 +1499,7 @@
      "asynchronous VLA baselines"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 17,
+    "githubStars": 19,
     "organization": {
      "_id": "665c80b1d2b102a5bb77a4de",
      "name": "tsinghua-uni",
@@ -1735,7 +1735,7 @@
      "name": "Hanyangyu"
     },
     "summary": "Robotic manipulation requires both task-level reasoning and precise, efficient action execution. Vision-language models (VLMs) provide strong task understanding and long-horizon reasoning, but using them for direct robot control is costly and imprecise. World-action models (WAMs) and vision-language-action models (VLAs) execute manipulation efficiently through learned action priors, yet struggle to generalize to novel tasks. We introduce Steer-S1, a steerable WAM that combines these strengths by using an external VLM to specify what to do, which object to interact with, and how to move. Steer-S1 translates this guidance into precise actions while retaining the efficiency of learned action priors. We enable this capability through Steerability Pretraining on our 6,500-hour SteerData corpus, which aligns heterogeneous robot demonstrations with subtask instructions, target boxes, and 2D end-effector trajectories. We further propose Guidance Progress Modeling (GPM), which jointly predicts actions and future visual states to capture scene dynamics and progress toward the guided objective. As pretraining data scales, downstream success rises by 55 percentage points with our approach versus 11 points with standard WAM pretraining. In simulation, Steer-S1 achieves 80.1% overall success on RoboTwin 2.0 (+13.8 points in randomized scenes via VLM guidance) and leads on RoboDojo while using over 96% fewer VLM tokens and up to 22times less wall-clock time per episode than direct VLM control. In real-world experiments, it performs fine manipulation independently and achieves over 85% success on complex reasoning and in-context learning tasks with VLM guidance.",
-    "upvotes": 5,
+    "upvotes": 6,
     "discussionId": "6b1a6b239d5f262421e7c8d2",
     "projectPage": "https://hanyangyu1021.github.io/Steer-S1/",
     "githubRepo": "https://github.com/hanyangyu1021/Steer-S1",
@@ -2294,7 +2294,7 @@
      "text-driven control"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 8,
+    "githubStars": 10,
     "organization": {
      "_id": "6475760c33192631bad2bb38",
      "name": "kaist-ai",
@@ -2399,7 +2399,7 @@
      }
     ],
     "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/64ea1e12925565abda02b17b/qFksWdgzQCJExC44H7kpR.mp4"
+     "https://cdn-uploads.huggingface.co/production/uploads/64ea1e12925565abda02b17b/pjAHGtPcMs3OSinCKn93p.mp4"
     ],
     "publishedAt": "2026-12-10T00:00:00.000Z",
     "submittedOnDailyAt": "2026-12-11T00:00:00.000Z",
@@ -2445,7 +2445,7 @@
    "title": "Agentic Video Motion Editing with Point Tracks",
    "summary": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation models struggle with these tasks. We present an agentic framework for text-driven video motion editing. First, a coding agent measures the motion of the source video as point tracks with vision tools and writes code that turns these source tracks into target tracks for the prompt. We then use a track-conditioned video-to-video model to generate the edited video. The target tracks specify where each tracked point moves, so the model follows the edit instead of inferring it from text. The unchanged tracks preserve the rest of the scene. Finally, a fresh session of the agent reviews the result and, if the user approves, revises the tracks. Experiments on edits to actions, interactions, and physical events show that our method improves edit accuracy and preservation compared with open video editors and commercial video generation models. Project page: https://agentic-video-motion-editing.github.io/",
    "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/64ea1e12925565abda02b17b/qFksWdgzQCJExC44H7kpR.mp4"
+    "https://cdn-uploads.huggingface.co/production/uploads/64ea1e12925565abda02b17b/pjAHGtPcMs3OSinCKn93p.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.17336.png",
    "numComments": 2,
@@ -2643,11 +2643,11 @@
      "name": "JimmyPeilin"
     },
     "summary": "Fine-tuning trillion-parameter Mixture-of-Experts (MoE) models locally is essential for privacy-sensitive adaptation, but existing GPU-CPU offloading systems are bottlenecked by PCIe bandwidth and memory bloat in sparse MoE fine-tuning. We present KTransformers-FineTune (KT-FT), a heterogeneous fine-tuning system that replaces offloading with co-compute, turning the host CPU into an active participant in MoE execution. KT-FT combines a layout-aware memory engine with skew-tolerant scheduling to eliminate repacking overheads, sustain efficient CPU execution, and avoid out-of-memory failures at long context lengths. To further improve utility under tight GPU memory budgets, KT-FT introduces LoRA Experts, which use residual VRAM to accelerate convergence and improve final model quality. Across frontier MoE models, KT-FT delivers 4.0 to 16.1 times the fine-tuning throughput of prior offloading systems and scales to 128K-token contexts without OOMs. It also enables the fine-tuning of the 671B-parameter DeepSeek model with a 2K-token context in BF16 precision using merely 10 GB of GPU VRAM alongside the host CPU. As a drop-in backend for existing fine-tuning stacks, KT-FT has already seen adoption in open-source communities, small- and medium-sized enterprises, and foundation-model teams, making privacy-preserving adaptation of trillion-parameter MoE models practical and cost-effective.",
-    "upvotes": 16,
+    "upvotes": 17,
     "discussionId": "6b1ab3fe87eb32c7061c1fbb",
     "githubRepo": "https://github.com/kvcache-ai/ktransformers",
     "githubRepoAddedBy": "user",
-    "githubStars": 19765,
+    "githubStars": 19769,
     "organization": {
      "_id": "67bc79a0f454128f7a45dbdc",
      "name": "KVCache-ai",
@@ -2900,7 +2900,7 @@
      "name": "feishen29"
     },
     "summary": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditions. We trace its formation and organization, relate it to parametric and implicit knowledge and to dark knowledge in distillation, and compare studies by content, internal carrier, method, and supporting evidence. Behavioral comparisons reveal when answers change, but attributing a change to knowledge access requires accounting for the evidence each condition provides. Probes can recover information absent from an answer, while targeted interventions on components and computational paths test whether the model uses it to reach a decision. When performance improves, we must also ask where the information comes from. A prompt may cue prior knowledge, a supervised readout may learn part of the task, and a donor model may supply an item-specific clue. We therefore assess reuse by asking how recipients perform on new inputs, whether they still need the donor at inference, and which original capabilities they retain. We also review how studies measure accessibility and stability, use internal signals to assess answer reliability and model capabilities, and weigh gains against computational costs. Open questions include how to validate perceptual and action knowledge that is hard to verbalize, distinguish elicitation from new learning, and trace changes across architectures and updates. For scientific discovery, world models, and agents, the question is whether inferred regularities withstand independent tests, guide prediction and action in new settings, and can be revised in light of counterexamples.",
-    "upvotes": 86,
+    "upvotes": 87,
     "discussionId": "6b1b95f2786c7cfcca4ad536",
     "projectPage": "https://latentknowledge.org/",
     "githubRepo": "https://github.com/muzishen/Awesome-Latent-Knowledge",
@@ -2930,7 +2930,7 @@
      "agents"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 21,
+    "githubStars": 22,
     "organization": {
      "_id": "6508ab2b349930913196378b",
      "name": "NationalUniversityofSingapore",
@@ -3026,7 +3026,7 @@
     "projectPage": "https://enderfga.cn/DONK/",
     "githubRepo": "https://github.com/Enderfga/DONK",
     "githubRepoAddedBy": "user",
-    "githubStars": 4,
+    "githubStars": 6,
     "organization": {
      "_id": "63a553c4ce5763e06f78669c",
      "name": "showlab",
@@ -3164,7 +3164,7 @@
      "name": "SizheZhao"
     },
     "summary": "Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose MiDiVLA, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling. The framework is motivated by two empirical observations: (1) action information is distributed across multiple quantization scales rather than confined to any individual scale, and (2) scale-specific constraints can reshape this distribution, and the coarsest scale is the only placement with no upstream path for action leakage, which yields the clearest localization. MiDiVLA therefore applies a degeneration constraint to concentrate temporally critical dynamics at the coarsest scale, where compression suppresses appearance-specific information while preserving action-relevant transitions. A temporal composition branch further promotes reusable transition dynamics over frame-specific artifacts. The resulting latent actions provide pseudo-labels for VLA pretraining on Internet videos, followed by adaptation with limited robot data. We evaluate MiDiVLA on LARY, SimplerEnv, and four real-world Franka manipulation tasks. MiDiVLA achieves competitive average representation quality on LARY, with particular strength on robot-centric splits. With EgoDex pretraining, it improves average success from 52.1\\% to 64.6\\% in SimplerEnv and from 38.7\\% to 61.7\\% on the Franka tasks.",
-    "upvotes": 36,
+    "upvotes": 37,
     "discussionId": "6b1b93d2786c7cfcca4ad513",
     "projectPage": "https://weiyu0726.github.io/midivla/",
     "githubRepo": "https://github.com/Weiyu0726/MiDiVLA",
@@ -3184,7 +3184,7 @@
      "EgoDex pretraining"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 26
+    "githubStars": 28
    },
    "publishedAt": "2026-12-09T19:00:00.000Z",
    "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
@@ -3416,7 +3416,7 @@
      "name": "jwhe"
     },
     "summary": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI.",
-    "upvotes": 128,
+    "upvotes": 130,
     "discussionId": "6b1b8653786c7cfcca4ad490",
     "projectPage": "https://halley-lab.github.io/3d-coding",
     "githubRepo": "https://github.com/Halley-Lab/Awesome-3D-Coding",
@@ -3456,7 +3456,7 @@
      "embodied AI"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 199,
+    "githubStars": 211,
     "organization": {
      "_id": "6b1b88f60400e55eb91d4fb2",
      "name": "Halley-Lab",
@@ -3664,7 +3664,7 @@
      "name": "ahmedheakl"
     },
     "summary": "A video assistant on a phone or smart glasses must keep pace with the camera, retrieve events from long ago, and speak only when it should. Current streaming video LLMs miss at least one of these needs. Rebuilding the context at every step is slower than real time, keeping only recent frames forgets the past, and most models answer before the awaited event and keep answering after it. The fix for all three is to avoid redundant work, which a video assistant pays for at every chunk. We present EfficientStream, a streaming video LLM that does not rebuild its context at every step, stores each chunk once, and is trained to answer once per event. It caches the context and, in hybrid models, evicts old chunks only from the attention layers. Evicted keys and values go to disk, and a question about the past places them back without re-encoding any frame. We trace early and redundant answers to training streams that end at the answer and do not show the model its mistakes. Timing correction extends these streams past the answer and trains on the model's rollouts, relabeling only its wrong answers, which raises OVO-Timing F1 by 7.8%. By avoiding redundant work, EfficientStream sets a new accuracy-latency frontier among streaming video LLMs. On a GPU, caching makes EfficientStream-0.8B 2.6x faster than rebuilding its context, at comparable accuracy. On an iPhone 17 Pro, EfficientStream-0.8B streams live video for an hour on 8% of the battery, with a time to first token of 0.12 s. Code and models will be released. Code: https://github.com/ahmedheakl/EfficientStream",
-    "upvotes": 4,
+    "upvotes": 5,
     "discussionId": "6b1b8e87786c7cfcca4ad500",
     "projectPage": "https://ahmedheakl.github.io/EfficientStream/",
     "githubRepo": "https://github.com/ahmedheakl/EfficientStream",
@@ -3690,7 +3690,7 @@
      "EfficientStream-0.8B"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 1,
+    "githubStars": 7,
     "organization": {
      "_id": "61fb9e24dc607a42af5f193f",
      "name": "MBZUAI",
@@ -3805,7 +3805,7 @@
     "projectPage": "https://cvlab-kaist.github.io/ReMemSplat/",
     "githubRepo": "https://github.com/cvlab-kaist/ReMemSplat",
     "githubRepoAddedBy": "user",
-    "githubStars": 20,
+    "githubStars": 25,
     "organization": {
      "_id": "6304f161c2f4f2d4929d52d7",
      "name": "Sony",
@@ -3979,7 +3979,7 @@
     "projectPage": "https://sytwu.github.io/VITRO/",
     "githubRepo": "https://github.com/Sytwu/VITRO",
     "githubRepoAddedBy": "user",
-    "githubStars": 14,
+    "githubStars": 16,
     "organization": {
      "_id": "63e39e6499a032b1c950403d",
      "name": "NYCU",
@@ -4044,7 +4044,7 @@
      "name": "redpig-at-imo"
     },
     "summary": "AI systems are starting to solve scientific problems beyond human reach. However, the same capabilities that enable these breakthroughs also enable increasingly sophisticated hacks. Consider the recent candidate proof of the Riemann Hypothesis by Levent Alpöge and Claude: 17 million lines of Lean code that are far beyond the scale of human review. Is it a proof or a hack, and can we tell the difference? A highly intelligent system may discover ways of hijacking the verifier that we have never seen and may not anticipate.\n  We propose the D^2 Test (Demonstration and Diversification), which detects potential hacks by measuring their transferability across diverse tasks. It is motivated by two observations: reusing an exploit may require less intelligence than discovering it, and exploits of a shared verifier may transfer across unrelated problems. Using mathematics as a test bed, we ask weaker models to learn from a candidate proof and transfer its techniques to diverse hard problems beyond their problem-solving capabilities. Anomalous verifier acceptance suggests that an exploit, rather than mathematical insight, has transferred. A single hacked ``proof'' enables weaker models to fool the verifier on hard problems they cannot solve independently, whereas correct-proof demonstrations do not. Agent swarms further amplify this effect: a hack discovered by one agent can rapidly spread to agents working on different problems. These findings suggest a new approach to auditing superhuman intelligence: rather than asking AI judges to identify hacks, measure the consequences of their transfer. The contagious nature that makes hacks dangerous also makes them detectable.",
-    "upvotes": 3,
+    "upvotes": 4,
     "discussionId": "6b1b8935786c7cfcca4ad4a6",
     "ai_summary": "The D^2 Test detects potential AI-generated proof hacks by measuring whether exploits transfer across diverse mathematical problems, with agent swarms amplifying their spread.",
     "ai_keywords": [
@@ -4251,7 +4251,7 @@
      "DAVIS"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 42,
+    "githubStars": 78,
     "organization": {
      "_id": "6315a1bb86b3db2ac420100e",
      "name": "UW",
@@ -4510,7 +4510,7 @@
      "name": "hanhainebula"
     },
     "summary": "Can coding agents autonomously build effective and efficient search engines in real-world scenarios? To systematically investigate this question, we introduce Search-Engine Bench, the first benchmark for evaluating coding agents' capabilities in search engine development and optimization. Search-Engine Bench comprises 47 realistic tasks spanning the modern search stack, including building and optimizing search pipelines, training backbone models, and developing retrieval-augmented generation systems. Each task separates interactive development on public validation data from isolated evaluation on private held-out queries. We further evaluate representative proprietary and open-weight LLMs paired with widely used coding-agent harnesses. Our experimental results show that, although coding agents can produce executable solutions on most runs, substantial limitations remain in adapting to task-specific requirements, balancing search quality against latency and resource constraints, effectively leveraging validation feedback, and generalizing to unseen queries. These findings highlight key directions for advancing coding agents in autonomous search engine development. We publicly release the complete benchmark data and evaluation toolkit to facilitate future research, and welcome community contributions to continuously expand the benchmark.",
-    "upvotes": 31,
+    "upvotes": 32,
     "discussionId": "6b1b6fdd786c7cfcca4ad33a",
     "projectPage": "https://search-engine-bench.github.io",
     "githubRepo": "https://github.com/VectorSpaceLab/Search-Engine-Bench",
@@ -4525,7 +4525,7 @@
      "backbone models"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 35,
+    "githubStars": 36,
     "organization": {
      "_id": "61be9739d2f9358e24ca0a4f",
      "name": "BAAI",
@@ -4891,7 +4891,18 @@
     "authors": [
      {
       "_id": "6b1b76f1786c7cfcca4ad382",
+      "user": {
+       "_id": "667230de876f9f27d6b097ea",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/667230de876f9f27d6b097ea/hhz4nfTUdAAMIPXw3A342.jpeg",
+       "isPro": false,
+       "fullname": "Hongyang Du",
+       "user": "Hongyang-Du",
+       "type": "user",
+       "name": "Hongyang-Du"
+      },
       "name": "Hongyang Du",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-13T00:45:03.858Z",
       "hidden": false
      },
      {
@@ -4989,7 +5000,7 @@
      "drift-free multi-turn editing"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 249,
+    "githubStars": 258,
     "organization": {
      "_id": "66eb6cd5d10fdbc179fa6a20",
      "name": "USC-PSI-Lab",
@@ -5004,7 +5015,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/667230de876f9f27d6b097ea/pCS2Iez8Jzm0iFddamSpp.png"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.17346.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "667230de876f9f27d6b097ea",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/667230de876f9f27d6b097ea/hhz4nfTUdAAMIPXw3A342.jpeg",
@@ -5024,7 +5035,7 @@
     "fullname": "USC Physical Superintelligence (PSI) Lab",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6552aa185138c382d3228761/vXpouU0ojcyCalAB0bgde.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -5341,7 +5352,7 @@
      "name": "RuiyangSi"
     },
     "summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation. While conventional end-effector (EEF) actions encode isolated motions, executable code inherently captures spatial relationships, temporal dependencies, and compositional logic, making much of the explicit chain-of-thought redundant. This motivates Residual Contextual Reasoning (RCR), which replaces standalone reasoning with line-level semantic annotations that preserve task-relevant context beyond what executable code expresses. By unifying direct EEF control and high-level function calls with residual contextual semantics, code becomes a shared representation for action, reasoning, and memory. Building on this principle, we introduce PyRUA-Coder 1.0, an open 27B robot-use agent trained exclusively in simulation through Residual Context Distillation and reinforcement learning. Across five simulation benchmarks, PyRUA-Coder outperforms an equally sized reasoning agent with 18-45x lower token consumption and achieves approximately 1 s per inference turn. RCR further improves zero-shot task success over code-only generation by 6.6 and 12.1 percentage points on two unseen benchmarks. On RoboTwin 2.0, involving an unseen robot and physics engine, PyRUA-Coder achieves 57.1% success, 3.8x that of the strongest evaluated vision-language-action or world action model. The same policy operates zero-shot and in real time on an unseen physical dual-arm robot. These results suggest that effective open-world robot use requires not more explicit reasoning, but a more expressive action representation complemented by task-relevant residual context.",
-    "upvotes": 52,
+    "upvotes": 54,
     "discussionId": "6b1b739d786c7cfcca4ad351",
     "projectPage": "https://dagroup-pku.github.io/PyRUA-Lean/coder/",
     "organization": {
@@ -5438,7 +5449,7 @@
     "projectPage": "https://r0k1e.github.io/perdura-agent/",
     "githubRepo": "https://github.com/R0k1e/perdura-agent",
     "githubRepoAddedBy": "user",
-    "githubStars": 11,
+    "githubStars": 12,
     "organization": {
      "_id": "6508b28cf36bb51c50faad98",
      "name": "NanyangTechnologicalUniversity",
@@ -5569,12 +5580,12 @@
      "name": "Yanran21"
     },
     "summary": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines. CodeImage describes objects with paths and gradients, and CodeVideo specifies how those objects move. To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coefficients, adjustable gains, and band energies stored in the code. Across nine tasks, we demonstrate how a common code-generation formulation supports unified multimodal generation. The homepage link is https://github.com/QwenLM/Qwen-SVG",
-    "upvotes": 56,
+    "upvotes": 58,
     "discussionId": "6b1b6c07786c7cfcca4ad316",
     "projectPage": "https://qwen.ai/blog?id=qwen-svg&show-html=home",
     "githubRepo": "https://github.com/QwenLM/Qwen-SVG",
     "githubRepoAddedBy": "user",
-    "githubStars": 2851,
+    "githubStars": 2973,
     "organization": {
      "_id": "64c8b5837fe12ecd0a7e92eb",
      "name": "Qwen",
@@ -5589,7 +5600,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/661cfae9a853782abad2a495/o_4NtY-m1MvAH_ugvdffl.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.15631.png",
-   "numComments": 3,
+   "numComments": 4,
    "submittedBy": {
     "_id": "661cfae9a853782abad2a495",
     "avatarUrl": "/avatars/4383618733e0df36de2996b3874540d5.svg",
@@ -5723,7 +5734,7 @@
      "H2-DETR-X"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 35,
+    "githubStars": 37,
     "organization": {
      "_id": "68fcab4d705bf8aa76f7ead1",
      "name": "Intellindust",
@@ -5813,7 +5824,7 @@
      "name": "zj-hu"
     },
     "summary": "Recent robot foundation models use high-level policies to decompose complex tasks into executable subtasks, reducing the reasoning burden on low-level vision-language-action (VLA) policies. However, most existing robot datasets provide only episode-level instructions, lacking the temporally aligned subtask annotations needed to supervise high-level planning and subtask-conditioned action generation. Existing approaches based on vision-language models (VLMs) can overlook key events in robot videos, limiting the accuracy of subtask annotations. To address this issue, we propose Visual Action-Grounded subtask Annotation (VAGA). Our key insight is that visual observations around changes in the motion patterns of individual robot body parts provide key evidence of task progress. VAGA detects visual signal changes to localize action event boundaries, then uses visual evidence from boundary frames to guide a VLM in aggregating action events into subtasks. Experiments on our human-annotated VAGA-Bench and downstream robot learning tasks demonstrate improved temporal annotation quality and effective supervision for high-level policies, VLA models, and world models. The project page of this work is available at https://hu-zijing.github.io/VAGA/",
-    "upvotes": 2,
+    "upvotes": 3,
     "discussionId": "6b1b6ab2786c7cfcca4ad305",
     "projectPage": "https://hu-zijing.github.io/VAGA/",
     "githubRepo": "https://github.com/hu-zijing/VAGA",
@@ -5922,7 +5933,7 @@
     "projectPage": "https://genuxtech.com/research/object-anchor/",
     "githubRepo": "https://github.com/GenuX-Tech/ObjectAnchor",
     "githubRepoAddedBy": "user",
-    "githubStars": 13,
+    "githubStars": 15,
     "organization": {
      "_id": "6b112d10d835eb24d2e57c2a",
      "name": "GenuX-Tech",
@@ -6011,7 +6022,7 @@
      "name": "xyangzhou"
     },
     "summary": "Continuous diffusion language models refine partially resolved token representations across denoising steps, but learning this generation mechanism typically requires substantial training. We present Semi-Continuous Diffusion Language Model (SC-dLLM), the first low-data conversion of pretrained autoregressive (AR) LLMs to blockwise continuous-state generation. Joint endpoint reconstruction and interior denoising adapt the same predictor to MASK inputs, continuous states, and clean-token context. SC-dLLM starts each block from discrete masks, refines unresolved predictions through stochastic continuous states, and commits confident predictions to discrete tokens. This semi-continuous process lets unresolved positions retain and revise partial denoising states while completed tokens provide context for further generation. The 7B conversion uses approximately 1.1B additional training tokens, about 1/41 of ELF's OpenWebText training budget. Across seven benchmarks spanning code generation, mathematics, instruction following, and knowledge-intensive QA, our 1.5B and 7B models achieve overall scores of 46.8 and 63.89, outperforming their AR initializers, AR fine-tuning controls, Fast-dLLM v2, and Fast-dLLM v2-FT. On HumanEval Plus and MBPP Plus, the 7B model outperforms Fast-dLLM v2 by 1.83 and 8.47 points while achieving 1.27times and 1.14times throughput, respectively. Code: https://github.com/xyangzhou/SC-dLLM & Model: https://huggingface.co/xyangzhou/SC-dLLM",
-    "upvotes": 20,
+    "upvotes": 21,
     "discussionId": "6b1b6435786c7cfcca4ad2cf",
     "githubRepo": "https://github.com/xyangzhou/SC-dLLM",
     "githubRepoAddedBy": "user",
@@ -6040,7 +6051,7 @@
      "MBPP Plus"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 14,
+    "githubStars": 15,
     "organization": {
      "_id": "6508ab2b349930913196378b",
      "name": "NationalUniversityofSingapore",
@@ -6260,7 +6271,7 @@
      "name": "pkuvcl"
     },
     "summary": "Household mobile manipulation alternates between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-frequency control, and local views lose room context. We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, builds a truncated signed distance field (TSDF) map online via simultaneous localization and mapping (SLAM), and pairs goal-level and motion-level primitives to reduce queries while preserving low-level control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks, exceeding RoboHarness V2 (0.4572, 26.00%), and reaches a 70.5 five-dimension average on 37 RobotAgentBench tasks, surpassing Codex / Astra 6.2 (62.3).",
-    "upvotes": 31,
+    "upvotes": 32,
     "discussionId": "6b1a51e49d5f262421e7c822",
     "projectPage": "https://kaname-madoka18.github.io/mobilerua-page/",
     "githubRepo": "https://github.com/kaname-madoka18/MobileRUA",
@@ -6533,7 +6544,7 @@
      "Gaussian correction"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 119,
+    "githubStars": 123,
     "organization": {
      "_id": "6609f50bf4ab651901ae4541",
      "name": "hongkongust",
@@ -6649,7 +6660,7 @@
      "SharedScene-Bench"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 10
+    "githubStars": 16
    },
    "publishedAt": "2026-12-05T19:00:00.000Z",
    "title": "Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors",
