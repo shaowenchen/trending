@@ -1,8 +1,194 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-16T13:23:51.771Z",
+ "fetchedAt": "2026-12-16T15:25:58.656Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2612.25078",
+    "authors": [
+     {
+      "_id": "6b2270295ee625b5b3551ff5",
+      "user": {
+       "_id": "618c42e4f35289d4bcab9cf1",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/618c42e4f35289d4bcab9cf1/wHmPhjRWUDdhyJMm8-jiJ.jpeg",
+       "isPro": true,
+       "fullname": "Yasmin Moslem",
+       "user": "ymoslem",
+       "type": "user",
+       "name": "ymoslem"
+      },
+      "name": "Yasmin Moslem",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-16T14:47:33.292Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b2270295ee625b5b3551ff6",
+      "name": "John D. Kelleher",
+      "hidden": false
+     }
+    ],
+    "publishedAt": "2026-12-15T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-16T00:00:00.000Z",
+    "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
+    "submittedOnDailyBy": {
+     "_id": "618c42e4f35289d4bcab9cf1",
+     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/618c42e4f35289d4bcab9cf1/wHmPhjRWUDdhyJMm8-jiJ.jpeg",
+     "isPro": true,
+     "fullname": "Yasmin Moslem",
+     "user": "ymoslem",
+     "type": "user",
+     "name": "ymoslem"
+    },
+    "summary": "Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment's configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction's median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling the bound gives a median error below 7% in every blind test on NVIDIA GPUs, and 21.7 to 23.3% on AMD MI350X. On our NVIDIA runs, a correction trained on similar runs has a lower median error than the bound alone in every blind test where it was scored. We also release ServeRoofline, a tool that estimates TPOT before a deployment is measured, with or without one run on the target GPU.",
+    "upvotes": 0,
+    "discussionId": "6b2270295ee625b5b3551ff7",
+    "projectPage": "https://huggingface.co/spaces/ymoslem/ServeRoofline",
+    "githubRepo": "https://github.com/ymoslem/ServeRoofline",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "A roofline-based estimator with learned corrections can predict LLM serving latency for unseen GPUs and models, and a single measurement on the target GPU substantially improves accuracy.",
+    "ai_keywords": [
+     "large language model (LLM)",
+     "time per output token (TPOT)",
+     "roofline bound",
+     "learned corrections",
+     "InferenceX benchmark",
+     "ServeRoofline-Bench",
+     "attention designs",
+     "ServeRoofline"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 0
+   },
+   "publishedAt": "2026-12-14T19:00:00.000Z",
+   "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
+   "summary": "Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment's configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction's median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling the bound gives a median error below 7% in every blind test on NVIDIA GPUs, and 21.7 to 23.3% on AMD MI350X. On our NVIDIA runs, a correction trained on similar runs has a lower median error than the bound alone in every blind test where it was scored. We also release ServeRoofline, a tool that estimates TPOT before a deployment is measured, with or without one run on the target GPU.",
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.25078.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "618c42e4f35289d4bcab9cf1",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/618c42e4f35289d4bcab9cf1/wHmPhjRWUDdhyJMm8-jiJ.jpeg",
+    "fullname": "Yasmin Moslem",
+    "name": "ymoslem",
+    "type": "user",
+    "isPro": true,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 29,
+    "isUserFollowing": false
+   },
+   "isAuthorParticipating": true
+  },
+  {
+   "paper": {
+    "id": "2612.12963",
+    "authors": [
+     {
+      "_id": "6b2020e571b028f2e7175d37",
+      "name": "Weikai Huang",
+      "hidden": false
+     },
+     {
+      "_id": "6b2020e571b028f2e7175d38",
+      "name": "Jieyu Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b2020e571b028f2e7175d39",
+      "name": "Sijun Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b2020e571b028f2e7175d3a",
+      "name": "Bowen Wen",
+      "hidden": false
+     },
+     {
+      "_id": "6b2020e571b028f2e7175d3b",
+      "name": "Baicheng Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b2020e571b028f2e7175d3c",
+      "name": "Gehao Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b2020e571b028f2e7175d3d",
+      "name": "Bharath Hariharan",
+      "hidden": false
+     },
+     {
+      "_id": "6b2020e571b028f2e7175d3e",
+      "name": "Zhongzheng Ren",
+      "hidden": false
+     },
+     {
+      "_id": "6b2020e571b028f2e7175d3f",
+      "name": "Ranjay Krishna",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/65cb0dcc4913057ac82a7a31/3cmYXjb6F3l5SVjpCk86U.mp4"
+    ],
+    "publishedAt": "2026-12-08T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-16T00:00:00.000Z",
+    "title": "WildTrack3D: Metric 3D Tracking in the Wild",
+    "submittedOnDailyBy": {
+     "_id": "65cb0dcc4913057ac82a7a31",
+     "avatarUrl": "/avatars/65cb0dcc4913057ac82a7a31.svg",
+     "isPro": true,
+     "fullname": "Weikai Huang",
+     "user": "weikaih",
+     "type": "user",
+     "name": "weikaih"
+    },
+    "summary": "To understand the physical world, vision models must reason about objects not just as they appear in individual 2D frames, but as they persist and evolve through 3D space and time. Although it is possible today to track 3D objects by combining 2D tracking methods with single-frame 3D detection, independently estimating geometry in each frame fails to exploit information accumulated across observations. We introduce WildTrack3D, a model for promptable in-the-wild 3D object tracking that maintains both object identity and geometric information over time. WildTrack3D combines a promptable video tracker with a depth-anchored 3D prediction head and an object-centric 3D memory of earlier frames, which keeps the predicted boxes consistent over time. To support training across diverse objects and motion patterns, we introduce WildTrack3D-2M, a collection of 238K videos and 2.29M object tracks from fourteen sources, including four newly constructed datasets. WildTrack3D substantially outperforms the strongest baseline, a promptable 2D tracker whose masks are lifted to 3D boxes with depth in every frame, achieving 37.4 vs. 26.6 3D AUC with depth input on evaluation datasets drawn from training domains and 49.0 vs. 30.5 on datasets excluded from video training. We will release our code, models, and the newly constructed datasets.",
+    "upvotes": 2,
+    "discussionId": "6b2020e571b028f2e7175d40",
+    "projectPage": "https://weikaih04.github.io/wildtrack3d",
+    "githubRepo": "https://github.com/weikaih04/wildtrack3d",
+    "githubRepoAddedBy": "user",
+    "githubStars": 5,
+    "organization": {
+     "_id": "6315a1bb86b3db2ac420100e",
+     "name": "UW",
+     "fullname": "University of Washington",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/61ac8f8a00d01045fca0ad2f/gr5B_WVvbMr4kTox5UkwZ.jpeg"
+    }
+   },
+   "publishedAt": "2026-12-07T19:00:00.000Z",
+   "title": "WildTrack3D: Metric 3D Tracking in the Wild",
+   "summary": "To understand the physical world, vision models must reason about objects not just as they appear in individual 2D frames, but as they persist and evolve through 3D space and time. Although it is possible today to track 3D objects by combining 2D tracking methods with single-frame 3D detection, independently estimating geometry in each frame fails to exploit information accumulated across observations. We introduce WildTrack3D, a model for promptable in-the-wild 3D object tracking that maintains both object identity and geometric information over time. WildTrack3D combines a promptable video tracker with a depth-anchored 3D prediction head and an object-centric 3D memory of earlier frames, which keeps the predicted boxes consistent over time. To support training across diverse objects and motion patterns, we introduce WildTrack3D-2M, a collection of 238K videos and 2.29M object tracks from fourteen sources, including four newly constructed datasets. WildTrack3D substantially outperforms the strongest baseline, a promptable 2D tracker whose masks are lifted to 3D boxes with depth in every frame, achieving 37.4 vs. 26.6 3D AUC with depth input on evaluation datasets drawn from training domains and 49.0 vs. 30.5 on datasets excluded from video training. We will release our code, models, and the newly constructed datasets.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/65cb0dcc4913057ac82a7a31/3cmYXjb6F3l5SVjpCk86U.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.12963.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "65cb0dcc4913057ac82a7a31",
+    "avatarUrl": "/avatars/65cb0dcc4913057ac82a7a31.svg",
+    "fullname": "Weikai Huang",
+    "name": "weikaih",
+    "type": "user",
+    "isPro": true,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 16,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "6315a1bb86b3db2ac420100e",
+    "name": "UW",
+    "fullname": "University of Washington",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/61ac8f8a00d01045fca0ad2f/gr5B_WVvbMr4kTox5UkwZ.jpeg"
+   },
+   "isAuthorParticipating": false
+  },
   {
    "paper": {
     "id": "2612.21921",
@@ -155,7 +341,18 @@
     "authors": [
      {
       "_id": "6b2255d05ee625b5b3551f64",
+      "user": {
+       "_id": "64faed2e5ca946a010857aec",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64faed2e5ca946a010857aec/eR8Hx0Dyy-DrPd1rmww8_.png",
+       "isPro": true,
+       "fullname": "Xu Lin",
+       "user": "gatilin",
+       "type": "user",
+       "name": "gatilin"
+      },
       "name": "Xu Lin",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-16T14:49:23.383Z",
       "hidden": false
      },
      {
@@ -295,7 +492,7 @@
     "fullname": "Tencent",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/Lp3m-XLpjQGwBItlvn69q.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -713,7 +910,18 @@
     "authors": [
      {
       "_id": "6b2248035ee625b5b3551eb2",
+      "user": {
+       "_id": "6385dc50c12615765caa3cf0",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6385dc50c12615765caa3cf0/AsS1G7iLNqZt_Q0S9BEuF.png",
+       "isPro": true,
+       "fullname": "Eonhow",
+       "user": "yuzhe",
+       "type": "user",
+       "name": "yuzhe"
+      },
       "name": "Enhao Huang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-16T14:49:31.784Z",
       "hidden": false
      },
      {
@@ -760,7 +968,7 @@
      "name": "yuzhe"
     },
     "summary": "When the facts that favor the right answer are spread across agents while the facts they all share point elsewhere, LLM multi-agent systems follow the shared facts, and adding agents makes them worse. Social psychology knows this failure of human groups as the hidden-profile trap. Viewing the decision as truth discovery over the agents' messages, we trace the failure to echo, a dependence among sources that the system creates itself: agents spend their messages on what recipients already hold, and each added agent repeats every shared fact once more, so shared facts gain weight as the system grows; scripted confederates confirm that repeating shared facts lowers accuracy while repeating a hidden fact raises it. Existing remedies decide what to say from the sender's side, without seeing who holds what. We introduce a back-channel that makes holdings visible, so that each fact reaches the decision once: agents broadcast 8-byte fingerprints of their facts and relay only what some recipient lacks. It needs no training and plugs into any protocol, textual or latent. Across four models, it raises accuracy from 30.0% to 93.8% with Gemma, above all ten baselines, and from 20.7% to 96.6% with Qwen3.6-Plus, using fewer tokens; with 17 Gemma agents, it stays above 91% while the default falls to 10.2%. The trap and the remedy carry over to orchestrator-worker systems, latent communication and real web documents. Code and data are available at https://github.com/EonHao/AgentEcho.",
-    "upvotes": 4,
+    "upvotes": 5,
     "discussionId": "6b2248035ee625b5b3551eb9",
     "githubRepo": "https://github.com/EonHao/AgentEcho",
     "githubRepoAddedBy": "user",
@@ -795,7 +1003,7 @@
     "followerCount": 5,
     "isUserFollowing": false
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -803,7 +1011,18 @@
     "authors": [
      {
       "_id": "6b2247c35ee625b5b3551ea7",
+      "user": {
+       "_id": "6385dc50c12615765caa3cf0",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6385dc50c12615765caa3cf0/AsS1G7iLNqZt_Q0S9BEuF.png",
+       "isPro": true,
+       "fullname": "Eonhow",
+       "user": "yuzhe",
+       "type": "user",
+       "name": "yuzhe"
+      },
       "name": "Enhao Huang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-16T14:49:34.096Z",
       "hidden": false
      },
      {
@@ -855,7 +1074,7 @@
      "name": "yuzhe"
     },
     "summary": "Long-term memory has emerged as a critical component of LLM agents that work with users and with each other over weeks of interaction. However, existing agent memories rely on an implicit assumption that every conflict among remembered facts has a single winner: they let the model pick one version, overwrite older entries with newer ones, or resolve conflicts at read time into one value. We show that this assumption breaks whenever the evidence only partially orders the versions (a fact recorded late, an unverified report, an undated statement) or when a fact depends on another that has since changed; the memory then returns a confident but unsupported answer. To address this issue, we propose CertMem, a memory that answers with certain answers, a notion from the theory of inconsistent databases. Specifically, CertMem stores what an LLM extracts from each session as versions under key constraints, dependency rules and deletions, orders them by a partial priority derived from source and valid time, and returns a value only if it holds in every preferred repair of the memory; otherwise it reports that the answer is not determined and why. Certain answers over this memory are sound, independent of the order in which facts are written, and computable in polynomial time for rooted path queries. Extensive experiments on three benchmarks, two agent harnesses and three LLM backbones show that CertMem cuts wrong answers by a wide margin under dependency changes, deletions and partially ordered evidence, matches the strongest baselines on standard conflicts, and reads several times fewer tokens per question than full-context reading. Code and data are available at https://github.com/EonHao/CertMem.",
-    "upvotes": 5,
+    "upvotes": 6,
     "discussionId": "6b2247c45ee625b5b3551eaf"
    },
    "publishedAt": "2026-12-14T19:00:00.000Z",
@@ -876,7 +1095,7 @@
     "followerCount": 5,
     "isUserFollowing": false
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -884,7 +1103,18 @@
     "authors": [
      {
       "_id": "6b2242405ee625b5b3551e7b",
+      "user": {
+       "_id": "64bb77e786e7fb5b8a317a43",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64bb77e786e7fb5b8a317a43/J0jOrlZJ9gazdYaeSH2Bo.png",
+       "isPro": true,
+       "fullname": "kcz",
+       "user": "kcz358",
+       "type": "user",
+       "name": "kcz358"
+      },
       "name": "Kaichen Zhang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-16T14:49:36.049Z",
       "hidden": false
      },
      {
@@ -974,10 +1204,10 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 23,
+    "followerCount": 24,
     "isUserFollowing": false
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -1272,7 +1502,7 @@
      "name": "Jeryi"
     },
     "summary": "Artificial intelligence (AI) has advanced science largely by addressing predefined tasks, yet identifying where AI could further advance scientific knowledge remains challenging. We developed AI Science Navigator to identify research opportunities in the scientific literature. Across 24,349 question records in 24 fields, most research plans prioritized establishing conditions for learning and validation. Among 5,261 records that met our AI readiness criteria and showed limited AI progress, 47.2% showed substantial progress when all scientific methods were considered. Most literature-supported proposals for AI addressed specific scientific subgoals. Task-specific evidence assembled by AI Science Navigator improved ratings of model-generated research plans. Studies of four questions selected from its candidate list yielded measurable performance gains. Our approach makes scientific target selection a systematic, evidence-informed step in AI-driven discovery.",
-    "upvotes": 17,
+    "upvotes": 18,
     "discussionId": "6b2232025ee625b5b3551e07",
     "projectPage": "https://aisciencenavigator.top/",
     "githubRepo": "https://github.com/Jeryi-Sun/ai-science-navigator",
@@ -1526,7 +1756,18 @@
     "authors": [
      {
       "_id": "6b1a5d819d5f262421e7c848",
+      "user": {
+       "_id": "6922c5cae48ed72eeae574a0",
+       "avatarUrl": "/avatars/6922c5cae48ed72eeae574a0.svg",
+       "isPro": true,
+       "fullname": "JW",
+       "user": "hulehule",
+       "type": "user",
+       "name": "hulehule"
+      },
       "name": "Jiang Wu",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-16T14:51:14.085Z",
       "hidden": false
      },
      {
@@ -1605,7 +1846,7 @@
     "fullname": "GoogleDeepMind",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6a153cb9a34f4d9db4bbbd5e/kDYQdARkY_o_BW_ale87U.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -1623,7 +1864,18 @@
      },
      {
       "_id": "6b2221eb5ee625b5b3551d3e",
+      "user": {
+       "_id": "64b741e19ebb7e6c7dd2655a",
+       "avatarUrl": "/avatars/64b741e19ebb7e6c7dd2655a.svg",
+       "isPro": false,
+       "fullname": "Huang",
+       "user": "mx262",
+       "type": "user",
+       "name": "mx262"
+      },
       "name": "Mingxin Huang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-16T14:49:39.795Z",
       "hidden": false
      },
      {
@@ -1729,7 +1981,7 @@
     "fullname": "BAIDU",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/64f187a2cc1c03340ac30498/TYYUxK8xD1AxExFMWqbZD.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -1737,7 +1989,18 @@
     "authors": [
      {
       "_id": "6b2220435ee625b5b3551d38",
+      "user": {
+       "_id": "637353cfe75ef9e9652cbf5f",
+       "avatarUrl": "/avatars/637353cfe75ef9e9652cbf5f.svg",
+       "isPro": true,
+       "fullname": "hao",
+       "user": "haowu11",
+       "type": "user",
+       "name": "haowu11"
+      },
       "name": "Hao Wu",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-16T14:49:41.692Z",
       "hidden": false
      }
     ],
@@ -1829,7 +2092,7 @@
     "followerCount": 4,
     "isUserFollowing": false
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -2218,7 +2481,7 @@
      "name": "sohyunan"
     },
     "summary": "Vision-Language-Action (VLA) models benefit from complementary camera views that mitigate occlusions and limited visibility in robotic manipulation. However, conventional multi-view processing increases visual encoding costs and introduces numerous visual tokens into the large Vision-Language Model (VLM), substantially increasing computation during training and inference. We propose Edge-Expert VLA (EE-VLA), an efficient and scalable framework that preserves the host VLA's original vision--language pathway while assigning lightweight visual experts to additional cameras. Each expert extracts a single compact token that directly conditions action generation, reducing visual encoding and action-side costs while bypassing the large VLM. These decoupled experts can operate in parallel with the host VLA's vision--language processing or be deployed near their respective cameras to further reduce central computational load. Across three manipulation benchmarks using GR00T N1.7 and π_{0.5} models, EE-VLA achieves comparable or improved performance over conventional full multi-view processing. On RoboCasa-GR1-Tabletop-Tasks, five-camera EE-VLA achieves 66.3\\% success rate with GR00T N1.7, compared with 66.1\\% for conventional processing and 51.2\\% for the single-camera baseline. With π_{0.5}, EE-VLA achieves 59.2\\% versus 45.2\\% for conventional processing. Scaling from one to five cameras increases inference FLOPs by only 25.0\\% with EE-VLA, compared with 214.5\\% conventionally, while also reducing training costs and inference latency. Further analyses reveal how complementary viewpoints improve robustness to camera disruptions and policy learning efficiency, and characterize the contribution of individual views to action prediction. Overall, EE-VLA provides a scalable approach to leveraging multi-view perception in VLA models with substantially reduced computational overhead.",
-    "upvotes": 13,
+    "upvotes": 14,
     "discussionId": "6b2219985ee625b5b3551ce8",
     "ai_summary": "EE-VLA assigns lightweight visual experts to additional camera views, producing compact tokens for action generation and reducing computation while matching or improving robotic manipulation performance.",
     "ai_keywords": [
@@ -2301,7 +2564,18 @@
      },
      {
       "_id": "6b2100c471b028f2e7176386",
+      "user": {
+       "_id": "65ec01fd770aa0e25d9374dc",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/65ec01fd770aa0e25d9374dc/yvLWwBEdAdHb-8EdUHg3n.jpeg",
+       "isPro": false,
+       "fullname": "Shijie Lian",
+       "user": "LiamLian0727",
+       "type": "user",
+       "name": "LiamLian0727"
+      },
       "name": "Shijie Lian",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-16T14:50:04.703Z",
       "hidden": false
      },
      {
@@ -2384,7 +2658,7 @@
      "name": "Sofilyzia"
     },
     "summary": "Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360^circ-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective---predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions. One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that predicting already visible rays across rotated frames drives most of the gain by directly suppressing projection-induced feature drift. Without task priors or architectural customization, the same recipe improves rotated segmentation across 15 of 16 diverse pretrained backbones---and even upgrades task-distilled panoramic encoders---while scaling monotonically across six DINOv3 capacities from 21M to 6.7B parameters to reach 54.98 upright and 54.49 rotated mIoU, virtually closing the orientation gap. Finally, we introduce 360RepBench, evaluating frozen representations across 14 perception, geometric, and restoration tracks powered by our 30,000-pair PanoEnhance-10K dataset.",
-    "upvotes": 158,
+    "upvotes": 170,
     "discussionId": "6b2100c471b028f2e7176392",
     "ai_summary": "A simple latent-prediction objective adapts frozen pretrained visual encoders to 360° panoramas, improving geometric and semantic performance without changing inference cost.",
     "ai_keywords": [
@@ -2695,7 +2969,6 @@
      "generalization"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 2,
     "organization": {
      "_id": "63ba7720fc454697637969f1",
      "name": "Beihang",
@@ -3189,7 +3462,7 @@
      "name": "mcfloundinho"
     },
     "summary": "Scaling dexterous robot manipulation from human egocentric video requires converting raw RGB recordings into frame-aligned supervision: metric 3D poses for both hands and the head camera, paired with per-hand action language on the same timeline. Existing multi-model pipelines chain independent detectors, SLAM, depth estimators, and VLMs that compound occlusion dropouts, scale drift, and cross-modal desynchronization. We present Anneal, a unified egocentric video annotator built by parameter-efficient adaptation of a single frozen Cosmos 3 Mixture-of-Transformers (MoT) world model to predict action language, bimanual 3D hand pose, and metric head-camera trajectory at once across monocular and synchronized stereo RGB streams. Processing a video clip at a time in one pass amortizes the 15.2B backbone into 6.7 s per 16-second clip on one GPU via deterministic single-forward action readout, while bidirectional temporal context and pretrained world priors provide implicit infilling against occlusion without any hand detector. The generation tower regresses continuous 3D hand skeletons and metric camera motion with camera-intrinsics conditioning; the understanding tower emits untimed macro activities interleaved with dual-slot per-hand timelines. Across ARCTIC, HOT3D, and EgoStandard, Anneal achieves 1.000 / 0.992 / 1.000 hand frame accuracy, 15.33 / 15.22 / 9.19 mm penalized 3D pose error (MP-p), and native metric camera trajectories (0.941 / 0.987 arc-length ratio; 14.4 and 13.3 mm translation RPE with lightweight KLT bundle adjustment). We introduce AnnealBench (49 egocentric manipulation clips), where Anneal scores 69.33 overall (+7.47 over unadapted Cosmos 3, comparable to GPT-6.3 Astra at 72.39, with top 0.820 transition precision). Scaling training data to 20,000 hours cuts wrist error by 61% (57.9 to 22.5 mm) and finger error by 48% (12.7 to 6.6 mm) log-linearly without saturation.",
-    "upvotes": 9,
+    "upvotes": 10,
     "discussionId": "6b220bde5ee625b5b3551c90",
     "projectPage": "https://anneal.dex-gem.com",
     "organization": {
@@ -3275,7 +3548,18 @@
      },
      {
       "_id": "6b21f8bc5ee625b5b3551bfb",
+      "user": {
+       "_id": "63bbf071d8d676a2299c7d0b",
+       "avatarUrl": "/avatars/63bbf071d8d676a2299c7d0b.svg",
+       "isPro": false,
+       "fullname": "NaiveBayes",
+       "user": "Guan123",
+       "type": "user",
+       "name": "Guan123"
+      },
       "name": "Kaisi Guan",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-16T14:49:51.237Z",
       "hidden": false
      },
      {
@@ -4036,7 +4320,7 @@
      "name": "asfigh665"
     },
     "summary": "Compressing the visual key-value (KV) cache of vision-and-language navigation (VLN) agents involves two decisions: which entries to retain and at what precision to store them. Hybrid methods typically derive both decisions from a single attention-based importance ranking, which assumes that entries worth retaining also deserve higher precision. We find that an entry can be costly to delete yet tolerate low-precision storage. A local analysis explains this mismatch: attention measures how strongly an entry is used, but deletion and quantization alter the entry in different ways. In controlled offline experiments on NaVILA, NaVid, and StreamVLN, matching measured rankings to operations lowers reference-action NLL by 2%-11% compared with reusing the measured deletion ranking, at the same operation counts and bytes. Used as an oracle, these rankings lower NLL by 16%-38% compared with the strongest of five adapted scoring rules, leaving headroom for operation-aware signals. Building on this finding, we introduce OpKV, a training-free method in which attention scores guide deletion and an attention-output reconstruction loss, computed with queries the model has already produced, guides precision allocation. Across 18,372 closed-loop episode executions on R2R-CE and RxR-CE, OpKV retains 95.67%-101.97% of the uncompressed agents' navigation success rate on all three frameworks at a nominal visual-KV compression of approximately 18x. These results identify operation-specific signals, beyond a shared attention ranking, as a complementary axis for KV-cache compression.",
-    "upvotes": 3,
+    "upvotes": 5,
     "discussionId": "6b2115e4a352d2812d8a232c",
     "ai_summary": "Operation-specific signals for visual KV-cache deletion and precision allocation, rather than a shared attention ranking, enable a training-free method to preserve navigation success at about 18x compression.",
     "ai_keywords": [
@@ -4339,7 +4623,7 @@
      "name": "cai-qi"
     },
     "summary": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective. HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text--video--audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards. It supports content-adaptive 5--20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds. A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity. We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes.",
-    "upvotes": 66,
+    "upvotes": 72,
     "discussionId": "6b21513e389bf411fa4c6441",
     "githubRepo": "https://github.com/HiDream-ai/API-World",
     "githubRepoAddedBy": "user",
@@ -5080,7 +5364,7 @@
      "name": "jini-yang"
     },
     "summary": "We present Track Action Model (TAM), which repurposes a pretrained video-diffusion 3D point tracker into a manipulation policy. From a single RGB-D observation and an instruction, TAM forecasts dense 3D scene motion anchored to the initial scene, and its action head reads these motion latents at task-relevant points to predict a complete sequence of robot poses and gripper commands. Trained only on synthetic data, TAM transfers zero-shot to real-world tasks with occlusion, distractors, and pouring, outperforming a video-generation pipeline and a simulation-trained VLM-based policy. With ten demonstrations, it learns new tasks and adapts to layouts where all baselines fail. Keeping dense track supervision during action learning improves both forecasting accuracy and task success.",
-    "upvotes": 33,
+    "upvotes": 34,
     "discussionId": "6b210b0071b028f2e71763c9",
     "projectPage": "https://cvlab-kaist.github.io/TAM",
     "githubRepo": "https://github.com/cvlab-kaist/TAM",
@@ -5345,7 +5629,18 @@
      },
      {
       "_id": "6b20dd9b71b028f2e71760d4",
+      "user": {
+       "_id": "6b225188b546168b4b85fd52",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6b225188b546168b4b85fd52/SomVpz7jb12ShswKA4l64.jpeg",
+       "isPro": false,
+       "fullname": "Zhehao Yin",
+       "user": "YINZHEHAO",
+       "type": "user",
+       "name": "YINZHEHAO"
+      },
       "name": "Zhehao Yin",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-16T14:50:34.374Z",
       "hidden": false
      },
      {
@@ -5533,213 +5828,6 @@
     "name": "AFARI-Research",
     "fullname": "AFARI",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/658beb967a006cce465b78a7/bstN7535Wle99xh3CZt4U.jpeg"
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.21970",
-    "authors": [
-     {
-      "_id": "6b20ffd171b028f2e7176375",
-      "name": "Yichuan Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e7176376",
-      "name": "Zhifei Li",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e7176377",
-      "name": "Fangzhou Zhao",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e7176378",
-      "name": "Jiacheng Zhu",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e7176379",
-      "name": "Shuhua Yu",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e717637a",
-      "name": "Tianyu Liu",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e717637b",
-      "name": "Davide Italiano",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e717637c",
-      "name": "Ravi Netravali",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e717637d",
-      "name": "Tri Dao",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e717637e",
-      "name": "Alex Dimakis",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e717637f",
-      "name": "Ion Stoica",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e7176380",
-      "name": "Matei Zaharia",
-      "hidden": false
-     },
-     {
-      "_id": "6b20ffd171b028f2e7176381",
-      "name": "Joseph E. Gonzalez",
-      "hidden": false
-     }
-    ],
-    "publishedAt": "2026-12-14T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-15T00:00:00.000Z",
-    "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
-    "submittedOnDailyBy": {
-     "_id": "626e3449e7914f0d5ea78ad1",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/626e3449e7914f0d5ea78ad1/pVzdmdPMpNcxuj94qiIvB.jpeg",
-     "isPro": false,
-     "fullname": "Yichuan",
-     "user": "Chrisyichuan",
-     "type": "user",
-     "name": "Chrisyichuan"
-    },
-    "summary": "Agentic reinforcement learning (RL) on long-horizon tasks is now a key stage of LLM training. As the policy improves, more fixed tasks become trivially solved, while those out of reach stay unsolved; neither provides a learning signal, and performance plateaus. We introduce ArtRL (Adaptively Rewriting Tasks Online for Agentic RL), a new paradigm in which every training task adapts its difficulty to the policy. When a task gives no signal, a coding agent reads its rollouts and rewrites the task's instruction, environment, reference solution, and verifier. Yet doing this well online is hard: each rewrite must exercise a real skill, match the policy's ability, and stay correctly graded, without stalling training. ArtRL meets this with four designs: trace-guided rewriting adds scaffolding where attempts get stuck and real domain requirements where all pass; two-level task memory, spanning each task's history and results on other tasks, calibrates difficulty; decoupled verification has a second agent write the verifier blind to the reference solution, so it checks what is asked, not how; and asynchronous task refresh runs alongside RL, adding zero wall-clock time. With RL alone (no SFT) on only 1,235 seed tasks, ArtRL lifts Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1, more than doubling the gain of fixed-task RL (31.0%) and setting open-source SOTA at this scale, with over 4x the gain of Tmax-9B, trained on 15K tasks (26.5%). On 35B-A3B and 122B-A10B, it rises from 31.7% and 42.9% to 46.1% and 56.0%, while fixed-task RL stalls at 39.6% and 50.8%. Gains transfer to held-out coding, enterprise, and other benchmarks and unseen harnesses, with the least reward hacking on a reward-hacking benchmark. ArtRL turns training data from a fixed input into a living part of the loop: AI agents rewrite the tasks that train other agents, a concrete step toward recursive self-improvement (RSI).",
-    "upvotes": 20,
-    "discussionId": "6b20ffd171b028f2e7176382",
-    "projectPage": "https://artrl.ai/",
-    "githubRepo": "https://github.com/facebookresearch/ArtRL",
-    "githubRepoAddedBy": "user",
-    "githubStars": 51
-   },
-   "publishedAt": "2026-12-13T19:00:00.000Z",
-   "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
-   "summary": "Agentic reinforcement learning (RL) on long-horizon tasks is now a key stage of LLM training. As the policy improves, more fixed tasks become trivially solved, while those out of reach stay unsolved; neither provides a learning signal, and performance plateaus. We introduce ArtRL (Adaptively Rewriting Tasks Online for Agentic RL), a new paradigm in which every training task adapts its difficulty to the policy. When a task gives no signal, a coding agent reads its rollouts and rewrites the task's instruction, environment, reference solution, and verifier. Yet doing this well online is hard: each rewrite must exercise a real skill, match the policy's ability, and stay correctly graded, without stalling training. ArtRL meets this with four designs: trace-guided rewriting adds scaffolding where attempts get stuck and real domain requirements where all pass; two-level task memory, spanning each task's history and results on other tasks, calibrates difficulty; decoupled verification has a second agent write the verifier blind to the reference solution, so it checks what is asked, not how; and asynchronous task refresh runs alongside RL, adding zero wall-clock time. With RL alone (no SFT) on only 1,235 seed tasks, ArtRL lifts Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1, more than doubling the gain of fixed-task RL (31.0%) and setting open-source SOTA at this scale, with over 4x the gain of Tmax-9B, trained on 15K tasks (26.5%). On 35B-A3B and 122B-A10B, it rises from 31.7% and 42.9% to 46.1% and 56.0%, while fixed-task RL stalls at 39.6% and 50.8%. Gains transfer to held-out coding, enterprise, and other benchmarks and unseen harnesses, with the least reward hacking on a reward-hacking benchmark. ArtRL turns training data from a fixed input into a living part of the loop: AI agents rewrite the tasks that train other agents, a concrete step toward recursive self-improvement (RSI).",
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.21970.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "626e3449e7914f0d5ea78ad1",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/626e3449e7914f0d5ea78ad1/pVzdmdPMpNcxuj94qiIvB.jpeg",
-    "fullname": "Yichuan",
-    "name": "Chrisyichuan",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 4,
-    "isUserFollowing": false
-   },
-   "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.22772",
-    "authors": [
-     {
-      "_id": "6b20e97471b028f2e7176194",
-      "user": {
-       "_id": "64c1f02bb9d81735a12a9ef6",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64c1f02bb9d81735a12a9ef6/DvamojbJQhiBMFOiVVvBO.jpeg",
-       "isPro": false,
-       "fullname": "Zichong Meng",
-       "user": "cr8br0ze",
-       "type": "user",
-       "name": "cr8br0ze"
-      },
-      "name": "Zichong Meng",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-15T08:45:03.831Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b20e97471b028f2e7176195",
-      "name": "Zeyu Han",
-      "hidden": false
-     },
-     {
-      "_id": "6b20e97471b028f2e7176196",
-      "name": "Huaizu Jiang",
-      "hidden": false
-     }
-    ],
-    "publishedAt": "2026-12-14T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-15T00:00:00.000Z",
-    "title": "Direct Text-Driven Humanoid Control as Motion Diffusion",
-    "submittedOnDailyBy": {
-     "_id": "64c1f02bb9d81735a12a9ef6",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64c1f02bb9d81735a12a9ef6/DvamojbJQhiBMFOiVVvBO.jpeg",
-     "isPro": false,
-     "fullname": "Zichong Meng",
-     "user": "cr8br0ze",
-     "type": "user",
-     "name": "cr8br0ze"
-    },
-    "summary": "Text-driven humanoid control either pairs a kinematic motion generator with a separate tracking policy or trains a direct action-space policy via teacher imitation. Both paradigms still rely on a separately trained tracker, incurring heavy compute and semantic degradation when plans cannot be tracked, or imitation errors that guarantee neither physical stability nor text alignment. We eliminate the separate tracking policy with DIRECT, training a direct text-driven humanoid controller in motion space as a motion diffusion model. Combining a denoising Transformer, a closed-loop proprioceptive action head, and a SuperMimic-style differentiable world model into one composite denoiser allows closed-loop actions to be learned implicitly without tracking teachers or action demonstrations. Operating in motion space further unlocks training and post-training in a pretrained motion representation space: frozen text-to-motion retrieval (TMR) perceptual and text-alignment supervision accelerates convergence by 3x in motion quality (FID) and over 5x in text alignment, while extending Representation Distribution Matching (RDM) to the motion domain enables teacher-free post-training for direct one-step generation from text. In practice, DIRECT cuts training compute by over 1,000x relative to two-stage pipelines while supporting both fast generation and zero-shot tracking. On BONES-SEED, one-step DIRECT substantially outperforms UniPhys and surpasses KIMODO + SONIC across train-only (156.6 vs. 205.4 FID; 72.7% vs. 58.5% whole-set R@3) and held-out evaluators (92.0% vs. 88.3% full-data and 87.3% vs. 86.2% test-only R@3). DIRECT also deploys zero-shot on a real Unitree G1 and extends to the physics-based SOMA character, while the zero-noise base model achieves 99.3% zero-shot tracking success with lower local pose error than SONIC (21.0 vs. 28.7 mm MPJPE).",
-    "upvotes": 2,
-    "discussionId": "6b20e97471b028f2e7176197",
-    "projectPage": "https://neu-3dvi.github.io/DIRECT/",
-    "githubRepo": "https://github.com/neu-3dvi/DIRECT",
-    "githubRepoAddedBy": "user",
-    "ai_summary": "DIRECT trains a direct text-driven humanoid controller in motion space with a composite denoiser, removing separate tracking policies and enabling efficient, stable, text-aligned one-step generation and zero-shot tracking.",
-    "ai_keywords": [
-     "text-driven humanoid control",
-     "kinematic motion generator",
-     "tracking policy",
-     "action-space policy",
-     "teacher imitation",
-     "motion space",
-     "motion diffusion model",
-     "denoising Transformer",
-     "closed-loop proprioceptive action head",
-     "SuperMimic-style differentiable world model",
-     "composite denoiser",
-     "closed-loop actions",
-     "motion representation space",
-     "text-to-motion retrieval (TMR)",
-     "text-alignment supervision",
-     "Representation Distribution Matching (RDM)",
-     "teacher-free post-training",
-     "one-step generation",
-     "zero-shot tracking",
-     "FID",
-     "R@3",
-     "MPJPE"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 6
-   },
-   "publishedAt": "2026-12-13T19:00:00.000Z",
-   "title": "Direct Text-Driven Humanoid Control as Motion Diffusion",
-   "summary": "Text-driven humanoid control either pairs a kinematic motion generator with a separate tracking policy or trains a direct action-space policy via teacher imitation. Both paradigms still rely on a separately trained tracker, incurring heavy compute and semantic degradation when plans cannot be tracked, or imitation errors that guarantee neither physical stability nor text alignment. We eliminate the separate tracking policy with DIRECT, training a direct text-driven humanoid controller in motion space as a motion diffusion model. Combining a denoising Transformer, a closed-loop proprioceptive action head, and a SuperMimic-style differentiable world model into one composite denoiser allows closed-loop actions to be learned implicitly without tracking teachers or action demonstrations. Operating in motion space further unlocks training and post-training in a pretrained motion representation space: frozen text-to-motion retrieval (TMR) perceptual and text-alignment supervision accelerates convergence by 3x in motion quality (FID) and over 5x in text alignment, while extending Representation Distribution Matching (RDM) to the motion domain enables teacher-free post-training for direct one-step generation from text. In practice, DIRECT cuts training compute by over 1,000x relative to two-stage pipelines while supporting both fast generation and zero-shot tracking. On BONES-SEED, one-step DIRECT substantially outperforms UniPhys and surpasses KIMODO + SONIC across train-only (156.6 vs. 205.4 FID; 72.7% vs. 58.5% whole-set R@3) and held-out evaluators (92.0% vs. 88.3% full-data and 87.3% vs. 86.2% test-only R@3). DIRECT also deploys zero-shot on a real Unitree G1 and extends to the physics-based SOMA character, while the zero-noise base model achieves 99.3% zero-shot tracking success with lower local pose error than SONIC (21.0 vs. 28.7 mm MPJPE).",
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.22772.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "64c1f02bb9d81735a12a9ef6",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64c1f02bb9d81735a12a9ef6/DvamojbJQhiBMFOiVVvBO.jpeg",
-    "fullname": "Zichong Meng",
-    "name": "cr8br0ze",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 1,
-    "isUserFollowing": false
    },
    "isAuthorParticipating": true
   }
