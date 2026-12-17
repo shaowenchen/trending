@@ -1,9 +1,157 @@
 {
  "key": "orCatalog",
  "name": "orCatalog",
- "fetchedAt": "2026-12-17T15:50:00.439Z",
+ "fetchedAt": "2026-12-17T17:51:56.982Z",
  "payload": {
   "data": [
+   {
+    "id": "mistralai/mistral-5-flash",
+    "canonical_slug": "mistralai/mistral-5-flash-20261217",
+    "hugging_face_id": null,
+    "is_open_weight": false,
+    "name": "Mistral: Mistral 5 Flash",
+    "created": 1797522689,
+    "description": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads. It offers a 1M-token context window...",
+    "context_length": 1048576,
+    "architecture": {
+     "modality": "text+image->text",
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "output_modalities": [
+      "text"
+     ],
+     "tokenizer": "Mistral",
+     "instruct_type": null
+    },
+    "pricing": {
+     "prompt": "0.000000105",
+     "completion": "0.0000003",
+     "input_cache_read": "0.0000000125"
+    },
+    "top_provider": {
+     "context_length": 1048576,
+     "max_completion_tokens": 262144,
+     "is_moderated": false
+    },
+    "per_request_limits": null,
+    "supported_parameters": [
+     "frequency_penalty",
+     "include_reasoning",
+     "logprobs",
+     "max_tokens",
+     "presence_penalty",
+     "reasoning",
+     "reasoning_effort",
+     "response_format",
+     "seed",
+     "stop",
+     "structured_outputs",
+     "temperature",
+     "tool_choice",
+     "tools",
+     "top_logprobs",
+     "top_p"
+    ],
+    "default_parameters": {},
+    "supported_voices": null,
+    "knowledge_cutoff": null,
+    "expiration_date": null,
+    "links": {
+     "details": "/api/v1/models/mistralai/mistral-5-flash-20261217/endpoints"
+    },
+    "endpoints": [
+     "/api/v1/chat/completions",
+     "/api/v1/completions",
+     "/api/v1/messages",
+     "/api/v1/responses"
+    ],
+    "reasoning": {
+     "mandatory": true,
+     "default_enabled": true,
+     "supported_efforts": [
+      "max",
+      "high",
+      "low"
+     ],
+     "default_effort": "high"
+    }
+   },
+   {
+    "id": "mistralai/mistral-5-nano",
+    "canonical_slug": "mistralai/mistral-5-nano-20261217",
+    "hugging_face_id": null,
+    "is_open_weight": false,
+    "name": "Mistral: Mistral 5 Nano",
+    "created": 1797522689,
+    "description": "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads in latency-sensitive scenarios. It offers a...",
+    "context_length": 1048576,
+    "architecture": {
+     "modality": "text+image->text",
+     "input_modalities": [
+      "text",
+      "image"
+     ],
+     "output_modalities": [
+      "text"
+     ],
+     "tokenizer": "Mistral",
+     "instruct_type": null
+    },
+    "pricing": {
+     "prompt": "0.0000000525",
+     "completion": "0.00000015",
+     "input_cache_read": "0.00000000625"
+    },
+    "top_provider": {
+     "context_length": 1048576,
+     "max_completion_tokens": 262144,
+     "is_moderated": false
+    },
+    "per_request_limits": null,
+    "supported_parameters": [
+     "frequency_penalty",
+     "include_reasoning",
+     "logprobs",
+     "max_tokens",
+     "presence_penalty",
+     "reasoning",
+     "reasoning_effort",
+     "response_format",
+     "seed",
+     "stop",
+     "structured_outputs",
+     "temperature",
+     "tool_choice",
+     "tools",
+     "top_logprobs",
+     "top_p"
+    ],
+    "default_parameters": {},
+    "supported_voices": null,
+    "knowledge_cutoff": null,
+    "expiration_date": null,
+    "links": {
+     "details": "/api/v1/models/mistralai/mistral-5-nano-20261217/endpoints"
+    },
+    "endpoints": [
+     "/api/v1/chat/completions",
+     "/api/v1/completions",
+     "/api/v1/messages",
+     "/api/v1/responses"
+    ],
+    "reasoning": {
+     "mandatory": true,
+     "default_enabled": true,
+     "supported_efforts": [
+      "max",
+      "high",
+      "low"
+     ],
+     "default_effort": "high"
+    }
+   },
    {
     "id": "google/lyria-4",
     "canonical_slug": "google/lyria-4-20261215",
@@ -174,90 +322,9 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.00000015",
-     "completion": "0.0000006",
-     "input_cache_read": "0.000000003",
-     "overrides": [
-      {
-       "utc_days": [
-        "saturday",
-        "sunday"
-       ],
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 0,
-       "utc_end": 100,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 100,
-       "utc_end": 400,
-       "prompt": "0.0000003",
-       "completion": "0.0000012",
-       "input_cache_read": "0.000000006"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 400,
-       "utc_end": 600,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 600,
-       "utc_end": 1000,
-       "prompt": "0.0000003",
-       "completion": "0.0000012",
-       "input_cache_read": "0.000000006"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 1000,
-       "utc_end": 0,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      }
-     ]
+     "prompt": "0.000000034",
+     "completion": "0.00000046",
+     "input_cache_read": "0.000000009"
     },
     "top_provider": {
      "context_length": 1048576,
@@ -398,10 +465,13 @@
     "supported_parameters": [
      "frequency_penalty",
      "include_reasoning",
+     "logit_bias",
      "max_tokens",
+     "min_p",
      "presence_penalty",
      "reasoning",
      "reasoning_effort",
+     "repetition_penalty",
      "seed",
      "stop",
      "temperature",
@@ -1246,7 +1316,7 @@
     "name": "MiniMax: MiniMax M4",
     "created": 1796311489,
     "description": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters. It is suited for demanding agentic workloads, including complex software engineering, long-horizon...",
-    "context_length": 1000000,
+    "context_length": 1048576,
     "architecture": {
      "modality": "text+image+video->text",
      "input_modalities": [
@@ -1272,14 +1342,23 @@
     },
     "per_request_limits": null,
     "supported_parameters": [
+     "frequency_penalty",
      "include_reasoning",
+     "logit_bias",
+     "logprobs",
      "max_tokens",
+     "presence_penalty",
      "reasoning",
      "reasoning_effort",
+     "repetition_penalty",
      "response_format",
+     "stop",
+     "structured_outputs",
      "temperature",
      "tool_choice",
      "tools",
+     "top_k",
+     "top_logprobs",
      "top_p"
     ],
     "default_parameters": {},
@@ -7935,8 +8014,8 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.0000007",
-     "completion": "0.000006",
+     "prompt": "0.000000372",
+     "completion": "0.000005583",
      "input_cache_read": "0.0000001"
     },
     "top_provider": {
@@ -7948,10 +8027,13 @@
     "supported_parameters": [
      "frequency_penalty",
      "include_reasoning",
+     "logit_bias",
      "max_tokens",
+     "min_p",
      "presence_penalty",
      "reasoning",
      "reasoning_effort",
+     "repetition_penalty",
      "response_format",
      "seed",
      "stop",
@@ -7959,7 +8041,8 @@
      "temperature",
      "tool_choice",
      "tools",
-     "top_k"
+     "top_k",
+     "top_p"
     ],
     "default_parameters": {
      "top_p": 0.95
@@ -14969,90 +15052,9 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.00000015",
-     "completion": "0.0000006",
-     "input_cache_read": "0.000000003",
-     "overrides": [
-      {
-       "utc_days": [
-        "saturday",
-        "sunday"
-       ],
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 0,
-       "utc_end": 100,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 100,
-       "utc_end": 400,
-       "prompt": "0.0000003",
-       "completion": "0.0000012",
-       "input_cache_read": "0.000000006"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 400,
-       "utc_end": 600,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 600,
-       "utc_end": 1000,
-       "prompt": "0.0000003",
-       "completion": "0.0000012",
-       "input_cache_read": "0.000000006"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 1000,
-       "utc_end": 0,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      }
-     ]
+     "prompt": "0.000000034",
+     "completion": "0.00000046",
+     "input_cache_read": "0.000000009"
     },
     "top_provider": {
      "context_length": 1048576,
@@ -33394,8 +33396,8 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.00000085528",
-     "completion": "0.0000015228",
+     "prompt": "0.00000084347",
+     "completion": "0.0000015381",
      "input_cache_read": "0.0000002"
     },
     "top_provider": {
@@ -49546,6 +49548,60 @@
     ]
    },
    {
+    "id": "morph/morph-v3-large:batch",
+    "canonical_slug": "morph/morph-v3-large",
+    "hugging_face_id": "",
+    "is_open_weight": false,
+    "name": "Morph: Morph V3 Large (batch)",
+    "created": 1751910858,
+    "description": "Morph's high-accuracy apply model for complex code edits. ~4,500 tokens/sec with 98% accuracy for precise code transformations. The model requires the prompt to be in the following format: <instruction>{instruction}</instruction> <code>{initial_code}</code>...",
+    "context_length": 262144,
+    "architecture": {
+     "modality": "text->text",
+     "input_modalities": [
+      "text"
+     ],
+     "output_modalities": [
+      "text"
+     ],
+     "tokenizer": "Other",
+     "instruct_type": null
+    },
+    "pricing": {
+     "prompt": "0.00000045",
+     "completion": "0.00000095"
+    },
+    "top_provider": {
+     "context_length": 262144,
+     "max_completion_tokens": 131072,
+     "is_moderated": false
+    },
+    "per_request_limits": null,
+    "supported_parameters": [
+     "logprobs",
+     "max_tokens",
+     "response_format",
+     "stop",
+     "structured_outputs",
+     "temperature",
+     "top_logprobs"
+    ],
+    "default_parameters": {
+     "temperature": null,
+     "top_p": null,
+     "frequency_penalty": null
+    },
+    "supported_voices": null,
+    "knowledge_cutoff": null,
+    "expiration_date": null,
+    "links": {
+     "details": "/api/v1/models/morph/morph-v3-large/endpoints"
+    },
+    "endpoints": [
+     "/api/v1/batches"
+    ]
+   },
+   {
     "id": "morph/morph-v3-fast",
     "canonical_slug": "morph/morph-v3-fast",
     "hugging_face_id": "",
@@ -54565,7 +54621,7 @@
     ]
    }
   ],
-  "total_count": 470,
+  "total_count": 473,
   "links": {
    "next": null
   }
