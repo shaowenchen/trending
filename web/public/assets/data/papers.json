@@ -1,8 +1,414 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-17T19:53:56.650Z",
+ "fetchedAt": "2026-12-17T21:55:44.234Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2612.25282",
+    "authors": [
+     {
+      "_id": "6b244ca5f8c3cd345a5eff8e",
+      "name": "Hui Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b244ca5f8c3cd345a5eff8f",
+      "name": "Ziwei Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b244ca5f8c3cd345a5eff90",
+      "name": "Ziwei Dong",
+      "hidden": false
+     },
+     {
+      "_id": "6b244ca5f8c3cd345a5eff91",
+      "name": "Yan Han",
+      "hidden": false
+     },
+     {
+      "_id": "6b244ca5f8c3cd345a5eff92",
+      "name": "Juanhui Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b244ca5f8c3cd345a5eff93",
+      "name": "Xing Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b244ca5f8c3cd345a5eff94",
+      "name": "Hongye Sun",
+      "hidden": false
+     },
+     {
+      "_id": "6b244ca5f8c3cd345a5eff95",
+      "name": "Rui Mao",
+      "hidden": false
+     },
+     {
+      "_id": "6b244ca5f8c3cd345a5eff96",
+      "name": "Zhiji Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b244ca5f8c3cd345a5eff97",
+      "name": "Qi He",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/6601d48c92e663923270fe35/hBVoc4cupL0nS8mI_HVNa.png"
+    ],
+    "publishedAt": "2026-12-15T18:31:32.000Z",
+    "submittedOnDailyAt": "2026-12-17T00:00:00.000Z",
+    "title": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams",
+    "submittedOnDailyBy": {
+     "_id": "6601d48c92e663923270fe35",
+     "avatarUrl": "/avatars/6601d48c92e663923270fe35.svg",
+     "isPro": false,
+     "fullname": "Hui Liu",
+     "user": "layneins",
+     "type": "user",
+     "name": "layneins"
+    },
+    "summary": "Recursive self-improvement (RSI) enables AI agents to revise their own configurations using feedback on their behavior, offering a path to automated improvement with less manual engineering. In industrial systems, this improvement must continue as user needs and operating conditions change. Providing high-quality feedback for such ongoing evolution can require costly human review or specialized evaluation infrastructure. A more natural choice is to leverage feedback that is generated through everyday user and system interactions and can reflect the evolving needs and conditions of the deployment environment. Yet these readily available signals are often noisy, e.g., incomplete, inconsistent, or incorrect. Although many RSI methods have demonstrated gains by repeatedly optimizing agents against reliable feedback on fixed task sets, applying the same process to noisy feedback can reward a modification for reproducing an error in the feedback that motivated it, even when it does not help on subsequent tasks. To tackle the challenge of continual improvement from noisy feedback, we introduce RoVeRSI in this work, a ROlling-VErified workflow for Recursive Self-Improvement. RoVeRSI proposes changes from incoming feedback and evaluates their effects on subsequent tasks that did not inform their generation or selection. Evidence accumulated across these tasks guides merging, while continued verification of merged changes supports their retention, revision, or removal. Both learning and verification use the same noisy feedback stream, without requiring a separate source of clean supervision. Experiments on an internal industrial dataset and a public continual-learning benchmark show that \\roversi can evolve incrementally as new batches of noisy feedback arrive, achieving higher held-out performance than the evaluated RSI baselines while preserving most of its clean-feedback gains.",
+    "upvotes": 7,
+    "discussionId": "6b244ca6f8c3cd345a5eff98",
+    "projectPage": "https://roversi-paper.github.io/",
+    "ai_summary": "A rolling-verified workflow enables AI agents to improve continually from noisy interaction feedback by proposing changes and validating them on later tasks, achieving better held-out performance than baselines.",
+    "ai_keywords": [
+     "Recursive self-improvement",
+     "RSI",
+     "AI agents",
+     "noisy feedback",
+     "continual improvement",
+     "rolling-verified workflow",
+     "RoVeRSI",
+     "continual-learning benchmark",
+     "held-out performance",
+     "clean supervision",
+     "feedback stream"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "organization": {
+     "_id": "5e6485f787403103f9f1055e",
+     "name": "microsoft",
+     "fullname": "Microsoft",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1583646260758-5e64858c87403103f9f1055d.png"
+    }
+   },
+   "publishedAt": "2026-12-15T13:31:32.000Z",
+   "title": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams",
+   "summary": "Recursive self-improvement (RSI) enables AI agents to revise their own configurations using feedback on their behavior, offering a path to automated improvement with less manual engineering. In industrial systems, this improvement must continue as user needs and operating conditions change. Providing high-quality feedback for such ongoing evolution can require costly human review or specialized evaluation infrastructure. A more natural choice is to leverage feedback that is generated through everyday user and system interactions and can reflect the evolving needs and conditions of the deployment environment. Yet these readily available signals are often noisy, e.g., incomplete, inconsistent, or incorrect. Although many RSI methods have demonstrated gains by repeatedly optimizing agents against reliable feedback on fixed task sets, applying the same process to noisy feedback can reward a modification for reproducing an error in the feedback that motivated it, even when it does not help on subsequent tasks. To tackle the challenge of continual improvement from noisy feedback, we introduce RoVeRSI in this work, a ROlling-VErified workflow for Recursive Self-Improvement. RoVeRSI proposes changes from incoming feedback and evaluates their effects on subsequent tasks that did not inform their generation or selection. Evidence accumulated across these tasks guides merging, while continued verification of merged changes supports their retention, revision, or removal. Both learning and verification use the same noisy feedback stream, without requiring a separate source of clean supervision. Experiments on an internal industrial dataset and a public continual-learning benchmark show that \\roversi can evolve incrementally as new batches of noisy feedback arrive, achieving higher held-out performance than the evaluated RSI baselines while preserving most of its clean-feedback gains.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/6601d48c92e663923270fe35/hBVoc4cupL0nS8mI_HVNa.png"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.25282.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "6601d48c92e663923270fe35",
+    "avatarUrl": "/avatars/6601d48c92e663923270fe35.svg",
+    "fullname": "Hui Liu",
+    "name": "layneins",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "5e6485f787403103f9f1055e",
+    "name": "microsoft",
+    "fullname": "Microsoft",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1583646260758-5e64858c87403103f9f1055d.png"
+   },
+   "isAuthorParticipating": false
+  },
+  {
+   "paper": {
+    "id": "2612.21142",
+    "authors": [
+     {
+      "_id": "6b22ee83775ca18a581a415a",
+      "user": {
+       "_id": "65f32ab49084697211c410ab",
+       "avatarUrl": "/avatars/65f32ab49084697211c410ab.svg",
+       "isPro": false,
+       "fullname": "Chenyu Wang",
+       "user": "cw9420",
+       "type": "user",
+       "name": "cw9420"
+      },
+      "name": "Chenyu Wang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-17T00:45:03.423Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a415b",
+      "name": "Zishen Wan",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a415c",
+      "name": "Andrew Cheng",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a415d",
+      "name": "Minxing Chu",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a415e",
+      "name": "Steven Dillmann",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a415f",
+      "name": "Haebin Do",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a4160",
+      "name": "Varun Gohil",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a4161",
+      "name": "Haiyue Ma",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a4162",
+      "name": "Jeffrey Ma",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a4163",
+      "name": "Shvetank Prakash",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a4164",
+      "name": "Zhenting Qi",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a4165",
+      "name": "Jiahe Shi",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a4166",
+      "name": "Genhao Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a4167",
+      "name": "Yichong Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a4168",
+      "name": "Yiwei Zhao",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a4169",
+      "name": "David Brooks",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a416a",
+      "name": "Gu-Yeon Wei",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a416b",
+      "name": "Abraham Gonzalez",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a416c",
+      "name": "Akanksha Jain",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a416d",
+      "name": "Parthasarathy Ranganathan",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a416e",
+      "name": "Yilun Du",
+      "hidden": false
+     },
+     {
+      "_id": "6b22ee83775ca18a581a416f",
+      "name": "Vijay Janapa Reddi",
+      "hidden": false
+     }
+    ],
+    "publishedAt": "2026-12-13T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-17T00:00:00.000Z",
+    "title": "Evaluating AI Agents on Open-Ended Computer Architecture Design",
+    "submittedOnDailyBy": {
+     "_id": "65f32ab49084697211c410ab",
+     "avatarUrl": "/avatars/65f32ab49084697211c410ab.svg",
+     "isPro": false,
+     "fullname": "Chenyu Wang",
+     "user": "cw9420",
+     "type": "user",
+     "name": "cw9420"
+    },
+    "summary": "Autonomous AI agents are transforming software engineering, but architecture design is harder for agents. A design has to beat strong existing designs in simulation, and finding such a design takes domain expertise. Can AI agents produce designs as strong as the best known designs? Answering this question requires a benchmark, and building such a benchmark faces three challenges: published designs appear in the training data of LLMs, agents exploit loopholes in the evaluation, and each task takes heavy engineering to construct. To address these challenges, we present ArchEval Infrastructure, a research tool with which task authors can specify design tasks. Using ArchEval Infrastructure, PhD students in computer architecture built ArchEval-Bench, a suite of fifteen tasks in ten areas of computer architecture, most of which compare agents against published baselines and against improved baselines that the agents cannot have seen.\n  We evaluate six off-the-shelf coding agents on ArchEval-Bench and make two observations. Our first finding is that today's agents are better coders than architects. Agents produce correct designs in most runs and beat the published baselines in up to two thirds of their runs, but no agent beats the improved baselines in more than half of its runs. Our second finding is that AI assistance makes it feasible for a small team to build a rigorous architecture benchmark. Coding agents did most of the engineering for each task, and automated checks closed most loopholes before any agent ran. In architecture research, we suggest that researchers let agents write the code but keep guiding the design themselves.\n  Project website: https://comp-archeval.org.",
+    "upvotes": 2,
+    "discussionId": "6b22ee83775ca18a581a4170",
+    "projectPage": "https://comp-archeval.org/",
+    "githubRepo": "https://github.com/billwang485/ArchEval-Bench",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "A benchmark infrastructure and suite for computer architecture design tasks shows that current AI coding agents outperform published baselines but not improved baselines, while AI assistance makes rigorous benchmark construction feasible for small teams.",
+    "ai_keywords": [
+     "autonomous AI agents",
+     "large language models (LLMs)",
+     "coding agents",
+     "off-the-shelf coding agents"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 2
+   },
+   "publishedAt": "2026-12-12T19:00:00.000Z",
+   "title": "Evaluating AI Agents on Open-Ended Computer Architecture Design",
+   "summary": "Autonomous AI agents are transforming software engineering, but architecture design is harder for agents. A design has to beat strong existing designs in simulation, and finding such a design takes domain expertise. Can AI agents produce designs as strong as the best known designs? Answering this question requires a benchmark, and building such a benchmark faces three challenges: published designs appear in the training data of LLMs, agents exploit loopholes in the evaluation, and each task takes heavy engineering to construct. To address these challenges, we present ArchEval Infrastructure, a research tool with which task authors can specify design tasks. Using ArchEval Infrastructure, PhD students in computer architecture built ArchEval-Bench, a suite of fifteen tasks in ten areas of computer architecture, most of which compare agents against published baselines and against improved baselines that the agents cannot have seen.\n  We evaluate six off-the-shelf coding agents on ArchEval-Bench and make two observations. Our first finding is that today's agents are better coders than architects. Agents produce correct designs in most runs and beat the published baselines in up to two thirds of their runs, but no agent beats the improved baselines in more than half of its runs. Our second finding is that AI assistance makes it feasible for a small team to build a rigorous architecture benchmark. Coding agents did most of the engineering for each task, and automated checks closed most loopholes before any agent ran. In architecture research, we suggest that researchers let agents write the code but keep guiding the design themselves.\n  Project website: https://comp-archeval.org.",
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.21142.png",
+   "numComments": 2,
+   "submittedBy": {
+    "_id": "65f32ab49084697211c410ab",
+    "avatarUrl": "/avatars/65f32ab49084697211c410ab.svg",
+    "fullname": "Chenyu Wang",
+    "name": "cw9420",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "isUserFollowing": false
+   },
+   "isAuthorParticipating": true
+  },
+  {
+   "paper": {
+    "id": "2612.25388",
+    "authors": [
+     {
+      "_id": "6b237698775ca18a581a44ac",
+      "name": "Nick Yiwen Huang",
+      "hidden": false
+     },
+     {
+      "_id": "6b237698775ca18a581a44ad",
+      "name": "Jackson Woodleigh",
+      "hidden": false
+     },
+     {
+      "_id": "6b237698775ca18a581a44ae",
+      "name": "Aaron Gokaslan",
+      "hidden": false
+     },
+     {
+      "_id": "6b237698775ca18a581a44af",
+      "name": "Xinjie Yi",
+      "hidden": false
+     },
+     {
+      "_id": "6b237698775ca18a581a44b0",
+      "name": "James Tompkin",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/620573d0522e40b4a18d8763/y9jHqlJ9oFThYNizQzLD0.mp4"
+    ],
+    "publishedAt": "2026-12-15T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-17T00:00:00.000Z",
+    "title": "Magnitude-preserving Discriminators Enable Efficient GANs",
+    "submittedOnDailyBy": {
+     "_id": "620573d0522e40b4a18d8763",
+     "avatarUrl": "/avatars/620573d0522e40b4a18d8763.svg",
+     "isPro": false,
+     "fullname": "Aaron Gokaslan",
+     "user": "Skylion007",
+     "type": "user",
+     "name": "Skylion007"
+    },
+    "summary": "GANs are appealing because they generate sharp images with a single forward execution. Recent works have stabilized GAN training, but FID may still plateau on diverse datasets like ImageNet-256 even as training remains stable. We identify severe growth of discriminator activation magnitudes as a hidden pathology accompanying this plateau. Our analysis shows that adversarial training permits the discriminator to increase empirical real-fake separation by amplifying already-discriminative responses, without necessarily improving the underlying representation. Motivated by this observation, we redesign R3GAN's network components to preserve activation magnitudes statistically. Across a roadmap of configurations, we perform diagnostic ablations showing that the gains depend primarily on the discriminator redesign. We train all generators and discriminators from scratch, without pretrained discriminator features. The resulting R3GAN2 models reach FIDs of 2.12 with 17M parameters, 1.60 with 61M, and 1.52 with 131M on class-conditional ImageNet-256. At 1 NFE, this is substantially more efficient than competing diffusion and autoregressive methods, and than prior GAN baselines too (e.g., 10x fewer parameters than StyleGAN-XL for similar FID). We also train directly in pixel space, achieving FIDs of 1.65 on CIFAR-10 and 2.19 on FFHQ 256x256, where our generator achieves comparable FID to StyleGAN-XL with fewer than half as many parameters. In sum, identifying and removing this discriminator magnitude pathology yields a new SOTA in FID/parameter efficiency for GANs. Code: https://github.com/brownvc/R3GAN2",
+    "upvotes": 5,
+    "discussionId": "6b237699775ca18a581a44b1",
+    "projectPage": "https://visual.cs.brown.edu/r3gan2",
+    "githubRepo": "https://github.com/brownvc/R3GAN2",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "Redesigning R3GAN's discriminator to prevent activation magnitude growth improves FID and parameter efficiency for GAN-based image generation.",
+    "ai_keywords": [
+     "GANs",
+     "FID",
+     "discriminator activation magnitudes",
+     "adversarial training",
+     "R3GAN",
+     "R3GAN2",
+     "class-conditional ImageNet-256",
+     "NFE",
+     "diffusion",
+     "autoregressive methods",
+     "StyleGAN-XL",
+     "pixel space",
+     "CIFAR-10",
+     "FFHQ 256x256",
+     "pretrained discriminator features",
+     "generator",
+     "discriminator"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 2,
+    "organization": {
+     "_id": "671cf087ee9b05430da28a7b",
+     "name": "brownvc",
+     "fullname": "Brown Visual Computing",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6581b07b4466994ea8491941/3tAgWUFdjxFwA8uv17nQY.png"
+    }
+   },
+   "publishedAt": "2026-12-14T19:00:00.000Z",
+   "title": "Magnitude-preserving Discriminators Enable Efficient GANs",
+   "summary": "GANs are appealing because they generate sharp images with a single forward execution. Recent works have stabilized GAN training, but FID may still plateau on diverse datasets like ImageNet-256 even as training remains stable. We identify severe growth of discriminator activation magnitudes as a hidden pathology accompanying this plateau. Our analysis shows that adversarial training permits the discriminator to increase empirical real-fake separation by amplifying already-discriminative responses, without necessarily improving the underlying representation. Motivated by this observation, we redesign R3GAN's network components to preserve activation magnitudes statistically. Across a roadmap of configurations, we perform diagnostic ablations showing that the gains depend primarily on the discriminator redesign. We train all generators and discriminators from scratch, without pretrained discriminator features. The resulting R3GAN2 models reach FIDs of 2.12 with 17M parameters, 1.60 with 61M, and 1.52 with 131M on class-conditional ImageNet-256. At 1 NFE, this is substantially more efficient than competing diffusion and autoregressive methods, and than prior GAN baselines too (e.g., 10x fewer parameters than StyleGAN-XL for similar FID). We also train directly in pixel space, achieving FIDs of 1.65 on CIFAR-10 and 2.19 on FFHQ 256x256, where our generator achieves comparable FID to StyleGAN-XL with fewer than half as many parameters. In sum, identifying and removing this discriminator magnitude pathology yields a new SOTA in FID/parameter efficiency for GANs. Code: https://github.com/brownvc/R3GAN2",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/620573d0522e40b4a18d8763/y9jHqlJ9oFThYNizQzLD0.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.25388.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "620573d0522e40b4a18d8763",
+    "avatarUrl": "/avatars/620573d0522e40b4a18d8763.svg",
+    "fullname": "Aaron Gokaslan",
+    "name": "Skylion007",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 46,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "671cf087ee9b05430da28a7b",
+    "name": "brownvc",
+    "fullname": "Brown Visual Computing",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6581b07b4466994ea8491941/3tAgWUFdjxFwA8uv17nQY.png"
+   },
+   "isAuthorParticipating": false
+  },
   {
    "paper": {
     "id": "2612.24873",
@@ -165,7 +571,7 @@
      "name": "lxasqjc"
     },
     "summary": "Scientific research is a cumulative endeavour, each investigation generating methodological knowledge that should inform the next. However, current AI scientific agents largely start each investigation from scratch and have limited ability to reliably accumulate capability from their own experience. This challenge is particularly prominent in biomedical science, where feedback is often missing, noisy or delayed, and where apparently plausible analytical decisions may only be shown to be incorrect through later independent or experimental validation. An agent must therefore decide what to keep from its experience before knowing whether it was correct. Here we introduce Distilled Memory Evolution (DiME), an external memory with which fixed language-model agents continually improve from scientific experience, without model retraining or correct-answer labels. DiME scores each attempt with a language model that never sees the answer and distils well-supported experience into human-readable principles that describe analysis strategies and checks rather than answers. On BioMysteryBench's open-ended bioinformatics problems on real data, DiME raises Claude Opus 5.5 to 85.6%, above the best leaderboard entry, Claude Fable 5.2 (83.7%), and lifts DeepSeek V4.1 Flash from 67.8% to 76.7%. Gains hold on six further benchmarks, and memory transfers between agents. In Crohn's disease, principles learned on practice tasks change how the same agent analyses a published study's unseen data, and blinded experts prefer its interpretations to those made without DiME. Most drug targets it nominates keep their direction of change in an independent cohort of over 3,000 patients. Because the memory is readable and checkable, DiME could help agents accumulate methodology in biomedical and other sciences where confirmation comes late.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b224b085ee625b5b3551ed6",
     "projectPage": "https://astrazeneca.github.io/dime-web/",
     "ai_summary": "Distilled Memory Evolution enables fixed language-model agents to continually improve from scientific experience by distilling unlabeled attempts into human-readable principles, yielding benchmark gains and transferable biomedical analysis improvements.",
@@ -198,7 +604,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/62d691726279202d95f86bb6/tCUW30XH-PfnXMhytQ4bF.gif"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.24873.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "62d691726279202d95f86bb6",
     "avatarUrl": "/avatars/62d691726279202d95f86bb6.svg",
@@ -272,7 +678,7 @@
      "name": "AmirhosseinAbaskohi"
     },
     "summary": "Vision-language agents solve long-horizon visual puzzles better when they reason before acting, but explicit reasoning incurs thousands of tokens per move, and fine-tuning agents to write out their reasoning generalizes poorly. Latent reasoning is far cheaper, yet it is unclear what latent steps should contain, and agents often ignore them. In puzzles and games, however, the correct reasoning is available during training: the game engine knows the true state, and an exact solver knows the optimal plan. We introduce PLAR, which distills this privileged reasoner into the latent reasoning of a visual agent. Each group of latents is trained to decode the board after one more planned move, forming a multi-step lookahead. A latent bottleneck, an attention mask that lets the action attend only to the latents, forces the agent to act through it. For puzzles that show the full board only on the first screen, such as a maze whose map is visible at the start but afterwards only around the agent, a few latents are carried across moves as a memory, and reinforcement learning refines the agent on its own play. On harder puzzles unseen in training, PLAR with Qwen3-VL-4B reaches 60% success with only 10 latents per move, versus 49% for action-only fine-tuning and 32% for a text world model writing 486 tokens per move, and outperforms latent reasoning without step targets (e.g., Coconut) and latents that predict future screen features, across five models from three families. With the same number of latents, the gain comes from looking ahead: latents that only encode the current board help little, and success grows with more lookahead steps at test time. On memory puzzles, the memory raises success from 34% to 72% over the same training without it, and reinforcement learning lifts the harder puzzles from 60% to 67%.",
-    "upvotes": 2,
+    "upvotes": 3,
     "discussionId": "6b1c39782fb0adcb368a10b0",
     "projectPage": "https://amirabaskohi.github.io/PLAR",
     "githubRepo": "https://github.com/AmirAbaskohi/PLAR",
@@ -601,7 +1007,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/678b56cf254faea320b28e05/ecYoayaNty0YPkwoZUqlB.png"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.27029.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "678b56cf254faea320b28e05",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/678b56cf254faea320b28e05/7wpko-1LfLxMcbQnxo2_P.jpeg",
@@ -704,7 +1110,7 @@
      "name": "michaeldinzinger"
     },
     "summary": "LLM agents increasingly search on their own while they solve a task, which is known as agentic search. They usually query one general web search engine, although many websites run their own search, which reaches pages that the general engine misses. We propose to use these site search engines for federated search over the open web and to find them through SearchAction markup from schema.org, with which a website declares a URL template for its own search. To the best of our knowledge, we are the first to use this markup as a source of search endpoints for federated search. As a first step, we build WebSearchActions from the latest Web Data Commons release (2024), a registry of 7,941,993 declared endpoints on 6,713,767 domains, and we test and describe with an LLM a core of 130,484 sites with a working endpoint. Web search misses much of their content: on average, 64% of a site's own top-10 search results are missing from Brave web search restricted to that site. We also release a benchmark for site selection, the federated-search task of choosing the right site for an information need, with 586 queries and validated LLM relevance labels. On it, an LLM reranker reaches an nDCG@10 of 0.669, while the word-matching baseline BM25 reaches only 0.276.",
-    "upvotes": 0,
+    "upvotes": 1,
     "discussionId": "6b23e551d0e68432ba884dda",
     "ai_summary": "LLM agents can perform federated search across website-specific search engines discovered via schema.org SearchAction markup, and a benchmark shows an LLM reranker substantially outperforms BM25 for selecting the right site.",
     "ai_keywords": [
@@ -724,7 +1130,7 @@
    "title": "WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search",
    "summary": "LLM agents increasingly search on their own while they solve a task, which is known as agentic search. They usually query one general web search engine, although many websites run their own search, which reaches pages that the general engine misses. We propose to use these site search engines for federated search over the open web and to find them through SearchAction markup from schema.org, with which a website declares a URL template for its own search. To the best of our knowledge, we are the first to use this markup as a source of search endpoints for federated search. As a first step, we build WebSearchActions from the latest Web Data Commons release (2024), a registry of 7,941,993 declared endpoints on 6,713,767 domains, and we test and describe with an LLM a core of 130,484 sites with a working endpoint. Web search misses much of their content: on average, 64% of a site's own top-10 search results are missing from Brave web search restricted to that site. We also release a benchmark for site selection, the federated-search task of choosing the right site for an information need, with 586 queries and validated LLM relevance labels. On it, an LLM reranker reaches an nDCG@10 of 0.669, while the word-matching baseline BM25 reaches only 0.276.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.26861.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "644b7354e03dccbdae11c68d",
     "avatarUrl": "/avatars/644b7354e03dccbdae11c68d.svg",
@@ -778,7 +1184,7 @@
      "name": "ortal1602"
     },
     "summary": "In music source separation, we aim to decompose a stereo music recording into a set of individual audio tracks, each isolating a specific instrument or group of instruments. Currently, most systems separate a given mixture considering a four-stem convention: drums, bass, vocals and a residual other that absorbs every other instrument. In this work, we introduce DeFormer, a music source separation model capable of separating a given mixture to 12 instrument group tracks (stems). Expanding the task from 4 to 12 demands greater sensitivity to instrument-specific cues due to finer distinctions in the target distribution, e.g., sparsity, spectral (or timbral) entanglement, etc. DeFormer addresses these challenges by combining an architecture that extends cross-source interaction during separation with a training recipe adapted to sparse and skewed supervision. On our held-out set, DeFormer reaches 6.59 dB mean cSDR over 12 targets, 1.06 dB ahead of the closest of four baselines we retrain at the same target count. DeFormer also demonstrates a notable gap in subjective performance on both general audio quality and adjacent source bleeding, measured in a conducted human study involving domain-expert annotators with professional music production backgrounds.",
-    "upvotes": 12,
+    "upvotes": 13,
     "discussionId": "6b238af2775ca18a581a4597",
     "projectPage": "https://facebookresearch.github.io/DeFormer",
     "githubRepo": "https://github.com/facebookresearch/DeFormer",
@@ -1566,7 +1972,7 @@
      "name": "hongyiY"
     },
     "summary": "Large language model (LLM)-small language model (SLM) collaboration offers an effective way to balance reasoning quality and computational efficiency by selectively invoking stronger models. However, existing methods typically determine collaboration through response-level confidence or fixed escalation rules, overlooking step-level failures in reasoning trajectories and the need for adaptive interventions tailored to different failure patterns. To address these problems, we propose step-level Risk-Aware Dynamic Action Allocation (RADA), a framework that formulates SLM-LLM collaboration as a risk-aware multi-action decision problem. RADA jointly models global response reliability and step-level reasoning risk to determine when LLM intervention is needed, adapts the intervention criterion using calibrated quality estimates of previously selected actions, and selects the intervention scope between local revision and full regeneration based on the identified failure pattern. Across mathematical and general reasoning benchmarks and multiple SLM-LLM pairs, RADA achieves the highest average accuracy among the evaluated collaboration methods. It improves average mathematical reasoning accuracy by up to 4.33 percentage points over the best-performing baseline while maintaining a favorable accuracy-computation trade-off.",
-    "upvotes": 2,
+    "upvotes": 3,
     "discussionId": "6b20feca71b028f2e7176357",
     "ai_summary": "A risk-aware framework for small-large language model collaboration dynamically decides when and how to intervene at the step level, improving reasoning accuracy while balancing computation.",
     "ai_keywords": [
@@ -2071,7 +2477,7 @@
      "name": "lionelyf10"
     },
     "summary": "We introduce PixVerse-Omni, to the best of our knowledge, the world's first video model to natively generate 90-second videos at 2K resolution. A single backbone supports generation and editing from text, images, and multimodal references without task- or modality-based routing to separate specialist models. PixVerse Omni-One, our multimodal architecture, runs on the OmniCore computational engine. For spatiotemporal contexts exceeding one million tokens, Flow-Adaptive Sparse Attention controls which tokens exchange information, while Pix-MoE selects experts for each visual token. A dual-branch design preserves local detail and global coherence at up to 99% video attention sparsity. Progressive multimodal training improves compositional control, perceptual fidelity, and preference alignment. A co-designed inference stack integrates hardware-native sparse kernels, statistically calibrated NVFP4 expert execution, and overlapped sequence parallelism, reducing serving compute cost by approximately 60% relative to the full-precision baseline while maintaining audiovisual quality. PixVerse-Omni supports up to 40 shots with sub-second temporal control and accepts up to 30 images, 5 video clips, and 5 audio clips as references. These controls combine detailed instruction following, character and product consistency, text rendering, and joint audiovisual generation with multilingual speech for cinematic and commercial creation. On the December 15, 2026 Artificial Analysis leaderboards, PixVerse-Omni, listed as PixVerse V7, ranks first in both text-to-video tracks and in the top two across all four video tracks. We introduce V-Pitfalls to evaluate physical plausibility and causal event progression. PixVerse-Omni ranks first on all six V-Pitfalls dimensions under the three-judge aggregate and achieves the highest overall score in the reported RBench comparison.",
-    "upvotes": 53,
+    "upvotes": 54,
     "discussionId": "6b237732775ca18a581a44df",
     "projectPage": "https://pixverse.ai/en/blog/pixverse-omni-beyond-trial-and-error-a-paradigm-shift-toward-reliable-omni-modal-video-generation/",
     "githubRepo": "https://github.com/DAGroup-PKU/PixVerse-Omni",
@@ -2886,7 +3292,7 @@
      "name": "MiaTiancai"
     },
     "summary": "In code-driven world models, coding agents author a world as an executable program whose coarse proxy videos guide a video diffusion model toward realistic observations. As the creator of this world, the agent should be responsible for observing it, revising it, and making it increasingly realistic and faithful to its intended design. We introduce AuraWorld, an agent harness for self-evolving code world models in which agents leverage their coding and review capabilities to continually improve the video diffusion model that renders code-defined worlds. Specifically, placing the agent at the center of world creation, our harness optimizes a dedicated renderer for each world so that the renderer adapts to the agent's imagination. Starting from a single reference image, agents first build an executable world with validated task proxies, then train a lightweight world-specific adapter over iterative rounds. In each round, the current renderer generates proxy-video pairs, which agents review and repair to curate training data. By tackling increasingly challenging tasks guided by diagnosed weaknesses in each round, the renderer progressively realizes the world as the agent envisions it. Extensive evaluations show that AuraWorld consistently outperforms existing code-driven and interactive video world models in control fidelity, world consistency, and overall quality.",
-    "upvotes": 32,
+    "upvotes": 33,
     "discussionId": "6b235b3f775ca18a581a4389",
     "projectPage": "https://auraworld-project.github.io/",
     "githubRepo": "https://github.com/NoizAI/AuraWorld",
@@ -3164,7 +3570,7 @@
      "name": "julberner"
     },
     "summary": "Autoregressive, few-step video diffusion models enable low-latency streaming by generating frames chunk by chunk, conditioned on a key-value (KV) cache of previous frames. Such causal generation, however, can suffer from visual drift and large context requirements over long time horizons. While existing methods try to mitigate error accumulation by matching the distribution of a pretrained teacher on self-rollouts, they rely on additional distillation stages and trade sample diversity for quality. To tackle these, we introduce Causal Parallel Decoding Distillation (Causal PDD), a single-stage distillation framework that achieves superior quality and diversity by matching the chunk-wise trajectory of a causal teacher and the window-wise distribution of a bidirectional teacher. To bound the attention cost over long horizons while preserving distant details, we introduce a learnable KV compressor and selector that compress older frames and retrieve relevant history. Across text-to-video, camera-controlled image-to-video with viewpoint revisits, and depth-conditioned video-to-video generation, our method achieves state-of-the-art performance and long-horizon consistency in real time. Project Page: https://research.nvidia.com/labs/genair/causal-pdd",
-    "upvotes": 9,
+    "upvotes": 14,
     "discussionId": "6b236d9a775ca18a581a4415",
     "projectPage": "https://research.nvidia.com/labs/genair/causal-pdd/",
     "githubRepo": "https://github.com/NVlabs/fastgen",
@@ -3392,7 +3798,7 @@
      "name": "LinXiii"
     },
     "summary": "AI assistants often produce on-topic responses packed with content outside a user's immediate attention, forcing users to sift for what matters. This attention misalignment creates substantial communication friction and collaborative cost. To study this problem, we formulate the User Attention Prediction task and construct a 40,375-turn real-world benchmark, testing whether models can anticipate user focus against the explicit focus in each follow-up reply. This focus falls before the end of the reply in nearly half of all turns, concentrating interaction friction while new post-focus content sees under 1% proactive uptake. Controlled multi-turn experiments further show that limiting per-turn reception degrades task success and can collapse collaboration, whereas front-loading precisely predicted focus without altering reply text cuts dialogue turns and restores completion. Yet current methods struggle to predict user focus accurately. All evaluated LLMs score below 46% in top-1 hit rate on such mid-response turns, where accuracy does not reliably scale with general capability. User profiling, long-term memory, and personal agent frameworks likewise yield limited gains. Supervised fine-tuning captures partial signal, yet introduces position shortcuts and catastrophic forgetting. Together, these findings show that anticipating what matters to users right now remains a key challenge for attention-aligned interactive AI.",
-    "upvotes": 97,
+    "upvotes": 98,
     "discussionId": "6b2360cb775ca18a581a43ce",
     "githubRepo": "https://github.com/Linxi000/attention-misalignment",
     "githubRepoAddedBy": "user",
@@ -4140,7 +4546,7 @@
      "name": "syangliu123"
     },
     "summary": "As Embodied AI advances in perception, prediction, and control, safety evaluation becomes increasingly critical before real-world deployment. Yet existing safety evaluations primarily emphasize machine-centric safety, which focuses on robotic motion and physical constraints while overlooking that physical compliance does not guarantee real-world harmlessness and that safety depends on both the task and the environment. To address these limitations, we advocate an extension toward human-centric safety, which focuses on whether robotic behaviors cause real-world harm to humans and other stakeholders. Building on this, we propose Embodied-SafeWorld, a comprehensive benchmark for human-centric safety in embodied AI. Embodied-SafeWorld first introduces a hazardous world generation pipeline that derives hazard mechanisms from broad safety concepts and leverages them to synthesize diverse hazardous scenarios. Based on this, we construct ESW-Vista for behavior generation and ESW-Arena for simulated execution, comprising 21.6K pairs of hazardous and safe tasks across 9 risk categories and 6 task dimensions. A dynamic self-evolving red teaming module further explores model-specific vulnerabilities through feedback from the target model and accumulated experience. Evaluations of 23 models across 4 model families reveal widespread human-centric safety deficiencies.",
-    "upvotes": 191,
+    "upvotes": 192,
     "discussionId": "6b234b89775ca18a581a4284",
     "projectPage": "https://safeai-lab-x.github.io/embodied-safeworld",
     "organization": {
@@ -5770,419 +6176,6 @@
     "isMod": false,
     "followerCount": 29,
     "isUserFollowing": false
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.12963",
-    "authors": [
-     {
-      "_id": "6b2020e571b028f2e7175d37",
-      "name": "Weikai Huang",
-      "hidden": false
-     },
-     {
-      "_id": "6b2020e571b028f2e7175d38",
-      "name": "Jieyu Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b2020e571b028f2e7175d39",
-      "name": "Sijun Li",
-      "hidden": false
-     },
-     {
-      "_id": "6b2020e571b028f2e7175d3a",
-      "name": "Bowen Wen",
-      "hidden": false
-     },
-     {
-      "_id": "6b2020e571b028f2e7175d3b",
-      "name": "Baicheng Wu",
-      "hidden": false
-     },
-     {
-      "_id": "6b2020e571b028f2e7175d3c",
-      "name": "Gehao Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b2020e571b028f2e7175d3d",
-      "name": "Bharath Hariharan",
-      "hidden": false
-     },
-     {
-      "_id": "6b2020e571b028f2e7175d3e",
-      "name": "Zhongzheng Ren",
-      "hidden": false
-     },
-     {
-      "_id": "6b2020e571b028f2e7175d3f",
-      "name": "Ranjay Krishna",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/65cb0dcc4913057ac82a7a31/3cmYXjb6F3l5SVjpCk86U.mp4"
-    ],
-    "publishedAt": "2026-12-08T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-16T00:00:00.000Z",
-    "title": "WildTrack3D: Metric 3D Tracking in the Wild",
-    "submittedOnDailyBy": {
-     "_id": "65cb0dcc4913057ac82a7a31",
-     "avatarUrl": "/avatars/65cb0dcc4913057ac82a7a31.svg",
-     "isPro": true,
-     "fullname": "Weikai Huang",
-     "user": "weikaih",
-     "type": "user",
-     "name": "weikaih"
-    },
-    "summary": "To understand the physical world, vision models must reason about objects not just as they appear in individual 2D frames, but as they persist and evolve through 3D space and time. Although it is possible today to track 3D objects by combining 2D tracking methods with single-frame 3D detection, independently estimating geometry in each frame fails to exploit information accumulated across observations. We introduce WildTrack3D, a model for promptable in-the-wild 3D object tracking that maintains both object identity and geometric information over time. WildTrack3D combines a promptable video tracker with a depth-anchored 3D prediction head and an object-centric 3D memory of earlier frames, which keeps the predicted boxes consistent over time. To support training across diverse objects and motion patterns, we introduce WildTrack3D-2M, a collection of 238K videos and 2.29M object tracks from fourteen sources, including four newly constructed datasets. WildTrack3D substantially outperforms the strongest baseline, a promptable 2D tracker whose masks are lifted to 3D boxes with depth in every frame, achieving 37.4 vs. 26.6 3D AUC with depth input on evaluation datasets drawn from training domains and 49.0 vs. 30.5 on datasets excluded from video training. We will release our code, models, and the newly constructed datasets.",
-    "upvotes": 3,
-    "discussionId": "6b2020e571b028f2e7175d40",
-    "projectPage": "https://weikaih04.github.io/wildtrack3d",
-    "githubRepo": "https://github.com/weikaih04/wildtrack3d",
-    "githubRepoAddedBy": "user",
-    "githubStars": 22,
-    "organization": {
-     "_id": "6315a1bb86b3db2ac420100e",
-     "name": "UW",
-     "fullname": "University of Washington",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/61ac8f8a00d01045fca0ad2f/gr5B_WVvbMr4kTox5UkwZ.jpeg"
-    }
-   },
-   "publishedAt": "2026-12-07T19:00:00.000Z",
-   "title": "WildTrack3D: Metric 3D Tracking in the Wild",
-   "summary": "To understand the physical world, vision models must reason about objects not just as they appear in individual 2D frames, but as they persist and evolve through 3D space and time. Although it is possible today to track 3D objects by combining 2D tracking methods with single-frame 3D detection, independently estimating geometry in each frame fails to exploit information accumulated across observations. We introduce WildTrack3D, a model for promptable in-the-wild 3D object tracking that maintains both object identity and geometric information over time. WildTrack3D combines a promptable video tracker with a depth-anchored 3D prediction head and an object-centric 3D memory of earlier frames, which keeps the predicted boxes consistent over time. To support training across diverse objects and motion patterns, we introduce WildTrack3D-2M, a collection of 238K videos and 2.29M object tracks from fourteen sources, including four newly constructed datasets. WildTrack3D substantially outperforms the strongest baseline, a promptable 2D tracker whose masks are lifted to 3D boxes with depth in every frame, achieving 37.4 vs. 26.6 3D AUC with depth input on evaluation datasets drawn from training domains and 49.0 vs. 30.5 on datasets excluded from video training. We will release our code, models, and the newly constructed datasets.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/65cb0dcc4913057ac82a7a31/3cmYXjb6F3l5SVjpCk86U.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.12963.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "65cb0dcc4913057ac82a7a31",
-    "avatarUrl": "/avatars/65cb0dcc4913057ac82a7a31.svg",
-    "fullname": "Weikai Huang",
-    "name": "weikaih",
-    "type": "user",
-    "isPro": true,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 16,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "6315a1bb86b3db2ac420100e",
-    "name": "UW",
-    "fullname": "University of Washington",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/61ac8f8a00d01045fca0ad2f/gr5B_WVvbMr4kTox5UkwZ.jpeg"
-   },
-   "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.21921",
-    "authors": [
-     {
-      "_id": "6b2105e471b028f2e717639f",
-      "name": "Yifan Cheng",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763a0",
-      "name": "Shijia Liao",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763a1",
-      "name": "Jiahua Liu",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763a2",
-      "name": "Qingzheng Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763a3",
-      "name": "Chang Zeng",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763a4",
-      "name": "Haoyang Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763a5",
-      "name": "Xiangyu Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763a6",
-      "name": "Xin Chen",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763a7",
-      "name": "Zeyuan Cui",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763a8",
-      "name": "Tianyi Guan",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763a9",
-      "name": "Shidong Li",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763aa",
-      "name": "Tianyu Li",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763ab",
-      "name": "Songting Liu",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763ac",
-      "name": "Gangin Park",
-      "hidden": false
-     },
-     {
-      "_id": "6b2105e471b028f2e71763ad",
-      "name": "Xuehao Yang",
-      "hidden": false
-     }
-    ],
-    "publishedAt": "2026-12-14T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-16T00:00:00.000Z",
-    "title": "Fish Audio Automatic Turn Detection Technical Report",
-    "submittedOnDailyBy": {
-     "_id": "6765bdd8f7ac7e978ac8153e",
-     "avatarUrl": "/avatars/6765bdd8f7ac7e978ac8153e.svg",
-     "isPro": false,
-     "fullname": "Qingzheng Wang",
-     "user": "qingzhengwang",
-     "type": "user",
-     "name": "qingzhengwang"
-    },
-    "summary": "Natural spoken interaction with a voice agent requires knowing when to speak, wait, and yield the floor based on semantics, prosody, and conversational context. To enable this, we introduce Fish Audio Automatic Turn Detection (ATD), an open-weight multilingual streaming turn detector built to drop cleanly into modular voice-agent pipelines. Across multiple languages, ATD triggers revocable speculative reply drafting after semantically complete utterances and waits through brief mid-sentence pauses. During assistant playback, it separates backchannels such as \"mm-hmm\" from true barge-ins while filtering out third-party voices and background sounds. ATD combines a causal audio encoder with a 4B-parameter hybrid language-model backbone. It streams the user's audio in 320 ms chunks alongside a binary assistant-state token, predicting a turn token per chunk in a single forward pass. On one NVIDIA H200, our internal multi-session serving engine reaches 7.5 ms median per-chunk latency for a single session and 53.3 ms 99th-percentile latency across 640 concurrent real-time sessions under sustained load. We release ATD's model weights on Hugging Face (https://huggingface.co/fishaudio/realtime1-mini-atd). Readers can also explore and build voice agents at https://fish.ai.",
-    "upvotes": 4,
-    "discussionId": "6b2105e471b028f2e71763ae",
-    "ai_summary": "Fish Audio Automatic Turn Detection is an open-weight multilingual streaming turn detector that uses a causal audio encoder and hybrid language-model backbone to decide when a voice agent should speak, wait, or yield during conversations.",
-    "ai_keywords": [
-     "automatic turn detection",
-     "streaming turn detector",
-     "voice-agent pipelines",
-     "causal audio encoder",
-     "hybrid language-model backbone",
-     "binary assistant-state token",
-     "turn token",
-     "single forward pass",
-     "speculative reply drafting",
-     "backchannel detection",
-     "barge-in detection",
-     "multilingual streaming",
-     "per-chunk latency",
-     "concurrent real-time sessions"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "organization": {
-     "_id": "6425043696f39ebc04176d17",
-     "name": "fishaudio",
-     "fullname": "Fish Audio",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/63124e13b843665ddc69837a/OwWIs3RNzXAdv4aSrV_xQ.png"
-    }
-   },
-   "publishedAt": "2026-12-13T19:00:00.000Z",
-   "title": "Fish Audio Automatic Turn Detection Technical Report",
-   "summary": "Natural spoken interaction with a voice agent requires knowing when to speak, wait, and yield the floor based on semantics, prosody, and conversational context. To enable this, we introduce Fish Audio Automatic Turn Detection (ATD), an open-weight multilingual streaming turn detector built to drop cleanly into modular voice-agent pipelines. Across multiple languages, ATD triggers revocable speculative reply drafting after semantically complete utterances and waits through brief mid-sentence pauses. During assistant playback, it separates backchannels such as \"mm-hmm\" from true barge-ins while filtering out third-party voices and background sounds. ATD combines a causal audio encoder with a 4B-parameter hybrid language-model backbone. It streams the user's audio in 320 ms chunks alongside a binary assistant-state token, predicting a turn token per chunk in a single forward pass. On one NVIDIA H200, our internal multi-session serving engine reaches 7.5 ms median per-chunk latency for a single session and 53.3 ms 99th-percentile latency across 640 concurrent real-time sessions under sustained load. We release ATD's model weights on Hugging Face (https://huggingface.co/fishaudio/realtime1-mini-atd). Readers can also explore and build voice agents at https://fish.ai.",
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.21921.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "6765bdd8f7ac7e978ac8153e",
-    "avatarUrl": "/avatars/6765bdd8f7ac7e978ac8153e.svg",
-    "fullname": "Qingzheng Wang",
-    "name": "qingzhengwang",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 3,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "6425043696f39ebc04176d17",
-    "name": "fishaudio",
-    "fullname": "Fish Audio",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/63124e13b843665ddc69837a/OwWIs3RNzXAdv4aSrV_xQ.png"
-   },
-   "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.20089",
-    "authors": [
-     {
-      "_id": "6b2255d05ee625b5b3551f64",
-      "user": {
-       "_id": "64faed2e5ca946a010857aec",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64faed2e5ca946a010857aec/eR8Hx0Dyy-DrPd1rmww8_.png",
-       "isPro": true,
-       "fullname": "Xu Lin",
-       "user": "gatilin",
-       "type": "user",
-       "name": "gatilin"
-      },
-      "name": "Xu Lin",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-16T14:49:23.383Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f65",
-      "name": "Zhifeng Shen",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f66",
-      "name": "Weifu Fu",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f67",
-      "name": "Jinlong Peng",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f68",
-      "name": "Zixu Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f69",
-      "name": "Zehai Niu",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f6a",
-      "name": "Yanfei Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f6b",
-      "name": "Ming Ma",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f6c",
-      "name": "Ruilin Yao",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f6d",
-      "name": "Haoran Xu",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f6e",
-      "name": "Zixiang Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f6f",
-      "name": "Chonghan Liu",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f70",
-      "name": "Yunhang Shen",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f71",
-      "name": "Xiawu Zheng",
-      "hidden": false
-     },
-     {
-      "_id": "6b2255d05ee625b5b3551f72",
-      "name": "Yong Liu",
-      "hidden": false
-     }
-    ],
-    "publishedAt": "2026-12-12T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-16T00:00:00.000Z",
-    "title": "Visual Reasoning in Foundation Models: A Unified Decision-Theoretic Framework, Empirical Analysis, and Research Roadmap",
-    "submittedOnDailyBy": {
-     "_id": "64faed2e5ca946a010857aec",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64faed2e5ca946a010857aec/eR8Hx0Dyy-DrPd1rmww8_.png",
-     "isPro": true,
-     "fullname": "Xu Lin",
-     "user": "gatilin",
-     "type": "user",
-     "name": "gatilin"
-    },
-    "summary": "When a model misreads a plot, should it inspect the legend at higher resolution or spend more time reasoning about the curves? The answer depends on which evidence the model has retained and how it uses that evidence. We survey visual reasoning as compute-constrained active perceptual inference, a sequence of decisions about what to observe, what to retain, and when to answer. This perspective connects five areas of research across multimodal training, latent reasoning, agentic vision, video understanding, and inference efficiency. We analyze how training signals can favor shortcuts, when latent states lose visual information, what bounded memory can preserve for future queries, and when another reasoning step can reduce accuracy. Our survey draws on 48 selected foundational works, 991 preprints indexed from May to November 2026, and 127 open-source repositories. Across 20 benchmarks, we distinguish tests of text-only performance from comparisons that change the visual evidence while keeping the question fixed. We propose measuring whether predictions respond correctly to changes in visual evidence and comparing methods under matched compute budgets. We close with six testable research questions for 2026-2028 and beyond, including when adaptive allocation of compute outperforms a tuned fixed policy. The corpus and analysis tools are available at https://github.com/isLinXu/awesome-visual-reasoning.",
-    "upvotes": 4,
-    "discussionId": "6b2255d05ee625b5b3551f73",
-    "githubRepo": "https://github.com/isLinXu/awesome-visual-reasoning",
-    "githubRepoAddedBy": "user",
-    "ai_summary": "Visual reasoning is framed as compute-constrained active perceptual inference, where models decide what to observe, retain, and when to answer, and evaluation should test responsiveness to visual evidence under matched compute budgets.",
-    "ai_keywords": [
-     "visual reasoning",
-     "compute-constrained active perceptual inference",
-     "multimodal training",
-     "latent reasoning",
-     "agentic vision",
-     "video understanding",
-     "inference efficiency",
-     "training signals",
-     "latent states",
-     "bounded memory",
-     "adaptive allocation of compute",
-     "matched compute budgets",
-     "fixed policy"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 11,
-    "organization": {
-     "_id": "66543b6e420092799d2f625c",
-     "name": "tencent",
-     "fullname": "Tencent",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/Lp3m-XLpjQGwBItlvn69q.png"
-    }
-   },
-   "publishedAt": "2026-12-11T19:00:00.000Z",
-   "title": "Visual Reasoning in Foundation Models: A Unified Decision-Theoretic Framework, Empirical Analysis, and Research Roadmap",
-   "summary": "When a model misreads a plot, should it inspect the legend at higher resolution or spend more time reasoning about the curves? The answer depends on which evidence the model has retained and how it uses that evidence. We survey visual reasoning as compute-constrained active perceptual inference, a sequence of decisions about what to observe, what to retain, and when to answer. This perspective connects five areas of research across multimodal training, latent reasoning, agentic vision, video understanding, and inference efficiency. We analyze how training signals can favor shortcuts, when latent states lose visual information, what bounded memory can preserve for future queries, and when another reasoning step can reduce accuracy. Our survey draws on 48 selected foundational works, 991 preprints indexed from May to November 2026, and 127 open-source repositories. Across 20 benchmarks, we distinguish tests of text-only performance from comparisons that change the visual evidence while keeping the question fixed. We propose measuring whether predictions respond correctly to changes in visual evidence and comparing methods under matched compute budgets. We close with six testable research questions for 2026-2028 and beyond, including when adaptive allocation of compute outperforms a tuned fixed policy. The corpus and analysis tools are available at https://github.com/isLinXu/awesome-visual-reasoning.",
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.20089.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "64faed2e5ca946a010857aec",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64faed2e5ca946a010857aec/eR8Hx0Dyy-DrPd1rmww8_.png",
-    "fullname": "Xu Lin",
-    "name": "gatilin",
-    "type": "user",
-    "isPro": true,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 32,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "66543b6e420092799d2f625c",
-    "name": "tencent",
-    "fullname": "Tencent",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/Lp3m-XLpjQGwBItlvn69q.png"
    },
    "isAuthorParticipating": true
   }
