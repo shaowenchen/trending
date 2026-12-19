@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-19T15:35:06.219Z",
+ "fetchedAt": "2026-12-19T17:37:01.748Z",
  "payload": [
   {
    "paper": {
@@ -123,7 +123,18 @@
      },
      {
       "_id": "6b253280eedc2399cdbf1364",
+      "user": {
+       "_id": "67c1dcd2498d6435963110d0",
+       "avatarUrl": "/avatars/67c1dcd2498d6435963110d0.svg",
+       "isPro": false,
+       "fullname": "Johannes Schönberger",
+       "user": "ahojnnes",
+       "type": "user",
+       "name": "ahojnnes"
+      },
       "name": "Johannes Schönberger",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-19T16:45:03.529Z",
       "hidden": false
      },
      {
@@ -375,7 +386,7 @@
      "name": "siqim311"
     },
     "summary": "Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves. We therefore train Cirrus-Search-35B from Qwen3.5-35B-A3B, using its own searches to refine the questions it trains on next. To reduce costs, we build a local environment that approximates live web search over 645 million documents so the agent can generalize to live search. During question synthesis, evidence graphs from hyperlinked Wikipedia articles supply clues, and local searches gauge question difficulty. We propose two synthesis loops for different training stages. A high-throughput loop screens drafts in batches, while a verification-guided loop checks each clue against its source. We use easier questions from the first loop for a cold start with SFT, then use asynchronous RL on harder questions. During RL, our outcome-gated reward credits only correct answers, based on how fully the final report covers graph-derived claims and how well context compression preserves those supported by evidence gathered so far. On our internal evaluation set, the first RL round raises accuracy from 46.8% after SFT to 69.6%. After the updated policy guides further synthesis, a second RL round brings it to 73.1%. Cirrus-Search-35B achieves 95.5% on fixed-corpus BrowseComp-Plus. With live search, it scores 85.6% on BrowseComp, 55.4% on text-only HLE with tools, and 88.0% on DeepSearchQA, placing it among the leading search agents with at most 35B parameters. Its multi-agent configuration, Cirrus-Search-35B-M, raises these scores to 89.1%, 59.4%, and 90.9%, respectively, rivaling many frontier models.",
-    "upvotes": 10,
+    "upvotes": 11,
     "discussionId": "6b24d92f19398564638e94eb",
     "projectPage": "https://cirrus-agents.github.io/cirrus-search/",
     "githubRepo": "https://github.com/cirrus-agents/cirrus-search",
@@ -1112,7 +1123,7 @@
      "name": "renxiong"
     },
     "summary": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked. To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely. We built FEAL's virtual experiments from recorded measurements and instrument setups contributed by laboratories. Agents choose and perform measurements within a fixed budget, interpret the readings, and decide whether to report a result, investigate further, or stop and seek help. Scientists who have run the experiments review how the instruments behave and what counts as a successful run. We tested 12 models on 90 experiment families across 9 fields, with 2317 instances per model covering different specimens or operating conditions. GPT-6 Astra passed every instance in only 15/90 tasks, the highest task pass rate. Across all 90 experiments, 50.1% of classified model failures involved misreading measurements, mistaking artefacts for signal or drawing conclusions from too little evidence. In a separate audit of 2,800 runs across 14 experiments, 6.4% of runs showed safety violations by the agents. We release FEAL with 90 experiments and will work with more laboratories to extend the benchmark to the instruments they use and the failures they encounter.",
-    "upvotes": 45,
+    "upvotes": 51,
     "discussionId": "6b234e0f775ca18a581a42ee",
     "projectPage": "https://labs.scale.com/lab-first-exam",
     "organization": {
@@ -1632,6 +1643,9 @@
       "hidden": false
      }
     ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/64969bccf590e76c93938582/Rob_wM5g4pwzWsobmD0ml.mp4"
+    ],
     "publishedAt": "2026-12-17T14:40:18.000Z",
     "submittedOnDailyAt": "2026-12-18T00:00:00.000Z",
     "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
@@ -1645,7 +1659,7 @@
      "name": "chrisCCC"
     },
     "summary": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present FaithProfile-Bench, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public recommendation datasets, along with claim-level evidence annotations, binary profile-level labels, and a five-category taxonomy covering static errors and temporal distortions. Moreover, the benchmark distinguishes static descriptive faithfulness from dynamic temporal faithfulness, enabling fine-grained evaluation and diagnosis. Experiments show that representative faithfulness evaluators transfer poorly to this setting, particularly in detecting temporal errors. We therefore introduce Counterfactual Temporal Faithfulness (CTF), a new diagnostic evaluator for temporal faithfulness. CTF compares profiles generated from an original user history and its temporally reversed counterpart, grounding dynamic claims and measuring whether their behavioral ordering changes consistently under the intervention. Overall, FaithProfile-Bench provides a testbed for advancing the faithfulness of natural-language user profiles for recommendation. Our data and code are available at https://github.com/ShawnChenn/FaithProfileBench",
-    "upvotes": 3,
+    "upvotes": 4,
     "discussionId": "6b253215eedc2399cdbf135f",
     "githubRepo": "https://github.com/ShawnChenn/FaithProfileBench",
     "githubRepoAddedBy": "user",
@@ -1666,11 +1680,20 @@
      "intervention"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 1
+    "githubStars": 1,
+    "organization": {
+     "_id": "646ecc368d316fde87b3b6e3",
+     "name": "PolyUHK",
+     "fullname": "The Hong Kong Polytechnic University",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/646ecbc0cbb7bb996513e298/Akb4zKqIP9kb9PQoUPUmj.jpeg"
+    }
    },
    "publishedAt": "2026-12-17T09:40:18.000Z",
    "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
    "summary": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present FaithProfile-Bench, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public recommendation datasets, along with claim-level evidence annotations, binary profile-level labels, and a five-category taxonomy covering static errors and temporal distortions. Moreover, the benchmark distinguishes static descriptive faithfulness from dynamic temporal faithfulness, enabling fine-grained evaluation and diagnosis. Experiments show that representative faithfulness evaluators transfer poorly to this setting, particularly in detecting temporal errors. We therefore introduce Counterfactual Temporal Faithfulness (CTF), a new diagnostic evaluator for temporal faithfulness. CTF compares profiles generated from an original user history and its temporally reversed counterpart, grounding dynamic claims and measuring whether their behavioral ordering changes consistently under the intervention. Overall, FaithProfile-Bench provides a testbed for advancing the faithfulness of natural-language user profiles for recommendation. Our data and code are available at https://github.com/ShawnChenn/FaithProfileBench",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/64969bccf590e76c93938582/Rob_wM5g4pwzWsobmD0ml.mp4"
+   ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28814.png",
    "numComments": 1,
    "submittedBy": {
@@ -1684,6 +1707,12 @@
     "isHfAdmin": false,
     "isMod": false,
     "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "646ecc368d316fde87b3b6e3",
+    "name": "PolyUHK",
+    "fullname": "The Hong Kong Polytechnic University",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/646ecbc0cbb7bb996513e298/Akb4zKqIP9kb9PQoUPUmj.jpeg"
    },
    "isAuthorParticipating": true
   },
@@ -1810,7 +1839,7 @@
      "name": "IntJudge"
     },
     "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
-    "upvotes": 79,
+    "upvotes": 80,
     "discussionId": "6b252f9619398564638e984b",
     "projectPage": "https://www.cardinal-agi.com/benchmark/arc-agi-3d",
     "githubRepo": "https://github.com/Tulirous/ARC-AGI-3D",
@@ -2381,7 +2410,7 @@
      "name": "korallll"
     },
     "summary": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages. We evaluate it on 15 public test benchmarks, plus five new Arabic, Russian and dysarthric ones. On the 15, AASIST4 reaches a pooled EER of 4.05%, four times lower than the best released detector scored on all of them (16.3%), and it is the best system on 16 of the 20 test sets. It stays below 1% EER on ten benchmarks, and even under strong noise and time stretching it is more accurate than any released system on clean audio. A study of more than 80 trained models explains why: the front-end matters most; training data, not architecture, accounts for the gap to released systems; augmentation is essential (without it, pooled EER rises by 59%); and KAN layers do not help at scale. Transfer experiments and failure analysis locate what remains hard: unseen generator families, adversarial filtering, unit selection and commercial voices. To make progress measurable, we introduce the Speech Anti-Spoofing Arena, an open leaderboard of 76 systems on 34 datasets, and three new benchmarks: LRLspoof (66 languages), EchoOfDysarthria (dysarthric speech) and RuASD (Russian under realistic channels). We release the model, code, data and the Arena.",
-    "upvotes": 355,
+    "upvotes": 69,
     "discussionId": "6b22dbff775ca18a581a4128",
     "projectPage": "https://bitmanagerai-speech-lab.github.io/aasist4_release/",
     "githubRepo": "https://github.com/lab260ai/AASIST4",
@@ -2650,7 +2679,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6826d6ee305588b2f6a6ab17/55EYE2_qfZU4trehoEwct.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28044.png",
-   "numComments": 3,
+   "numComments": 4,
    "submittedBy": {
     "_id": "6826d6ee305588b2f6a6ab17",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6826d6ee305588b2f6a6ab17/Cc1eyJ8F876uWMTnysiZu.jpeg",
@@ -2982,7 +3011,7 @@
      "name": "SLMLAH"
     },
     "summary": "In the self-evolving paradigm of large multimodal models, a Proposer and a Solver derived from a shared backbone cooperate in a closed training loop: the Proposer generates questions from visual input, and the Solver's most frequent answer serves as a self-defined \"golden label\". This avoids human labels but raises a fundamental question: how is self-evolution steered, and can its self-rewarding signal be trusted? We identify two failure modes: Proposer bias, where question rewards favor invalid or unhelpful tasks, and Solver bias, where agreement-based supervision reinforces shared errors as self-generated ground truth. Across seven checkpoints on POPE and HallusionBench, unanimous errors account for 14.5% to 76.7% of wrong majority answers, while entropy-targeted question rewards can further increase invalid questions. We propose a grounded learning curriculum that separates what to trust from what to learn. A frozen detector grounds candidate questions in visual evidence and constructs supported answer sets in place of Solver consensus. The Solver learns from the full supported set, while the Proposer earns credit only when matched trial updates yield greater Solver progress on separate probe images. No task-specific QA labels, teacher model, or answer judge are used, preserving the self-evolving setting while grounding its signals in visual evidence. On eleven standard benchmarks, our curriculum raises Qwen3.5-9B's average accuracy from 75.58% to 78.61%, with the largest gains on CV-Bench (+4.85) and MMBench (+4.80), and consistently improves Qwen2.5-VL-7B (+2.88) and Qwen3-VL-8B (+2.60). Evidence-grounded targets drive most of the gain, outperforming majority-vote targets by 2.43 points, while a learned Proposer adds a consistent 1.30-point gain over a frozen one.",
-    "upvotes": 6,
+    "upvotes": 7,
     "discussionId": "6b24eb9019398564638e95b8",
     "projectPage": "https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/",
     "githubRepo": "https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum",
@@ -3237,7 +3266,18 @@
     "authors": [
      {
       "_id": "6b24db2819398564638e94fa",
+      "user": {
+       "_id": "67a969fa4e7d0d97777ab1a7",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/67a969fa4e7d0d97777ab1a7/L1eITg7R3z-Fb2EOZGmT-.png",
+       "isPro": false,
+       "fullname": "Ziwen Zhao",
+       "user": "Newiz430",
+       "type": "user",
+       "name": "Newiz430"
+      },
       "name": "Ziwen Zhao",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-19T16:45:03.507Z",
       "hidden": false
      },
      {
@@ -3340,7 +3380,7 @@
     "fullname": "XingChen-AGI",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6aa34f2f5ec784ce957e676c/angTXuIMG8HXfXRSf6E2K.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -3457,7 +3497,18 @@
      },
      {
       "_id": "6b24d86619398564638e94d7",
+      "user": {
+       "_id": "647858ba256b62e2198f217e",
+       "avatarUrl": "/avatars/647858ba256b62e2198f217e.svg",
+       "isPro": false,
+       "fullname": "Noam Issachar",
+       "user": "NoamIssachar",
+       "type": "user",
+       "name": "NoamIssachar"
+      },
       "name": "Noam Issachar",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-19T16:45:03.495Z",
       "hidden": false
      },
      {
@@ -3495,7 +3546,7 @@
      "name": "NoamIssachar"
     },
     "summary": "Stereoscopic video generation requires two views that agree on shared surfaces while coherently synthesizing regions visible to only one eye. We present StereoGraft, a training-free method that turns frozen text-to-video models into controllable stereo video generators. Our key observation is that depth estimated from intermediate video predictions stabilizes early in sampling, before fine appearance details emerge. This enables us to branch a right view from the left view's ongoing sampling trajectory through depth-guided latent warping, leaving most sampling steps available to synthesize newly visible regions. To maintain agreement as both views develop, we introduce a donor chain: periodic refreshes align shared surfaces with the evolving left view while preserving the right branch's own predictions in disoccluded regions. This mechanism supports concurrent sampling without modifying the generator's weights or architecture. The same approach converts existing videos to stereo through inversion, with direct control over stereo separation in both tasks. Experiments on Wan 2.1 and LTX-2.3 demonstrate the method's applicability across video backbones. On Wan 2.1, StereoGraft achieves the best stereo-quality and right-view image-quality scores among the evaluated methods at all four tested disparity settings in both tasks. Compared with the closest training-free baseline, it reduces multi-view inconsistency by 18-22% in real-video conversion, and generates stereo videos from text in less than half the time.",
-    "upvotes": 19,
+    "upvotes": 22,
     "discussionId": "6b24d87719398564638e94da",
     "projectPage": "https://www.ibendavid.com/stereograft/",
     "githubRepo": "https://github.com/IsraelBenDavid/StereoGraft",
@@ -3538,7 +3589,7 @@
     "followerCount": 2,
     "isUserFollowing": false
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -4403,7 +4454,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 19,
+    "followerCount": 20,
     "isUserFollowing": false
    },
    "organization": {
@@ -4543,7 +4594,7 @@
      "name": "Hanoona"
     },
     "summary": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
-    "upvotes": 43,
+    "upvotes": 46,
     "discussionId": "6b24d31619398564638e9496",
     "projectPage": "https://mbzuai-oryx.github.io/autocv-bench/",
     "githubRepo": "https://github.com/mbzuai-oryx/autocv-bench",
