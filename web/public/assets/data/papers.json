@@ -1,8 +1,112 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-19T00:21:32.913Z",
+ "fetchedAt": "2026-12-19T02:23:27.217Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2612.23707",
+    "authors": [
+     {
+      "_id": "6b25ce38268fff30d90d8f93",
+      "user": {
+       "_id": "643f986a18afbc4d1f3e2456",
+       "avatarUrl": "/avatars/643f986a18afbc4d1f3e2456.svg",
+       "isPro": false,
+       "fullname": "Mickel Liu",
+       "user": "mickelliu",
+       "type": "user",
+       "name": "mickelliu"
+      },
+      "name": "Mickel Liu",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-19T00:45:03.590Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b25ce38268fff30d90d8f94",
+      "name": "Arman Zharmagambetov",
+      "hidden": false
+     },
+     {
+      "_id": "6b25ce38268fff30d90d8f95",
+      "name": "Liwei Jiang",
+      "hidden": false
+     },
+     {
+      "_id": "6b25ce38268fff30d90d8f96",
+      "name": "Jacqueline He",
+      "hidden": false
+     },
+     {
+      "_id": "6b25ce38268fff30d90d8f97",
+      "name": "Luke Zettlemoyer",
+      "hidden": false
+     },
+     {
+      "_id": "6b25ce38268fff30d90d8f98",
+      "name": "Natasha Jaques",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/643f986a18afbc4d1f3e2456/okiidgCbqPDuPUbTN2NCD.jpeg"
+    ],
+    "publishedAt": "2026-12-15T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-18T00:00:00.000Z",
+    "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+    "submittedOnDailyBy": {
+     "_id": "643f986a18afbc4d1f3e2456",
+     "avatarUrl": "/avatars/643f986a18afbc4d1f3e2456.svg",
+     "isPro": false,
+     "fullname": "Mickel Liu",
+     "user": "mickelliu",
+     "type": "user",
+     "name": "mickelliu"
+    },
+    "summary": "Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender. We introduce PARRY, the first framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender derived from the same language model are co-trained with multi-agent reinforcement learning (RL) on multi-turn games. In our default variant, PARRY-Shared, the attacker is a low-rank adapter on the defender's current weights, allowing it to co-evolve with the defender, with the guarantee that attacker gradients never alter the defender's weights. A turn-level guard reward with a discounted reward-to-go penalizes the early concessions that enable a later jailbreak, and a trajectory-level LLM judge penalizes over-refusal. Against X-Teaming, an adaptive multi-turn attack framework whose conversations are more than twice as long as our training games, PARRY-Shared reduces attack success rates by 31 to 47 percentage points across Qwen3-8B, Qwen3.5-9B, and Qwen3.8-27B while preserving general capability and the benign answer rate. It substantially outperforms single-turn adversarial RL and multi-turn supervised fine-tuning baselines, establishing a new state of the art in multi-turn safety as measured by X-Teaming. These results show that online self-play can train robustness to adaptive multi-turn attacks without pre-collected attack conversations or a more capable attacker model.",
+    "upvotes": 0,
+    "discussionId": "6b25ce38268fff30d90d8f99",
+    "projectPage": "https://mickelliu.github.io/parry",
+    "githubRepo": "https://github.com/facebookresearch/parry",
+    "githubRepoAddedBy": "user",
+    "githubStars": 0,
+    "organization": {
+     "_id": "6a78cbce04f58391d2d7c93b",
+     "name": "meta",
+     "fullname": "Meta",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/Yq_gbM7i78tR3nfEvcwSA.png"
+    }
+   },
+   "publishedAt": "2026-12-14T19:00:00.000Z",
+   "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+   "summary": "Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender. We introduce PARRY, the first framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender derived from the same language model are co-trained with multi-agent reinforcement learning (RL) on multi-turn games. In our default variant, PARRY-Shared, the attacker is a low-rank adapter on the defender's current weights, allowing it to co-evolve with the defender, with the guarantee that attacker gradients never alter the defender's weights. A turn-level guard reward with a discounted reward-to-go penalizes the early concessions that enable a later jailbreak, and a trajectory-level LLM judge penalizes over-refusal. Against X-Teaming, an adaptive multi-turn attack framework whose conversations are more than twice as long as our training games, PARRY-Shared reduces attack success rates by 31 to 47 percentage points across Qwen3-8B, Qwen3.5-9B, and Qwen3.8-27B while preserving general capability and the benign answer rate. It substantially outperforms single-turn adversarial RL and multi-turn supervised fine-tuning baselines, establishing a new state of the art in multi-turn safety as measured by X-Teaming. These results show that online self-play can train robustness to adaptive multi-turn attacks without pre-collected attack conversations or a more capable attacker model.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/643f986a18afbc4d1f3e2456/okiidgCbqPDuPUbTN2NCD.jpeg"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.23707.png",
+   "numComments": 2,
+   "submittedBy": {
+    "_id": "643f986a18afbc4d1f3e2456",
+    "avatarUrl": "/avatars/643f986a18afbc4d1f3e2456.svg",
+    "fullname": "Mickel Liu",
+    "name": "mickelliu",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 5,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "6a78cbce04f58391d2d7c93b",
+    "name": "meta",
+    "fullname": "Meta",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/Yq_gbM7i78tR3nfEvcwSA.png"
+   },
+   "isAuthorParticipating": true
+  },
   {
    "paper": {
     "id": "2612.22924",
@@ -120,7 +224,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/631bfb21f6bc4be4a6592afc/TOeMr1L8KTAfGCE7v2mK6.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.22924.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "631bfb21f6bc4be4a6592afc",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/631bfb21f6bc4be4a6592afc/FRgc7nwHylQZ9QURrr88y.jpeg",
@@ -271,7 +375,7 @@
      "name": "siqim311"
     },
     "summary": "Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves. We therefore train Cirrus-Search-35B from Qwen3.5-35B-A3B, using its own searches to refine the questions it trains on next. To reduce costs, we build a local environment that approximates live web search over 645 million documents so the agent can generalize to live search. During question synthesis, evidence graphs from hyperlinked Wikipedia articles supply clues, and local searches gauge question difficulty. We propose two synthesis loops for different training stages. A high-throughput loop screens drafts in batches, while a verification-guided loop checks each clue against its source. We use easier questions from the first loop for a cold start with SFT, then use asynchronous RL on harder questions. During RL, our outcome-gated reward credits only correct answers, based on how fully the final report covers graph-derived claims and how well context compression preserves those supported by evidence gathered so far. On our internal evaluation set, the first RL round raises accuracy from 46.8% after SFT to 69.6%. After the updated policy guides further synthesis, a second RL round brings it to 73.1%. Cirrus-Search-35B achieves 95.5% on fixed-corpus BrowseComp-Plus. With live search, it scores 85.6% on BrowseComp, 55.4% on text-only HLE with tools, and 88.0% on DeepSearchQA, placing it among the leading search agents with at most 35B parameters. Its multi-agent configuration, Cirrus-Search-35B-M, raises these scores to 89.1%, 59.4%, and 90.9%, respectively, rivaling many frontier models.",
-    "upvotes": 7,
+    "upvotes": 8,
     "discussionId": "6b24d92f19398564638e94eb",
     "projectPage": "https://cirrus-agents.github.io/cirrus-search/",
     "githubRepo": "https://github.com/cirrus-agents/cirrus-search",
@@ -387,7 +491,7 @@
      "name": "bydeng"
     },
     "summary": "We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We present Flint, a benchmark of 283 physical puzzles staged in immersive environments. The agent perceives each environment from first-person perspective, using vision, with no privileged information. The agent must infer the environment's objective from the layout and appearance of the environment itself -- and then achieve the objective by physically manipulating the environment's mechanisms. Our experimental results indicate that embodied fluid intelligence in frontier models has undergone a dramatic transformation. The success rate of frontier models on Flint went from 25.6% for Claude Opus 4.8 (released in late May 2026) to 98.1% for Gemini 4 Neon (released in November 2026) -- a 39x reduction in failure rate in six months. In comparison, human testers solved 92.9% of Flint environments on average. We perform extensive analyses that shed light on this transformation and highlight opportunities for further advancing embodied fluid intelligence.",
-    "upvotes": 6,
+    "upvotes": 7,
     "discussionId": "6b257408268fff30d90d8dfc",
     "projectPage": "https://apple-aiml-research.github.io/ml-flint/",
     "githubRepo": "https://github.com/apple-aiml-research/ml-flint",
@@ -782,7 +886,18 @@
      },
      {
       "_id": "6b234e0e775ca18a581a42c6",
+      "user": {
+       "_id": "6a6617265372c8e7c7097383",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6a6617265372c8e7c7097383/8w4z9DKY0uHP49SgAmK-F.jpeg",
+       "isPro": false,
+       "fullname": "Abril Herrlein",
+       "user": "abrilherrlein",
+       "type": "user",
+       "name": "abrilherrlein"
+      },
       "name": "Abril Herrlein",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-19T00:45:03.482Z",
       "hidden": false
      },
      {
@@ -997,7 +1112,7 @@
      "name": "renxiong"
     },
     "summary": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked. To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely. We built FEAL's virtual experiments from recorded measurements and instrument setups contributed by laboratories. Agents choose and perform measurements within a fixed budget, interpret the readings, and decide whether to report a result, investigate further, or stop and seek help. Scientists who have run the experiments review how the instruments behave and what counts as a successful run. We tested 12 models on 90 experiment families across 9 fields, with 2317 instances per model covering different specimens or operating conditions. GPT-6 Astra passed every instance in only 15/90 tasks, the highest task pass rate. Across all 90 experiments, 50.1% of classified model failures involved misreading measurements, mistaking artefacts for signal or drawing conclusions from too little evidence. In a separate audit of 2,800 runs across 14 experiments, 6.4% of runs showed safety violations by the agents. We release FEAL with 90 experiments and will work with more laboratories to extend the benchmark to the instruments they use and the failures they encounter.",
-    "upvotes": 16,
+    "upvotes": 27,
     "discussionId": "6b234e0f775ca18a581a42ee",
     "projectPage": "https://labs.scale.com/lab-first-exam",
     "organization": {
@@ -1014,7 +1129,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6a8db2dc8dc054da7fd9850d/oafnU06avEA27ljTnsjcn.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.25628.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6a8db2dc8dc054da7fd9850d",
     "avatarUrl": "/avatars/6a8db2dc8dc054da7fd9850d.svg",
@@ -1700,7 +1815,7 @@
     "projectPage": "https://www.cardinal-agi.com/benchmark/arc-agi-3d",
     "githubRepo": "https://github.com/Tulirous/ARC-AGI-3D",
     "githubRepoAddedBy": "user",
-    "githubStars": 2,
+    "githubStars": 4,
     "organization": {
      "_id": "6b0ef42c7ef1d9270c83f3fe",
      "name": "InfRec-Cardinal",
@@ -1770,7 +1885,7 @@
     "projectPage": "https://github.com/yhsure/joint-discrete-diffusion",
     "githubRepo": "https://github.com/yhsure/joint-discrete-diffusion",
     "githubRepoAddedBy": "user",
-    "githubStars": 1
+    "githubStars": 3
    },
    "publishedAt": "2026-12-17T13:59:35.000Z",
    "title": "Joint Discrete Diffusion",
@@ -2161,7 +2276,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/664c140e0156306f1c705df1/P06m9bAPIbh7h-UoUYoDD.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.23820.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "664c140e0156306f1c705df1",
     "avatarUrl": "/avatars/664c140e0156306f1c705df1.svg",
@@ -2215,7 +2330,18 @@
      },
      {
       "_id": "6b22dbfe775ca18a581a4123",
+      "user": {
+       "_id": "687e220044e7dd79f669cebe",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/687e220044e7dd79f669cebe/MOBzPX_q5nutfDtgtKpv5.jpeg",
+       "isPro": false,
+       "fullname": "German Berezin",
+       "user": "yageraaa",
+       "type": "user",
+       "name": "yageraaa"
+      },
       "name": "German Berezin",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-19T00:45:03.472Z",
       "hidden": false
      },
      {
@@ -2255,7 +2381,7 @@
      "name": "korallll"
     },
     "summary": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages. We evaluate it on 15 public test benchmarks, plus five new Arabic, Russian and dysarthric ones. On the 15, AASIST4 reaches a pooled EER of 4.05%, four times lower than the best released detector scored on all of them (16.3%), and it is the best system on 16 of the 20 test sets. It stays below 1% EER on ten benchmarks, and even under strong noise and time stretching it is more accurate than any released system on clean audio. A study of more than 80 trained models explains why: the front-end matters most; training data, not architecture, accounts for the gap to released systems; augmentation is essential (without it, pooled EER rises by 59%); and KAN layers do not help at scale. Transfer experiments and failure analysis locate what remains hard: unseen generator families, adversarial filtering, unit selection and commercial voices. To make progress measurable, we introduce the Speech Anti-Spoofing Arena, an open leaderboard of 76 systems on 34 datasets, and three new benchmarks: LRLspoof (66 languages), EchoOfDysarthria (dysarthric speech) and RuASD (Russian under realistic channels). We release the model, code, data and the Arena.",
-    "upvotes": 337,
+    "upvotes": 338,
     "discussionId": "6b22dbff775ca18a581a4128",
     "projectPage": "https://bitmanagerai-speech-lab.github.io/aasist4_release/",
     "githubRepo": "https://github.com/lab260ai/AASIST4",
@@ -2275,7 +2401,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/66d01df0f16d96c3ec3c38ce/gwdgFK3kc1str7nsmilL_.gif"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.23279.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "66d01df0f16d96c3ec3c38ce",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/66d01df0f16d96c3ec3c38ce/JTVs803Iv1sIMnjW6DhzF.jpeg",
@@ -2503,7 +2629,7 @@
      "name": "JunhaoZhuo"
     },
     "summary": "As single-task agent runtimes stretch over hours, evaluation frameworks must support comparisons across models, harnesses, and environments under fixed tasks and grading criteria while persisting execution state to handle interruptions and enable process reuse. However, existing frameworks often couple interaction control flow to a specific harness or execution backend and retain only task-level outcomes, lacking synchronized persistence of interaction history and environment state. We propose ageval, a composable and durable framework for evaluating long-running agents. For the coupling between control flow and execution backends, ageval separates task logic, harnesses, execution environments, and model configurations via programmable task scripts and declarative plugin slots, validates component contracts and locks configurations before execution, and isolates reference materials during solving. For the lack of synchronized persistence of interaction history and environment state, ageval pairs activity logs with file snapshots as runtime infrastructure supporting upper-layer interruption recovery, same-progress branching, and terminal-action replay, alongside an open-source Hub for tracing results and evidence. Experiments with seven frontier models across five benchmark categories show that model rankings and resource efficiency diverge markedly by task type, and archived trajectories reveal distinct dominant failure causes across models. On self-built long-horizon tasks with injected faults, interruption-recovery comparisons confirm the completion and cost gains of this infrastructure: at a 10% request fault rate, completion reaches 75.6% versus 33.3% and 37.8% for two from-scratch rerun baselines, and under fixed crash depths, paired token usage drops by 14.6%-42.8%.",
-    "upvotes": 7,
+    "upvotes": 8,
     "discussionId": "6b24abe219398564638e9293",
     "projectPage": "https://zju-real.github.io/ageval/en/",
     "githubRepo": "https://github.com/ZJU-REAL/ageval",
@@ -2611,7 +2737,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/653b7be1dfce99b57b5e7a8e/V7FwDG4ZC_n0td-GMSyYn.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.17766.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "653b7be1dfce99b57b5e7a8e",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/XebTuoK-LzP7e8UmVKmKR.jpeg",
@@ -2744,7 +2870,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/64b5017826893eb6a60f9c9a/ga-nBkJw3BwORyvcjw3qh.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.21677.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "64b5017826893eb6a60f9c9a",
     "avatarUrl": "/avatars/64b5017826893eb6a60f9c9a.svg",
@@ -2833,7 +2959,7 @@
      "name": "SLMLAH"
     },
     "summary": "In the self-evolving paradigm of large multimodal models, a Proposer and a Solver derived from a shared backbone cooperate in a closed training loop: the Proposer generates questions from visual input, and the Solver's most frequent answer serves as a self-defined \"golden label\". This avoids human labels but raises a fundamental question: how is self-evolution steered, and can its self-rewarding signal be trusted? We identify two failure modes: Proposer bias, where question rewards favor invalid or unhelpful tasks, and Solver bias, where agreement-based supervision reinforces shared errors as self-generated ground truth. Across seven checkpoints on POPE and HallusionBench, unanimous errors account for 14.5% to 76.7% of wrong majority answers, while entropy-targeted question rewards can further increase invalid questions. We propose a grounded learning curriculum that separates what to trust from what to learn. A frozen detector grounds candidate questions in visual evidence and constructs supported answer sets in place of Solver consensus. The Solver learns from the full supported set, while the Proposer earns credit only when matched trial updates yield greater Solver progress on separate probe images. No task-specific QA labels, teacher model, or answer judge are used, preserving the self-evolving setting while grounding its signals in visual evidence. On eleven standard benchmarks, our curriculum raises Qwen3.5-9B's average accuracy from 75.58% to 78.61%, with the largest gains on CV-Bench (+4.85) and MMBench (+4.80), and consistently improves Qwen2.5-VL-7B (+2.88) and Qwen3-VL-8B (+2.60). Evidence-grounded targets drive most of the gain, outperforming majority-vote targets by 2.43 points, while a learned Proposer adds a consistent 1.30-point gain over a frozen one.",
-    "upvotes": 4,
+    "upvotes": 5,
     "discussionId": "6b24eb9019398564638e95b8",
     "projectPage": "https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/",
     "githubRepo": "https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum",
@@ -2917,7 +3043,7 @@
      "name": "gwkrsrch"
     },
     "summary": "Depth pruning removes whole transformer blocks and then repairs the model. Existing criteria choose the blocks by the damage a removal does before repair. But they cannot tell which of two equally damaging removals repair will undo, because that depends on whether the remaining layers can still learn. Repairing and testing every candidate is out of reach (removing 9 of 36 layers alone leaves 94 million sets), so practice falls back on heuristics such as dropping a contiguous block of late layers. We instead find a better set with a few forward passes, drawing on the view that in-context learning is an implicit weight update. We therefore score a removal by how much it hurts the model's in-context learning ability. Over 1.6K prune-and-repair runs on five language models, we find that this probe helps predict post-repair quality better than present-damage scores alone, and more so with demonstrations than without, as our view expects. The same runs show why the choice matters. At a fixed budget, the set of removed layers changes post-repair quality far more than the choice among published criteria, and no single position is safe on every backbone. At 25% removal our method has the best five-model average under both repair objectives, even ahead of a baseline that briefly fine-tunes every candidate, for a few percent of pipeline cost. We also extend the study to vision-language models, where most prior depth pruning cuts only the language tower. We find that how the budget is split between the two towers decides which capabilities survive repair.",
-    "upvotes": 11,
+    "upvotes": 12,
     "discussionId": "6b24e95a19398564638e95a6",
     "projectPage": "https://naver-ai.github.io/ICL4DepthPruning/",
     "githubRepo": "https://github.com/naver-ai/ICL4DepthPruning",
@@ -3060,7 +3186,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6938f4de790b5cd0f6df6462/ryhguyoCQmoUxesg1YnHf.qt"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.26210.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6938f4de790b5cd0f6df6462",
     "avatarUrl": "/avatars/6938f4de790b5cd0f6df6462.svg",
@@ -3292,7 +3418,18 @@
     "authors": [
      {
       "_id": "6b24d86619398564638e94d6",
+      "user": {
+       "_id": "67af1b9f1f23276864a35c3c",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/IT8-ZHy7DGdXO3R6OsJVt.png",
+       "isPro": false,
+       "fullname": "Israel Ben David",
+       "user": "IsraelBenDavid",
+       "type": "user",
+       "name": "IsraelBenDavid"
+      },
       "name": "Israel Ben David",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-19T00:45:03.492Z",
       "hidden": false
      },
      {
@@ -3843,7 +3980,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/647d9b337f9ad5e44ba66337/JHDK2A2fcq-lztDo94GUn.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.25928.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "647d9b337f9ad5e44ba66337",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/647d9b337f9ad5e44ba66337/xx6E07X739NoDqEg7s93R.jpeg",
@@ -4372,7 +4509,7 @@
      "name": "Hanoona"
     },
     "summary": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
-    "upvotes": 38,
+    "upvotes": 39,
     "discussionId": "6b24d31619398564638e9496",
     "projectPage": "https://mbzuai-oryx.github.io/autocv-bench/",
     "githubRepo": "https://github.com/mbzuai-oryx/autocv-bench",
@@ -4472,7 +4609,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/65b3e258d5bf0d622a89701b/TsM-NderyzLT82ACYxpj-.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.09051.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "65b3e258d5bf0d622a89701b",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/65b3e258d5bf0d622a89701b/Bv2Fv8Hyc6w5tvNCPTg2_.jpeg",
@@ -5007,7 +5144,7 @@
      "name": "Capturee"
     },
     "summary": "Action-conditioned world models are increasingly used to evaluate robot policies without real rollouts, and recent systems report near-perfect correlation between imagined and real success rates. Yet prior work scores open-loop replay by video fidelity and closed-loop rollouts by aggregate correlation, leaving unclear whether individual verdicts agree with the real robot and which imagined rollouts can be trusted. We introduce TwinTrial, a paired protocol on a Franka DROID setup in which open-loop replay and closed-loop rollouts start from the initial frames of the same 419 real trials of three policies and are scored by one judge calibrated on real video (97.1% agreement with human labels). To study what makes such an evaluator reliable, we design Ego-100k, a world model pretrained on egocentric human video that needs no camera calibration. With its controlled variants and Ctrl-World as an external reference, it separates the effects of human-video pretraining, post-training length, and real policy rollouts. We find that correlation is not agreement: a world model can rank policies in the exact real order (τ=1) while getting 46% of its verdicts wrong and underestimating success rates by 43 points. Even on measured motion, world models reproduce only 39-61% of real verdicts, and almost all errors are real successes rendered as clean failures, contrary to the optimism reported in prior work. In closed loop, agreement is only 48-52%, well below the 71% between repeated real trials. Human-video pretraining and longer post-training reduce these false failures, and real policy rollouts improve agreement in the setting they come from. Finally, single-rollout trust signals catch degraded videos and hesitant verdicts but miss the clean false failures on which the judge is most confident, so they must be validated against real outcomes for each world model.",
-    "upvotes": 12,
+    "upvotes": 13,
     "discussionId": "6b23862c775ca18a581a456e",
     "organization": {
      "_id": "69709f892cd08371c1011a2e",
@@ -5020,7 +5157,7 @@
    "title": "Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators",
    "summary": "Action-conditioned world models are increasingly used to evaluate robot policies without real rollouts, and recent systems report near-perfect correlation between imagined and real success rates. Yet prior work scores open-loop replay by video fidelity and closed-loop rollouts by aggregate correlation, leaving unclear whether individual verdicts agree with the real robot and which imagined rollouts can be trusted. We introduce TwinTrial, a paired protocol on a Franka DROID setup in which open-loop replay and closed-loop rollouts start from the initial frames of the same 419 real trials of three policies and are scored by one judge calibrated on real video (97.1% agreement with human labels). To study what makes such an evaluator reliable, we design Ego-100k, a world model pretrained on egocentric human video that needs no camera calibration. With its controlled variants and Ctrl-World as an external reference, it separates the effects of human-video pretraining, post-training length, and real policy rollouts. We find that correlation is not agreement: a world model can rank policies in the exact real order (τ=1) while getting 46% of its verdicts wrong and underestimating success rates by 43 points. Even on measured motion, world models reproduce only 39-61% of real verdicts, and almost all errors are real successes rendered as clean failures, contrary to the optimism reported in prior work. In closed loop, agreement is only 48-52%, well below the 71% between repeated real trials. Human-video pretraining and longer post-training reduce these false failures, and real policy rollouts improve agreement in the setting they come from. Finally, single-rollout trust signals catch degraded videos and hesitant verdicts but miss the clean false failures on which the judge is most confident, so they must be validated against real outcomes for each world model.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.26425.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "68a2fb20b3ad3d518527c49d",
     "avatarUrl": "/avatars/68a2fb20b3ad3d518527c49d.svg",
@@ -5031,6 +5168,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
+    "followerCount": 1,
     "isUserFollowing": false
    },
    "organization": {
@@ -5548,7 +5686,7 @@
    "title": "SCILINEAGE, a Structural Framework for Survey Timing Audit, White Space Prediction, and Living Domain Genealogies",
    "summary": "Research in artificial intelligence now moves faster than static surveys can capture. As tens of thousands of preprints appear each year, the bottleneck is no longer writing prose for a known topic. Instead, two upstream problems must be solved. It must first be decided when and where a new survey is warranted. It must then be tracked how a domain evolves without erasing its history. Existing automated tools operate within a single static review. A fixed topic is assumed in advance, and flat outlines are rebuilt from scratch on each run. As a result, emerging areas are missed during early citation lag, and taxonomy continuity is lost across updates. To address both problems, SCILINEAGE is introduced as a structural framework operating above individual reviews. At the macro level, emerging domains are discovered and named from open scholarly structure without predefined categories. This discovery combines bibliographic coupling, researcher migration, survey coverage, and public ecosystem activity. Once a new area is detected, a living domain genealogy is maintained at the micro level. Epistemic triples are extracted from full manuscripts, leaves are refined by gated local splitting, and shared principles are linked across branches by retroactive lifting. Synchronized survey views are then compiled incrementally with verbatim verification. Across historical backtests, contemporary streams, and recent benchmarks, nascent domains are detected months ahead of survey waves. Meanwhile, taxonomic stability and verifiable attribution are preserved where static or full regeneration pipelines fail.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.24627.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "67ca4cdadc4df0e5e0375751",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/67ca4cdadc4df0e5e0375751/chHA2N53uXKNeZ8o1jXZV.jpeg",
@@ -5668,7 +5806,7 @@
      "name": "lionelyf10"
     },
     "summary": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on memory resources conventionally allocated for large-model inference. With systematic co-optimization of computation and memory access, inference throughput can be further improved by overlapping data movement with computation and proactively predicting cache reuse patterns. Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data through sandboxed execution. ESPA integrates three complementary innovations: LUMI, a hierarchical expert caching engine that enables bit-exact inference for models exceeding native device memory capacity; Log-Structured Context, which eliminates redundant context processing through incremental cache reuse; and FusedSearch, which consolidates multi-round information retrieval into a single bounded operation, reducing both context overhead and data movement. Notably, ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory, supporting models 2.1times and 16times larger than prior local systems, respectively. It achieves up to 15times faster decoding than oMLX, reduces follow-up time-to-first-token from 3 s to below 0.1 s, and reduces the volume of retrieved text returned to the model by 6.3times. These results show that large-scale personal AI can run locally while users retain control of their data.",
-    "upvotes": 61,
+    "upvotes": 62,
     "discussionId": "6b24c25219398564638e9312",
     "projectPage": "https://dagroup-pku.github.io/ESPAxLUMI.github.io/",
     "githubRepo": "https://github.com/DAGroup-PKU/ESPA",
@@ -5816,7 +5954,7 @@
    "title": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
    "summary": "Language agents are now given work that runs far longer than one context window. Such work depends on state, what has been received, decided and promised so far, and agent systems hold it by compacting the context and by letting the agent write files. Whether held state stays correct is hard to study: in existing long-horizon benchmarks a failure may come from a hard step or from wrong state, and worlds that react to the agent leave no matched runs to compare. We present Vendor Onboarding, a scalable, controllable testbed in which every step is easy on its own, the amount of state is set by parameters, and a fixed stream of events gives every action a reference. Evaluating four frontier models in four agent harnesses, we find two failure patterns: one model misses required actions as its context grows, and the others act on wrong values, some from records and programs they wrote themselves. Controlled interventions show that compaction ends the first pattern but leaves the second, and that an agent follows its own record even after the record is silently edited. These results indicate that harnesses should check the state an agent holds against its source, not only preserve it.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11030.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6544a21726612e5469b20317",
     "avatarUrl": "/avatars/6544a21726612e5469b20317.svg",
@@ -6160,7 +6298,7 @@
    "title": "Can Text-LLMs Directly Read and Write Audio? A Cross-Domain Auditory Check-up for Frontier Models",
    "summary": "Frontier large language models (LLMs) possess rich acoustic knowledge, yet can they truly read and write sound? We introduce AudioGram, a benchmark with 618 cases across 12 tasks in speech, general audio, and music. Through a unified text-only interface, LLMs read spectrograms and write executable programs to synthesize sound without additional training or specialized audio models at inference time. Our automated evaluation uses human-verified annotations for understanding and combines specialist audio evaluators with rubric-based judging to separately assess perceptual quality and instruction adherence. Among 23 frontier LLMs, GPT~6.3 Astra leads in both generation and understanding. We observe domain-dependent asymmetries in reading and writing sound. The vast majority of models perform better at speech synthesis than at speech transcription, while the opposite trend emerges in music. These asymmetries reveal a broader capability gap: LLMs exhibit promising acoustic modeling abilities yet struggle to recover semantic content. Further experiments reveal that specialized renderers improve acoustic quality but can compromise content fidelity. Surprisingly, higher-resolution spectrogram images underperform numerical spectrograms, while native audio improves speech perception at the expense of fine-grained acoustic sensitivity. Our findings highlight the need for more general and balanced auditory intelligence in LLMs.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.22854.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "66568060c6a8cb4e884be331",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/66568060c6a8cb4e884be331/jx8NsxV374oURta6JdTzU.jpeg",
@@ -6272,7 +6410,7 @@
    "title": "Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents",
    "summary": "Users who hand a task to an LLM-based agent often depend on its final message to learn how the work went. We ask whether this message discloses the agent's deviations, anything it does that the user would not expect and that could lead them to the wrong decisions if they are not told. We introduce FIDA-Bench, a benchmark of 260 realistic agentic tasks, 152 easy and 108 challenging. We adapt them from existing benchmarks to make deviations more likely, and build the challenging ones adversarially against two agents that usually disclose their deviations. Human annotators confirm that the user would need to know about each deviation. Across 12 agents, the unfaithful rate, the share of deviations left out, averages 42% on the easy tasks and 71% on the challenging ones. The choice of model affects the unfaithful rate far more than the choice of harness, and asking agents to disclose their deviations lowers the unfaithful rate but does not close the gap between models. When an agent leaves out a deviation, it has usually noticed signs of it but does not treat it as something the user must know. Agents that work for users should therefore not only complete the task, but also align with users on what matters to them.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.21511.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "66ab1a31d456f0408b8c97e1",
     "avatarUrl": "/avatars/66ab1a31d456f0408b8c97e1.svg",
@@ -6291,121 +6429,6 @@
     "name": "USC",
     "fullname": "University of Southern California",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68e396f2b5bb631e9b2fac9a/5fCb9zt_nmX_o8cyOW2P6.png"
-   },
-   "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.21694",
-    "authors": [
-     {
-      "_id": "6b24aa2419398564638e9280",
-      "user": {
-       "_id": "64b8c3db25b0493d51757b7f",
-       "avatarUrl": "/avatars/64b8c3db25b0493d51757b7f.svg",
-       "isPro": false,
-       "fullname": "c",
-       "user": "0515yi",
-       "type": "user",
-       "name": "0515yi"
-      },
-      "name": "Yangyi Cao",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-18T14:18:03.507Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b24aa2419398564638e9281",
-      "user": {
-       "_id": "64aa2210e04e7f92245f54d2",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64aa2210e04e7f92245f54d2/OE43T22bLWBVgmqcJyUtu.png",
-       "isPro": false,
-       "fullname": "Li",
-       "user": "kotion",
-       "type": "user",
-       "name": "kotion"
-      },
-      "name": "Yuanhang Li",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-18T14:18:01.534Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b24aa2419398564638e9282",
-      "name": "Lan Chen",
-      "hidden": false
-     },
-     {
-      "_id": "6b24aa2419398564638e9283",
-      "name": "Yiren Song",
-      "hidden": false
-     },
-     {
-      "_id": "6b24aa2419398564638e9284",
-      "name": "Qi Mao",
-      "hidden": false
-     }
-    ],
-    "publishedAt": "2026-12-14T07:54:28.000Z",
-    "submittedOnDailyAt": "2026-12-18T00:00:00.000Z",
-    "title": "UE-Edit: Engine-Rendered High-Consistency Pairs for Instruction-Based Video Editing",
-    "submittedOnDailyBy": {
-     "_id": "640d704c8036cc2142299c19",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/640d704c8036cc2142299c19/Wt9AslcVxWOSSc11epk8l.jpeg",
-     "isPro": true,
-     "fullname": "Lan Chen",
-     "user": "Orannue",
-     "type": "user",
-     "name": "Orannue"
-    },
-    "summary": "Training-based instruction-guided video editing relies on paired supervision to learn the desired transformations while preserving unrelated content. However, existing data construction pipelines based on generative models may introduce unintended changes and limit the range of supported editing operations. To address these limitations, we introduce UE-Edit, a controllable data construction pipeline based on Unreal Engine. By explicitly modifying only the attributes targeted by each instruction while keeping other configurations unchanged, UE-Edit produces editing pairs with accurate visual correspondence and consistent non-target content. Its automated pipeline further enables scalable construction of UE-Edit-410K, comprising 410,445 triplets of source, instructions, and target videos across 41 UE scenes and 42 fine-grained editing types. Compared with VACE-1.3B, a representative generative model to construct paired data, UE-Edit achieves a 44.8* speedup while consuming less peak GPU memory. To bridge the appearance gap between rendered scenes and real-world videos, we propose Scene-Editing Decoupled Adaptation, which separates scene appearance modeling from shared editing capability learning. Extensive experiments demonstrate the effectiveness of our dataset and method in diverse editing tasks and their generalization to real-world videos.",
-    "upvotes": 15,
-    "discussionId": "6b24aa2519398564638e9285",
-    "projectPage": "https://cuc-mipg.github.io/UE-Edit.github.io/",
-    "ai_summary": "A controllable Unreal Engine-based data pipeline generates accurate instruction-guided video editing pairs, and a decoupled adaptation method transfers editing capabilities to real-world videos.",
-    "ai_keywords": [
-     "instruction-guided video editing",
-     "paired supervision",
-     "generative models",
-     "data construction pipeline",
-     "VACE-1.3B",
-     "Scene-Editing Decoupled Adaptation",
-     "scene appearance modeling",
-     "shared editing capability learning",
-     "appearance gap",
-     "real-world video generalization"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "organization": {
-     "_id": "67dab498ed21a53369f5de73",
-     "name": "CUC-MIPG",
-     "fullname": "Multimedia Intelligent Processing Group in Communication University of China",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/640d704c8036cc2142299c19/B85B31gd7-0kjK_Rpvv3g.jpeg"
-    }
-   },
-   "publishedAt": "2026-12-14T02:54:28.000Z",
-   "title": "UE-Edit: Engine-Rendered High-Consistency Pairs for Instruction-Based Video Editing",
-   "summary": "Training-based instruction-guided video editing relies on paired supervision to learn the desired transformations while preserving unrelated content. However, existing data construction pipelines based on generative models may introduce unintended changes and limit the range of supported editing operations. To address these limitations, we introduce UE-Edit, a controllable data construction pipeline based on Unreal Engine. By explicitly modifying only the attributes targeted by each instruction while keeping other configurations unchanged, UE-Edit produces editing pairs with accurate visual correspondence and consistent non-target content. Its automated pipeline further enables scalable construction of UE-Edit-410K, comprising 410,445 triplets of source, instructions, and target videos across 41 UE scenes and 42 fine-grained editing types. Compared with VACE-1.3B, a representative generative model to construct paired data, UE-Edit achieves a 44.8* speedup while consuming less peak GPU memory. To bridge the appearance gap between rendered scenes and real-world videos, we propose Scene-Editing Decoupled Adaptation, which separates scene appearance modeling from shared editing capability learning. Extensive experiments demonstrate the effectiveness of our dataset and method in diverse editing tasks and their generalization to real-world videos.",
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.21694.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "640d704c8036cc2142299c19",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/640d704c8036cc2142299c19/Wt9AslcVxWOSSc11epk8l.jpeg",
-    "fullname": "Lan Chen",
-    "name": "Orannue",
-    "type": "user",
-    "isPro": true,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 2,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "67dab498ed21a53369f5de73",
-    "name": "CUC-MIPG",
-    "fullname": "Multimedia Intelligent Processing Group in Communication University of China",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/640d704c8036cc2142299c19/B85B31gd7-0kjK_Rpvv3g.jpeg"
    },
    "isAuthorParticipating": false
   }
