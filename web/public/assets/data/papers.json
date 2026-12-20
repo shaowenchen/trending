@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-19T23:43:04.131Z",
+ "fetchedAt": "2026-12-20T01:45:00.943Z",
  "payload": [
   {
    "paper": {
@@ -118,7 +118,18 @@
      },
      {
       "_id": "6b253280eedc2399cdbf1363",
+      "user": {
+       "_id": "64dbacab1855ce11cd61be0f",
+       "avatarUrl": "/avatars/64dbacab1855ce11cd61be0f.svg",
+       "isPro": false,
+       "fullname": "Nikhil Keetha",
+       "user": "NikV09",
+       "type": "user",
+       "name": "NikV09"
+      },
       "name": "Nikhil Keetha",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-20T00:45:03.516Z",
       "hidden": false
      },
      {
@@ -312,7 +323,7 @@
    "title": "BSM Atlas: Forces and Matter Beyond the Standard Model",
    "summary": "Forces and matter are the defining ingredients of the Standard Model and serve as a starting point for classifying its extensions in the BSM Atlas: bsm-atlas.org. Each entry records a theory's gauge algebra, the Lorentz and gauge representations of its matter fields, and their multiplicities, together with references to the papers that study it. To build the atlas, we used AI agents to extract field inventories from all 146,066 papers whose primary arXiv category was hep-ph as of November 2026. The resulting catalogue contains 11,688 distinct theories across 258 gauge algebras. We find that scientific attention is highly concentrated, with the ten most studied theories collectively appearing in two thirds of the 31,307 linked papers. A keyword search of the linked papers' titles and abstracts associates 53.5% of theories with at most one problem and 90.0% with at most one mechanism. The common entry format makes the atlas easy to extend with further calculations; as examples, we derive perturbative anomaly equations and count renormalizable operators. Individual theories beyond the Standard Model (BSM) usually play a secondary role in particle physics, in part because we can write down far more of them than we have time to study in detail. With AI, it may become possible to systematically work out what each one predicts and compare whole families of theories with experiment. The prospect that AI could make charting the space of theories at scale both feasible and important motivates our atlas. We outline how the atlas could support AI-assisted BSM phenomenology, reinforcement learning in BSM theory space, simulation-based inference of forces and matter, and a benchmark for AI models.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.27739.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6867ee1123718d384cb21d66",
     "avatarUrl": "/avatars/6867ee1123718d384cb21d66.svg",
@@ -420,7 +431,7 @@
    "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
    "summary": "Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves. We therefore train Cirrus-Search-35B from Qwen3.5-35B-A3B, using its own searches to refine the questions it trains on next. To reduce costs, we build a local environment that approximates live web search over 645 million documents so the agent can generalize to live search. During question synthesis, evidence graphs from hyperlinked Wikipedia articles supply clues, and local searches gauge question difficulty. We propose two synthesis loops for different training stages. A high-throughput loop screens drafts in batches, while a verification-guided loop checks each clue against its source. We use easier questions from the first loop for a cold start with SFT, then use asynchronous RL on harder questions. During RL, our outcome-gated reward credits only correct answers, based on how fully the final report covers graph-derived claims and how well context compression preserves those supported by evidence gathered so far. On our internal evaluation set, the first RL round raises accuracy from 46.8% after SFT to 69.6%. After the updated policy guides further synthesis, a second RL round brings it to 73.1%. Cirrus-Search-35B achieves 95.5% on fixed-corpus BrowseComp-Plus. With live search, it scores 85.6% on BrowseComp, 55.4% on text-only HLE with tools, and 88.0% on DeepSearchQA, placing it among the leading search agents with at most 35B parameters. Its multi-agent configuration, Cirrus-Search-35B-M, raises these scores to 89.1%, 59.4%, and 90.9%, respectively, rivaling many frontier models.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28290.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "668df2e71c1fe11f8c21de49",
     "avatarUrl": "/avatars/668df2e71c1fe11f8c21de49.svg",
@@ -523,7 +534,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/66d3896c6839bd191d0c5ad3/wd7YDuig0z4-awDAA06fb.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29393.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "66d3896c6839bd191d0c5ad3",
     "avatarUrl": "/avatars/66d3896c6839bd191d0c5ad3.svg",
@@ -1267,7 +1278,7 @@
    "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
    "summary": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a pretrained world model to a limited collection of real unsafe videos and use it to generate hazardous continuations from nominal driving histories, expanding the available safety-critical training data. We then combine the simulated unsafe videos with real safe videos to train the final model for controllable generation of safe and unsafe futures. Beyond simulating hazardous scenarios, DangerWorld provides a framework for evaluating and improving the safety of driving policies. Using our generated safety-critical driving videos, we curate an open-loop safety benchmark for evaluating the safety of driving policies, and derive a safety-critical training set with ego vehicle's recovery trajectories for policy fine-tuning. Comprehensive experiments demonstrate that fine-tuning on our curated safety-critical data substantially improves the safety of existing driving policies across both open-loop and closed-loop evaluation benchmarks, including a nearly 80% reduction in unsafe driving behaviors. Our project website is available at https://zsh2000.github.io/dangerworld/.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29367.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "64361417a4bd75c62cc1e534",
     "avatarUrl": "/avatars/64361417a4bd75c62cc1e534.svg",
@@ -1386,7 +1397,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/69b376cb7d3fd743e65e54ce/syzg5HQEG0f6bAxURQatG.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28528.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "69b376cb7d3fd743e65e54ce",
     "avatarUrl": "/avatars/69b376cb7d3fd743e65e54ce.svg",
@@ -1473,7 +1484,7 @@
    "title": "DECIDE Benchmark: Decision Evaluation in Calls",
    "summary": "Voice AI call systems are rapidly transforming from scripted interactive voice response menus to smarter systems that can hold human-like conversations. They are getting widely adopted in customer-facing settings like banking, finance and healthcare. A majority of voice AI systems work on a cascaded architecture, where an automatic speech recognition (ASR) model transcribes the speech to text, and the downstream decisions are made using the transcribed text. The agent never makes use of the audio signals directly, thereby losing out on prosodic and other acoustic cues. The current LALMs can process these audio signals, but are way too expensive in terms of both cost and latency, which are of utmost importance in a voice AI setting. Audio decision models offer a more efficient and cheaper way to integrate acoustic signals directly in a voice AI system. We introduce DECIDE, a benchmark for evaluating audio decision models on grounded tasks with real-world complexity. We used 570 production AI-human call recordings to create 4867 questions covering tasks like business intent, intent routing, tool selection, turn-taking and voice properties. These questions are based on clips with durations ranging from 3 seconds to 25 seconds, extracted from these AI-human call recordings.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28106.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "68c537955cf8d4774dcb4a45",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/68c537955cf8d4774dcb4a45/C-wxA81Wia7FoSOFrNlYp.jpeg",
@@ -1546,7 +1557,7 @@
      "name": "tahirakazimi77"
     },
     "summary": "Recent video generation models produce visually compelling videos, yet they often struggle to depict physically plausible dynamics. This challenge becomes more pronounced when multiple physical events unfold simultaneously: models may entangle distinct behaviors, assigning the effects of one event to the objects involved in another. For example, a scene depicting \"smoke rising from an incense stick and honey dripping from a spoon\" may instead show smoke emerging from the spoon. To address this, we introduce OctoPhys, a novel framework for disentangling concurrent physical events via an orthogonality objective that discourages interference between independent events and an alignment objective that promotes physically plausible dynamics for each event. Our experiments across VideoPhy2, OctoPhysBench, and Physics-IQ, covering both single and multiple physical events, show that OctoPhys substantially improves physical plausibility over the base model and outperforms existing approaches. We also release OctoPhysBench, a benchmark for evaluating the physical plausibility of generated videos depicting multiple concurrent physical events.",
-    "upvotes": 10,
+    "upvotes": 11,
     "discussionId": "6b254f2eeedc2399cdbf141f",
     "projectPage": "https://octophys.github.io/",
     "ai_summary": "A framework called OctoPhys improves the physical plausibility of generated videos with multiple simultaneous events by separating independent events and aligning each with plausible dynamics.",
@@ -1577,7 +1588,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/66fec311343c151be4fb0b73/kCkxuPgfnhrFnu4oXdwho.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29445.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "66fec311343c151be4fb0b73",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/FXeHseCn4DKSVUzk-VKdA.png",
@@ -1696,7 +1707,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/64969bccf590e76c93938582/Rob_wM5g4pwzWsobmD0ml.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28814.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "64969bccf590e76c93938582",
     "avatarUrl": "/avatars/64969bccf590e76c93938582.svg",
@@ -1857,7 +1868,7 @@
    "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
    "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28817.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "648157807a741c7f33f5ebf5",
     "avatarUrl": "/avatars/648157807a741c7f33f5ebf5.svg",
@@ -1924,7 +1935,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/664e33a12743db6709d487f2/j2gFXqKV17Ej08bYVnf-I.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29437.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "664e33a12743db6709d487f2",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/664e33a12743db6709d487f2/JS55rwI6-FRHcFkwiNSMG.jpeg",
@@ -2050,7 +2061,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/681beaa0f70057a92eadb090/DBU0z9vQd5Cs8usHhqb22.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28870.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "681beaa0f70057a92eadb090",
     "avatarUrl": "/avatars/681beaa0f70057a92eadb090.svg",
@@ -2134,7 +2145,7 @@
    "title": "ULoC: A Sparse Foundation Model for the Unified Ladder of Causation",
    "summary": "Practitioners are typically interested in answering three types of questions from tabular data: what will happen given what we have observed (association), what will happen if we intervene by changing the value of a variable (intervention), and what would have happened to an individual had some different set of choices been taken (counterfactuals).\n  We present ULoC (Unified Ladder of Causation), a prior-data fitted network trained on synthetic structural causal models and public datasets. ULoC supports causal graph discovery, observational prediction, interventions, fusion of observational and experimental data, and individual counterfactuals in a single pretrained network. The architecture combines sparse row attention with induced column attention to process wide and tall tables, an important real-world consideration.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.27545.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6ac51c157ab3bbbd5f4dcac2",
     "avatarUrl": "/avatars/6ac51c157ab3bbbd5f4dcac2.svg",
@@ -2216,7 +2227,7 @@
    "title": "AMoMo: The Future as a Query for World Motion Models",
    "summary": "We introduce AMoMo, a world motion model that uses the future as a query to predict contact and the subsequent metric 3D motion from a single RGB image and a language instruction. In one forward pass of a pretrained video diffusion transformer, we aggregate the attention from future tokens to the observed tokens on the image grid and fuse it with instruction-conditioned features from observed frame, without generating any future image. A decoder combines this readout with the observed depth to predict a heatmap and a depth map for each waypoint, and camera geometry lifts them into 3D. We train the decoder jointly with LoRA adapters in the video DiT, using trajectory supervision only. Across seven test sets, AMoMo lowers the average displacement error to 13.8 cm from 24.7 cm for the strongest baseline, and runs in 0.35 s per prediction. The code and data are available at https://yubel426.github.io/AMoMo",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29449.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "67d57e57e7df2a66a3549668",
     "avatarUrl": "/avatars/67d57e57e7df2a66a3549668.svg",
@@ -2549,7 +2560,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6698db46157ceb76c49a823b/4lUVgDX19mMoIQYtCpcYl.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29327.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6698db46157ceb76c49a823b",
     "avatarUrl": "/avatars/6698db46157ceb76c49a823b.svg",
@@ -2680,7 +2691,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6826d6ee305588b2f6a6ab17/55EYE2_qfZU4trehoEwct.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28044.png",
-   "numComments": 4,
+   "numComments": 5,
    "submittedBy": {
     "_id": "6826d6ee305588b2f6a6ab17",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6826d6ee305588b2f6a6ab17/Cc1eyJ8F876uWMTnysiZu.jpeg",
@@ -3032,7 +3043,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/66d559103c5bc37ee0dfa61b/LyAl-FHckTnAzaaVwSseS.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29446.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "66d559103c5bc37ee0dfa61b",
     "avatarUrl": "/avatars/66d559103c5bc37ee0dfa61b.svg",
@@ -3136,7 +3147,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6298362c9d3de7b32fd11526/Fbu864XTFT2wKKocMCHFk.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29360.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6298362c9d3de7b32fd11526",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6298362c9d3de7b32fd11526/GKHEpOw2xtVFq8AKhxl0V.jpeg",
@@ -3361,7 +3372,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/67a969fa4e7d0d97777ab1a7/UQhs2oR5O_1ZLkglxjqjM.png"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28819.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "67a969fa4e7d0d97777ab1a7",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/67a969fa4e7d0d97777ab1a7/L1eITg7R3z-Fb2EOZGmT-.png",
@@ -3454,7 +3465,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/65d7266b5b5a8c20669b47eb/2H13ScUw83abjDQr9Du5p.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29300.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "65d7266b5b5a8c20669b47eb",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/65d7266b5b5a8c20669b47eb/09FVHlQR496hPbqL7y9iJ.jpeg",
@@ -3576,7 +3587,7 @@
    "title": "StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching",
    "summary": "Stereoscopic video generation requires two views that agree on shared surfaces while coherently synthesizing regions visible to only one eye. We present StereoGraft, a training-free method that turns frozen text-to-video models into controllable stereo video generators. Our key observation is that depth estimated from intermediate video predictions stabilizes early in sampling, before fine appearance details emerge. This enables us to branch a right view from the left view's ongoing sampling trajectory through depth-guided latent warping, leaving most sampling steps available to synthesize newly visible regions. To maintain agreement as both views develop, we introduce a donor chain: periodic refreshes align shared surfaces with the evolving left view while preserving the right branch's own predictions in disoccluded regions. This mechanism supports concurrent sampling without modifying the generator's weights or architecture. The same approach converts existing videos to stereo through inversion, with direct control over stereo separation in both tasks. Experiments on Wan 2.1 and LTX-2.3 demonstrate the method's applicability across video backbones. On Wan 2.1, StereoGraft achieves the best stereo-quality and right-view image-quality scores among the evaluated methods at all four tested disparity settings in both tasks. Compared with the closest training-free baseline, it reduces multi-view inconsistency by 18-22% in real-video conversion, and generates stereo videos from text in less than half the time.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29130.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "647858ba256b62e2198f217e",
     "avatarUrl": "/avatars/647858ba256b62e2198f217e.svg",
@@ -3693,7 +3704,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/66d54244b4396d43c356ea2e/8wJI7Hu-3NRrXL5GSwIff.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.27258.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "66d54244b4396d43c356ea2e",
     "avatarUrl": "/avatars/66d54244b4396d43c356ea2e.svg",
@@ -3822,7 +3833,7 @@
    "title": "PixelPrism: Efficient High-Res Pixel Diffusion with High-Fidelity Preview",
    "summary": "Pixel diffusion models are strong text-to-image generators with high pixel-level fidelity. However, most of them have not sufficiently addressed efficient high-resolution generation, and this inefficiency is more severe in practice, as a user may try several prompts and seeds but intend to keep only the most desirable image. Existing solutions either use larger image patches, which lose fine detail, or upsample a low-resolution sample in a separate stage, which changes the desired content or adds little detail. We observe that pixel space allows high-resolution generation to be decoupled across resolutions. Accordingly, we present PixelPrism, a unified denoising framework with two branches. Specifically, the coarse branch, a frozen pretrained pixel diffusion model, denoises the semantic structure at low resolution, and its sample is a generation preview. The following lightweight prism branch then adds the fine detail at high resolution, and closed-form timestep matching lets both branches denoise the same image in one sampling loop. With DeCo and PRX-Pixel as the coarse branch, PixelPrism samples 2.1times faster than DeCo at 1K and 7.3times faster than PRX-Pixel at 4K, while its output stays consistent with the preview.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.27478.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6423ecf4ca5efe9f3588513a",
     "avatarUrl": "/avatars/6423ecf4ca5efe9f3588513a.svg",
@@ -4176,7 +4187,7 @@
    "title": "A Fusion of Minds: Multi-Teacher On-Policy Distillation across Dynamic Depth",
    "summary": "Multi-teacher on-policy distillation (MOPD) consolidates reinforcement learning (RL) specialists into a single student, yet mainstream methods supervise only the final output, overlooking how predictions take shape across depth. We find that RL specialists diverge most from their shared base model at intermediate layers, where large teacher-student gaps persist under output-only distillation. We propose Depth-MOPD to realize a fusion of minds across depth: along student trajectories, it fuses specialists' intermediate predictions weighted by alignment with the student's needs and uses the resulting losses to dynamically select high-loss layers online. Across two model families and three scales in mathematics, coding, and instruction following, Depth-MOPD closes roughly 90% of the base-to-specialist gap, outperforms all output-only baselines (8.2-14.5 percentage points higher overall recovery than domain-routed MOPD), and surpasses the coding specialist on average at every scale. Dynamic layer selection further outperforms full-depth supervision with 39.7% less training compute. Analysis shows that intermediate layers sustain broader specialist fusion than final outputs, shifting from balanced early mixtures to domain-specific deeper ones.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28238.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "64e14c5b12a5504dda70e60d",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64e14c5b12a5504dda70e60d/4YUB-6KUAdLU_mebaTAH2.jpeg",
@@ -4350,7 +4361,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/643a587fe2b979ae6141b193/rh4IBnJA7bqwejfoZOf6z.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29132.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "643a587fe2b979ae6141b193",
     "avatarUrl": "/avatars/643a587fe2b979ae6141b193.svg",
@@ -4444,7 +4455,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/652f8642338c761caf474169/x6iNsj2rRaBa266xnfhEN.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29005.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "652f8642338c761caf474169",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/mq5jjqqNaFxVboWGDEocJ.jpeg",
@@ -4615,7 +4626,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/64636b2551fa6e6306046293/Ug-SjmUmWHuPXdaZdBCff.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29408.png",
-   "numComments": 3,
+   "numComments": 4,
    "submittedBy": {
     "_id": "64636b2551fa6e6306046293",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64636b2551fa6e6306046293/Uuz6z2MZb_LKLGM8uxF9s.jpeg",
@@ -4829,7 +4840,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/5df833bdda6d0311fd3d5403/9H6ZZFsgusmiNi5v_A9Nk.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29037.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "5df833bdda6d0311fd3d5403",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/5df833bdda6d0311fd3d5403/62OtGJEQXdOuhV9yCd4HS.png",
@@ -4958,7 +4969,7 @@
    "title": "Generative Verification of Evolving Code States for Early Feedback and RL Rewards",
    "summary": "Code generation in competitive programming and repository-level engineering is a sequence of decisions over code states: complete programs, ongoing edits, and repository patches. Reinforcement learning with verifiable rewards improves these decisions beyond demonstrations when the policy gets reliable feedback before acting. At scale, short test prefixes leave candidates tied, deeper suites incur long latency tails, intermediate edits lack runnable entry points, and querying frontier models at every step is too costly. We turn this missing feedback into a reusable signal with CodeVerifier, a generative verifier that judges code states before final testing, outputting a rationale, repair-relevant line regions, and a verdict. Execution outcomes show whether a state succeeds, and successful repairs show where a failed state must change; a two-stage procedure projects this evidence into structured targets and optimizes verdicts and regions with separate field-wise signals. CodeVerifier beats size-matched prompting judges by 3.2 points, exceeds near-scale scalar reward models by over 12 points, and surpasses its 397B teacher at 9B. On LiveCodeBench residual errors, one 9B judgment matches eight extra tests; on the hardest TACO slice, matched-recall execution is 6.5x slower even with idealized 64-way parallelism. Used as a reward, it improves candidate selection, distinguishes successful edits, and raises final task success, filling the feedback vacuum and replacing repeated executions.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29253.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "677e869467f3bb8d8215eec6",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/677e869467f3bb8d8215eec6/kEC6JOKObgLHA22jRcP4H.jpeg",
@@ -5145,7 +5156,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/646a315a1556443f24b61f5d/AdUq9THfgKDlsHFqlqRBS.png"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28983.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "646a315a1556443f24b61f5d",
     "avatarUrl": "/avatars/646a315a1556443f24b61f5d.svg",
@@ -5440,7 +5451,7 @@
    "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
    "summary": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Yet video synthesis, camera-conditioned video generation, explicit 3D and 4D generation, and interactive world models are evaluated with different tasks, interfaces, and metrics, obscuring whether visual quality reflects a consistent world. We present WorldAtlas, a unified benchmark with 5,000 core image-conditioned world specifications, 960 duration-specific memory inputs, and 4,961 evaluator-side reference videos. A shared next-state protocol maps each specification to a model's native interface, records unsupported controls, and evaluates all outputs as videos, enabling capability-level comparison across paradigms. WorldAtlas measures generative quality, spatiotemporal consistency, physical plausibility, and controllability, with additional long-horizon revisitation tests for memory. We audit metrics for discriminative power, robustness, redundancy, and agreement with human judgments, and introduce complementary measures where existing metrics leave gaps. Across 44 models/variants and 113 leaderboard runs, we find a recurring tension between perceptual fidelity and world consistency: strong visual quality often accompanies weak camera control or implausible dynamics. Interactive rollouts can remain locally smooth while losing action fidelity and scene recoverability. Among 19 models evaluated at both 30 and 60 seconds, strict action accuracy decreases for 18 and rendering recovery for 17. WorldAtlas reframes progress toward world intelligence as reconciling open-ended generation with the physical and causal constraints of a persistent world.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29238.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "670880950e79a8b46f7ff9dd",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/670880950e79a8b46f7ff9dd/hA1TLhwlQblkFsq8wLrkB.jpeg",
@@ -5522,7 +5533,7 @@
    "title": "Weir: Elastic Serving of Test-Time Search under Quality-Aware SLOs",
    "summary": "Test-time search improves an LLM's answers by running many units, each generating and judging a candidate step or solution, and aggregating completed solutions into a final answer. A larger search budget answers correctly more often but takes longer. Under a quality-aware SLO requiring correct answers by a deadline, no fixed budget fits every load. Larger budgets can improve accuracy at light load but miss deadlines at high load. Existing systems for test-time search set each search's budget without regard to the load. We present Weir, a practical serving layer that adapts every search's budget as the load changes, without changing the search program or the serving engine. As the load rises, Weir cuts each search by its program's own ranking of its units, without using judge scores as values or offline labeled calibration. It evaluates cuts by fidelity, the overlap between served answer distributions and those of the program running alone. A served answer can turn wrong only where it departs from the program's own; thus the SLO attainment that load can cost is at most the share of answers that change. Across four search programs and six policy--judge pairs, Weir attains up to twice the SLO attainment of existing systems under load and serves programs they do not support. Under time-varying load, Weir exceeds the best fixed budget in hindsight by 1.7 points when the rate changes (95% CI: 0.0 to 3.3). When the work per request changes, it gains 2.2 points (0.6 to 3.7).",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28028.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "64ec4c04c782d648d28d70fc",
     "avatarUrl": "/avatars/64ec4c04c782d648d28d70fc.svg",
@@ -5705,7 +5716,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/697b04bf95c7d6cade79b835/kseZGbqwE37lw6JjdCrnP.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28590.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "64d71083a787c9bc7b9f1238",
     "avatarUrl": "/avatars/64d71083a787c9bc7b9f1238.svg",
@@ -5935,7 +5946,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/68fce03ed1d0efce7ca87075/_c8ssiaDni3bQG8YAyiYf.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29160.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "68fce03ed1d0efce7ca87075",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/68fce03ed1d0efce7ca87075/GRKTeVIaLZD_M-KoJE8YF.png",
@@ -6138,7 +6149,7 @@
    "title": "EMCoP: Efficient Multi-Task Cooperative Perception",
    "summary": "Cooperative perception helps connected agents understand their surroundings by exchanging information from different viewpoints. Existing cooperative perception methods often optimize sharing for individual perception tasks. However, agents need to run multiple tasks simultaneously to support safety-critical decisions such as path planning and obstacle avoidance. For instance, combining a surrounding object's position, its expected movement and road layout helps an agent plan a feasible path. A naive extension of state-of-the-art frameworks would be to exchange information for all tasks independently, imposing heavy strain on shared bandwidth. However, tasks can provide overlapping information: e.g., detection and segmentation can both indicate that a region is occupied. If either provides enough information to plan around it, sharing additional features from both may improve their separate predictions without improving the path. Motivated by this insight, we introduce EMCoP, an Efficient Multi-task Cooperative Perception framework that trains a single reinforcement-learning policy to consider all tasks together when deciding how much information each task should share in the current scene. By evaluating the decision space through its effect on the agent's planned path, the policy learns which combinations keep path errors and collisions low while minimizing communication. EMCoP further reduces communication by identifying recurring situations where recently received information remains sufficient. We evaluate EMCoP in cooperative driving on V2X-Sim. Extensive experiments demonstrate that EMCoP is able to reduce communication volume by up to 73% relative to full sharing, where every agent broadcasts all task information without selection.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29142.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "67a99ec47b754f038d110926",
     "avatarUrl": "/avatars/67a99ec47b754f038d110926.svg",
@@ -6258,7 +6269,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/65811eeaa2284a018e51f1ba/HOSSP106ADMW6R71PC3jv.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29072.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "65811eeaa2284a018e51f1ba",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/dH8UZj6Kk5HJkI1DItCNm.jpeg",
