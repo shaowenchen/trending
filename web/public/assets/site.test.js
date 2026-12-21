@@ -390,15 +390,15 @@ await test('★ 页面标题（h1）：每页**恰好一个 h1**，且不是面�
   }
 });
 
-await test('★ 每个面板 id 都有名字与说明（`shellMeta` 拼 `p.<id>.title` / `.hint`，正则扫不到）', () => {
+await test('★ 每个面板 id 都有名字（`shellMeta` 拼 `p.<id>.title`，正则扫不到）', () => {
   // 上面那条"被引用的键都存在"靠正则抓 `L('字面量')`，而 `shellMeta` 拼的是
-  // `L(`p.${id}.title`)` 与 `L(`p.${id}.hint`)` —— 模板字符串躲过扫描。
-  // 于是新加一个面板 id 却忘了加键时，那一页的标题/说明会上线成键名本身
+  // `L(`p.${id}.title`)` —— 模板字符串躲过扫描。
+  // 于是新加一个面板 id 却忘了加键时，那一页的标题会上线成键名本身
   // （`p.foo.title`）。扁平页的骨架在启动时**同步**建 34 个，所以这条比过去更要紧。
   const bad = [];
   for (const id of BOARD_IDS) {
     for (const locale of LOCALES) {
-      for (const field of ['title', 'hint']) {
+      for (const field of ['title']) {
         const key = `p.${id}.${field}`;
         if (t(locale, key) === key) bad.push(`${locale} 缺 ${key}`);
       }

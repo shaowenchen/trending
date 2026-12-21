@@ -81,8 +81,7 @@ export const BOARD_IDS = [
   'appStore',     // 平台洞察：App Store 中国区免费榜（真实下载）
   'productHunt',  // 社区生态：每日新品
   // ── 2026-12-21：股票榜（新主题段 stock）──
-  // 四个公开来源六个榜（雪球走 ai.xueqiu.com 公开 SSR 页；富途需鉴权不接），
-  // 快照由 scripts/fetch-stock-boards.mjs 生成（Actions 定时抓取）。
+  // 六个榜，快照由 scripts/fetch-stock-boards.mjs 生成（Actions 定时抓取）。
   'stockXq',      // 雪球热股榜（A/HK/US 混合，分类首位）
   'stockThs',     // 同花顺 A 股热榜（小时人气榜）
   'stockEm',      // 东方财富 A 股人气榜
@@ -241,7 +240,7 @@ export const SOURCE_SLUGS = [
   'ths',            // 同花顺
   'eastmoney',      // 东方财富
   'baidugushitong', // 百度股市通
-  'xueqiu',         // 雪球（ai.xueqiu.com/hot/stock 公开 SSR 页）
+  'xueqiu',         // 雪球
 ];
 
 /**

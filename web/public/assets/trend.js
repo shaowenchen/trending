@@ -403,7 +403,6 @@ function shellMeta(id) {
     id,
     iconName: BOARD_ICONS[id] || 'box',
     title: L(`p.${id}.title`),
-    hint: L(`p.${id}.hint`),
   };
 }
 
@@ -434,7 +433,7 @@ export function attachPanel(root, el, id) {
  * ★ 挂载**只能经由 `attachPanel`**（`trend.test.js` 有一条源码级断言盯着）：
  * 直接 `panelsRoot.appendChild` 会让"切换子榜"退化成"又追加一个同 id 的面板"。
  */
-function panel({ id, iconName, title, hint }) {
+function panel({ id, iconName, title }) {
   const el = document.createElement('section');
   el.className = 'panel';
   el.id = `panel-${id}`;
@@ -446,7 +445,6 @@ function panel({ id, iconName, title, hint }) {
   el.innerHTML = `
     <header class="panel-head">
       <${heading}><span class="panel-icon">${icon(iconName)}</span>${esc(title)}</${heading}>
-      ${hint ? `<p class="panel-hint">${esc(hint)}</p>` : ''}
     </header>
     <p class="panel-status loading" aria-live="polite">${L('ui.loading')}</p>
     <div class="panel-body">${skeleton()}</div>`;
@@ -607,8 +605,7 @@ function mountBoard(p, cfg) {
     const list = cfg.card ? cardList(shown.slice(0, limit), cfg.card) : '';
     // 底部一行（2026-10-21 按 owner 要求收窄）：只说"数据更新于 {time}"。
     // 以前的"共 N 条 · 构建期快照 · 抓取于 … · 条目链接指向原平台 / 来源 …"
-    // 整串退役 —— 条数看列表自明；"是快照""链接去哪了"这些口径都在
-    // 面板说明（hint）里。loader 没给 note（拿不到抓取时刻）就不显示这一行：
+    // 整串退役 —— 条数看列表自明。loader 没给 note（拿不到抓取时刻）就不显示这一行：
     // 宁可没有，也不拿"现在"冒充数据的新鲜度。
     const note = cfg.note || '';
     const foot = cfg.card && note ? `<p class="list-note">${esc(note)}</p>` : '';
@@ -730,8 +727,8 @@ function withRank(rows) {
   return rows.map((r, i) => ({ ...r, __rank: i + 1 }));
 }
 
-async function loadModelBoard({ id, iconName, title, sort, metric, hint }) {
-  const p = ensurePanel({ id, iconName, title, hint });
+async function loadModelBoard({ id, iconName, title, sort, metric }) {
+  const p = ensurePanel({ id, iconName, title });
   try {
     const url = `${HF_MODELS}?sort=${sort}&direction=-1&limit=50`;
     const [data, updated] = await Promise.all([boardData(id, () => cachedJson(`hf-${sort}`, url)), snapTime(id)]);
@@ -1684,7 +1681,7 @@ export function flattenAiNews(snap) {
  * 改了这边忘了那边）。
  */
 async function mountNewsPanel({ id, iconName, snapUrl, cacheKey, showScore = true }) {
-  const p = ensurePanel({ id, iconName, title: L(`p.${id}.title`), hint: L(`p.${id}.hint`) });
+  const p = ensurePanel({ id, iconName, title: L(`p.${id}.title`) });
   try {
     const snap = await cachedJson(cacheKey, snapUrl);
     const rows = flattenAiNews(snap);
@@ -1832,7 +1829,6 @@ async function loadHotList(key, snapUrl = CN_HOT_SNAP_URL, cacheKey = `cn-hot-${
     id: key,
     iconName: BOARD_ICONS[key] || HOT_LIST_ICONS[key] || 'monitor',
     title: L(`p.${key}.title`),
-    hint: L(`p.${key}.hint`),
   });
   try {
     let block = null;
@@ -3254,7 +3250,7 @@ function stockBaiduCard() {
  */
 function mountSnapshotPanel({ id, iconName, key, url, rows, baseNote, card, cols, limit }) {
   return async function load() {
-    const p = ensurePanel({ id, iconName, title: L(`p.${id}.title`), hint: L(`p.${id}.hint`) });
+    const p = ensurePanel({ id, iconName, title: L(`p.${id}.title`) });
     try {
       const snap = await cachedJson(`pb-${key}`, url);
       const list = rows(snap);
@@ -3281,7 +3277,7 @@ function mountSnapshotPanel({ id, iconName, key, url, rows, baseNote, card, cols
 
 /** LMArena：直连优先（HF datasets-server 回显 Origin），失败回落快照 */
 async function loadLmarena() {
-  const p = ensurePanel({ id: 'lmarena', iconName: 'trophy', title: L('p.lmarena.title'), hint: L('p.lmarena.hint') });
+  const p = ensurePanel({ id: 'lmarena', iconName: 'trophy', title: L('p.lmarena.title') });
   let rows = [];
   let updated = null;
   let live = false;
@@ -3351,7 +3347,7 @@ function normalizeLmarenaLive(json) {
 
 /** 维基全球热词：直连优先（wikimedia CORS *，浏览器自带 UA），失败回落快照 */
 async function loadWikiTop() {
-  const p = ensurePanel({ id: 'wikiTop', iconName: 'file', title: L('p.wikiTop.title'), hint: L('p.wikiTop.hint') });
+  const p = ensurePanel({ id: 'wikiTop', iconName: 'file', title: L('p.wikiTop.title') });
   const LANGS = [{ code: 'zh', label: '中文维基' }, { code: 'en', label: '英文维基' }];
   const day = wikiTopDay();
   const sources = [];
@@ -3454,7 +3450,6 @@ const BOARD_LOADERS = {
       title: L('p.trending.title'),
       sort: 'trendingScore',
       metric: { label: L('col.trending'), field: 'trendingScore', icon: 'trending' },
-      hint: L('p.trending.hint'),
     }),
   liked: () =>
     loadModelBoard({
@@ -3463,7 +3458,6 @@ const BOARD_LOADERS = {
       title: L('p.liked.title'),
       sort: 'likes',
       metric: { label: L('col.likes'), field: 'likes', icon: 'heart' },
-      hint: L('p.liked.hint'),
     }),
   downloaded: () =>
     loadModelBoard({
@@ -3472,7 +3466,6 @@ const BOARD_LOADERS = {
       title: L('p.downloaded.title'),
       sort: 'downloads',
       metric: { label: L('col.downloads'), field: 'downloads', icon: 'download' },
-      hint: L('p.downloaded.hint'),
     }),
   eval: () => loadEvalBoard(),
   aider: () => loadAiderBoard(),
