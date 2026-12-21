@@ -22,6 +22,7 @@ import {
   parseGhTrending, isAiRepo, isAiText, flattenGhTrending, flattenOrCatalog,
   flattenAiNews, flattenHotList, HOT_LIST_KEYS, snapCacheBust,
   BOARD_IDS, BOARD_ORDER, BOARD_TAGS, BOARD_ICONS, boardFromHash, boardVisible, initialBoard,
+  mountBoard,
 } from './trend.js';
 import { ICONS } from './ui.js';
 
@@ -1405,6 +1406,72 @@ t('接线：两个源页面都有 DATA_V 落值脚本，build-site 负责替换�
   const bs = readFileSync(new URL('../../../scripts/build-site.mjs', import.meta.url), 'utf8');
   assert.match(bs, /\\{\\{DATA_V\\}\\}/, 'build-site 没有替换 DATA_V 占位符');
   assert.match(bs, /fetchedAt/, 'build-site 的版本号没取自 fetchedAt');
+});
+
+/* ---------------- 每榜更新时间（面板顶部右侧一行） ---------------- */
+
+/**
+ * 2026-12-22 需求：每个榜的"数据更新于 {time}"（st.updated，时间取该榜自己
+ * 快照的 fetchedAt）要显示在**面板顶部**——标题下方、数据列表上方、右对齐。
+ *
+ * mountBoard 只依赖面板句柄（`p.el` 的查询 + `p.body`），不需要真 DOM，
+ * 用一个最小假柄就能整段驱动。
+ */
+t('★ mountBoard：更新时间行 board-updated 在列表上方（面板顶部），不在底部', () => {
+  let out = '';
+  const p = {
+    el: { querySelector: () => null, querySelectorAll: () => [] },
+    body: (html) => { out = html; },
+  };
+  mountBoard(p, {
+    rows: [{ title: 'a' }, { title: 'b' }],
+    cols: [],
+    note: '数据更新于 2026-12-21 22:23',
+    card: { title: (r) => r.title },
+  });
+  const at = out.indexOf('class="board-updated"');
+  const listAt = out.indexOf('class="card-list"');
+  assert.ok(at > -1, '没有渲染 board-updated 行');
+  assert.ok(listAt > at, '更新时间行必须排在数据列表之前（标题下方、列表上方）');
+  assert.match(out, /class="board-updated">数据更新于 2026-12-21 22:23</, 'note 原文要落进行里');
+  assert.ok(!out.includes('list-note'), '底部的 list-note 行应已退役，不能两头重复');
+});
+
+t('★ mountBoard：loader 没给 note 时不渲染更新时间行（不拿"现在"冒充新鲜度）', () => {
+  let out = '';
+  const p = {
+    el: { querySelector: () => null, querySelectorAll: () => [] },
+    body: (html) => { out = html; },
+  };
+  mountBoard(p, {
+    rows: [{ title: 'a' }],
+    cols: [],
+    card: { title: (r) => r.title },
+  });
+  assert.ok(!out.includes('board-updated'), '没有抓取时刻就不该出现更新时间行');
+  assert.match(out, /class="card-list"/, '列表本身照常渲染');
+});
+
+t('★ mountBoard：note 走 esc 转义（防注入），且时间来自 cfg.note（loader 已取该榜 fetchedAt）', () => {
+  let out = '';
+  const p = {
+    el: { querySelector: () => null, querySelectorAll: () => [] },
+    body: (html) => { out = html; },
+  };
+  mountBoard(p, {
+    rows: [{ title: 'a' }],
+    cols: [],
+    note: '数据更新于 <img src=x onerror=alert(1)>',
+    card: { title: (r) => r.title },
+  });
+  assert.ok(!out.includes('<img src=x'), 'note 里的标签必须被转义');
+  assert.match(out, /board-updated">数据更新于 &lt;img/, '转义后的原文落进行里');
+});
+
+t('★ 源码门禁：mountBoard 把 note 拼在 body 头部（head + list），.list-note 已退役', () => {
+  const src = readFileSync(new URL('./trend.js', import.meta.url), 'utf8');
+  assert.match(src, /p\.body\(head \+ list\)/, 'note 行必须拼在列表前面');
+  assert.ok(!src.includes('list-note'), 'trend.js 里不应再渲染 list-note');
 });
 
 console.log(`\n  通过 ${pass} 失败 ${process.exitCode ? 1 : 0}\n`);

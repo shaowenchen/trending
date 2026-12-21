@@ -583,7 +583,7 @@ export function applyBoardState(rows, cols, state, { searchFields = [], groupFie
  * 状态（搜索词、分组、排序）留在闭包里；每次变化只重画面板 body，
  * 并**重新绑定**事件 —— 因为 DOM 被整块替换了。这是本站统一的榜渲染入口。
  */
-function mountBoard(p, cfg) {
+export function mountBoard(p, cfg) {
   const state = { q: '', group: '*', sort: cfg.defaultSort || null };
   const baseRows = cfg.rows;
 
@@ -603,14 +603,15 @@ function mountBoard(p, cfg) {
     // 都拉长一倍，扫读反而更难；默认给前 50 行（个别榜 30–60 行）已经覆盖了
     // 绝大多数读者的"看到前几名就够"的用法。
     const list = cfg.card ? cardList(shown.slice(0, limit), cfg.card) : '';
-    // 底部一行（2026-10-21 按 owner 要求收窄）：只说"数据更新于 {time}"。
-    // 以前的"共 N 条 · 构建期快照 · 抓取于 … · 条目链接指向原平台 / 来源 …"
-    // 整串退役 —— 条数看列表自明。loader 没给 note（拿不到抓取时刻）就不显示这一行：
+    // 更新时间一行（2026-12-22 需求）：从底部挪到**面板顶部**——标题下方、
+    // 列表上方的右侧（`.board-updated`，右对齐）。文案仍是 loader 给的
+    // `st.updated`（"数据更新于 {time}"），时间取**该榜自己**的 `fetchedAt`。
+    // loader 没给 note（拿不到抓取时刻）就不显示这一行：
     // 宁可没有，也不拿"现在"冒充数据的新鲜度。
     const note = cfg.note || '';
-    const foot = cfg.card && note ? `<p class="list-note">${esc(note)}</p>` : '';
+    const head = note ? `<p class="board-updated">${esc(note)}</p>` : '';
 
-    p.body(list + foot);
+    p.body(head + list);
 
     // 行本身在渲染时就带了 href（有地址的榜整行是 <a>），这里不再需要点击绑定 ——
     // 以前的"点卡片弹详情"随详情层一起去掉了（行直达来源，少一次点击）。

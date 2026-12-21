@@ -691,6 +691,16 @@ await test('★ 主题按钮的文案是本地化的（不是写死的两个字�
   }
 });
 
+await test('★ 每榜更新时间行：site.css 提供 .board-updated（右对齐、主题变量），旧 .list-note 已退役', async () => {
+  const css = await distRead('site.css');
+  const block = css.match(/\.board-updated\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(block, 'site.css 缺 .board-updated 规则');
+  assert.match(block, /text-align:\s*right/, '.board-updated 必须右对齐（面板顶部标题下方）');
+  assert.match(block, /var\(--muted\)/, '.board-updated 颜色用主题变量，跟随暗色/亮色');
+  assert.match(block, /white-space:\s*nowrap/, '手机上单行不换行错位');
+  assert.ok(!css.includes('.list-note'), '旧 .list-note 底部行样式应随退役一起删掉');
+});
+
 await test('★ 构建拒绝把产物目录设成仓库根或其祖先（否则会删掉源码）', () => {
   const root = path.resolve('/repo');
   assert.equal(assertSafeOutDir('/repo/dist', root), path.resolve('/repo/dist'));

@@ -1174,15 +1174,20 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 .li-meta .tag svg { width: 11px; height: 11px; }
 
-/* 列表下方的一行小字：条数 + 快照口径。
-   折叠区（"完整列表"表格）2026-10-19 去掉之后，这一行是"这份榜有多全、
-   是什么时候的"唯一落点 —— 构建期快照的榜靠它说明自己是快照。 */
-.list-note {
+/* 榜单数据块的更新时间一行（2026-12-22 需求）：从列表底部挪到**面板顶部**——
+   标题（panel-head 的 h1/h2/h3）下方、数据列表上方，右对齐。
+   时间取该榜自己快照的 fetchedAt（`st.updated` 文案），不是页面级时间。
+   手机上 `white-space: nowrap` 保证单行不换行错位；右对齐 + 与列表同宽的内边距，
+   不会遮挡标题（它在标题**下方**的独立一行）。颜色/字号沿用 `--muted` 主题变量，
+   跟随暗色/亮色。 */
+.board-updated {
   margin: 0;
-  padding: 0 16px 12px;
+  padding: 0 16px 8px;
   font-size: 11.5px;
   line-height: 1.5;
   color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
 }
 
 /* 详情层（`<dialog>`）整段已随"卡片 → 列表"一起去掉：列表行直接去来源，
@@ -1191,7 +1196,7 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (max-width: 560px) {
   .card-list { padding: 6px 14px 12px; }
-  .list-note { padding-left: 13px; padding-right: 13px; }
+  .board-updated { padding-left: 13px; padding-right: 13px; font-size: 11px; }
 }
 
 /* ═══ 2026-10-19 移动端可读性收尾（置于文件末尾以确保层叠优先）═══
