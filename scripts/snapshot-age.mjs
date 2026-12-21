@@ -39,6 +39,7 @@ import { appendFileSync } from 'node:fs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 import { HOT_LIST_KEYS } from '../web/public/assets/trend.js';
 import { BOARDS as VIDEO_BOARDS } from './fetch-video-boards.mjs';
+import { SITE_FILES } from './build-site.mjs';
 
 const DATA_DIR = path.join(ROOT, 'web', 'public', 'assets', 'data');
 
@@ -79,6 +80,13 @@ const maxAge = GROUP ? GROUP.maxAge : MAX_AGE_MIN;
 
 /** 指定文件集合里最新的 fetchedAt（= 上一次成功抓取的时刻），没有/全坏返回 null */
 const now = Date.now();
+/** 发布集合里要求的快照文件在磁盘上缺了哪些（缺 = 该刷，否则构建会失败） */
+async function missingSnapshots() {
+  const expected = SITE_FILES.filter((f) => f.startsWith('assets/data/')).map((f) => path.basename(f));
+  const have = new Set(await readdir(DATA_DIR));
+  return expected.filter((f) => !have.has(f));
+}
+
 async function latestFetchedAt() {
   let newest = null;
   let files = (await readdir(DATA_DIR)).filter((f) => f.endsWith('.json'));
@@ -100,11 +108,16 @@ async function latestFetchedAt() {
 }
 
 const newest = await latestFetchedAt();
+const missing = await missingSnapshots();
 const ageMin = newest === null ? Infinity : Math.round((now - newest) / 60000);
-const stale = newest === null || ageMin > maxAge; // ★ 分组阈值（上一版只改了显示、没改判定——31>20 却判'新鲜'）
+// ★ 分组阈值（上一版只改了显示、没改判定——31>20 却判'新鲜'）。
+// 快照**缺文件**（新榜上线、文件还没抓过）也算"该刷"—— 否则按时间判"新鲜"
+// 会直接跳过抓取，构建读到不存在的文件当场失败（2026-12-21 股票榜上线前想到的）。
+const stale = newest === null || missing.length > 0 || ageMin > maxAge;
 
 const when = newest === null ? '没有任何可读快照' : `${new Date(newest).toISOString()}（${ageMin} 分钟前）`;
 console.log(`快照最新时刻：${when}`);
+if (missing.length) console.log(`缺快照文件：${missing.join('、')}（按"该刷"处理）`);
 console.log(`判定：${stale ? '需要刷新' : '仍然新鲜'}（${groupArg ? `组 ${groupArg} · ` : ''}阈值 ${maxAge} 分钟）`);
 
 if (process.env.GITHUB_OUTPUT) {

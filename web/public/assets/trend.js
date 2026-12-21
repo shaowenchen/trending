@@ -495,7 +495,7 @@ function panel({ id, iconName, title, hint }) {
  * ## ★ value / meta 仍是**可选**的，判空必须在调用之前
  * 早先这里写的是 `cfg.value(r) ? … : ''` —— 看着像判空，其实**先调了再判**：
  * `meta` 没给的榜单会在这里直接抛 `cfg.meta is not a function`，整块面板变成
- * "读取失败"（aaBench 那次）。现在两边一致：**先判函数是否存在，再调**。
+ * "读取失败"（早年已移除的 aaBench 榜那次）。现在两边一致：**先判函数是否存在，再调**。
  *
  * `title` 仍是必需的 —— 没有标题的行没有意义，缺了就该在开发时炸，
  * 而不是渲染一行空白。
@@ -2647,25 +2647,6 @@ export function rankPerformance(list, view) {
   return rows;
 }
 
-/**
- * Artificial Analysis 的评测分（三张子榜：intelligence / coding / agentic）。
- *
- * ★ 用 `score` 排，**不用** `percentilesBySlug` —— 后者是"百分位"，看着像分
- * 但语义完全不同（同一个模型在两处的数不一样），混用会得到一个说不清是什么的榜。
- */
-export function rankAa(list) {
-  return (Array.isArray(list) ? list : [])
-    .map((r) => ({
-      slug: String(r.permaslug || r.uid || ''),
-      // aa_name 是 Artificial Analysis 那边的完整名（带括号后缀），太啰嗦；
-      // heuristic_openrouter_slug 是它猜的 OpenRouter 标识，优先用它做显示名
-      name: String(r.aa_name || r.heuristic_openrouter_slug || r.permaslug || ''),
-      score: Number(r.score),
-    }))
-    .filter((r) => r.slug && Number.isFinite(r.score))
-    .sort((a, b) => b.score - a.score);
-}
-
 /** 应用榜：day / week 两个窗口，按 token 用量排序 */
 export function rankApps(list) {
   return (Array.isArray(list) ? list : [])
@@ -2859,45 +2840,6 @@ async function loadOrPerformance() {
         meta: (r) =>
           (r.provider ? `<span class="tag">${esc(r.provider)}</span>` : '') +
           `<span class="tag">${compact(r.requests) ?? '—'} ${L('col.orReqCount')}</span>`,
-      },
-    });
-  } catch (e) {
-    p.status(L('st.failed', { msg: e.message }), 'err');
-    p.body('');
-  }
-}
-
-/** 面板：Artificial Analysis 三张评测榜（与 HF 评测榜不同来源，可并列看） */
-async function loadOrBenchmarks() {
-  const view = 'intelligence'; // 子榜切换已去掉
-  const p = ensurePanel(shellMeta('aaBench'));
-  try {
-    const [data, updated] = await Promise.all([
-      boardData('aaBench', () => cachedJson('or-benchmarks', `${OR_API}/rankings/benchmarks`)),
-      snapTime('aaBench'),
-    ]);
-    const rows = rankAa(data?.data?.aaData?.[view]);
-    if (!rows.length) throw new Error(L('err.noBoard'));
-    p.status('', 'ok');
-    mountBoard(p, {
-      rows,
-      cols: [
-        { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
-        { label: L('col.model'), field: 'name', cell: (r) => esc(r.name) },
-        { label: L('col.score'), num: true, field: 'score', cell: (r) => num(r.score, 1) },
-      ],
-      defaultSort: { index: 2, dir: 'desc' },
-      searchFields: ['name', 'slug'],
-      placeholder: L('ui.searchModels'),
-      transform: withRank,
-      note: updated ? L('st.updated', { time: fmtStamp(updated) }) : '',
-      card: {
-        title: (r) => esc(r.name),
-        value: (r) => `<span class="v-num">${num(r.score, 1)}</span> <span class="v-unit">${L('col.score')}</span>`,
-        // 这一榜只有"名字 + 分数"两个字段（AA 的原始数据里没有机构/日期），
-        // 所以没有可当标签的东西 —— 显式给空串，而不是省略（见 cardList 的说明）
-        meta: () => '',
-        link: (r) => `https://openrouter.ai/${encodeURI(r.slug)}`,
       },
     });
   } catch (e) {
@@ -3110,6 +3052,11 @@ const WIKI_TOP_SNAP_URL = new URL('./data/wiki-top.json', import.meta.url).href;
 const APPSTORE_SNAP_URL = new URL('./data/appstore.json', import.meta.url).href;
 const TBENCH_SNAP_URL = new URL('./data/tbench.json', import.meta.url).href;
 const PHUNT_SNAP_URL = new URL('./data/producthunt.json', import.meta.url).href;
+const STOCK_THS_SNAP_URL = new URL('./data/stock-ths.json', import.meta.url).href;
+const STOCK_EM_SNAP_URL = new URL('./data/stock-em.json', import.meta.url).href;
+const STOCK_BAIDU_CN_SNAP_URL = new URL('./data/stock-baidu-cn.json', import.meta.url).href;
+const STOCK_BAIDU_HK_SNAP_URL = new URL('./data/stock-baidu-hk.json', import.meta.url).href;
+const STOCK_BAIDU_US_SNAP_URL = new URL('./data/stock-baidu-us.json', import.meta.url).href;
 
 /** LMArena 直连地址（datasets-server 带 Origin 时回显，浏览器可直连） */
 const LMA_API =
@@ -3196,6 +3143,87 @@ export function flattenProductHunt(snap) {
       url: String(x.url),
       time: String(x.time || ''),
     }));
+}
+
+/* ---------------- 2026-12-21 股票榜（topic 'stock'，三个公开来源五张榜） ---------------- */
+
+/** 涨跌幅卡片值：颜色 + 箭头双通道（.delta.up/.down 在 site.css），空值显示 — */
+export function stockDelta(pct) {
+  if (!Number.isFinite(pct)) return '<span class="v-num">—</span>';
+  const cls = pct > 0 ? 'up' : pct < 0 ? 'down' : '';
+  const arrow = pct > 0 ? '▲' : pct < 0 ? '▼' : '';
+  return `<span class="delta ${cls}">${arrow} ${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
+}
+
+/** 同花顺快照 → 面板行 */
+export function flattenStockThs(snap) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  return items
+    .filter((x) => x?.name && x?.code)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      name: String(x.name),
+      code: String(x.code),
+      changePct: Number.isFinite(Number(x.changePct)) ? Number(x.changePct) : null,
+      hot: Number.isFinite(Number(x.hot)) ? Number(x.hot) : null,
+      rankChg: Number.isFinite(Number(x.rankChg)) ? Number(x.rankChg) : null,
+      concepts: Array.isArray(x.concepts) ? x.concepts : [],
+      url: `https://stockpage.10jqka.com.cn/${x.code}/`,
+    }));
+}
+
+/** 东方财富快照 → 面板行 */
+export function flattenStockEm(snap) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  return items
+    .filter((x) => x?.name && x?.code)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      name: String(x.name),
+      code: String(x.code),
+      sc: String(x.sc || ''),
+      changePct: Number.isFinite(Number(x.changePct)) ? Number(x.changePct) : null,
+      price: Number.isFinite(Number(x.price)) ? Number(x.price) : null,
+      url: x.sc ? `https://quote.eastmoney.com/${String(x.sc).toLowerCase()}.html` : '',
+    }));
+}
+
+/** 百度股市通快照 → 面板行（ab/hk/us 三个市场同一形状，market 只影响链接前缀） */
+export function flattenStockBaidu(snap, market) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  return items
+    .filter((x) => x?.name && x?.code)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      name: String(x.name),
+      code: String(x.code),
+      changePct: Number.isFinite(Number(x.changePct)) ? Number(x.changePct) : null,
+      heat: Number.isFinite(Number(x.heat)) ? Number(x.heat) : null,
+      blockName: String(x.blockName || ''),
+      url: `https://gushitong.baidu.com/stock/${market}-${x.code}`,
+    }));
+}
+
+/** 股票榜的列定义（排序用）：名称 / 涨跌幅 / 热度或人气；各家后两列的字段名不同 */
+function stockCols(hotField, hotLabel) {
+  return [
+    { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+    { label: L('col.title'), field: 'name', cell: (r) => (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} <span class="tag">${esc(r.code)}</span></a>` : esc(r.name)) },
+    { label: L('col.change'), num: true, field: 'changePct', cell: (r) => stockDelta(r.changePct) },
+    { label: hotLabel, num: true, cls: 'col-2', field: hotField, cell: (r) => (compact(r[hotField]) ?? '—') },
+  ];
+}
+
+/** 百度股市通三张榜共用的卡片（行业板块 + 综合热度当标签，涨跌幅当大数字） */
+function stockBaiduCard() {
+  return {
+    title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
+    value: (r) => stockDelta(r.changePct),
+    meta: (r) =>
+      (r.blockName ? `<span class="tag">${esc(r.blockName)}</span>` : '') +
+      (r.heat ? `<span class="tag">${compact(r.heat)} ${L('col.hot')}</span>` : ''),
+    link: (r) => r.url,
+  };
 }
 
 /**
@@ -3452,7 +3480,6 @@ const BOARD_LOADERS = {
   orTrends: () => loadOrTrends(),
   orAuthors: () => loadOrAuthors(),
   orPerf: () => loadOrPerformance(),
-  aaBench: () => loadOrBenchmarks(),
   orApps: () => loadOrApps(),
   swebench: () => loadSweBench(),
   // 2026-10-16 新增三张榜（三张都走构建期快照，理由各不相同，见各自的注释段）
@@ -3530,6 +3557,65 @@ const BOARD_LOADERS = {
       meta: (r) => (r.tagline ? `<span class="tag">${esc(r.tagline)}</span>` : '') + (r.author ? `<span class="tag">${esc(r.author)}</span>` : ''),
       link: (r) => r.url,
     },
+  }),
+  // ── 2026-12-21 股票榜（topic 'stock'）：全部走构建期快照（上游无 CORS 或
+  // 要求特殊头，浏览器直连不可行），fetch-stock-boards.mjs 定时抓取 ──
+  stockThs: mountSnapshotPanel({
+    id: 'stockThs',
+    iconName: 'trending',
+    key: 'stock-ths',
+    url: STOCK_THS_SNAP_URL,
+    rows: flattenStockThs,
+    cols: stockCols('hot', L('col.popularity')),
+    card: {
+      title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
+      value: (r) => stockDelta(r.changePct),
+      meta: (r) =>
+        r.concepts.slice(0, 2).map((c) => `<span class="tag">${esc(c)}</span>`).join('') +
+        (r.hot ? `<span class="tag">${compact(r.hot)} ${L('col.popularity')}</span>` : ''),
+      link: (r) => r.url,
+    },
+  }),
+  stockEm: mountSnapshotPanel({
+    id: 'stockEm',
+    iconName: 'bolt',
+    key: 'stock-em',
+    url: STOCK_EM_SNAP_URL,
+    rows: flattenStockEm,
+    cols: stockCols('price', L('col.stockPrice')),
+    card: {
+      title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
+      value: (r) => stockDelta(r.changePct),
+      meta: (r) => (r.price !== null ? `<span class="tag">¥ ${num(r.price, 2)}</span>` : ''),
+      link: (r) => r.url,
+    },
+  }),
+  stockBaiduCn: mountSnapshotPanel({
+    id: 'stockBaiduCn',
+    iconName: 'monitor',
+    key: 'stock-baidu-cn',
+    url: STOCK_BAIDU_CN_SNAP_URL,
+    rows: (snap) => flattenStockBaidu(snap, 'ab'),
+    cols: stockCols('heat', L('col.hot')),
+    card: stockBaiduCard(),
+  }),
+  stockBaiduHk: mountSnapshotPanel({
+    id: 'stockBaiduHk',
+    iconName: 'layers',
+    key: 'stock-baidu-hk',
+    url: STOCK_BAIDU_HK_SNAP_URL,
+    rows: (snap) => flattenStockBaidu(snap, 'hk'),
+    cols: stockCols('heat', L('col.hot')),
+    card: stockBaiduCard(),
+  }),
+  stockBaiduUs: mountSnapshotPanel({
+    id: 'stockBaiduUs',
+    iconName: 'star',
+    key: 'stock-baidu-us',
+    url: STOCK_BAIDU_US_SNAP_URL,
+    rows: (snap) => flattenStockBaidu(snap, 'us'),
+    cols: stockCols('heat', L('col.hot')),
+    card: stockBaiduCard(),
   }),
 };
 

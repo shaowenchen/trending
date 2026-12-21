@@ -185,7 +185,7 @@ https://openrouter.ai/api/v1/models                       ← 模型清单（只
 |---|---|---|
 | `discovery` | `climbing`(8) / `breakouts`(8) / `authors`(8) / `modelOfWeek` / `totals`(548) / `routerTokens` / `videoRequests` | 上升榜、厂商份额 |
 | `performance` | 190 个模型的 p50 延迟 / 吞吐 / 请求量 / 最快 provider | 性能榜 |
-| `benchmarks` | Artificial Analysis 的 intelligence(103) / coding(148) / agentic(103) + `percentilesBySlug` | AA 评测榜 |
+| `benchmarks` | Artificial Analysis 的评测分（2026-12-21 起 schema 已改为 `aaData.indexes`，旧解析 0 行） | ~~AA 评测榜~~ **已移除**（2026-12-21；`aaBench` 榜与快照一并删除，见 §16） |
 | `apps` | 按 **agent 应用**归因的用量，`day` / `week` 两窗口 | 应用榜 |
 | `image-output` / `video-output-hours` / `stt-transcript-characters` | 图像 / 视频 / 语音模型的用量序列 | 多模态用量 |
 | `models` | 按天的模型用量（7 天） | 模型用量榜（本站已有的那张） |
@@ -499,3 +499,24 @@ top.json 拦截、VentureBeat 稳定 429、smol.ai /rss 404。
 - 抓取端核查：`parseGhTrending` **不截断、不重排**（article → 条目一一对应）。
   实测当日页面本身只有 **11 条**（curl 与真实浏览器 headless 均 11 条、前 3 名一致，
   `since=daily` 11 / `weekly` 13），所以"条数少"是上游当日的实际情况，不是我们截的。
+
+## 16. 2026-12-21 股票榜（topic `stock`，5 快照 3 来源）与 AA 榜移除
+
+### 移除：Artificial Analysis 评测榜（`aaBench`）
+
+上游 `openrouter.ai/api/frontend/v1/rankings/benchmarks` 的 schema 已变为
+`aaData.indexes`（旧三键 intelligence/coding/agentic 消失），线上解析 0 行，
+页面长期空榜 → 整榜移除（面板 / 标签 / 图标 / i18n / 快照 aaBench.json /
+抓取与体检引用全部清掉）。swebench / eval / aider / lmarena / tbench 等其他评测榜保留。
+
+### 新增：股票榜（全部**构建期快照**，`scripts/fetch-stock-boards.mjs`）
+
+| 榜 | 端点 | 实测 | 口径与坑 |
+|---|---|---|---|
+| 同花顺 A 股热榜 | `dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=hour&list_type=normal` | 200 JSON，100 条取前 50 | `data.stock_list[]`：`order` 排名 / `code` / `name` / `rise_and_fall`（**百分数** 7.5444=+7.54%）/ `rate` 人气（字符串）/ `tag.concept_tag` 概念 |
+| 东方财富 A 股人气榜 | `emappdata.eastmoney.com/stockrank/getAllCurrentList`（POST，pageSize 50）→ `push2.eastmoney.com/api/qt/ulist.np/get`（f14/f3/f12/f2 补名称/涨跌幅/最新价） | 两跳均 200 | `sc`（如 SZ002467）→ secid 前缀 **SH→1、SZ/BJ→0**；行情失败时名称/价格留空，人气榜仍然成立 |
+| 百度股市通 A/HK/US 热搜 | `finance.pae.baidu.com/selfselect/listsugrecomm?…&market=ab|hk|us&type=今日&day=…&hour=…&rn=50` | 三市场均 200，各 50 条 | 头要 `Accept: application/vnd.finance-web.v1+json` + `Referer: gushitong.baidu.com`；`pxChangeRate` 是带符号文本 "+10.20%"；`heat` 综合热度 |
+
+**为什么不接雪球/富途**：`stock.xueqiu.com/v5/stock/hot_stock/list.json` 需登录 token
+（400016）；富途公开 webapi `hot-list` code -12006 需鉴权 —— 都不是公开来源。
+失败语义：单榜失败保留旧快照、日志列明；全部失败才非零退出（与 fetch-live-boards 一致）。

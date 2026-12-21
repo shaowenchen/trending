@@ -53,7 +53,6 @@ export const BOARD_IDS = [
   'orTrends',
   'orAuthors',
   'orPerf',
-  'aaBench',
   'orApps',
   'swebench',
   // ── 2026-10-16 新增三张榜 ──
@@ -81,6 +80,14 @@ export const BOARD_IDS = [
   'wikiTop',      // 平台洞察：维基官方当日全站阅读 Top（中英合并）
   'appStore',     // 平台洞察：App Store 中国区免费榜（真实下载）
   'productHunt',  // 社区生态：每日新品
+  // ── 2026-12-21：股票榜（新主题段 stock）──
+  // 三个公开来源五个榜（雪球/富途需鉴权，实测不可公开访问 → 不接），
+  // 快照由 scripts/fetch-stock-boards.mjs 生成（Actions 定时抓取）。
+  'stockThs',     // 同花顺 A 股热榜（小时人气榜）
+  'stockEm',      // 东方财富 A 股人气榜
+  'stockBaiduCn', // 百度股市通 A 股热搜
+  'stockBaiduHk', // 百度股市通港股热搜
+  'stockBaiduUs', // 百度股市通美股热搜
 ];
 
 /**
@@ -118,7 +125,6 @@ export const BOARD_TAGS = {
   // 评测榜 —— 拿分数说话的榜（人工评测 / 真实代码任务）
   eval: { topic: 'benchmarks', source: 'huggingface' },
   aider: { topic: 'benchmarks', source: 'aider' },
-  aaBench: { topic: 'benchmarks', source: 'artificial-analysis' },
   swebench: { topic: 'benchmarks', source: 'swe-bench' },
   // 社区生态 —— 模型之外，围绕它长出来的东西
   spaces: { topic: 'ecosystem', source: 'huggingface' },
@@ -169,13 +175,19 @@ export const BOARD_TAGS = {
   wikiTop: { topic: 'platform', source: 'wikipedia' },
   appStore: { topic: 'platform', source: 'appstore' },
   productHunt: { topic: 'ecosystem', source: 'producthunt' },
+  // 股票榜 —— 各来源各算一个榜（与中文热榜同一逻辑：点"同花顺"只看它那一张）
+  stockThs: { topic: 'stock', source: 'ths' },
+  stockEm: { topic: 'stock', source: 'eastmoney' },
+  stockBaiduCn: { topic: 'stock', source: 'baidugushitong' },
+  stockBaiduHk: { topic: 'stock', source: 'baidugushitong' },
+  stockBaiduUs: { topic: 'stock', source: 'baidugushitong' },
 };
 
 /**
  * 主题分类 —— **顺序即显示顺序**（`tags.html` 的分组、`tag.html` 的排列都按它）。
  * 六类互不重叠，每个榜恰好落进一类：前四类是 AI 相关，后两类是资讯与中文热榜。
  */
-export const TOPIC_SLUGS = ['models', 'benchmarks', 'ecosystem', 'platform', 'news', 'cn-hot'];
+export const TOPIC_SLUGS = ['models', 'benchmarks', 'ecosystem', 'platform', 'news', 'cn-hot', 'stock'];
 
 /**
  * 数据来源 —— 顺序即显示顺序：先是 AI 榜单的来源，再是 13 个中文热榜各自的平台
@@ -188,7 +200,6 @@ export const SOURCE_SLUGS = [
   'github',
   'models-dev',
   'openrouter',
-  'artificial-analysis',
   'swe-bench',
   'aggregator',
   // HN 首页实况的来源（单一来源，与 'aggregator' 的多源拼盘区分开）
@@ -223,6 +234,11 @@ export const SOURCE_SLUGS = [
   'tbench',       // Terminal-Bench（终端任务）
   'appstore',     // App Store 中国区免费榜
   'producthunt',  // Product Hunt 每日新品
+  // ── 2026-12-21：股票榜的来源 slug（★ 不是面板 id；'baidu' 已被百度热搜占用，
+  // 百度股市通用 'baidugushitong' 区分）──
+  'ths',            // 同花顺
+  'eastmoney',      // 东方财富
+  'baidugushitong', // 百度股市通
 ];
 
 /**
@@ -305,7 +321,6 @@ export const BOARD_ICONS = {
   orTrends: 'trending',
   orAuthors: 'database',
   orPerf: 'bolt',
-  aaBench: 'trophy',
   orApps: 'cube',
   swebench: 'code',
   // 2026-10-16 新增三张榜。★ 漏登记会**静默**回落到 'box'（骨架不炸、头像不对），
@@ -334,6 +349,13 @@ export const BOARD_ICONS = {
   wikiTop: 'file',         // 百科条目
   appStore: 'download',    // 下载榜
   productHunt: 'star',     // 新品
+  // 2026-12-21 股票榜：热度榜语义都成立，五个刻意用不同的头像避免同段一片
+  // 相同图标（ths 人气/trending，em 行情/bolt，百度三市场 monitor/layers/star）
+  stockThs: 'trending',
+  stockEm: 'bolt',
+  stockBaiduCn: 'monitor',
+  stockBaiduHk: 'layers',
+  stockBaiduUs: 'star',
 };
 
 /**

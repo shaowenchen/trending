@@ -109,10 +109,12 @@ async function fetchEvalPages() {
 /* ---------- 榜定义：key → 取数函数（payload 原样给前端解析） ----------
  *
  * ★ 上游**每个端点只抓一次，扇出到多个分类**（owner 2026-10-20 要求）：
- * OpenRouter 的 6 个端点被 7 个榜共用（v1/models 被 4 个榜要、discovery 被 2 个
+ * OpenRouter 的 5 个端点被 6 个榜共用（v1/models 被 4 个榜要、discovery 被 2 个
  * 榜要），`once()` 按端点名记忆化 —— 首次调用真抓，后来者直接复用同一个
  * Promise（失败也复用：不让 4 个榜各自重试，把同一端点打 4 遍）。
  * 与 momoyu（1 次聚合 API → 13 个 json）同一模式。
+ * （2026-12-21：benchmarks 端点随 aaBench 榜一起移除 —— 上游 schema 已改为
+ * aaData.indexes，线上解析 0 行。）
  */
 
 const upstream = new Map(); // 端点名 → 进行中/已完成的 Promise
@@ -135,7 +137,6 @@ const orModels = () => once('or-models', () => getJson(`${OR_V1}/models`));
 const orRankings = () => once('or-rankings', () => getJson(`${OR_FE}/rankings/models`));
 const orDiscovery = () => once('or-discovery', () => getJson(`${OR_FE}/rankings/discovery`));
 const orPerfRank = () => once('or-perf', () => getJson(`${OR_FE}/rankings/performance`));
-const orBenchRank = () => once('or-benchmarks', () => getJson(`${OR_FE}/rankings/benchmarks`));
 const orAppsRank = () => once('or-apps', () => getJson(`${OR_FE}/rankings/apps`));
 
 const BOARDS = {
@@ -162,13 +163,12 @@ const BOARDS = {
     const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=30`;
     return getJson(url, ghHeaders());
   },
-  // ↓ OpenRouter 组：6 端点 × 7 榜，共用 once() 缓存
+  // ↓ OpenRouter 组：5 端点 × 6 榜，共用 once() 缓存
   openrouter: async () => [await orRankings(), await orModels()],
   orCatalog: orModels,
   orTrends: async () => [await orDiscovery(), await orModels()],
   orAuthors: orDiscovery,
   orPerf: orPerfRank,
-  aaBench: orBenchRank,
   orApps: async () => [await orAppsRank(), await orModels()],
 };
 

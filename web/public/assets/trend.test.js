@@ -17,7 +17,7 @@ import {
   rankSweBench, sweBoardNames, applyBoardState,
   cardList,
   openrouterBoard, openrouterNames, openrouterLabel, attachPanel,
-  growthPct, rankClimbing, rankAuthors, rankPerformance, rankAa, rankApps, flattenMedia,
+  growthPct, rankClimbing, rankAuthors, rankPerformance, rankApps, flattenMedia,
   fetchAllEvalPages, evalBackoffMs, evalRetryWaitMs, EVAL_FETCH,
   parseGhTrending, isAiRepo, isAiText, flattenGhTrending, flattenOrCatalog,
   flattenAiNews, flattenHotList, HOT_LIST_KEYS, snapCacheBust,
@@ -657,15 +657,6 @@ t('rankPerformance：缺失的延迟/吞吐是 null，不是 0（否则会排到
   assert.equal(rows[0].throughput, null);
 });
 
-t('★ rankAa：用 score 排，不用 percentilesBySlug', () => {
-  const rows = rankAa([
-    { permaslug: 'a', aa_name: 'A', score: 10 },
-    { permaslug: 'b', aa_name: 'B', score: 50 },
-    { permaslug: 'c', aa_name: 'C' }, // 无分 → 丢
-  ]);
-  assert.deepEqual(rows.map((r) => r.slug), ['b', 'a']);
-});
-
 t('rankApps：按 token 降序，取 app.title 与链接', () => {
   const rows = rankApps([
     { app: { title: 'X', slug: 'x', origin_url: 'https://x' }, total_tokens: '100', total_requests: 5 },
@@ -703,7 +694,7 @@ t('flattenMedia：空输入不炸', () => {
 /* ---------------- cardList 的可选字段（真实故障复现） ---------------- */
 
 /**
- * ★ 这一组对着一次真实故障：`cfg.meta` 没给的榜单（aaBench）在渲染时
+ * ★ 这一组对着一次真实故障：`cfg.meta` 没给的榜单（已移除的 aaBench）在渲染时
  * 抛 `cfg.meta is not a function`，整块面板变成"读取失败"。
  *
  * 成因是一个看着像判空、其实先调用了的写法：`cfg.value(r) ? … : ''`
@@ -715,7 +706,7 @@ t('★ cardList：没有 meta 时不能抛错（它就是那个真实故障）',
   const html = cardList([{ __rank: 1, name: 'X' }], {
     title: (r) => esc(r.name),
     value: (r) => r.name,
-    // 故意不给 meta —— 这正是 aaBench 原来的样子
+    // 故意不给 meta —— 这正是当年 aaBench 的样子
   });
   assert.ok(html.includes('X'), '列表没渲染出来');
   assert.ok(!html.includes('li-meta'), '没有 meta 就不该产出那块 DOM');
@@ -1309,7 +1300,7 @@ t('★ boardVisible：索引条「只看这一个」的语义', () => {
   assert.equal(boardVisible('trending', {}), true);
   // ★ 旧的 tag 维度已去掉：即使调用方还传了 tag，也不该再收窄
   //   （否则残留的调用会把页面悄悄藏掉一半，而界面上没有任何控件能取消它）
-  assert.equal(boardVisible('aaBench', { board: '*', tag: 'huggingface' }), true);
+  assert.equal(boardVisible('stockThs', { board: '*', tag: 'stock' }), true);
   assert.equal(boardVisible('weibo', { board: '*', tag: 'models' }), true);
   // 未知 id → 不可见（不抛错）
   assert.equal(boardVisible('nope', all), false);

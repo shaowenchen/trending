@@ -26,9 +26,15 @@ import {
   normalizeEval, parseFlatYamlList, bestAiderRows,
   rankPapers, rankRepos, flattenModelsDev, rankSweBench, sweBoardNames,
   openrouterBoard, openrouterNames,
-  rankClimbing, rankAuthors, rankPerformance, rankAa, rankApps, flattenMedia,
+  rankClimbing, rankAuthors, rankPerformance, rankApps, flattenMedia,
   EVAL_FETCH,
 } from '../web/public/assets/trend.js';
+import { STOCK_BOARDS, normalizeThs, normalizeEm, normalizeBaidu } from './fetch-stock-boards.mjs';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const DATA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../web/public/assets/data');
 
 /**
  * `ORIGIN` 只影响一件事：请求里的 `Origin:` 头。HF 的多数端点会**回显**它，
@@ -208,9 +214,7 @@ for (const src of EXTRA) {
     ['厂商份额', 'discovery', (d) => rankAuthors(d.data.authors), (r) => `${r.author} ${r.share.toFixed(1)}%`],
     ['性能（延迟）', 'performance', (d) => rankPerformance(d.data, 'latency'), (r) => `${r.name} ${r.latency}ms`],
     ['性能（吞吐）', 'performance', (d) => rankPerformance(d.data, 'throughput'), (r) => `${r.name} ${r.throughput}tok/s`],
-    ['AA 综合智能', 'benchmarks', (d) => rankAa(d.data.aaData.intelligence), (r) => `${r.name.slice(0, 30)} ${r.score}`],
-    ['AA 编程', 'benchmarks', (d) => rankAa(d.data.aaData.coding), (r) => `${r.name.slice(0, 30)} ${r.score}`],
-    ['AA 智能体', 'benchmarks', (d) => rankAa(d.data.aaData.agentic), (r) => `${r.name.slice(0, 30)} ${r.score}`],
+    // AA 三榜 2026-12-21 移除：上游 schema 改为 aaData.indexes，旧解析 0 行
     ['应用（本日）', 'apps', (d) => rankApps(d.data.day), (r) => `${r.title} ${(r.tokens / 1e9).toFixed(0)}B`],
     ['图像模型', 'image-output', (d) => flattenMedia(d), (r) => r.slug],
     ['视频模型', 'video-output-hours', (d) => flattenMedia(d), (r) => r.slug],
@@ -230,6 +234,80 @@ for (const src of EXTRA) {
     } catch (e) {
       bad += 1;
       console.log(`     ❌ ${name} 解析失败（上游形状可能已变）：${e.message}`);
+    }
+  }
+}
+
+/* ---------------- 股票榜（2026-12-21，5 快照 3 来源） ----------------
+ * 这些源**不走浏览器直连**（无 CORS / 要求特殊头），快照在 Actions 里抓，
+ * 所以这里不查 CORS，只查"HTTP 通 + 用**同一份**归一化器能解析出条目"。
+ */
+{
+  console.log('');
+  const fmt = (items) => `${items.length} 条；榜首 ${items[0]?.name}（${items[0]?.changePct ?? '?'}%）`;
+  // 三个来源各取一个代表榜：同花顺 / 东方财富（人气 + 行情两跳）/ 百度 A 股
+  const checks = [
+    ['同花顺热榜', 'https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=hour&list_type=normal', normalizeThs],
+  ];
+  for (const [name, url, norm] of checks) {
+    try {
+      const res = await fetch(url, { headers: { accept: 'application/json' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const items = norm(await res.json());
+      if (!items.length) throw new Error('0 条');
+      console.log(`  ✅ ${name.padEnd(16)} ${fmt(items)}`);
+    } catch (e) {
+      bad += 1;
+      console.log(`  ❌ ${name.padEnd(16)} ${e.message}`);
+    }
+  }
+  // 东方财富：人气榜（POST）+ push2 行情，两跳都要通
+  try {
+    const r1 = await fetch('https://emappdata.eastmoney.com/stockrank/getAllCurrentList', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ appId: 'appId01', globalId: '786e4c21-70dc-435a-93bb-38', marketType: '', pageNo: 1, pageSize: 5 }),
+    });
+    if (!r1.ok) throw new Error(`人气榜 HTTP ${r1.status}`);
+    const rankJson = await r1.json();
+    const secids = (rankJson?.data || []).map((x) => `${String(x.sc).startsWith('SH') ? '1' : '0'}.${String(x.sc).slice(2)}`).join(',');
+    const r2 = await fetch(`https://push2.eastmoney.com/api/qt/ulist.np/get?ut=f057cbcbce2a86e2866ab8877db1d059&fltt=2&invt=2&fields=f14,f3,f12,f2&secids=${secids}`);
+    if (!r2.ok) throw new Error(`行情 HTTP ${r2.status}`);
+    const items = normalizeEm(rankJson, await r2.json());
+    if (!items.length) throw new Error('0 条');
+    console.log(`  ✅ 东方财富人气榜   ${fmt(items)}`);
+  } catch (e) {
+    bad += 1;
+    console.log(`  ❌ 东方财富人气榜   ${e.message}`);
+  }
+  // 百度股市通：三个市场同一接口，各试一个
+  const baiduNow = new Date(Date.now() + 8 * 3600_000);
+  const day = baiduNow.toISOString().slice(0, 10).replace(/-/g, '');
+  const hour = baiduNow.toISOString().slice(11, 13);
+  for (const [label, market] of [['百度股市通 A股', 'ab'], ['百度股市通 港股', 'hk'], ['百度股市通 美股', 'us']]) {
+    try {
+      const url =
+        'https://finance.pae.baidu.com/selfselect/listsugrecomm?bizType=wisexmlnew&dsp=iphone&product=search&style=tablelist' +
+        `&market=${market}&type=${encodeURIComponent('今日')}&day=${day}&hour=${hour}&pn=0&rn=12&finClientType=pc`;
+      const res = await fetch(url, { headers: { accept: 'application/vnd.finance-web.v1+json', referer: 'https://gushitong.baidu.com/' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const items = normalizeBaidu(await res.json());
+      if (!items.length) throw new Error('0 条');
+      console.log(`  ✅ ${label.padEnd(16)} ${fmt(items)}`);
+    } catch (e) {
+      bad += 1;
+      console.log(`  ❌ ${label.padEnd(16)} ${e.message}`);
+    }
+  }
+  // 快照文件存在性（ Actions 抓取后应全部在）
+  for (const b of STOCK_BOARDS) {
+    try {
+      const j = JSON.parse(await readFile(path.join(DATA_DIR, `${b.key}.json`), 'utf8'));
+      if (!Array.isArray(j.items) || !j.items.length) throw new Error('空 items');
+      console.log(`  ✅ 快照 ${b.key.padEnd(15)} ${j.items.length} 条 · ${j.fetchedAt}`);
+    } catch (e) {
+      bad += 1;
+      console.log(`  ❌ 快照 ${b.key.padEnd(15)} ${e.message}`);
     }
   }
 }
