@@ -3150,9 +3150,10 @@ export function flattenProductHunt(snap) {
 /** 涨跌幅卡片值：颜色 + 箭头双通道（.delta.up/.down 在 site.css），空值显示 — */
 export function stockDelta(pct) {
   if (!Number.isFinite(pct)) return '<span class="v-num">—</span>';
-  const cls = pct > 0 ? 'up' : pct < 0 ? 'down' : '';
+  // .stock-delta 走 A 股习惯配色（site.css）：涨红 / 跌绿 / 平盘灰，仅股票榜使用
+  const cls = pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
   const arrow = pct > 0 ? '▲' : pct < 0 ? '▼' : '';
-  return `<span class="delta ${cls}">${arrow} ${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
+  return `<span class="delta stock-delta ${cls}">${arrow} ${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
 }
 
 /** 同花顺快照 → 面板行 */

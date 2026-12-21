@@ -63,6 +63,9 @@
   --ok: #4ad07a;
   --warn: #f0b429;
   --err: #ff6b6b;
+  /* 股票榜涨跌色（A 股习惯：涨红跌绿），压 #1f2025 均约 5:1 */
+  --stock-up: #ff6b6b;
+  --stock-down: #4ad07a;
   --gold: #f0b429;
   --silver: #9aa4b2;
   --bronze: #c98a54;
@@ -105,6 +108,9 @@
   --ok: #15803d;
   --warn: #b45309;
   --err: #b91c1c;
+  /* 股票榜涨跌色（A 股习惯：涨红跌绿），压 #ffffff ≈ 5.9:1 / 5.0:1 */
+  --stock-up: #b91c1c;
+  --stock-down: #15803d;
   --gold: #d97706;
   --silver: #64748b;
   --bronze: #92400e;
@@ -133,8 +139,10 @@
     --accent-soft: #e8f1fd;
     --ok: #15803d;
     --warn: #b45309;
-    --err: #b91c1c;
-    --gold: #d97706;
+  --err: #b91c1c;
+  --stock-up: #b91c1c;
+  --stock-down: #15803d;
+  --gold: #d97706;
     --silver: #64748b;
     --bronze: #92400e;
     --rank-1: #b45309;
@@ -907,6 +915,14 @@ tbody tr:last-child td { border-bottom: 0; }
 .delta { font-size: 12px; margin-left: 5px; }
 .delta.up { color: var(--ok); }
 .delta.down { color: var(--err); }
+
+/* 股票榜（stock-*）专用涨跌配色：A股习惯 —— 上涨红、下跌绿、平盘中性灰。
+   只挂在 .stock-delta 上，不影响其他分类的 .delta（那边沿用 ok/err 语义）。
+   颜色单独开变量而不是复用 --err/--ok：--err/--ok 表达的是"错误/成功"，
+   语义不同，将来单独调其中一个不会串到股票榜。 */
+.delta.stock-delta.up { color: var(--stock-up); }
+.delta.stock-delta.down { color: var(--stock-down); }
+.delta.stock-delta.flat { color: var(--muted); }
 
 .empty { padding: 16px; color: var(--muted); font-size: 13.5px; margin: 0; }
 

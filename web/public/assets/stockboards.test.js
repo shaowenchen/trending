@@ -125,9 +125,9 @@ t('flattenStockBaidu：market 前缀进链接（ab/hk/us）', () => {
 });
 
 t('★ stockDelta：涨跌用颜色 + 箭头双通道，空值不冒充', () => {
-  assert.ok(stockDelta(7.54).includes('delta up') && stockDelta(7.54).includes('▲'));
-  assert.ok(stockDelta(-6.94).includes('delta down') && stockDelta(-6.94).includes('▼'));
-  assert.equal(stockDelta(0).includes('up'), false);
+  assert.ok(stockDelta(7.54).includes('delta stock-delta up') && stockDelta(7.54).includes('▲'));
+  assert.ok(stockDelta(-6.94).includes('delta stock-delta down') && stockDelta(-6.94).includes('▼'));
+  assert.ok(stockDelta(0).includes('stock-delta flat'));
   assert.ok(stockDelta(null).includes('—'));
 });
 
