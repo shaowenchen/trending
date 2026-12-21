@@ -3145,7 +3145,9 @@ export function flattenProductHunt(snap) {
     }));
 }
 
-/* ---------------- 2026-12-21 股票榜（topic 'stock'，三个公开来源五张榜） ---------------- */
+/* ---------------- 2026-12-21 股票榜（topic 'stock'，四个公开来源六张榜） ---------------- */
+
+const STOCK_XQ_SNAP_URL = new URL('./data/stock-xq.json', import.meta.url).href;
 
 /** 涨跌幅卡片值：颜色 + 箭头双通道（.delta.up/.down 在 site.css），空值显示 — */
 export function stockDelta(pct) {
@@ -3186,6 +3188,25 @@ export function flattenStockEm(snap) {
       changePct: Number.isFinite(Number(x.changePct)) ? Number(x.changePct) : null,
       price: Number.isFinite(Number(x.price)) ? Number(x.price) : null,
       url: x.sc ? `https://quote.eastmoney.com/${String(x.sc).toLowerCase()}.html` : '',
+    }));
+}
+
+/** 雪球热股榜快照 → 面板行（A/HK/US 混合，8 条；symbol 已带交易所前缀） */
+export function flattenStockXq(snap) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  return items
+    .filter((x) => x?.name && x?.symbol)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      name: String(x.name),
+      symbol: String(x.symbol),
+      exchange: String(x.exchange || ''),
+      changePct: Number.isFinite(Number(x.changePct)) ? Number(x.changePct) : null,
+      price: Number.isFinite(Number(x.price)) ? Number(x.price) : null,
+      heat: Number.isFinite(Number(x.heat)) ? Number(x.heat) : null,
+      heatChange: Number.isFinite(Number(x.heatChange)) ? Number(x.heatChange) : null,
+      rankChg: Number.isFinite(Number(x.rankChg)) ? Number(x.rankChg) : null,
+      url: `https://xueqiu.com/S/${x.symbol}`,
     }));
 }
 
@@ -3561,6 +3582,23 @@ const BOARD_LOADERS = {
   }),
   // ── 2026-12-21 股票榜（topic 'stock'）：全部走构建期快照（上游无 CORS 或
   // 要求特殊头，浏览器直连不可行），fetch-stock-boards.mjs 定时抓取 ──
+  stockXq: mountSnapshotPanel({
+    id: 'stockXq',
+    iconName: 'database',
+    key: 'stock-xq',
+    url: STOCK_XQ_SNAP_URL,
+    rows: flattenStockXq,
+    cols: stockCols('heat', L('col.hot')),
+    limit: 8,
+    card: {
+      title: (r) => `${esc(r.name)} <span class="tag">${esc(r.symbol)}</span>`,
+      value: (r) => stockDelta(r.changePct),
+      meta: (r) =>
+        (r.price !== null ? `<span class="tag">${num(r.price, 2)}</span>` : '') +
+        (r.heat !== null ? `<span class="tag">${compact(r.heat)} ${L('col.hot')}</span>` : ''),
+      link: (r) => r.url,
+    },
+  }),
   stockThs: mountSnapshotPanel({
     id: 'stockThs',
     iconName: 'trending',

@@ -516,7 +516,9 @@ top.json 拦截、VentureBeat 稳定 429、smol.ai /rss 404。
 | 同花顺 A 股热榜 | `dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=hour&list_type=normal` | 200 JSON，100 条取前 50 | `data.stock_list[]`：`order` 排名 / `code` / `name` / `rise_and_fall`（**百分数** 7.5444=+7.54%）/ `rate` 人气（字符串）/ `tag.concept_tag` 概念 |
 | 东方财富 A 股人气榜 | `emappdata.eastmoney.com/stockrank/getAllCurrentList`（POST，pageSize 50）→ `push2.eastmoney.com/api/qt/ulist.np/get`（f14/f3/f12/f2 补名称/涨跌幅/最新价） | 两跳均 200 | `sc`（如 SZ002467）→ secid 前缀 **SH→1、SZ/BJ→0**；行情失败时名称/价格留空，人气榜仍然成立 |
 | 百度股市通 A/HK/US 热搜 | `finance.pae.baidu.com/selfselect/listsugrecomm?…&market=ab|hk|us&type=今日&day=…&hour=…&rn=50` | 三市场均 200，各 50 条 | 头要 `Accept: application/vnd.finance-web.v1+json` + `Referer: gushitong.baidu.com`；`pxChangeRate` 是带符号文本 "+10.20%"；`heat` 综合热度 |
+| 雪球热股榜 | `ai.xueqiu.com/hot/stock`（公开 SSR 页，桌面 UA） | 200 HTML，`initStore.rankList[]` 固定 8 条 | JSON 里带 JS 的 `undefined`（解析前 `:undefined`→`:null`）；HK 的 symbol 是 5 位数字（补 `HK` 前缀）、A 股已带 `SH/SZ`、美股 ticker 原样；A/HK/US 混合榜，只展示页面公开的 8 条 |
 
-**为什么不接雪球/富途**：`stock.xueqiu.com/v5/stock/hot_stock/list.json` 需登录 token
-（400016）；富途公开 webapi `hot-list` code -12006 需鉴权 —— 都不是公开来源。
+**为什么不接富途**：公开 webapi `hot-list` code -12006 需鉴权，不是公开来源。
+雪球的**接口**（`stock.xueqiu.com/v5/stock/hot_stock/list.json`，400016 需登录）也不可用，
+但 `ai.xueqiu.com/hot/stock` 公开 SSR 页免登录给出完整热股榜 → 2026-12-21 起接入。
 失败语义：单榜失败保留旧快照、日志列明；全部失败才非零退出（与 fetch-live-boards 一致）。

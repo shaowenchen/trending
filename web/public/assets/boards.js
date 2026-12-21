@@ -81,8 +81,9 @@ export const BOARD_IDS = [
   'appStore',     // 平台洞察：App Store 中国区免费榜（真实下载）
   'productHunt',  // 社区生态：每日新品
   // ── 2026-12-21：股票榜（新主题段 stock）──
-  // 三个公开来源五个榜（雪球/富途需鉴权，实测不可公开访问 → 不接），
+  // 四个公开来源六个榜（雪球走 ai.xueqiu.com 公开 SSR 页；富途需鉴权不接），
   // 快照由 scripts/fetch-stock-boards.mjs 生成（Actions 定时抓取）。
+  'stockXq',      // 雪球热股榜（A/HK/US 混合，分类首位）
   'stockThs',     // 同花顺 A 股热榜（小时人气榜）
   'stockEm',      // 东方财富 A 股人气榜
   'stockBaiduCn', // 百度股市通 A 股热搜
@@ -176,6 +177,7 @@ export const BOARD_TAGS = {
   appStore: { topic: 'platform', source: 'appstore' },
   productHunt: { topic: 'ecosystem', source: 'producthunt' },
   // 股票榜 —— 各来源各算一个榜（与中文热榜同一逻辑：点"同花顺"只看它那一张）
+  stockXq: { topic: 'stock', source: 'xueqiu' },
   stockThs: { topic: 'stock', source: 'ths' },
   stockEm: { topic: 'stock', source: 'eastmoney' },
   stockBaiduCn: { topic: 'stock', source: 'baidugushitong' },
@@ -239,6 +241,7 @@ export const SOURCE_SLUGS = [
   'ths',            // 同花顺
   'eastmoney',      // 东方财富
   'baidugushitong', // 百度股市通
+  'xueqiu',         // 雪球（ai.xueqiu.com/hot/stock 公开 SSR 页）
 ];
 
 /**
@@ -349,8 +352,10 @@ export const BOARD_ICONS = {
   wikiTop: 'file',         // 百科条目
   appStore: 'download',    // 下载榜
   productHunt: 'star',     // 新品
-  // 2026-12-21 股票榜：热度榜语义都成立，五个刻意用不同的头像避免同段一片
-  // 相同图标（ths 人气/trending，em 行情/bolt，百度三市场 monitor/layers/star）
+  // 2026-12-21 股票榜：热度榜语义都成立，六个刻意用不同的头像避免同段一片
+  // 相同图标（xq 行情库/database，ths 人气/trending，em 行情/bolt，
+  // 百度三市场 monitor/layers/star）
+  stockXq: 'database',
   stockThs: 'trending',
   stockEm: 'bolt',
   stockBaiduCn: 'monitor',

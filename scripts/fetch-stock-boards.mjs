@@ -4,12 +4,15 @@
  *
  * ## 背景
  * owner：股票榜单按来源分成多个榜、单独给一个分类（topic `stock`），
- * 只用**公开来源**。雪球（`stock.xueqiu.com` 热股接口要登录 token，400016）
- * 与富途（webapi `hot-list` code -12006 要鉴权）实测不可公开访问 → 不接。
- * 接入的三个来源（全部无需 key）：
+ * 只用**公开来源**。雪球的**热股接口**（`stock.xueqiu.com` 要登录 token，
+ * 400016）不可公开访问，但 `ai.xueqiu.com/hot/stock` 公开页 SSR 出完整
+ * 热股榜（`initStore.rankList`，免登录）→ 2026-12-21 起接入。富途
+ * （webapi `hot-list` code -12006 要鉴权）实测不可公开访问 → 不接。
+ * 接入的四个来源（全部无需 key）：
  *   · 同花顺热榜（A股）  —— dq.10jqka.com.cn/fuyao/hot_list_data（小时人气榜）
  *   · 东方财富人气榜（A股）—— emappdata getAllCurrentList + push2 补行情
  *   · 百度股市通热搜（A股 ab / 港股 hk / 美股 us 各一榜）
+ *   · 雪球热股榜（A/HK/US 混合 8 条）—— ai.xueqiu.com/hot/stock SSR 页
  *
  * ## 快照形状
  * 与 lmarena / appstore 同一套：`{ key, name, fetchedAt, items }`，
@@ -38,6 +41,68 @@ const UA =
 const THS_LIMIT = 50;
 const EM_PAGE_SIZE = 50;
 const BAIDU_LIMIT = 50;
+
+/* ---------------- 雪球热股榜（ai.xueqiu.com/hot/stock 公开 SSR 页） ---------------- */
+
+const XQ_URL = 'https://ai.xueqiu.com/hot/stock';
+
+/**
+ * `00100`（HK）→ `HK00100`；`SH603360` / `SZ300308` 已带前缀原样保留；
+ * 美股 ticker（如 `NVDA`）原样保留 —— 这是雪球行情页 `/S/<symbol>` 的地址格式。
+ */
+export function xqPrefixedSymbol(symbol, exchange) {
+  const s = String(symbol || '').trim().toUpperCase();
+  if (/^\d{5}$/.test(s)) return `HK${s}`;
+  if (/^(SH|SZ|BJ)\d{6}$/.test(s)) return s;
+  return s || String(exchange || '').toUpperCase();
+}
+
+/** SSR 页 HTML → 条目（导出给测试；`initStore.rankList[]` 当前固定 8 条） */
+export function normalizeXq(html) {
+  const m = String(html || '').match(/<script id="initStore">([\s\S]*?)<\/script>/);
+  if (!m) return [];
+  let raw = m[1].replace(/window\.__INITIAL_STORE__\s*=\s*/, '').trim().replace(/;$/, '');
+  // 里面的 JSON 带 JS 的 undefined（":undefined"），解析前替换成 null
+  raw = raw.replace(/:undefined/g, ':null');
+  let store;
+  try {
+    store = JSON.parse(raw).initStore;
+  } catch {
+    return [];
+  }
+  const list = Array.isArray(store?.rankList) ? store.rankList : [];
+  const out = [];
+  for (const s of list) {
+    const name = String(s?.name ?? '').trim();
+    const code = String(s?.symbol ?? '').trim();
+    if (!name || !code) continue;
+    const symbol = xqPrefixedSymbol(code, s?.exchange);
+    out.push({
+      rank: out.length + 1,
+      name,
+      code,
+      symbol,
+      exchange: String(s?.exchange ?? '').trim(),
+      stockType: Number.isFinite(Number(s?.stock_type)) ? Number(s.stock_type) : null,
+      changePct: Number.isFinite(Number(s?.percent)) ? Number(s.percent) : null,
+      price: Number.isFinite(Number(s?.current)) ? Number(s.current) : null,
+      chg: Number.isFinite(Number(s?.chg)) ? Number(s.chg) : null,
+      heat: Number.isFinite(Number(s?.value)) ? Number(s.value) : null,
+      heatChange: Number.isFinite(Number(s?.increment)) ? Number(s.increment) : null,
+      rankChg: Number.isFinite(Number(s?.rank_change)) ? Number(s.rank_change) : null,
+    });
+  }
+  return out; // 页面本身只有 8 条，不截断也不臆造
+}
+
+async function fetchXq() {
+  const res = await fetch(XQ_URL, {
+    headers: { accept: 'text/html', 'user-agent': UA },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return normalizeXq(await res.text());
+}
 
 /* ---------------- 同花顺热榜（A股） ---------------- */
 
@@ -193,6 +258,7 @@ async function fetchBaidu(market) {
 /* ---------------- 榜清单：key → 取数函数 ---------------- */
 
 export const STOCK_BOARDS = [
+  { key: 'stock-xq', name: 'xueqiu', fetch: fetchXq },
   { key: 'stock-ths', name: 'ths', fetch: async () => normalizeThs(await getJson(THS_URL)) },
   { key: 'stock-em', name: 'eastmoney', fetch: fetchEm },
   { key: 'stock-baidu-cn', name: 'baidu-cn', fetch: () => fetchBaidu('ab') },

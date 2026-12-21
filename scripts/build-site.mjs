@@ -143,6 +143,7 @@ export const SITE_FILES = [
   'assets/data/orApps.json',
   // 2026-12-21：股票榜快照（fetch-stock-boards.mjs 生成，topic 'stock'）
   'assets/data/stock-ths.json',
+  'assets/data/stock-xq.json',
   'assets/data/stock-em.json',
   'assets/data/stock-baidu-cn.json',
   'assets/data/stock-baidu-hk.json',

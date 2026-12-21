@@ -118,6 +118,8 @@ const zh = {
   'p.productHunt.title': 'Product Hunt 今日新品',
   'p.productHunt.hint': '每日新上线的产品；该源不提供票数，因此不显示热度数字',
   'p.stockThs.title': '同花顺 A 股热榜',
+  'p.stockXq.title': '雪球热股榜',
+  'p.stockXq.hint': '雪球热股榜（ai.xueqiu.com 公开页）：当下热度最高的 8 只股票，A 股 / 港股 / 美股混合，附现价与涨跌幅',
   'p.stockThs.hint': '同花顺炒股 App 的小时人气榜：A 股此刻最受关注的股票（人气值 + 概念标签）',
   'p.stockEm.title': '东方财富 A 股人气榜',
   'p.stockEm.hint': '东方财富人气榜 Top 50（真实搜索/访问热度），附最新价与涨跌幅',
@@ -212,6 +214,7 @@ const zh = {
   'tag.appstore': 'App Store',
   'tag.producthunt': 'Product Hunt',
   'tag.ths': '同花顺',
+  'tag.xueqiu': '雪球',
   'tag.eastmoney': '东方财富',
   'tag.baidugushitong': '百度股市通',
 
@@ -472,6 +475,8 @@ const en = {
   'p.productHunt.title': 'Product Hunt today',
   'p.productHunt.hint': 'newly launched products; the feed provides no vote count, so no heat number is shown',
   'p.stockThs.title': 'THS 10jqka A-share hot list',
+  'p.stockXq.title': 'Xueqiu hot stocks',
+  'p.stockXq.hint': 'the 8 hottest stocks on Xueqiu right now (public page): A-share / HK / US mixed, with price and daily change',
   'p.stockThs.hint': 'hourly popularity list from the 10jqka app: the most-watched A-shares right now (popularity score + concept tags)',
   'p.stockEm.title': 'Eastmoney A-share popularity',
   'p.stockEm.hint': 'Eastmoney top-50 popularity list (real search/visit heat), with latest price and daily change',
@@ -561,6 +566,7 @@ const en = {
   'tag.appstore': 'App Store',
   'tag.producthunt': 'Product Hunt',
   'tag.ths': 'THS 10jqka',
+  'tag.xueqiu': 'Xueqiu',
   'tag.eastmoney': 'Eastmoney',
   'tag.baidugushitong': 'Baidu Gushitong',
 

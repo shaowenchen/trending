@@ -29,7 +29,7 @@ import {
   rankClimbing, rankAuthors, rankPerformance, rankApps, flattenMedia,
   EVAL_FETCH,
 } from '../web/public/assets/trend.js';
-import { STOCK_BOARDS, normalizeThs, normalizeEm, normalizeBaidu } from './fetch-stock-boards.mjs';
+import { STOCK_BOARDS, normalizeThs, normalizeEm, normalizeBaidu, normalizeXq, XQ_URL } from './fetch-stock-boards.mjs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -260,6 +260,19 @@ for (const src of EXTRA) {
       bad += 1;
       console.log(`  ❌ ${name.padEnd(16)} ${e.message}`);
     }
+  }
+  // 雪球热股榜：公开 SSR 页（HTML 不是 JSON），用同一个归一化器解析
+  try {
+    const res = await fetch(XQ_URL, {
+      headers: { accept: 'text/html', 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const items = normalizeXq(await res.text());
+    if (!items.length) throw new Error('0 条');
+    console.log(`  ✅ 雪球热股榜     ${items.length} 条；榜首 ${items[0]?.name}（热度 ${items[0]?.heat ?? '?'}）`);
+  } catch (e) {
+    bad += 1;
+    console.log(`  ❌ 雪球热股榜     ${e.message}`);
   }
   // 东方财富：人气榜（POST）+ push2 行情，两跳都要通
   try {

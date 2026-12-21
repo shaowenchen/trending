@@ -11,8 +11,8 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { STOCK_BOARDS, normalizeThs, normalizeEm, normalizeBaidu } from '../../../scripts/fetch-stock-boards.mjs';
-import { flattenStockThs, flattenStockEm, flattenStockBaidu, stockDelta } from './trend.js';
+import { STOCK_BOARDS, normalizeThs, normalizeEm, normalizeBaidu, normalizeXq, xqPrefixedSymbol } from '../../../scripts/fetch-stock-boards.mjs';
+import { flattenStockThs, flattenStockEm, flattenStockBaidu, flattenStockXq, stockDelta } from './trend.js';
 import { BOARD_IDS, BOARD_TAGS, TOPIC_SLUGS, SOURCE_SLUGS, BOARD_ICONS } from './boards.js';
 
 let pass = 0;
@@ -112,6 +112,48 @@ t('flattenStockThs：拼同花顺行情页链接', () => {
   assert.deepEqual(rows[0].concepts, ['数字货币']);
 });
 
+/* ---------------- 雪球（2026-12-21，公开 SSR 页） ---------------- */
+
+t('★ normalizeXq：真实 SSR 页（含 :undefined）→ 8 条（HK 补前缀 / A 股保留 / 美股原样）', () => {
+  const html =
+    '<script id="initStore">window.__INITIAL_STORE__ = {"initStore":{"rankList":[' +
+    '{"type":10,"code":"NVDA","name":"英伟达","value":6406,"increment":131,"rank_change":0,"symbol":"NVDA","percent":2.5,"current":141.22,"chg":3.45,"exchange":"NASDAQ","stock_type":0},' +
+    '{"type":10,"code":"00100","name":"MINIMAX-W","value":4845,"increment":-35,"rank_change":0,"symbol":"00100","percent":13.16,"current":247.6,"chg":28.8,"exchange":"HK","stock_type":30},' +
+    '{"type":10,"code":"SH603360","name":"百傲化学","value":4184,"increment":-16,"rank_change":0,"symbol":"SH603360","percent":9.97,"current":13.13,"chg":1.19,"exchange":"SH","stock_type":11},' +
+    '{"code":"","name":"坏行"}' +
+    '],"page":undefined,"isLogin":undefined}};</script>';
+  const items = normalizeXq(html);
+  assert.equal(items.length, 3, '空 symbol 的行被剔除');
+  assert.equal(items[0].symbol, 'NVDA', '美股 ticker 原样');
+  assert.equal(items[1].symbol, 'HK00100', '5 位数字补 HK 前缀');
+  assert.equal(items[2].symbol, 'SH603360', 'A 股已带前缀保留');
+  assert.equal(items[1].exchange, 'HK');
+  assert.equal(items[1].changePct, 13.16);
+  assert.equal(items[1].price, 247.6);
+  assert.equal(items[1].heat, 4845);
+  assert.equal(items[1].heatChange, -35);
+  assert.equal(items[0].rank, 1);
+});
+
+t('normalizeXq：结构变了 / 没有 initStore / JSON 坏 → 空数组（保留旧快照的语义）', () => {
+  assert.deepEqual(normalizeXq('<html>页面改版</html>'), []);
+  assert.deepEqual(normalizeXq(''), []);
+  assert.deepEqual(normalizeXq('<script id="initStore">window.__INITIAL_STORE__ = {坏 JSON};</script>'), []);
+});
+
+t('xqPrefixedSymbol：SZ / 纯数字 5 位 / 空', () => {
+  assert.equal(xqPrefixedSymbol('SZ300308', 'SZ'), 'SZ300308');
+  assert.equal(xqPrefixedSymbol('300308', 'SZ'), '300308', '非 5 位数字不臆造前缀');
+  assert.equal(xqPrefixedSymbol('09888', 'HK'), 'HK09888');
+});
+
+t('flattenStockXq：拼雪球行情页链接（xueqiu.com/S/<symbol>）', () => {
+  const rows = flattenStockXq(snap([{ rank: 1, name: 'MINIMAX-W', symbol: 'HK00100', exchange: 'HK', changePct: 13.16, price: 247.6, heat: 4845, heatChange: -35, rankChg: 0 }]));
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].url, 'https://xueqiu.com/S/HK00100');
+  assert.equal(rows[0].heatChange, -35);
+});
+
 t('flattenStockEm：sc → quote.eastmoney 链接', () => {
   const rows = flattenStockEm(snap([{ rank: 1, sc: 'SH601360', code: '601360', name: '三六零', changePct: 10.05, price: 8.76 }]));
   assert.equal(rows[0].url, 'https://quote.eastmoney.com/sh601360.html');
@@ -133,16 +175,16 @@ t('★ stockDelta：涨跌用颜色 + 箭头双通道，空值不冒充', () => 
 
 /* ---------------- 面板清单对齐 ---------------- */
 
-t('★ 五张股票榜都有：id / topic=stock / 来源 / 图标 / 快照 key', () => {
+t('★ 六张股票榜都有：id / topic=stock / 来源 / 图标 / 快照 key', () => {
   const stockIds = BOARD_IDS.filter((id) => BOARD_TAGS[id]?.topic === 'stock');
-  assert.deepEqual(stockIds, ['stockThs', 'stockEm', 'stockBaiduCn', 'stockBaiduHk', 'stockBaiduUs']);
+  assert.deepEqual(stockIds, ['stockXq', 'stockThs', 'stockEm', 'stockBaiduCn', 'stockBaiduHk', 'stockBaiduUs']);
   assert.ok(TOPIC_SLUGS.includes('stock'), "TOPIC_SLUGS 缺 'stock'");
-  for (const s of ['ths', 'eastmoney', 'baidugushitong']) {
+  for (const s of ['ths', 'eastmoney', 'baidugushitong', 'xueqiu']) {
     assert.ok(SOURCE_SLUGS.includes(s), `SOURCE_SLUGS 缺 '${s}'`);
   }
   assert.ok(!SOURCE_SLUGS.includes('baidu') || SOURCE_SLUGS.indexOf('baidugushitong') !== SOURCE_SLUGS.indexOf('baidu'), 'baidugushitong 与 baidu 是两个 slug');
   for (const id of stockIds) assert.ok(BOARD_ICONS[id], `${id} 缺图标`);
-  assert.deepEqual(STOCK_BOARDS.map((b) => b.key), ['stock-ths', 'stock-em', 'stock-baidu-cn', 'stock-baidu-hk', 'stock-baidu-us']);
+  assert.deepEqual(STOCK_BOARDS.map((b) => b.key), ['stock-xq', 'stock-ths', 'stock-em', 'stock-baidu-cn', 'stock-baidu-hk', 'stock-baidu-us']);
 });
 
 t('aaBench 已全部移除（id / 标签 / 图标 / i18n）', () => {
