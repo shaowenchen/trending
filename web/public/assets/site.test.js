@@ -1,21 +1,31 @@
 /**
- * 站点门禁测试 —— 抓的是**静态站会静默坏掉**的那几类事。
+ * Site gate tests -- catch the kinds of things where **a static site fails
+ * silently**.
  *
- * 为什么这些检查不能只靠人看：GitHub Pages 上出错时页面**不会报错**，
- * 它只会少东西或显示错的语言，而提交者本地很可能看不出差别。逐条对应：
+ * Why these checks cannot rely on human eyes: when something breaks on GitHub
+ * Pages the page **throws no error**; it just misses pieces or shows the wrong
+ * language, and the committer locally is unlikely to notice. Item by item:
  *
- *   1. 面板引用的文案键在字典里不存在 → 页面上直接显示英文键名（如 `err.evalFirst`）。
- *      翻译自检抓不到它：它只比对两种语言，而这类键两边**一致地都缺**。
- *   2. 页面里引用的资源没被构建复制进 dist → 线上 404，页面只是白屏/没样式。
- *   3. 发布集合里混进测试文件或隐藏文件 → 静默上线。
- *   4. 页面用了以 `/` 开头的绝对路径 → 站点挂在 `/<仓库>/` 子路径下时整站失效。
- *   5. 页面把品牌名写死 → 改品牌时漏改的页面会自称另一个名字。
- *   6. 英文页里混进中文（或反过来）→ 只有对应语言的访客会发现。
- *   7. `<html lang>` 与页面实际语言不符 → 面板文案按 lang 取字典，整页文案会串语言。
+ *   1. A copy key referenced by a panel is not in the dictionary -> the page
+ *      literally shows the English key name (like `err.evalFirst`). The
+ *      translation self-check cannot catch it: it only compares the two
+ *      languages, and these keys are missing **on both sides consistently**.
+ *   2. A resource referenced by a page was not copied into dist by the build ->
+ *      404 in production, page just blank/unstyled.
+ *   3. Test files or hidden files mixed into the publish set -> silently shipped.
+ *   4. A page uses absolute paths starting with `/` -> the whole site breaks when
+ *      mounted under `/<repo>/`.
+ *   5. A page hard-codes the brand name -> a page missed during rebranding calls
+ *      itself another name.
+ *   6. Chinese mixed into the English page (or vice versa) -> only visitors of
+ *      that language notice.
+ *   7. `<html lang>` does not match the page language -> panel copy picks the
+ *      dictionary by lang and the whole page mixes languages.
  *
- * 这个文件住在 `web/public/assets/` 下（与 trend.js 同目录，便于用相对路径 import），
- * 但**不在构建的发布集合里**（`scripts/build-site.mjs` 的 `SITE_FILES` 是白名单）。
- * 构建还会再挡一道：发布集合里出现 `*.test.js` 直接失败。
+ * This file lives under `web/public/assets/` (same directory as trend.js, for
+ * relative imports), but is **not in the build publish set** (`SITE_FILES` in
+ * `scripts/build-site.mjs` is a whitelist). The build blocks it again: a
+ * `*.test.js` in the publish set fails the build outright.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -36,10 +46,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const PUBLIC = path.join(ROOT, 'web', 'public');
 
 /**
- * 页面清单 —— 扁平站只有**两个**页面（中英各一）：34 个榜单全部在首页上。
+ * Page list -- the flat site has only **two** pages (one zh, one en): all 34
+ * boards are on the home page.
  *
- * 仍然从一个地方推导（不再从 `BOARD_IDS`，因为页面与榜单 id 已经不再一一对应），
- * 而不是散落在各条断言里手写。
+ * Still derived from one place (no longer from `BOARD_IDS`, because pages and
+ * board ids no longer map one-to-one), not hand-written across assertions.
  */
 const PAGES = {
   zh: ['index.html'],
@@ -47,11 +58,13 @@ const PAGES = {
 };
 const ALL_PAGES = [...PAGES.zh, ...PAGES.en];
 /**
- * 要扫文案键的脚本 —— **从发布集合推导**，不是手写清单。
+ * Scripts to scan for copy keys -- **derived from the publish set**, not a
+ * hand-written list.
  *
- * 手写清单的失效方式是静默的：新加一个客户端脚本、加进 `SITE_FILES` 却没加进这里，
- * 门禁就漏掉了它的全部文案键，而且看不出来。从白名单推导则不会漂移 ——
- * 将来把新的 `assets/*.js` 登记进发布集合，它就自动被扫。
+ * A hand-written list fails silently: add a new client script to `SITE_FILES`
+ * but forget to add it here, and the gate misses all its copy keys with no sign.
+ * Deriving from the whitelist does not drift -- a new `assets/*.js` added to the
+ * publish set is scanned automatically.
  */
 const CLIENT_SCRIPTS = SITE_FILES.filter((f) => /^assets\/[^/]+\.js$/.test(f));
 
@@ -70,12 +83,13 @@ const test = async (name, fn) => {
 const read = (rel) => fs.readFile(path.join(PUBLIC, rel), 'utf8');
 
 /**
- * 页面的**可见文本**：先去掉注释、再去掉标签。
+ * **Visible text** of a page: strip comments first, then tags.
  *
- * 顺序很重要，且必须先去除注释：本站的注释是给人看的，里面会写
- * `https://<用户名>.github.io/<仓库>/` 这种带尖括号的例子 ——
- * 直接按 `<[^>]*>` 去标签，会在注释里第一个 `>` 处提前收尾，
- * 把剩下的注释文字当成正文。上面那两类"串语言"检查都会因此误报。
+ * Order matters, and comments must go first: comments are for humans and
+ * contain examples with angle brackets like `https://<user>.github.io/<repo>/` --
+ * stripping tags with `<[^>]*>` directly would stop early at the first `>` in
+ * the comment and treat the rest of the comment as body text. Both "mixed
+ * language" checks above would false-positive because of that.
  */
 function visibleText(html) {
   return String(html)
@@ -85,9 +99,9 @@ function visibleText(html) {
 
 console.log('\n站点门禁测试');
 
-/* ---------------- 1. 文案键 ---------------- */
+/* ---------------- 1. Copy keys ---------------- */
 
-/** 从脚本源码里抠出所有被引用的文案键：`L('x')` 与 `t(LOCALE, 'x')` */
+/** Extract all referenced copy keys from script source: `L('x')` and `t(LOCALE, 'x')` */
 export function referencedKeys(source) {
   const keys = new Set();
   for (const m of String(source).matchAll(/\bL\(\s*'([A-Za-z0-9._]+)'/g)) keys.add(m[1]);
@@ -111,17 +125,18 @@ await test('★ 面板脚本引用的每个文案键都存在于字典（缺了�
 });
 
 await test('引用的键确实被扫到了（防止上面那条因为正则失配而"永远通过"）', () => {
-  // 先确认扫的是发布集合里的脚本、且不止一个 —— 上面那条的覆盖面靠这里兜底
+  // First confirm we scan published scripts and more than one -- this backs the coverage above
   assert.ok(CLIENT_SCRIPTS.length >= 2, `只扫到 ${CLIENT_SCRIPTS.length} 个脚本`);
   assert.ok(CLIENT_SCRIPTS.includes('assets/trend.js'), '没扫到 trend.js');
   const all = new Set(Object.values(sources).flatMap((s) => [...referencedKeys(s)]));
   assert.ok(all.size > 100, `只扫到 ${all.size} 个键，正则大概写错了`);
-  // 面板 id 现在也进正则扫描（`shellMeta` 会拼 `p.${id}.title` / `.hint`）——
-  // 拼模板的键本来扫不到，这里用一条真实 id 兜底：扫得到说明至少 id 是字面量出现的。
+  // Panel ids now also enter regex scanning (`shellMeta` builds `p.${id}.title` / `.hint`) --
+  // template-built keys cannot be scanned, so this uses a real id as fallback:
+  // if found, at least the id appears as a literal.
   assert.ok(referencedKeys(sources['assets/trend.js']).size > 50, 'trend.js 的键扫得太少');
 });
 
-/* ---------------- 2 & 3. 构建产物 ---------------- */
+/* ---------------- 2 & 3. Build output ---------------- */
 
 const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'trend-site-'));
 const built = await buildSite({ outDir: path.join(tmp, 'dist') });
@@ -146,10 +161,10 @@ await test('★ 发布出去的脚本没有 import 发布集合之外的文件�
 });
 
 await test('★ 上面那条确实能抓到"import 越出站点根"（它漏过一次，真出过线上故障）', () => {
-  // 复现当时那一版：`assets/trend.js` 里 import 了 `../../../src/site/boards.js`。
-  // src/site/ 从来不在发布集合里，浏览器会请求 /src/site/boards.js → 404 →
-  // 整个 trend.js 不执行，所有榜单页空白；而构建/测试按文件系统路径 import，
-  // 本地怎么跑都成功 —— 这就是需要这个函数盯着的原因。
+  // Reproduce that version: `assets/trend.js` imported `../../../src/site/boards.js`.
+  // src/site/ is never in the publish set; the browser requests /src/site/boards.js -> 404 ->
+  // the whole trend.js does not execute and all board pages are blank; while build/tests
+  // import by filesystem path and always succeed locally -- which is why this function must watch it.
   const broken = {
     'assets/trend.js': `import { x } from '../../../src/site/boards.js';\nexport { x } from '../../../src/site/boards.js';\n`,
     'assets/ui.js': `import { y } from './nope.js';\n`,
@@ -157,18 +172,20 @@ await test('★ 上面那条确实能抓到"import 越出站点根"（它漏过�
     'assets/boards.js': 'export const BOARD_IDS = [];\n',
   };
   const found = findMissingImports(broken);
-  // trend.js 里有**两行**指向那个不存在的文件（`import` 与 `export … from`
-  // 各算一处 —— 两处都得改，所以不去重），加 ui.js 一行，共三处。
+  // trend.js has **two lines** pointing at that nonexistent file (`import` and
+  // `export ... from` each count once -- both must be fixed, so no dedup), plus
+  // one line in ui.js, three total.
   assert.equal(found.length, 3, `应当报三处，实得：${JSON.stringify(found)}`);
   assert.equal(found.filter((f) => f.includes('越出站点根')).length, 2, '越出站点根的两行没都报出来');
   assert.ok(found.some((f) => /nope\.js/.test(f)), '没报出 assets/ui.js 里那个不存在的同级文件');
 });
 
 await test('★ 注释里的路径示例不会被误判成 import（否则门禁天天误报，人就不看了）', () => {
-  // 本站的注释里满是 `src/site/boards.js` 这种示例路径。它们行首是 `*`，
-  // 不该被当成 import 语句 —— 误报会训练人忽略门禁。
+  // Comments here are full of example paths like `src/site/boards.js`. They start
+  // with `*` and must not be treated as import statements -- false positives train
+  // people to ignore the gate.
   const files = {
-    'assets/trend.js': `/**\n * 见 src/site/boards.js 与 ../../../src/site/gtm.js\n */\nimport { a } from './ui.js';\n`,
+    'assets/trend.js': `/**\n * see src/site/boards.js and ../../../src/site/gtm.js\n */\nimport { a } from './ui.js';\n`,
     'assets/ui.js': 'export function icon() {}\n',
   };
   assert.deepEqual(findMissingImports(files), []);
@@ -189,7 +206,7 @@ await test('构建会拒绝引用不存在的资源（校验本身有效，不�
   assert.deepEqual(findMissingAssets(broken), ['index.html → nope.css']);
 });
 
-/* ---------------- 4. 相对路径 ---------------- */
+/* ---------------- 4. Relative paths ---------------- */
 
 await test('★ 页面里没有以 / 开头的资源引用（否则挂在 /<仓库>/ 子路径下会整站失效）', async () => {
   const bad = [];
@@ -206,19 +223,21 @@ await test('每个页面都用 <base href="./"> 把相对路径钉在自己的�
   }
 });
 
-/* ---------------- 5. 品牌名唯一来源 ---------------- */
+/* ---------------- 5. Single brand source ---------------- */
 
 /**
- * 品牌名与页头导航都是**构建期**落值的，所以这两条断言看的是**发布物**
- * （`distRead`），不是源页面 —— 源页面里现在只有 `{{SITE_NAV}}`，
- * 对着它断言等于在问"生成器之外的另一个副本对不对"，而那正是要消灭的东西。
+ * Brand name and header nav are resolved at **build time**, so both assertions
+ * look at the **published output** (`distRead`), not source pages -- source pages
+ * now only contain `{{SITE_NAV}}`, and asserting on that would be asking "is
+ * another copy outside the generator right?", which is exactly what we want gone.
  */
 await test('★ 发布物的 <title>：品牌词 + 一句站点描述（骨架文案，中英各写各的）', async () => {
-  // 2026-10-20 晚起 <title> 是**骨架文案**（owner 定稿）：「趋势大盘 39 个榜单
-  // 收进一个页面 —— …」/ "Trend boards 39 rankings on one page — …"。
-  // {{BRAND}} 注入机制随之退役 —— 标题按语言不同，一个占位符产不出两份；
-  // 品牌词现在与 h1 / 页头（NAV_TEXT.home）/ meta description 同为"手写骨架
-  // 文案"一族。这条门禁盯三件事：品牌词打头、带站点描述、无残留占位符。
+  // Since the evening of 2026-10-20 <title> is **skeleton copy** (owner finalized):
+  // "Trend boards -- 39 rankings on one page -- ..." (Chinese and English variants).
+  // The {{BRAND}} injection mechanism is retired with it -- titles differ by language,
+  // one placeholder cannot produce two; brand words now belong to the "hand-written
+  // skeleton copy" family with h1 / header (NAV_TEXT.home) / meta description.
+  // This gate watches three things: brand word first, site description present, no leftover placeholders.
   for (const rel of ALL_PAGES) {
     const src = await read(rel);
     assert.match(src, /\{\{SITE_NAV\}\}/, `${rel} 源页面没有 {{SITE_NAV}} 占位符`);
@@ -230,22 +249,22 @@ await test('★ 发布物的 <title>：品牌词 + 一句站点描述（骨架�
     const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     assert.ok(title, `${rel} 发布物里没有 <title>`);
     assert.ok(title.trim().startsWith(brandWord), `${rel} 的标题没以品牌词 ${brandWord} 开头：${title.trim().slice(0, 60)}`);
-    // 2026-10-22：长描述从 <title> 移除，标题就是品牌词（不再要求含描述短语）
+    // 2026-10-22: long description removed from <title>; title is just the brand word (no description phrase required)
     assert.doesNotMatch(title, /\{\{/, `${rel} 的标题里残留占位符：${title.trim().slice(0, 60)}`);
 
-    // 源页面的 <title> 与发布物一致（标题不再有构建期注入，写什么发什么）
+    // Source page <title> matches published output (no build-time injection anymore; what you write is what ships)
     const srcTitle = src.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     assert.equal(srcTitle, title, `${rel} 源页面的 <title> 与发布物不一致`);
   }
 });
 
-/* ---------------- 6 & 7. 语言 ---------------- */
+/* ---------------- 6 & 7. Language ---------------- */
 
 await test('★ 英文页里不得出现中文（只有语言切换那个链接是有意的例外）', async () => {
   const bad = [];
   for (const rel of PAGES.en) {
-    // 去掉那个有意的「中文」链接（它用的是 `中文</a>`）再检查：
-    // 其余任何汉字都是漏译或串页
+    // Remove the intentional language-switch link (its anchor text is localized)
+    // before checking: any other Chinese character is a missing translation or mixed page
     const text = visibleText(await read(rel)).split('中文').join('');
     const hit = text.match(/[一-鿿]+/g);
     if (hit) bad.push(`${rel}: ${[...new Set(hit)].slice(0, 8).join(' ')}`);
@@ -257,7 +276,7 @@ await test('★ 中文页里没有整段英文文案（导航的语言切换链�
   const bad = [];
   for (const rel of PAGES.zh) {
     const text = visibleText(await read(rel)).split('English').join('');
-    // 只揪"看起来像句子的英文"（连续三个以上英文单词），放过 HTML/属性/标识符
+    // Only catch "English that looks like sentences" (3+ consecutive words), letting HTML/attributes/identifiers pass
     for (const m of text.matchAll(/[A-Za-z][A-Za-z'-]*(?:\s+[A-Za-z][A-Za-z'-]*){3,}/g)) {
       bad.push(`${rel}: ${m[0].trim().slice(0, 60)}`);
     }
@@ -275,8 +294,9 @@ await test('★ <html lang> 与页面语言一致（面板文案按它取字典�
 });
 
 await test('双语互链：每个页面都有指向另一语言的链接', async () => {
-  // 首页那一对是目录语义（`en/` 与 `../`）；面板页逐页对应，由上面专门那条盯着。
-  // 链接由构建期生成的页头导航落下，所以看发布物。
+  // The home-page pair is directory semantics (`en/` and `../`); panel pages map
+  // page by page, watched by the dedicated check above.
+  // Links are emitted by build-time header nav, so look at published output.
   const expect = { 'index.html': 'en/', 'en/index.html': '../' };
   for (const [rel, target] of Object.entries(expect)) {
     assert.match(
@@ -288,9 +308,10 @@ await test('双语互链：每个页面都有指向另一语言的链接', async
 });
 
 await test('★ 扁平页：首页是**单页**，`#panels` 不带 data-board（带了就只跑一个面板）', async () => {
-  // 单页站的核心契约：`#panels` **没有** data-board —— 那正是 `trend.js` 里
-  // "没写就跑全部"的分支。带上了（比如从旧版复制过来的 `data-board="trending"`）
-  // 页面不报错，只会**只渲染一个面板**，其余 33 个静默消失。
+  // Core contract of single-page site: `#panels` has **no** data-board -- that is
+  // the "run all when absent" branch in `trend.js`. If present (e.g. `data-board="trending"`
+  // copied from an old version), the page throws no error but renders **only one
+  // panel**, and the other 33 silently disappear.
   const bad = [];
   for (const rel of ALL_PAGES) {
     const html = await read(rel);
@@ -302,8 +323,9 @@ await test('★ 扁平页：首页是**单页**，`#panels` 不带 data-board（
 });
 
 await test('★ 六个主题分段都在（模型/评测/生态/平台/资讯/中文热榜）—— 面板要挂进各自的段', async () => {
-  // `trend.js` 的 `rootFor(id)` 按 `#topic-<topic> [data-panels]` 找容器；
-  // 少一段，那一段的榜会**回落到 #panels 末尾**（不报错、但次序与分组都乱了）。
+  // `rootFor(id)` in `trend.js` finds the container via `#topic-<topic> [data-panels]`;
+  // if a section is missing, boards in it **fall back to the end of #panels**
+  // (no error, but order and grouping are broken).
   for (const [rel, lang] of [['index.html', 'zh'], ['en/index.html', 'en']]) {
     const html = await distRead(rel);
     for (const topic of TOPIC_SLUGS) {
@@ -312,7 +334,7 @@ await test('★ 六个主题分段都在（模型/评测/生态/平台/资讯/�
         new RegExp(`<section class="topic" id="topic-${topic}"[^>]*>[\\s\\S]*?<div class="topic-grid" data-panels></div>`),
         `${rel}: 缺主题段 ${topic}（或它里面没有 [data-panels] 容器）`
       );
-      // 段标题取字典的 `tag.<slug>`，与索引条上的筛选片同一份文案
+      // Section titles use `tag.<slug>` from the dictionary, the same copy as index chips
       assert.ok(html.includes(t(lang, `tag.${topic}`)), `${rel}: 主题 ${topic} 的标题不是字典里的文字`);
     }
   }
@@ -323,7 +345,7 @@ await test('★ 索引条落在首页：39 个榜按主题分组（无「全部�
   for (const [rel, lang] of [['index.html', 'zh'], ['en/index.html', 'en']]) {
     const html = await distRead(rel);
     if (!/class="board-index"/.test(html)) bad.push(`${rel}: 没有索引条`);
-    // 平铺片：**每个面板一个**。`data-jump` 是它与 trend.js 的契约。
+    // Flat chips: **one per panel**. `data-jump` is its contract with trend.js.
     const jumps = [...html.matchAll(/data-jump="([^"]+)"/g)].map((m) => m[1]);
     const dup = jumps.filter((x, i) => jumps.indexOf(x) !== i);
     if (dup.length) bad.push(`${rel}: 有重复的平铺片 —— ${[...new Set(dup)].join(' ')}`);
@@ -331,14 +353,14 @@ await test('★ 索引条落在首页：39 个榜按主题分组（无「全部�
     if (missing.length) bad.push(`${rel}: 这些面板没有平铺入口 —— ${missing.join(' ')}`);
     const extra = jumps.filter((id) => !BOARD_IDS.includes(id));
     if (extra.length) bad.push(`${rel}: 平铺片指向了不存在的面板 —— ${extra.join(' ')}`);
-    // 「全部」片 2026-10-19 按 owner 要求去掉：出口是再点一次选中片。
+    // The "All" chip was removed per owner request on 2026-10-19: the way back is clicking the selected chip again.
     if (jumps.includes('*')) bad.push(`${rel}: 又出现了「全部」片（应靠再点一次取消）`);
-    // 主题/来源筛选已整体撤掉（索引条与面板头都没有了）。
-    // 若又出现，说明有人把撤掉的旧控件加回来了 —— 这里钉住"没有"。
+    // Topic/source filters were removed entirely (neither index nor panel headers have them).
+    // If they reappear, someone brought back removed old controls -- this pins "absent".
     if (/data-topic-filter=|data-tag-filter=/.test(html)) {
       bad.push(`${rel}: 又出现了主题/来源筛选片（已撤掉）`);
     }
-    // 分组：六个主题各一组，组名是字典里的 `tag.<slug>`
+    // Grouping: one group per six topics; group names are `tag.<slug>` from the dictionary
     for (const slug of TOPIC_SLUGS) {
       if (!html.includes(`class="idx-group-label">${t(lang, `tag.${slug}`)}<`)) {
         bad.push(`${rel}: 索引条缺主题分组 ${slug}`);
@@ -348,8 +370,9 @@ await test('★ 索引条落在首页：39 个榜按主题分组（无「全部�
       bad.push(`${rel}: 索引条的分组数不是 ${TOPIC_SLUGS.length}`);
     }
     if (!/id="board-index"/.test(html)) bad.push(`${rel}: 索引条没有 id（trend.js 要靠它定位分类栏）`);
-    // 2026-10-20 左右分栏：分类栏与正文必须是 `.home-layout` 的两个直接子列，
-    // 否则宽屏的两列网格落不到它们身上（页面会静默退回上下布局）。
+    // 2026-10-20 two-column layout: category sidebar and main content must be two
+    // direct columns of `.home-layout`, otherwise the wide-screen two-column grid
+    // does not apply (page silently falls back to stacked layout).
     if (!/class="home-layout">[\s\S]*?class="board-index"/.test(html)) {
       bad.push(`${rel}: 分类栏不在 .home-layout 里`);
     }
@@ -362,10 +385,11 @@ await test('★ 索引条落在首页：39 个榜按主题分组（无「全部�
 });
 
 await test('★ 六个主题分段的标题行**没有**「刷新」（2026-10-20 移除，数据由定时任务刷）', async () => {
-  // 主题标题右侧曾有一个只刷本段的「刷新」（`data-refresh-topic`）。
-  // 2026-10-20 按 owner 要求整个移除：站内快照由定时任务每 2 小时刷一次，
-  // 页面上不再提供"重新拉取"的入口。这条钉住"没有" —— 若有人把按钮加回来，
-  // `trend.js` 里已经没有对应的绑定了，那会是一个点了没反应的按钮。
+  // Next to topic titles there used to be a per-section "Refresh" (`data-refresh-topic`).
+  // Removed entirely per owner request on 2026-10-20: snapshots refresh every 2 hours
+  // by scheduled jobs, and pages no longer offer a re-fetch entry. This pins "absent" --
+  // if someone adds the button back, `trend.js` no longer has a binding, so it would
+  // be a button that does nothing on click.
   const bad = [];
   for (const rel of ['index.html', 'en/index.html']) {
     const html = await distRead(rel);
@@ -373,7 +397,7 @@ await test('★ 六个主题分段的标题行**没有**「刷新」（2026-10-2
     if (/class="topic-refresh"/.test(html)) bad.push(`${rel}: 又出现了 .topic-refresh`);
     if (/id="refresh"/.test(html)) bad.push(`${rel}: 出现了整页刷新入口`);
     for (const slug of TOPIC_SLUGS) {
-      // 段标题仍然在（它是层次与分组的一部分），只是不再包着一层 head-row
+      // Section titles remain (part of hierarchy and grouping), just no longer wrapped in a head-row
       if (!html.includes(`id="topic-${slug}"`)) bad.push(`${rel}: 缺主题段 ${slug}`);
     }
   }
@@ -381,8 +405,8 @@ await test('★ 六个主题分段的标题行**没有**「刷新」（2026-10-2
 });
 
 await test('★ 页面标题（h1）：每页**恰好一个 h1**，且不是面板名', async () => {
-  // 扁平页的标题层级：页面 h1（站点名）→ 主题段 h2 → 面板 h3（由 trend.js 渲染）。
-  // 这里盯的是静态骨架那一半：恰好一个 h1，且 h2 只作主题段标题。
+  // Flat page heading hierarchy: page h1 (site name) -> topic h2 -> panel h3 (rendered by trend.js).
+  // Here we watch the static-skeleton half: exactly one h1, and h2 only for topic titles.
   for (const rel of ALL_PAGES) {
     const html = await distRead(rel);
     const h1 = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
@@ -391,10 +415,11 @@ await test('★ 页面标题（h1）：每页**恰好一个 h1**，且不是面�
 });
 
 await test('★ 每个面板 id 都有名字（`shellMeta` 拼 `p.<id>.title`，正则扫不到）', () => {
-  // 上面那条"被引用的键都存在"靠正则抓 `L('字面量')`，而 `shellMeta` 拼的是
-  // `L(`p.${id}.title`)` —— 模板字符串躲过扫描。
-  // 于是新加一个面板 id 却忘了加键时，那一页的标题会上线成键名本身
-  // （`p.foo.title`）。扁平页的骨架在启动时**同步**建 34 个，所以这条比过去更要紧。
+  // The "referenced keys exist" check catches `L('literal')`, while `shellMeta`
+  // builds `L(`p.${id}.title`)` -- a template string that evades scanning.
+  // So adding a panel id without its key would ship that page's title as the key
+  // itself (`p.foo.title`). The flat-site skeleton builds 34 **synchronously** at
+  // startup, so this matters even more than before.
   const bad = [];
   for (const id of BOARD_IDS) {
     for (const locale of LOCALES) {
@@ -408,9 +433,9 @@ await test('★ 每个面板 id 都有名字（`shellMeta` 拼 `p.<id>.title`，
 });
 
 await test('★ 面板头像都有对应的图标（`icon()` 遇到未登记的名字会**抛错**，那会炸掉整页骨架）', () => {
-  // 启动时 34 个骨架**同步**建，每个都调 `icon(BOARD_ICONS[id])`；`ui.js` 的
-  // `icon()` 对未知名字直接 throw —— 一个拼错的头像名会在任何一次取数之前
-  // 让整页只剩一半骨架。这条是最便宜也最要紧的新门禁之一。
+  // 34 skeletons are built **synchronously** at startup, each calling `icon(BOARD_ICONS[id])`;
+  // `icon()` in `ui.js` throws on unknown names -- one typo in an icon name leaves half
+  // the skeleton before any fetch happens. One of the cheapest and most important new gates.
   const bad = [];
   for (const id of BOARD_IDS) {
     const name = BOARD_ICONS[id];
@@ -423,7 +448,7 @@ await test('★ 面板头像都有对应的图标（`icon()` 遇到未登记的�
 await test('★ 发布集合里的 HTML 页面恰好是 index.html 与 en/index.html（扁平站只有两页）', () => {
   const actual = SITE_FILES.filter((f) => f.endsWith('.html')).sort();
   assert.deepEqual(actual, ['en/index.html', 'index.html']);
-  // 反向：旧版每个榜一页，那些页面不该再被发布
+  // Reverse: the old version had one page per board; those pages must not be published anymore
   assert.equal(SITE_FILES.some((f) => BOARD_IDS.some((id) => f === `${id}.html` || f === `en/${id}.html`)), false);
 });
 
@@ -443,13 +468,13 @@ await test('★ 旧的二级页面确实已经删掉（残留会与单页站并�
       await fs.access(path.join(PUBLIC, rel));
       bad.push(`${rel} 还在 web/public 里`);
     } catch {
-      /* 不存在才对 */
+      /* should not exist */
     }
   }
   assert.deepEqual(bad, [], bad.join('\n      '));
 });
 
-/* ---------------- 标签 ---------------- */
+/* ---------------- Tags ---------------- */
 
 await test('★ 每个面板恰好一个主题 + 一个来源（索引条的分组由它推出来）', () => {
   const bad = [];
@@ -468,7 +493,7 @@ await test('★ 每个主题都有榜单，且每个榜单正好落进一个主�
   for (const topic of TOPIC_SLUGS) {
     if (!boardsWithTag(topic).length) bad.push(`主题 ${topic} 筛不出任何面板`);
   }
-  // 一个榜单出现在两个主题下 = 重叠，那正是这一版要修掉的东西
+  // A board under two topics = overlap, exactly what this version fixes
   for (const id of BOARD_IDS) {
     const inTopics = TOPIC_SLUGS.filter((t) => boardsWithTag(t).includes(id));
     if (inTopics.length !== 1) bad.push(`${id} 落在 ${inTopics.length} 个主题里：${inTopics.join(', ')}`);
@@ -477,9 +502,10 @@ await test('★ 每个主题都有榜单，且每个榜单正好落进一个主�
 });
 
 await test('★ 每个标签在两种语言下都有名字（主题是中文词，来源是专有名词）', () => {
-  // 标签文字按语言取（`tag.<slug>`），而键是**拼**出来的 —— `site.test.js` 那条
-  // "引用的键存在于字典"的扫描只认字面量 `t(LOCALE,'x')`，扫不到 `'tag.'+slug`。
-  // 所以这一条是标签文案唯一的门禁，不能省。
+  // Tag text is taken by language (`tag.<slug>`), while the key is **built** --
+  // the "referenced key exists" scan in `site.test.js` only recognizes literal
+  // `t(LOCALE,'x')`, not `'tag.'+slug`. So this is the only gate for tag copy and
+  // cannot be omitted.
   const bad = [];
   for (const tag of ALL_TAGS) {
     for (const locale of LOCALES) {
@@ -495,7 +521,7 @@ await test('★ 每个标签都能筛出至少一个面板（不然 tags 页会�
   for (const tag of ALL_TAGS) {
     const ids = boardsWithTag(tag);
     if (!ids.length) bad.push(`标签 ${tag} 筛不出任何面板`);
-    // 反过来说：标签下的每个 id 都得是**真的**面板 id，否则 tag 页会渲染一个 404 链接
+    // Conversely: every id under a tag must be a **real** panel id, or the tag page renders a 404 link
     if (ids.some((id) => !BOARD_IDS.includes(id))) bad.push(`标签 ${tag} 指向了不存在的面板`);
   }
   assert.deepEqual(bad, [], bad.join('\n      '));
@@ -513,12 +539,12 @@ await test('★ 标签的种类自洽：主题就是主题、来源就是来源�
 });
 
 await test('★ 索引条的平铺片用 slug 作值、本地化文字作显示（否则会显示成 slug 或串语言）', async () => {
-  // 2026-10-19 起索引条只有"选榜"一排：39 个面板片 + 「全部」。
-  // 主题/来源筛选已整体撤掉，所以这里不再要求它们。
+  // Since 2026-10-19 the index has only a "board select" row: 39 panel chips + "All".
+  // Topic/source filters were removed entirely, so they are no longer required here.
   const bad = [];
   for (const [rel, lang] of [['index.html', 'zh'], ['en/index.html', 'en']]) {
     const html = await distRead(rel);
-    // 每片的名字取字典的 `p.<id>.title` —— 缺了就会显示成 `p.zhihu.title`
+    // Chip names come from `p.<id>.title` in the dictionary -- missing shows as `p.zhihu.title`
     for (const id of BOARD_IDS) {
       const label = t(lang, `p.${id}.title`);
       if (!html.includes(`data-jump="${id}"`)) bad.push(`${rel} 的索引条缺 ${id} 的平铺片`);
@@ -529,9 +555,10 @@ await test('★ 索引条的平铺片用 slug 作值、本地化文字作显示�
 });
 
 await test('★ 发布物里没有面板头的标签筛选片（2026-10-19 已去掉）', async () => {
-  // 面板头原先有主题 + 来源两片（"平台洞察 / OpenRouter"这种），点一下按类收窄。
-  // 它们已整体去掉：索引条按主题分好组，这两片是同一份目录的第二次出现。
-  // 判据看发布物 —— 渲染在客户端，源页扫描扫不到。
+  // Panel headers used to have topic + source chips (like "Platform insights / OpenRouter")
+  // to narrow by category on click. Removed entirely: the index is grouped by topic, and
+  // these were a second copy of the same catalog. Check published output -- client-rendered,
+  // not visible to source-page scans.
   const bad = [];
   for (const rel of ['index.html', 'en/index.html']) {
     const html = await distRead(rel);
@@ -542,8 +569,9 @@ await test('★ 发布物里没有面板头的标签筛选片（2026-10-19 已�
 });
 
 await test('★ 生成的首页不串语言（索引条与主题段是构建期落的，源页扫描扫不到）', async () => {
-  // 索引条与六个主题段的正文在源文件里是 `{{BOARD_INDEX}}` / `{{BOARD_TOPICS}}`
-  // 占位符，所以"源页不串语言"那两条扫不到真正渲染出来的内容。这里扫发布物。
+  // The index and six topic sections are `{{BOARD_INDEX}}` / `{{BOARD_TOPICS}}`
+  // placeholders in source files, so the "source page is not mixed-language" checks
+  // cannot see rendered content. Here we scan published output.
   const bad = [];
   const text = visibleText(await distRead('en/index.html')).split('中文').join('');
   const hit = text.match(/[一-鿿]+/g);
@@ -568,28 +596,31 @@ await test('语言切换链接带地球图标，与普通导航项有区分的�
 });
 
 /**
- * 页头导航是**构建期**生成的，所以它自己的性质要单独盯住。
+ * Header nav is generated at **build time**, so its own properties need dedicated
+ * checks.
  *
- * 它的组成（2026-10-20 晚定稿）：左边品牌名 `<h1 class="nav-home">`（趋势大盘 /
- * Trend boards，**不是链接**——扁平站每个页面都是首页，指向自己的跳转没有意义，
- * 内容区也不再重复标题，它兼作页面唯一的 h1），右边语言切换这一个链接 +
- * 主题切换这一个按钮。原来的「标签」入口早已删除；这里盯它的**组成**：
- * 页头不许再长出别的链接。
+ * Its composition (finalized on the evening of 2026-10-20): on the left the brand
+ * `<h1 class="nav-home">` (the site brand / Trend boards, **not a link** -- every page is
+ * the home page on a flat site, so a link to itself is meaningless; the content
+ * area no longer repeats the title either, so it doubles as the page's only h1);
+ * on the right the single language-switch link + the single theme toggle button.
+ * The old "Tags" entry was removed long ago; this watches its **composition**:
+ * the header must not grow other links.
  */
 await test('★ 页头 = 品牌名 h1（非链接）+ 语言切换一个链接 + 主题按钮', async () => {
   const bad = [];
   for (const rel of ALL_PAGES) {
     const html = await distRead(rel);
-    // 取**整条页头**（header-inner）而不是 `<nav class="site-nav">`：
-    // 品牌名是页头左侧的元素、`<nav>` 的兄弟，只看 nav 会把它整个漏掉。
+    // Take the **whole header** (header-inner), not `<nav class="site-nav">`:
+    // the brand is the left element of the header, a sibling of `<nav>`; looking at nav alone misses it entirely.
     const header = html.match(/<div class="wrap header-inner">([\s\S]*?)<\/div>/)?.[1] ?? '';
     if (!header) { bad.push(`${rel}: 没找到页头`); continue; }
 
-    // 页头唯一的链接是语言切换（主题是按钮没有 href；品牌是 h1 没有 href）
+    // The only link in the header is the language switch (theme is a button with no href; brand is h1 with no href)
     const hrefs = [...header.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     if (hrefs.length !== 1) bad.push(`${rel}: 页头有 ${hrefs.length} 个链接，应为 1（语言切换）`);
 
-    // 品牌名必须是 h1、不是链接，且**不带 href**（防"跳回首页"悄悄回来）
+    // Brand must be h1, not a link, and **without href** (prevent "back to home" quietly returning)
     const isEn = rel.startsWith('en/');
     const brandWord = isEn ? 'Trend boards' : '趋势大盘';
     if (!header.includes(`<h1 class="nav-home">${brandWord}</h1>`)) {
@@ -599,7 +630,7 @@ await test('★ 页头 = 品牌名 h1（非链接）+ 语言切换一个链接 +
       bad.push(`${rel}: 品牌名又变回链接了（应是无跳转的 h1）`);
     }
 
-    // 旧东西必须彻底消失：「标签」入口、下拉菜单
+    // Old stuff must be completely gone: "Tags" entry, dropdown menu
     if (/nav-tags/.test(header)) bad.push(`${rel}: 页头还有「标签」入口（标签页已删）`);
     if (/nav-boards/.test(html)) bad.push(`${rel}: 还有榜单下拉的痕迹`);
   }
@@ -607,8 +638,8 @@ await test('★ 页头 = 品牌名 h1（非链接）+ 语言切换一个链接 +
 });
 
 await test('★ 发布物里没有任何通往已删标签页的链接（href 指向 tag.html / tags.html）', async () => {
-  // 标签片已去掉，但换个形态的危险还在：
-  // 但换了个形态的危险还在：某个地方若还写着 `tag.html?t=…`，线上就是 404。
+  // Tag chips are gone, but the danger remains in another form:
+  // if any place still has `tag.html?t=...`, it is a 404 in production.
   const bad = [];
   for (const rel of built.files.filter((f) => f.endsWith('.html'))) {
     const html = await distRead(rel);
@@ -626,14 +657,15 @@ await test('★ 导航里没有残留的占位符，且语言切换仍是链接'
   }
 });
 
-/* ---------------- 主题切换 ---------------- */
+/* ---------------- Theme switch ---------------- */
 
 /**
- * 这三条**只能对着发布物**测：内联引导脚本是构建期落进 HTML 的，
- * 源页面里只有一个 `{{THEME_BOOT}}` 占位符 —— 在源码上看不出它最终
- * 摆在样式表之前还是之后、是不是 module。而这两个"摆法"错了的表现都是
- * **只看得见的一闪**（选了亮色的读者每次打开先看到一帧深色），
- * 本地跑测试、跑构建都完全正常。
+ * These three **can only be tested against published output**: the inline boot
+ * script is placed into HTML at build time; source pages only have a
+ * `{{THEME_BOOT}}` placeholder -- source alone cannot tell whether it ends up
+ * before or after the stylesheet, or whether it is a module. Both wrong placements
+ * show only as **a visible flash** (readers who picked light still see a dark
+ * frame on every load), while local tests and builds are entirely fine.
  */
 await test('★ 主题引导脚本在发布物里、且在样式表**之前**（晚了就会先画一帧深色）', async () => {
   const bad = [];
@@ -652,7 +684,7 @@ await test('★ 引导脚本是同步内联（不是 module / 不带 defer·asyn
   const bad = [];
   for (const rel of ALL_PAGES) {
     const html = await distRead(rel);
-    // 取含 trend-theme 的那个 <script ...> 开标签
+    // Take the opening <script ...> tag containing trend-theme
     const tag = html.match(/<script[^>]*>(?=[^<]*trend-theme)/)?.[0];
     if (!tag) { bad.push(`${rel}: 没找到引导脚本的开标签`); continue; }
     if (/type\s*=\s*"module"/.test(tag)) bad.push(`${rel}: 引导脚本被标成了 module`);
@@ -705,22 +737,22 @@ await test('★ 构建拒绝把产物目录设成仓库根或其祖先（否则�
   const root = path.resolve('/repo');
   assert.equal(assertSafeOutDir('/repo/dist', root), path.resolve('/repo/dist'));
   assert.throws(() => assertSafeOutDir('/repo', root), /仓库根目录/);
-  // 文件系统根是所有路径的祖先，但它不以 `${root}/` 开头 —— 单独这条判据盯着它
+  // The filesystem root is an ancestor of all paths but does not start with `${root}/` -- this criterion watches it specifically
   assert.throws(() => assertSafeOutDir('/', root), /文件系统根/);
-  // 仓库的祖先目录（例如仓库在 /repo/site，产物目录传成 /repo）
+  // An ancestor directory of the repo (e.g. repo at /repo/site, outDir passed as /repo)
   assert.throws(() => assertSafeOutDir('/repo', path.resolve('/repo/site')), /仓库的祖先目录/);
   assert.throws(() => assertSafeOutDir('/repo/.git', root), /\.git/);
 });
 
-/* ---------------- 8. 本地预览服务器 ---------------- */
+/* ---------------- 8. Local preview server ---------------- */
 
 await test('★ 预览服务器挡住路径穿越，且目录请求回落到 index.html', () => {
   const dist = path.resolve('/srv/dist');
   assert.equal(resolveRequest(dist, '/../../etc/passwd'), null);
   assert.equal(resolveRequest(dist, '/en/'), path.join(dist, 'en', 'index.html'));
   assert.equal(resolveRequest(dist, '/eval.html?x=1'), path.join(dist, 'eval.html'));
-  // 不做美化 URL：GitHub Pages 不会把 /eval 映射到 eval.html，
-  // 本地也不该映射 —— 否则链接写错了本地还看得见，线上却是 404
+  // No pretty URLs: GitHub Pages does not map /eval to eval.html, and locally
+  // neither should we -- otherwise a wrong link works locally but 404s online
   assert.equal(resolveRequest(dist, '/eval'), path.join(dist, 'eval'));
 });
 

@@ -1,27 +1,27 @@
 #!/usr/bin/env node
 /**
- * Hacker News 首页快照 —— `web/public/assets/data/hn-top.json`。
+ * Hacker News front page snapshot — `web/public/assets/data/hn-top.json`.
  *
- * ## 这是什么榜（与站内 aiNews 的 HN 源不同）
- * `aiNews` 面板里已经有一个 HN 源，但它是**按 AI 关键词搜**出来的
- * （`search_by_date?query=AI OR LLM OR GPT`）。这一张是 `tags=front_page`
- * —— HN 此刻**整个首页**在顶什么。两者会重叠，但不是同一件事：
- * 前者回答"AI 圈在聊什么"，后者回答"技术社区今天在聊什么"（里头常常有
- * 与 AI 无关但很值得看的东西，那正是它的价值）。
+ * ## What this board is (different from the site's aiNews HN source)
+ * The `aiNews` panel already has an HN source, but it is **searched by AI keywords**
+ * (`search_by_date?query=AI OR LLM OR GPT`). This one is `tags=front_page`
+ * — what HN's **whole front page** is upvoting right now. They overlap, but are not the same thing:
+ * the former answers "what is the AI crowd talking about"; the latter answers "what is the tech community talking about today" (which often includes
+ * things unrelated to AI that are well worth a look — that is its value).
  *
- * ## 为什么走快照（明明有 CORS）
- * `hn.algolia.com` 实测 `access-control-allow-origin` 回显 Origin，浏览器**能**直连。
- * 之所以仍然快照，是为了与站内其它"社区热度"面板统一口径：
- *   · 一次构建期请求，对 Algolia 最友好（这是他们的公开测试端点，不该被每个访客打）；
- *   · "抓取于 …"的标注与其它快照一致；
- *   · 首页排名本身变化慢（几十分钟量级），≤24h 的时效损失如实标注即可。
- * 若将来想改成直连，删掉这个脚本、让 `trend.js` 直接 fetch 那个 URL 即可 ——
- * 端点是同一个，CORS 已实测通。
+ * ## Why snapshots (there is CORS anyway)
+ * `hn.algolia.com` measured to echo Origin in `access-control-allow-origin`; the browser **can** fetch it directly.
+ * It is still a snapshot to keep the same measure as other "community heat" panels on the site:
+ *   · one build-time request, friendliest to Algolia (it's their public test endpoint and shouldn't be hit by every visitor);
+ *   · the "fetched at …" label matches other snapshots;
+ *   · front-page rank changes slowly (tens of minutes), and an up-to-24h lag is labelled honestly.
+ * To switch to a direct fetch later, delete this script and let `trend.js` fetch that URL directly —
+ * the endpoint is the same, and CORS is measured as working.
  *
- * ## 失败语义
- * 抓不到 / 命中数 < 5 → 非零退出、**不写文件**，旧快照原样保留。
+ * ## Failure semantics
+ * Cannot fetch / fewer than 5 hits → non-zero exit, **no file written**, old snapshot kept as-is.
  *
- * ## 手动跑
+ * ## Run manually
  *   npm run snap:hn
  */
 import fs from 'node:fs/promises';
@@ -35,23 +35,23 @@ const OUT_PATH = path.resolve(
   '../web/public/assets/data/hn-top.json'
 );
 
-/** 一次取满 50 条首页 —— 首页本身约 30 条，多取的余量用来兜住"有些条目被剔除" */
+/** Fetch a full 50 front-page items at once — the front page itself has about 30; the surplus covers items that get dropped */
 const API_URL = 'https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=50';
 
 const UA = 'trend-snapshot/1.0 (https://github.com/shaowenchen/trending; mail@chenshaowen.com)';
 
-const MIN_ITEMS = 5; // 少于这个数 = 结构变了/半截数据，拒绝产出
+const MIN_ITEMS = 5;  // Below this count = structure changed / truncated data; refuse to produce
 
 /**
- * Algolia 的命中 → 快照条目。
+ * Algolia hit → snapshot entry.
  *
- * ★ 三个必须处理的地方（都从真实响应里核出来的）：
- *   1. `url` 可能是 null（Ask HN / Show HN 这类**自帖**没有外部链接）——
- *      这类条目的正确地址是 HN 的讨论页，不是空串。页面上也不该出现一个
- *      "看着能点、点了跳回本页"的空链接。
- *   2. `title` 可能是 null（极少数条目只有 `story_title`）—— 没有标题的条目直接丢。
- *   3. `points` / `num_comments` 可能是 null（新条目还没算出来）——
- *      保留为 null，不拿 0 冒充（0 分与"还没统计"在榜上是两件事）。
+ * ★ Three things that must be handled (all verified against real responses):
+ *   1. `url` may be null (Ask HN / Show HN **self-posts** have no external link) —
+ *      the correct address for these is the HN discussion page, not an empty string. And the page
+ *      should not show a link that "looks clickable and jumps back to this page".
+ *   2. `title` may be null (a very few items only have `story_title`) — drop untitled items.
+ *   3. `points` / `num_comments` may be null (new items not computed yet) —
+ *      keep them null rather than pretending with 0 (0 points and "not counted yet" are two different things on a board).
  */
 export function normalizeHn(json) {
   const hits = Array.isArray(json?.hits) ? json.hits : [];
@@ -60,7 +60,7 @@ export function normalizeHn(json) {
     const title = String(h?.title || h?.story_title || '').trim();
     if (!title) continue;
     const objectID = String(h?.objectID || '').trim();
-    // 自帖（没有 url）→ 指向 HN 讨论页；两者都没有的条目没有可去的地方，丢掉
+        // Self-post (no url) → point to the HN discussion page; items with neither have nowhere to go, so drop them
     const external = String(h?.url || '').trim();
     const hnUrl = objectID ? `https://news.ycombinator.com/item?id=${objectID}` : '';
     const url = external || hnUrl;
@@ -71,14 +71,14 @@ export function normalizeHn(json) {
     out.push({
       title,
       url,
-      // 原文地址（自帖时为空）—— 页面用它区分"外链"与"讨论"
+            // Original URL (empty for self-posts) — the page uses it to distinguish "external link" from "discussion"
       external,
       hnUrl,
       points: Number.isFinite(points) ? points : null,
       comments: Number.isFinite(comments) ? comments : null,
       author: String(h?.author || ''),
       time: String(h?.created_at || ''),
-      // Algolia 的默认顺序**就是**首页排名，显式带上下标比依赖数组顺序稳
+            // Algolia's default order **is** front-page rank; passing an explicit index is more stable than relying on array order
       rank: out.length + 1,
     });
   }

@@ -1,27 +1,27 @@
 #!/usr/bin/env node
 /**
- * LMArena 竞技场榜快照 —— `web/public/assets/data/lmarena.json`。
+ * LMArena arena leaderboard snapshot — `web/public/assets/data/lmarena.json`.
  *
- * ## 这是什么榜
- * LMArena（原 Chatbot Arena）的**人类盲测 Elo**：两条匿名回复由真人投票比高下，
- * 累积成 rating。它衡量的是"用起来谁更讨喜"，与跑分型评测（eval / aaBench）
- * **不是同一件事** —— 这也是站内原来缺的那一块（模型榜里只有下载/热度，没有
- * 人类偏好）。
+ * ## What this board is
+ * LMArena (formerly Chatbot Arena)'s **human blind-test Elo**: real people vote between two anonymous responses,
+ * accumulated into a rating. It measures "who is more likable in use", which is **not the same thing** as benchmark-style evals (eval / aaBench)
+ * — exactly the piece the site was missing (the model boards had downloads/heat only, no
+ * human preference).
  *
- * ## 数据通路
+ * ## Data path
  * `datasets-server.huggingface.co/first-rows?dataset=lmarena-ai/leaderboard-dataset`
- * 实测**带 Origin 时回显该 Origin 并允许凭证** → 浏览器可直连（`trend.js` 走
- * 直连优先），本脚本产出的快照是**兜底**：上游抽风或离线时页面仍有数据可看。
- * 字段：model_name / organization / license / rating / vote_count / rank / category。
+ * measured to echo the Origin and allow credentials when given an Origin → the browser can fetch directly (`trend.js` prefers
+ * a direct fetch); the snapshot this script produces is a **fallback**: when upstream glitches or is offline the page still has data.
+ * Fields: model_name / organization / license / rating / vote_count / rank / category.
  *
- * ## 口径
- *   只取 `config=text` 主榜（24 个子榜里的文本榜；多模态榜另行接入）；
- *   `rank` 用上游给的，不自己重排 —— 上游的并列处理有自己的规则。
+ * ## Scope
+ *   Take only the `config=text` main board (the text board among the 24 sub-boards; multimodal boards come separately);
+ *   `rank` comes from upstream, not re-sorted here — upstream has its own tie-handling rules.
  *
- * ## 失败语义
- * 抓不到 / 解析 < 5 条 → 非零退出、不写文件，旧快照保留。
+ * ## Failure semantics
+ * Cannot fetch / fewer than 5 parsed → non-zero exit, no file written, old snapshot kept.
  *
- * ## 手动跑
+ * ## Run manually
  *   npm run snap:lma
  */
 import fs from 'node:fs/promises';
@@ -40,7 +40,7 @@ const API_URL =
   'https://datasets-server.huggingface.co/first-rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=text&split=latest';
 const MIN_ITEMS = 5;
 
-/** rows → 标准条目（导出给测试） */
+/** rows → standard entries (exported for tests) */
 export function normalizeLmarena(json) {
   const rows = Array.isArray(json?.rows) ? json.rows : [];
   const out = [];
@@ -59,7 +59,7 @@ export function normalizeLmarena(json) {
       category: String(row?.category ?? '').trim(),
     });
   }
-  // 上游 rank 可能缺失：以 rating 降序兜底
+    // Upstream rank may be missing: fall back to sorting by rating descending
   out.sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || b.rating - a.rating);
   return out;
 }

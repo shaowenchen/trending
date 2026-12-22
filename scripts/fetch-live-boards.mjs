@@ -1,20 +1,20 @@
 /**
- * 逐榜快照：把 18 个"线上直拉"的榜全部落到站内 data/<key>.json（2026-10-20）。
+ * Per-board snapshots: put all 18 "fetched live on the page" boards into in-site data/<key>.json (2026-10-20).
  *
- * 背景：站上 39 个榜此前一半走站内快照（中文热榜/资讯/HN…），一半在浏览器里
- * 直拉上游 API（HuggingFace / OpenRouter / models.dev / GitHub…）。owner 定：
- * **每一个小的分类都是一个独立的 json 数据源，全部定时更新** —— 于是这份脚本
- * 把直拉的那一半也在构建期抓下来，站内 39 个榜从此全部是 `data/<key>.json`。
+ * Background: of the site's 39 boards, half used in-site snapshots (Chinese hot boards / news / HN…), and half fetched
+ * upstream APIs directly in the browser (HuggingFace / OpenRouter / models.dev / GitHub…). Owner's decision:
+ * **every small category is its own JSON data source, all updated on a schedule** — so this script
+ * also fetches the directly-fetched half at build time; all 39 boards are now `data/<key>.json`.
  *
- * 输出形状与热榜拆分一致：`{ key, name, fetchedAt, payload }`，
- * payload = 上游响应原样（多接口的榜 = 数组/对象按 loader 需要的组合），
- * 前端 trend.js 用 `boardData(key)` 优先读快照，文件缺失时才回落线上直拉。
+ * Output shape matches the hot-board split: `{ key, name, fetchedAt, payload }`,
+ * payload = the upstream response as-is (multi-endpoint boards = array/object composed as the loader needs),
+ * and the front end's trend.js uses `boardData(key)` to prefer the snapshot, falling back to a live fetch only when the file is missing.
  *
- * 容错策略：**单榜失败不炸整轮** —— 保留旧文件（站点永远有"最后一次成功"的
- * 快照），日志里列明；全部失败才非零退出（让 Actions 能看见）。
+ * Fault tolerance: **one board failing doesn't blow up the whole round** — keep the old file (the site always has a "last success"
+ * snapshot) and list it in the log; only if all fail does it exit non-zero (so Actions can see it).
  *
- * 评测榜（eval）特殊：46 页、限流敏感，走独立节奏函数；2026-10-20 起与全站
- * 同为每轮（2 小时）重抓（110 分钟新鲜窗口只挡住 push/dispatch 紧挨着的重复轮）。
+ * The eval boards are special: 46 pages, rate-limit sensitive, with their own pacing function; since 2026-10-20 they are recrawled every round (2 hours)
+ * like the rest of the site (the 110-minute freshness window only blocks duplicate rounds right after a push/dispatch).
  */
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.join(ROOT, 'web', 'public', 'assets', 'data');
 const UA = 'trend-site/1.0 (https://github.com/shaowenchen/trending; contact: shaowenchen@users.noreply.github.com)';
-const EVAL_SNAPSHOT_MS = 110 * 60 * 1000; // 与全站 2 小时节奏对齐（owner 2026-10-20）：评测榜也每轮重抓
+const EVAL_SNAPSHOT_MS = 110 * 60 * 1000;  // Aligned with the site-wide 2-hour cadence (owner, 2026-10-20): eval boards are recrawled every round too
 
 const HF = 'https://huggingface.co/api';
 const OR_FE = 'https://openrouter.ai/api/frontend/v1';
@@ -34,8 +34,10 @@ const EVAL_DS = 'open-llm-leaderboard%2Fcontents';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/* 上游请求计数（含重试）：日志里如实报告"抓了几次、几个唯一端点"——
-   once() 的去重效果靠这两个数说话（v1/models 被 4 个榜要，也只打 1 次）。 */
+/*
+ * Upstream request count (including retries): the log faithfully reports "how many fetches, how many unique endpoints" —
+ *   once()'s deduplication is evidenced by these two numbers (v1/models requested by 4 boards is still hit only once).
+ */
 let reqCount = 0;
 const reqUrls = new Set();
 
@@ -62,13 +64,13 @@ const ghHeaders = () =>
 
 const isoDaysAgo = (days) => new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
 
-/* ---------- 评测榜：分页 + 限流节奏（复刻前端 EVAL_FETCH 的实测校准值） ---------- */
+/* ---------- Eval boards: pagination + rate-limit pacing (mirrors the front end's empirically calibrated EVAL_FETCH) ---------- */
 
 async function fetchEvalPages() {
   const PAGE = 100;
 
-  // 单页取数：普通失败短退避（800ms 起），429 长退避（25s×次数，桶回填约 60-70s）。
-  // 第一页也走这条路 —— 它决定整块面板的去留，多给两次机会（firstAttempts=5）。
+    // Single-page fetch: normal failures use a short backoff (from 800ms); 429 uses a long backoff (25s × count, bucket refills in ~60-70s).
+  // The first page goes the same way — it decides the whole panel's fate, so give it two extra tries (firstAttempts=5).
   const getPage = async (i, attempts) => {
     for (let attempt = 1; ; attempt++) {
       try {
@@ -87,12 +89,13 @@ async function fetchEvalPages() {
   const first = await getPage(0, 5);
   const total = Number(first?.num_rows_total) || 0;
   const pageCount = Math.max(1, Math.ceil(total / PAGE));
-  // 与前端 fetchAllEvalPages 同一形状：存"内层 row"（fullname / Average ⬆️ 等
-  // 字段所在层），不存 datasets-server 的 {row_idx, row} 包装 —— normalizeEval
-  // 只认内层，存了包装会让快照路径全行归零、静默回落直拉（10-20 实测教训）。
+    // Same shape as the front end's fetchAllEvalPages: store the "inner row" (the layer holding fullname / Average ⬆️ etc.),
+  // not datasets-server's {row_idx, row} wrapper — normalizeEval
+  // only recognizes the inner shape; storing the wrapper zeroes out every row on the snapshot path and silently falls back
+  // to a live fetch (lesson from testing on 2026-10-20).
   const rows = [...(first?.rows ?? []).map((x) => x.row)];
 
-  // 3 并发一批、批间 700ms；单页 3 次机会（含首次）
+    // 3 concurrent per batch, 700ms between batches; 3 attempts per page (including the first)
   for (let start = 1; start < pageCount; start += 3) {
     const batch = [];
     for (let i = start; i < Math.min(start + 3, pageCount); i++) {
@@ -106,24 +109,24 @@ async function fetchEvalPages() {
   return rows;
 }
 
-/* ---------- 榜定义：key → 取数函数（payload 原样给前端解析） ----------
+/*
+ * ---------- Board definitions: key → fetch function (payload goes to the front end as-is for parsing) ----------
  *
- * ★ 上游**每个端点只抓一次，扇出到多个分类**（owner 2026-10-20 要求）：
- * OpenRouter 的 5 个端点被 6 个榜共用（v1/models 被 4 个榜要、discovery 被 2 个
- * 榜要），`once()` 按端点名记忆化 —— 首次调用真抓，后来者直接复用同一个
- * Promise（失败也复用：不让 4 个榜各自重试，把同一端点打 4 遍）。
- * 与 momoyu（1 次聚合 API → 13 个 json）同一模式。
- * （2026-12-21：benchmarks 端点随 aaBench 榜一起移除 —— 上游 schema 已改为
- * aaData.indexes，线上解析 0 行。）
+ * ★ Each upstream **endpoint is fetched only once and fanned out to multiple categories** (owner's request, 2026-10-20):
+ * OpenRouter's 5 endpoints are shared by 6 boards (v1/models by 4 boards, discovery by 2), and `once()` memoizes by endpoint name
+ * — the first call really fetches, later ones reuse the same Promise (failures reused too: don't let 4 boards each retry and hit the
+ * same endpoint 4 times). Same pattern as momoyu (1 aggregate API → 13 JSON files).
+ * (2026-12-21: the benchmarks endpoint was removed along with the aaBench board — upstream's schema changed to
+ * aaData.indexes, and live parsing returned 0 rows.)
  */
 
-const upstream = new Map(); // 端点名 → 进行中/已完成的 Promise
+const upstream = new Map();  // Endpoint name → in-flight/completed Promise
 function once(name, fn) {
   if (!upstream.has(name)) {
     upstream.set(
       name,
       (async () => fn())().catch((e) => {
-        // 失败也记忆：后续依赖同一端点的榜直接拿到同一个失败，不再重打上游
+                // Cache failures too: boards depending on the same endpoint get the same failure instead of re-hitting upstream
         upstream.set(name, Promise.reject(e));
         throw e;
       }),
@@ -132,7 +135,7 @@ function once(name, fn) {
   return upstream.get(name);
 }
 
-// OpenRouter 共用端点（6 个）
+// OpenRouter shared endpoints (6)
 const orModels = () => once('or-models', () => getJson(`${OR_V1}/models`));
 const orRankings = () => once('or-rankings', () => getJson(`${OR_FE}/rankings/models`));
 const orDiscovery = () => once('or-discovery', () => getJson(`${OR_FE}/rankings/discovery`));
@@ -152,18 +155,18 @@ const BOARDS = {
       'https://raw.githubusercontent.com/swe-bench/swe-bench.github.io/master/data/leaderboards.json',
       { timeout: 120_000 },
     ),
-  // Aider：上游是 YAML 文本，payload 存原文（前端有自己的最小 YAML 解析器）
+    // Aider: upstream is YAML text; payload stores the raw text (the front end has its own minimal YAML parser)
   aider: async () => (await fetchOk(
     'https://raw.githubusercontent.com/Aider-AI/aider/main/aider/website/_data/polyglot_leaderboard.yml',
     { accept: 'text/plain' },
   )).text(),
-  // GitHub 新星榜：查询式与前端 GH_QUERIES.week 完全一致（created:>7 天前）
+    // GitHub rising-stars board: query exactly matches the front end's GH_QUERIES.week (created:>7 days ago)
   repos: async () => {
     const q = `topic:llm created:>${isoDaysAgo(7)}`;
     const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=30`;
     return getJson(url, ghHeaders());
   },
-  // ↓ OpenRouter 组：5 端点 × 6 榜，共用 once() 缓存
+    // ↓ OpenRouter group: 5 endpoints × 6 boards, sharing the once() cache
   openrouter: async () => [await orRankings(), await orModels()],
   orCatalog: orModels,
   orTrends: async () => [await orDiscovery(), await orModels()],
@@ -172,20 +175,20 @@ const BOARDS = {
   orApps: async () => [await orAppsRank(), await orModels()],
 };
 
-/* eval 不进 BOARDS 常规轮转：7 天窗口 + 限流节奏单独处理 */
+/* eval doesn't enter the regular BOARDS rotation: 7-day window + rate-limit pacing handled separately */
 async function evalRowsIfNeeded() {
   const file = path.join(DATA_DIR, 'eval.json');
   let fresh = false;
   try {
     const old = JSON.parse(await readFile(file, 'utf8'));
     fresh = Boolean(old?.fetchedAt && Date.now() - Date.parse(old.fetchedAt) < EVAL_SNAPSHOT_MS);
-  } catch { /* 文件缺失/损坏 → 需要重抓 */ }
+  } catch { /* File missing/corrupt → needs refetching */ }
   if (fresh) return { key: 'eval', skipped: '110 分钟窗口内，本轮跳过' };
   const rows = await fetchEvalPages();
   return { key: 'eval', payload: rows };
 }
 
-/* ---------- 主流程 ---------- */
+/* ---------- Main flow ---------- */
 
 await mkdir(DATA_DIR, { recursive: true });
 

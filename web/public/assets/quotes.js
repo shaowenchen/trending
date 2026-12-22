@@ -1,8 +1,9 @@
 /**
- * 名人名言库（2026-10-19 每日视图用）—— 静态模块而不是 data/*.json：
- * 浏览器里 `import json` 需要 import-assertion（Safari 老版不支持），而且这句
- * 名言要在**无网络的落地面板**上立刻渲染，不该有一次 fetch。
- * 形状：{ zh: [[text, author], ...], en: [[text, author], ...] }
+ * Quote library (for the daily view, 2026-10-19) -- a static module instead of
+ * data/*.json: importing JSON in the browser needs import assertions (unsupported
+ * in older Safari), and the quote must render immediately in the **offline
+ * landing panel** without a fetch.
+ * Shape: { zh: [[text, author], ...], en: [[text, author], ...] }
  */
 export const QUOTES = {
  "zh": [

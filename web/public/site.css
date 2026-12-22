@@ -1,57 +1,57 @@
-/* trend 趋势站样式
+/* trend — the trending-site stylesheet
  *
- * 只有一个页面类型（数据面板），所以刻意保持小：主题变量 + 布局 + 面板 + 表格 + 几处特例。
- * 零依赖、无构建步骤 —— 与站点整体取向一致。
+ * Only one page type (the data dashboard), so it is deliberately kept small: theme variables + layout + panels + tables + a few special cases.
+ * Zero dependencies, no build step — consistent with the site's overall approach.
  *
- * ── 取向：momoyu.cc 那一版的观感（2026-10-12 起；同日第八轮改成扁平行列表）──
- * **暗色是默认**，面板靠"比页面背景亮一档"浮起来（`--surface` #1f2025 压在 `--bg`
- * #18191e 上），不是靠描边 —— 密集排布时描边会把版面切碎，所以面板**没有 border**，
- * 圆角也单开一档（`--radius-panel` 20px，比 `--radius` 10px 大，见下）。
- * 尺寸整体收紧一档，因为这一版要的是"一眼看到更多条"，不是每一行都占满视线。
- * 强调色用 #409eff（蓝），与那一版的观感一致；中英文站共用。
+ * ── Direction: the look of that momoyu.cc version (since 2026-10-12; the same day, round 8 switched to flat row lists) ──
+ * **Dark is the default**; panels float on "one step brighter than the page background" (`--surface` #1f2025 over `--bg`
+ * #18191e), not on outlines — outlines would chop up the layout at this density, so panels have **no border**,
+ * and the corner radius gets its own step (`--radius-panel` 20px, larger than `--radius` 10px, see below).
+ * Sizes are tightened one step overall, because this version wants "as many rows as possible at a glance", not for every row to fill your view.
+ * Accent color is #409eff (blue), matching that version; shared by the Chinese and English sites.
  *
- * 榜单是**单列无框列表**（`.card-list` / `.li`）：一行 = 名次 / 标题 / 数值，
- * 行距 12px，行高本身就是分隔（没有行分隔线、没有行底色）。
+ * The list is a **single-column borderless list** (`.card-list` / `.li`): one row = rank / title / value,
+ * row gap 12px, the row spacing itself is the separator (no row dividers, no row background).
  *
- * ── 布局：主题分段内的**瀑布流多列**（2026-10-16 晚起）──
- * 39 个面板单列纵排要滚十来屏，"大盘"该有的"一眼多榜"出不来 —— 改成每个
- * 主题段内部用 CSS 多列（`columns`）铺：宽屏 3 列、中屏 2 列、窄屏自动 1 列。
- * 面板 `break-inside: avoid` 保持整块不被劈开。列内顺序是"先纵向后横向"，
- * 对扫读热榜（从上到下扫一列）反而比行优先更自然。
- * 面板底色仍是 `--surface` 浮在 `--bg` 上，不靠描边 —— 密排时描边碎版。
+ * ── Layout: **masonry-like multi-column inside each theme section** (since the evening of 2026-10-16) ──
+ * 39 panels stacked in one column meant scrolling a dozen screens; the "whole board at a glance" look never emerged — so we moved to
+ * CSS multi-column (`columns`) inside each theme section: 3 columns on wide screens, 2 on medium, auto 1 on narrow.
+ * Panels use `break-inside: avoid` to keep a block from being split. Column order is "vertical first, then horizontal",
+ * which actually reads more naturally for scanning hot lists (scanning a column top to bottom) than row-major order.
+ * Panel background is still `--surface` floating over `--bg`, not an outline — outlines fragment the layout at this density.
  *
- * ── 主题：默认暗色，跟随系统，页头一个三态切换按钮（2026-10-16 起）──
- * 2026-09-23 起曾经是"跟随系统 / 亮 / 暗"三态 + 页头一个切换按钮，后来按钮被去掉，
- * 只剩"跟随系统"。**2026-10-16 按 owner 要求加了回来** —— 去掉的那段时间里，
- * 系统偏亮的读者进来看到的是一整页深色，而他自己没有任何办法改。
+ * ── Theme: dark by default, follows the system, plus a three-state toggle button in the header (since 2026-10-16) ──
+ * From 2026-09-23 it once was "follow system / light / dark" three states + one toggle button in the header; the button was later removed,
+ * leaving only "follow system". **On 2026-10-16 it was added back at the owner's request** — during the period it was gone,
+ * readers whose system preferred light saw a whole dark page and had no way to change it.
  *
- * 现在的分工（这是不闪的关键）：
- *   · **暗色写在 `:root` 上**（默认），**亮色由 `prefers-color-scheme: light` 覆盖**
- *     —— 这一段仍是纯 CSS，没有 JS 参与；
- *   · **手动选择**由 `<html data-theme>` 表达：`light` 走下面那条显式规则，
- *     `dark` / 未设（跟随系统）都落在 `:root` 的暗色上，媒体查询靠 `:not()` 让位。
- *   · ★ **"手动暗"不需要一条新规则** —— 它要做的只是"阻止媒体查询接管"，
- *     而 `:root:not([data-theme])` 已经做到了。少写一条 `:root[data-theme='dark']`
- *     就少一份将来会漂移的第二真值。
- *   · 状态在首次绘制**之前**就落到 DOM 上：由 head 里一段同步内联脚本完成
- *     （`src/site/theme-boot.js`，正文来自 `assets/theme.js` 的 `bootSnippet()`），
- *     否则选了亮色的读者每次打开都会先看到一帧深色。
- *     那段脚本**不能**是 `type="module"`（defer 语义 = 晚于绘制），
- *     也**必须**摆在样式表之前 —— 两处注释都写在页面与 `theme-boot.js` 里了。
+ * The current division of labor (this is the key to no flash):
+ *   · **Dark is declared on `:root`** (default), **light is overridden by `prefers-color-scheme: light`**
+ *     — this part is still pure CSS, no JS involved;
+ *   · **The manual choice** is expressed by `<html data-theme>`: `light` takes the explicit rule below,
+ *     while `dark` / unset (follow system) both land on the `:root` dark values, with the media query yielding via `:not()`.
+ *   · ★ **"Manual dark" needs no new rule** — all it has to do is "prevent the media query from taking over",
+ *     and `:root:not([data-theme])` already does that. Leaving out a `:root[data-theme='dark']`
+ *     avoids a second source of truth that would drift later.
+ *   · The state lands on the DOM **before the first paint**: a synchronous inline script in the head does it
+ *     (`src/site/theme-boot.js`, whose body comes from `bootSnippet()` in `assets/theme.js`),
+ *     otherwise a reader who chose light would see a dark frame on every load.
+ *     That script **must not** be `type="module"` (defer semantics = later than paint),
+ *     and **must** come before the stylesheet — both comments are written in the page and in `theme-boot.js`.
  *
- * ── 颜色为什么要两套完整定义，而不是一套加滤镜 ──
- * 靠 `filter: invert()` 反色会把上游卡片里的颜色、徽标、图片一起反掉，
- * 也会让"已访问链接"的紫与正文糊在一起。这里是显式重定义语义变量。
+ * ── Why two complete color definitions instead of one set plus a filter ──
+ * Inverting with `filter: invert()` would also invert colors, badges, and images in upstream cards,
+ * and would blur the purple of "visited links" together with the body text. Here we explicitly redefine semantic variables.
  *
- * ── 对比度（两套都按正文 ≥4.5:1 取的）──
- * 暗色 `--ink` #e8e8ea 压 #18191e ≈ 14:1；`--muted` #9b9ba3 ≈ 5.6:1。
- * 亮色 `--accent` 特意比暗色的 #409eff 深（#1667c8）：#409eff 在白底上
- * 只有约 2.6:1，拿它当链接文字会读不清 —— 同一个色值在两套主题里
- * 不能都成立，这正是要写两套的原因。
+ * ── Contrast (both sets are picked for body text ≥4.5:1) ──
+ * Dark `--ink` #e8e8ea on #18191e ≈ 14:1; `--muted` #9b9ba3 ≈ 5.6:1.
+ * Light `--accent` is deliberately darker than the dark theme's #409eff (#1667c8): #409eff on a white background
+ * is only about 2.6:1, which is unreadable as link text — the same color value cannot work in both themes,
+ * which is exactly why two sets are needed.
  */
 
 :root {
-  /* ── 暗色（默认）── */
+  /* ── Dark (default) ── */
   --ink: #e8e8ea;
   --muted: #9b9ba3;
   --line: #2a2d34;
@@ -63,39 +63,36 @@
   --ok: #4ad07a;
   --warn: #f0b429;
   --err: #ff6b6b;
-  /* 股票榜涨跌色（A 股习惯：涨红跌绿），压 #1f2025 均约 5:1 */
+  /* Stock board up/down colors (A-share convention: red = up, green = down); both about 5:1 on #1f2025 */
   --stock-up: #ff6b6b;
   --stock-down: #4ad07a;
   --gold: #f0b429;
   --silver: #9aa4b2;
   --bronze: #c98a54;
-  /* 前三名的**文字色**（列表里的名次数字）。
-     ★ 为什么不直接用上面的 --gold/--silver/--bronze：那三个是"填充背景 + 深色字"
-     用的，当**文字**压在本主题的卡片底上，亮色那套会掉到 3.2:1（见下），读不清。
-     同一个色值当背景行、当文字不行 —— 这正是要分两套变量的原因。 */
-  --rank-1: #f0b429; /* 压 #1f2025 ≈ 8.7:1 */
+  /* **Text colors** for the top three (the rank numbers in the list).
+     ★ Why not use the --gold/--silver/--bronze above directly: those three are for "filled background + dark text";
+     used as **text** on this theme's card background, the light-theme set drops to 3.2:1 (see below) and becomes unreadable.
+     The same color value cannot serve as a row background and as text — that is exactly why two variable sets are needed. */
+  --rank-1: #f0b429; /* On #1f2025 ≈ 8.7:1 */
   --rank-2: #9aa4b2; /* ≈ 6.5:1 */
   --rank-3: #c98a54; /* ≈ 5.6:1 */
-  /* 「鼠标压上去」这一档不能复用 --bg：暗色下 --bg 比卡片**暗**，
-     拿它当 hover 会让卡片"陷下去"，看起来像按下了而不是指到了。
-     所以单独一个变量，两套主题里都是"比卡片再亮/再深一档"。 */
+  /* The "mouse over it" step cannot reuse --bg: in dark mode --bg is **darker** than the card,
+     so using it for hover makes the card "sink", looking pressed rather than hovered.
+     Hence a separate variable, which in both themes is "one step brighter/deeper than the card". */
   --hover: #262932;
-  /* 面板 hover 的抬升档：比 --surface 亮一点点（与 --hover 不是同一处用的：
-     那个是行级 hover，这个是整块面板 hover）。 */
+  /* The panel hover lift step: a little brighter than --surface (not the same use as --hover: that one is row-level hover, this one is whole-panel hover). */
   --surface-hover: #23252b;
   --radius: 10px;
-  /* 面板圆角与 .btn-sm 那种小控件分家：面板是大块面，圆角大一圈才显得柔和
-     （momoyu.cc 的面板是 20px），而小控件用 10px 才不会显得胖。 */
+  /* Panel radius is separated from small controls like .btn-sm: panels are large surfaces, and a larger radius reads softer (momoyu.cc's panels are 20px), while small controls use 10px so they don't look bloated. */
   --radius-panel: 20px;
-  /* 暗色下卡片靠背景差浮起来，不用阴影（阴影在深色里几乎看不见，
-     却会让边缘发灰） */
+  /* In dark mode cards float by background contrast, no shadow (shadows are nearly invisible on dark, yet make edges look gray) */
   --shadow: none;
   --skeleton: linear-gradient(90deg, #23252b 25%, #2b2e35 50%, #23252b 75%);
-  /* 让原生控件（滚动条、表单、时间选择器）跟随主题 */
+  /* Make native controls (scrollbars, forms, time pickers) follow the theme */
   color-scheme: dark;
 }
 
-/* 亮色 —— 手动指定（页头按钮切到"亮色"时落到这里） */
+/* Light — explicitly set (lands here when the header button is switched to "light") */
 :root[data-theme='light'] {
   --ink: #1a1a1c;
   --muted: #6b7280;
@@ -108,14 +105,14 @@
   --ok: #15803d;
   --warn: #b45309;
   --err: #b91c1c;
-  /* 股票榜涨跌色（A 股习惯：涨红跌绿），压 #ffffff ≈ 5.9:1 / 5.0:1 */
+  /* Stock board up/down colors (A-share convention: red = up, green = down); on #ffffff ≈ 5.9:1 / 5.0:1 */
   --stock-up: #b91c1c;
   --stock-down: #15803d;
   --gold: #d97706;
   --silver: #64748b;
   --bronze: #92400e;
-  /* 亮色下前三名当文字用要更深：#d97706 压白底只有 3.2:1（当背景填充 + 深字才够） */
-  --rank-1: #b45309; /* 压 #ffffff ≈ 5.0:1 */
+  /* In light mode the top-three text colors must be deeper: #d97706 on white is only 3.2:1 (only enough as a background fill + dark text) */
+  --rank-1: #b45309; /* On #ffffff ≈ 5.0:1 */
   --rank-2: #64748b; /* ≈ 4.8:1 */
   --rank-3: #92400e; /* ≈ 7.1:1 */
   --hover: #f2f4f7;
@@ -125,8 +122,8 @@
   color-scheme: light;
 }
 
-/* 浅色系统偏好 → 亮色配色（**只在"跟随系统"时生效**：手动选过亮/暗就带上了
-   `data-theme`，这条被 `:not()` 挡掉 —— 这正是三态能成立的原因） */
+/* Light system preference → light palette (**only applies in "follow system"**: once light/dark is chosen manually,
+   `data-theme` is set, and `:not()` blocks this rule — which is exactly what makes the three states work) */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     --ink: #1a1a1c;
@@ -156,36 +153,36 @@
   }
 }
 
-/* 卡片底色在亮色里是"白压灰"，在暗色里是"灰压黑" —— 两种都成立，
-   所以下面的组件一律用 `--surface` 当卡片底、`--bg` 当"卡内嵌块"底。 */
+/* The card background is "white over gray" in light and "gray over black" in dark — both hold,
+   so components below always use `--surface` as the card background and `--bg` as the "nested block inside the card" background. */
 
 * { box-sizing: border-box; }
 
-/* 图标兜底尺寸。
- * icon() 产出的 svg 只有 viewBox、**不带 width/height**，所以在任何没有显式限尺的
- * 上下文里都会退回默认的 300×150 —— 页面上表现为一个巨大的图形。
- * 这条给所有图标一个合理默认；各处再用更具体的选择器覆盖成需要的尺寸。
- * （2026-09-23：首页三卡的图标就踩了这个坑 —— 容器是 inline 元素，
- *   宽高设了却不生效，于是 svg 撑成 300×150。） */
+/* Fallback icon size.
+ * icon() produces an svg with only a viewBox, **no width/height**, so anywhere without an explicit size limit
+ * it falls back to the default 300×150 — showing up as a giant graphic on the page.
+ * This rule gives every icon a sensible default; specific places then override it with more specific selectors.
+ * (2026-09-23: the three home cards' icons hit this bug — the container was an inline element,
+ *   so width/height were set but had no effect, and the svg ballooned to 300×150.) */
 svg {
   width: 1.15em;
   height: 1.15em;
   flex: none;
-  vertical-align: -0.15em; /* 让图标与相邻文字在视觉基线上对齐 */
+  vertical-align: -0.15em; /* Align icons with adjacent text on the visual baseline */
 }
 
-/* 小字号上下文里的图标显式给尺寸 —— 那里 1.15em 只有 13px 左右，
- * 会显得比周围文字还轻，看不出是个图标。 */
+/* Icons in small-text contexts get an explicit size — there 1.15em is only about 13px,
+ * which looks lighter than the surrounding text and doesn't read as an icon. */
 th svg,
 .tag svg,
 .rank svg { width: 12px; height: 12px; }
 
-/* 锚点跳转刻意**不用**平滑滚动（2026-10-16 晚实测撤掉）：
-   `html { scroll-behavior: smooth }` 会让 scrollIntoView 变成动画 —— 而无头
-   （headless）渲染不产生动画帧，滚动永不推进、懒加载观察器等不到面板进视口，
-   本项目的验收手段（无头实测）因此整页失真。平滑滚动的收益（锚点跳转更好看）
-   抵不上"页面自己的懒加载在无头里死掉"的代价 —— 想要"跳过去有过程"的那一档
-   观感，等将来改成 JS 驱动的逐帧滚动再说。 */
+/* Anchor jumps deliberately **do not** use smooth scrolling (removed after testing on the evening of 2026-10-16):
+   `html { scroll-behavior: smooth }` turns scrollIntoView into an animation — and headless
+   rendering produces no animation frames, so scrolling never advances and lazy-load observers never see panels enter the viewport,
+   distorting this project's verification method (headless testing) for the whole page. The benefit of smooth scrolling (nicer anchor jumps)
+   doesn't outweigh "the page's own lazy loading dies in headless" — if we want that
+   "there's a process to the jump" feel, we can revisit with JS-driven frame-by-frame scrolling later. */
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -193,7 +190,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 15px/1.7 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  /* 主题切换时给一个短过渡，避免生硬跳变；reduced-motion 下会被关掉（见文末） */
+  /* A short transition on theme switch to avoid a hard jump; disabled under reduced-motion (see the end of the file) */
   transition: background-color .18s ease, color .18s ease;
 }
 
@@ -201,15 +198,15 @@ a { color: var(--accent); }
 .muted { color: var(--muted); }
 
 .wrap {
-  /* 1320：瀑布流要并排放下 3 列面板（3×~400 + 两条列距）。
-     整列**居中**（`margin: 0 auto`），而列内的面板与标题一律**左对齐** ——
-     宽屏下内容不贴左、也不被拉成整屏宽；面板不需要因为屏幕宽而变宽。 */
+  /* 1320: the masonry layout must fit 3 panel columns side by side (3×~400 + two column gaps).
+     The whole column is **centered** (`margin: 0 auto`), while panels and headings inside it stay **left-aligned** —
+     on wide screens the content neither hugs the left edge nor stretches to full width; panels don't need to get wider just because the screen is wide. */
   max-width: 1320px;
   margin: 0 auto;
   padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right));
 }
 
-/* 视觉隐藏但可被读屏器读到（图标按钮的文本标签用它） */
+/* Visually hidden but readable by screen readers (used for the text labels of icon buttons) */
 .sr-only {
   position: absolute;
   width: 1px; height: 1px;
@@ -220,19 +217,19 @@ a { color: var(--accent); }
   border: 0;
 }
 
-/* ---------------- 页头 / 页脚 ---------------- */
+/* ---------------- Header / Footer ---------------- */
 
 .site-header {
   border-bottom: 1px solid var(--line);
-  background: var(--surface); /* 基础值：不支持毛玻璃的浏览器落在这里 */
+  background: var(--surface); /* Base value: browsers without backdrop-filter fall back here */
   position: sticky;
   top: 0;
   z-index: 10;
-  /* 移动端滚动时不要连页头一起弹跳 */
+  /* Don't let the header bounce along when scrolling on mobile */
   transition: background-color .18s ease, border-color .18s ease;
 }
-/* 页头与索引条同一种"浮层"语言：半透明 + 毛玻璃。级联在前面的实色是天然回落 ——
-   color-mix 解析失败或 blur 不支持时，上面那行照常生效，页头不会变透明。 */
+/* The header uses the same "floating layer" language as the index strip: translucency + backdrop blur. The solid color earlier in the cascade is the natural fallback —
+   if color-mix fails to parse or blur is unsupported, the rule above still applies and the header won't go transparent. */
 @supports (backdrop-filter: blur(8px)) and (background: color-mix(in srgb, red 50%, transparent)) {
   .site-header {
     background: color-mix(in srgb, var(--surface) 88%, transparent);
@@ -244,25 +241,25 @@ a { color: var(--accent); }
 .header-inner {
   display: flex;
   align-items: center;
-  /* 页头的两个元素各就各位：左边 h1.nav-home（品牌名）、右边 .site-nav。
-     它们都是 header-inner 的直接子元素，所以"左一个右一个"由这一行负责，
-     不需要在 CSS 里给语言切换写 `margin-left: auto` 这类补丁。 */
+  /* The header's two elements sit in place: h1.nav-home (brand name) on the left, .site-nav on the right.
+     Both are direct children of header-inner, so this one rule handles "one left, one right";
+     no CSS patches like `margin-left: auto` are needed for the language switch. */
   justify-content: space-between;
   gap: 12px;
   height: 52px;
 }
 
-/* ── 页头导航 ──────────────────────────────────────────────
- * 由构建期生成（`src/site/nav.js` 的 `renderNav` 落到页面的导航占位符里），
- * 不是手写在每个页面里。
+/* ── Header navigation ──────────────────────────────────────────────
+ * Generated at build time (`renderNav` in `src/site/nav.js` writes into the page's nav placeholder),
+ * not hand-written on every page.
  *
- * 两样：左边品牌名（`h1.nav-home`「趋势大盘」，也是页面唯一的 h1），右边切换
- * 语言 —— 39 个榜单不进页头，它们就在首页上（左列分类栏），页头再列一遍就是
- * 同一份目录的第二次出现。找榜由左列分类栏承担。
- * 页头的两个子元素靠 `header-inner` 的 `space-between` 各就各位。
+ * Two things: the brand name on the left (`h1.nav-home` "Trending Dashboard", also the page's only h1), and the language
+ * switch on the right — the 39 boards don't go in the header, they're on the home page (left column category bar), and listing them again would be
+ * the same directory's second appearance. Finding a board is the left column's job.
+ * The header's two children are placed by `header-inner`'s `space-between`.
  *
- * 两块链接的高度统一用 `--nav-h`：高度不一致是"这一排没对齐"最常见的原因，
- * 而定成一个变量之后，改一处就全跟着走。
+ * Both link blocks share `--nav-h` for height: inconsistent heights are the most common cause of "this row looks misaligned",
+ * and once it's a variable, changing one place updates everything.
  */
 .site-nav {
   display: flex;
@@ -284,11 +281,11 @@ a { color: var(--accent); }
 }
 .site-nav a:hover { color: var(--ink); background: var(--hover); }
 
-/* 品牌名：页头左侧那一项（2026-10-20 晚起是 `<h1>`，**不是链接**——扁平站
-   每个页面都是首页，指向自己的跳转没有意义，内容区也不再重复标题）。
-   它是整页唯一的 h1，所以按 h1 的排版责任来写：压住浏览器默认的 2em/上下
-   margin，字号与页头一行齐平，字重最重 —— 它是这一排的主角。
-   渐变文字沿用原 `.home-title` 的视觉语言（clip:text 失败回落 ink 色）。 */
+/* Brand name: the item on the left of the header (since the evening of 2026-10-20 it is a `<h1>`, **not a link** — on this flat site
+   every page is the home page, so a jump to itself is pointless, and the content area no longer repeats the title).
+   It is the page's only h1, so it is typeset with h1 responsibility: suppress the browser's default 2em/vertical
+   margins, font size level with the header row, heaviest weight — it is the lead of this row.
+   Gradient text keeps the visual language of the original `.home-title` (falls back to ink color if clip:text fails). */
 .nav-home {
   margin: 0;
   font-size: 16.5px;
@@ -306,23 +303,23 @@ a { color: var(--accent); }
   }
 }
 
-/* ── 语言切换 ──────────────────────────────────────────────
- * 它和「首页」是同一排、但**不是同一类控件**：首页在本站内跳转，
- * 这一个会换语言、跳到另一个地址。样式上让它自己说话：
+/* ── Language switch ──────────────────────────────────────────────
+ * It sits in the same row as "Home", but **is not the same kind of control**: Home navigates within this site,
+ * while this one changes language and goes to another URL. So the styling speaks for itself:
  *
- *   · 前面一条竖分隔线，视觉上断开"首页"与"切换"；
- *   · 地球图标 —— 站点本来就有内联 SVG（ui.js），同一个视觉语言，
- *     比写一个 "EN" 缩写更省空间，也不用为两种语言各想一个缩写；
- *   · 收敛成"安静"的样子：不占满高度、hover 才抬起，不与首页争夺注意力。
+ *   · a vertical separator before it, visually separating "Home" from "Switch";
+ *   · a globe icon — the site already has inline SVG (ui.js), the same visual language,
+ *     saves space compared with an "EN" abbreviation, and avoids having to invent an abbreviation for each language;
+ *   · collapsed into a "quiet" look: not full height, lifts only on hover, doesn't compete with Home for attention.
  *
- * 分隔线用 ::before 画，而不是在 HTML 里写一个空 <span>：它纯粹是装饰，
- * 不该出现在无障碍树里（读屏器念"竖线"没有意义）。
+ * The separator is drawn with ::before rather than an empty <span> in the HTML: it is purely decorative
+ * and should not appear in the accessibility tree (a screen reader announcing "vertical bar" is meaningless).
  */
 .site-nav .lang {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  /* 高度比导航项小一圈：它更"安静"，但仍然大于 24px 的可点下限 */
+  /* One size smaller than nav items: it is "quieter", yet still above the 24px minimum tap size */
   height: 28px;
   margin-left: 10px;
   padding: 0 10px 0 12px;
@@ -341,11 +338,11 @@ a { color: var(--accent); }
 }
 .site-nav .lang .ic { display: inline-flex; color: currentColor; }
 .site-nav .lang .ic svg { width: 15px; height: 15px; display: block; }
-/* 「标签」那一项也带图标（与语言切换同一个视觉语言），尺寸同样收一档 */
+/* The "Tags" item also carries an icon (same visual language as the language switch), and its size is reduced one step too */
 .site-nav .nav-tags .ic { display: inline-flex; color: currentColor; }
 .site-nav .nav-tags .ic svg { width: 15px; height: 15px; display: block; }
 
-/* 图标按钮（主题切换 / 刷新）：★ 触控目标不小于 44×44，手机上好点 */
+/* Icon buttons (theme toggle / refresh): ★ touch target no smaller than 44×44, easier to hit on phones */
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -363,20 +360,20 @@ a { color: var(--accent); }
 .icon-btn:hover { color: var(--ink); border-color: var(--muted); background: var(--hover); }
 .icon-btn:active { transform: scale(.96); }
 .icon-btn svg { width: 19px; height: 19px; display: block; }
-/* 键盘可达性：只在键盘聚焦时显示焦点环 */
+/* Keyboard accessibility: show the focus ring only on keyboard focus */
 .icon-btn:focus-visible,
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* 页头里的主题切换按钮 —— 收一档。
+/* The theme toggle button in the header — reduced one step.
  *
- * `.icon-btn` 的 44×44 是**触控目标**的规格（手机上好点），但页头只有 52px 高
- * （手机上 54px），44 的方框摆在那一排里会把行高顶满、也把旁边的语言切换挤开。
- * 所以这里收成 36×36，与 `.site-nav` 的 `--nav-h` 对齐 —— 视觉上是一排里的
- * 一员，而不是一颗突兀的大按钮。
+ * `.icon-btn`'s 44×44 is the **touch target** spec (easier to hit on phones), but the header is only 52px tall
+ * (54px on phones), and a 44 box in that row would fill the line height and push the neighboring language switch aside.
+ * So it is reduced to 36×36 here, aligned with `.site-nav`'s `--nav-h` — visually one member of the row,
+ * not a jarring oversized button.
  *
- * ★ 但**手机上仍要够大**：下面的 `@media (max-width: 720px)` 里把它放大到 40，
- * 并且 `.icon-btn` 本身的 44 规格保留给"独立成块的图标按钮"（索引条里的刷新）。
- * 36 在手机上偏小是真实的取舍 —— 所以那里补了一档，不靠"看着差不多"蒙过去。 */
+ * ★ But it **must still be big enough on phones**: the `@media (max-width: 720px)` below enlarges it to 40,
+ * and `.icon-btn`'s own 44 spec is kept for "standalone icon buttons" (the refresh in the index strip).
+ * 36 being small on phones is a real trade-off — hence the extra step there, rather than pretending "it looks about right". */
 .site-nav .theme-btn {
   width: var(--nav-h);
   height: var(--nav-h);
@@ -386,45 +383,45 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .site-nav .theme-btn:hover { border-color: var(--line); }
 .site-nav .theme-btn svg { width: 18px; height: 18px; }
 
-/* 页面底部的来源行页脚已移除：品牌在页头，而"在榜单之间跳"由首页那条吸顶
-   索引条（`.board-index`）承担。留一段空规则会让人以为还有个页脚要维护。 */
+/* The source-line footer at the bottom of the page has been removed: the brand is in the header, and "jumping between boards" is handled by the sticky
+   index strip on the home page (`.board-index`). Leaving an empty rule would make it look like there is still a footer to maintain. */
 
-/* 首屏（`hero-compact`）与"面板页之间的链接"（`.board-links`）的样式都已删掉：
-   前者随大盘页一起去掉，后者随"一个面板一页"一起去掉（扁平站只有首页）。 */
+/* The hero (`hero-compact`) and "links between panel pages" (`.board-links`) styles are both removed:
+   the former went away with the dashboard page, the latter with "one panel per page" (the flat site only has the home page). */
 
-/* ---------------- 首页分类栏（左右分栏的左列）----------------
+/* ---------------- Home category bar (left column of the two-column layout) ----------------
  *
- * 一页装下 39 个面板之后，"怎么找到某一个"必须先回答 —— 分类栏就是答案。
- * 2026-10-20 按 owner 要求改成**左右分栏**：
- *   · 宽屏（≥1024px）：左列固定、自身滚动、**不折叠**（分类常驻可见，
- *     不需要"点开再选"）；右列是正文，一次只显示一个榜。
- *     左列**不跟随页面滚动**：它 sticky 在页头下方，右列自己滚。
- *   · 窄屏（<1024px）：退回原来的上下布局 —— 页头下方一条可折叠的
- *     「当前榜 ▾」索引条（`trend.js` 的 `wireMobileIndex` 注入按钮）。
+ * Once 39 panels fit on one page, "how do I find a specific one" must be answered first — the category bar is the answer.
+ * Changed to a **two-column layout** at the owner's request on 2026-10-20:
+ *   · Wide screens (≥1024px): left column fixed, scrolls on its own, **not collapsible** (categories stay visible,
+ *     no "open then choose"); right column is the content, showing one board at a time.
+ *     The left column **does not follow the page scroll**: it is sticky below the header, while the right column scrolls on its own.
+ *   · Narrow screens (<1024px): fall back to the original stacked layout — a collapsible
+ *     "current board ▾" index strip below the header (`wireMobileIndex` in `trend.js` injects the button).
  *
- * 形态：六个主题组竖排，每组一个组名（左侧色条 + 主题名）加该组下的榜。
- * 39 个片在 240px 宽的栏里是竖排的一列 —— 比原来六行横排更好扫。
+ * Form: six theme groups stacked vertically, each with a group name (left color bar + theme name) plus that group's boards.
+ * 39 chips in a 240px-wide column are a vertical list — easier to scan than the previous six horizontal rows.
  */
 .home-layout {
-  display: block; /* 窄屏：上下布局（索引条 = 那条可折叠的横条） */
+  display: block; /* Narrow screens: stacked layout (the index strip = that collapsible horizontal bar) */
   margin-top: 6px;
 }
-.home-main { min-width: 0; } /* 右列里的表格可以横向滚动，不被内容撑破网格 */
+.home-main { min-width: 0; } /* Tables in the right column can scroll horizontally without blowing out the grid */
 
 .board-index {
   position: sticky;
-  top: 52px; /* = 页头高度（窄屏 54px，见下）；宽屏是左列，见文件末尾的分栏块 */
+  top: 52px; /* = header height (54px on narrow screens, see below); wide screens use the left column, see the two-column block at the end of the file */
   z-index: 9;
   margin: 12px 0 0;
   padding: 7px 0 6px;
-  background: var(--bg); /* 基础值：不毛玻璃时是实色（可读性不降） */
+  background: var(--bg); /* Base value: solid color without backdrop blur (no loss of readability) */
   border-bottom: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
-/* 吸顶条下面就是滚动的面板：半透明 + 毛玻璃让它"浮"在内容上，
-   而不是一条实心色带压住内容。回落逻辑与页头同一条路（见那里）。 */
+/* Directly below the sticky strip is the scrolling panel: translucency + backdrop blur make it "float" over the content,
+   rather than a solid color band covering it. Fallback follows the same path as the header (see there). */
 @supports (backdrop-filter: blur(8px)) and (background: color-mix(in srgb, red 50%, transparent)) {
   .board-index {
     background: color-mix(in srgb, var(--bg) 82%, transparent);
@@ -432,11 +429,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     -webkit-backdrop-filter: blur(10px) saturate(1.4);
   }
 }
-/* 39 个榜：**按主题分组的紧凑标签**（六行，组名在左、组内榜在右）。
+/* 39 boards: **compact tags grouped by theme** (six rows, group name on the left, that group's boards on the right).
  *
- * 为什么分组而不是一串平铺的片：39 个名字平铺时，读者要在一整块里找
- * "中文热榜里的微博"，分组之后先扫左边六个主题名、再扫那一行，路径短得多。
- * 组名用固定列宽（`--idx-label-w`），六行读下来左边是一条整齐的竖线。 */
+ * Why groups instead of one flat row of chips: with 39 names flat, the reader has to hunt through one block for
+ * "Weibo under Chinese hot lists"; grouped, they scan six theme names on the left first, then that row, a much shorter path.
+ * Group names use a fixed column width (`--idx-label-w`), so six rows read as a tidy vertical line on the left. */
 .idx-groups {
   --idx-label-w: 62px;
   display: flex;
@@ -449,20 +446,20 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   gap: 10px;
   padding: 1px 0;
 }
-/* 组名 + 榜单数（2026-10-20 晚，数字由 nav.js 推导落值）。
-   ★ 窄屏布局里这个包装层是 `display: contents`：组名仍按原几何直接参与
-   `.idx-group` 的 flex（62px 列宽的对齐线不变），计数不显示 —— 横滑条里
-   多一个数字纯属噪音。计数只在宽屏左列（≥1024）出现，见文件末尾。 */
-/* ── 一级分类可折叠（2026-10-22）──
- * 组头是按钮（点一下折起这一类）。折叠状态由 trend.js 存 localStorage，
- * 这里只负责视觉：.collapsed 时隐藏组内榜片。
- * ★ 折叠只在"竖排"的两种形态生效（PC 左列、手机展开面板）；561–1023 的
- *   横滑条里组头是 display:contents 且 pointer-events:none —— 横条里折起来
- *   只会剩一个孤零零的组名，没有意义。 */
+/* Group name + board count (evening of 2026-10-20, the number is derived and written by nav.js).
+   ★ In the narrow layout this wrapper is `display: contents`: the group name still participates in `.idx-group`'s flex with its original
+   geometry (the 62px column alignment line is unchanged), and the count is not shown — an extra number in the horizontal strip is
+   just noise. The count appears only in the wide-screen left column (≥1024), see the end of the file. */
+/* ── Top-level categories are collapsible (2026-10-22) ──
+ * The group header is a button (click to collapse that category). The collapsed state is stored in localStorage by trend.js,
+ * and this only handles visuals: hide the group's chips when .collapsed.
+ * ★ Collapsing only works in the two "vertical" forms (PC left column, mobile expanded panel); in the 561–1023 horizontal
+ *   strip the group header is display:contents and pointer-events:none — collapsing there would leave
+ *   only a lonely group name, which is meaningless. */
 .idx-group.collapsed .idx-group-items { display: none; }
 .idx-group-head { display: contents; }
 .idx-group-n { display: none; }
-/* 竖排形态下组头是一个可点的行：撑满整行、hover 提亮 */
+/* In the vertical form the group header is a clickable row: full width, brightens on hover */
 .idx-group-head {
   cursor: pointer;
   background: transparent;
@@ -473,7 +470,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   padding: 0;
 }
 .idx-group-head:hover .idx-group-label { color: var(--ink); }
-/* 折叠箭头（竖排形态） */
+/* Collapse arrow (vertical form) */
 .idx-group-head::after {
   content: '';
   flex: none;
@@ -488,7 +485,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 .idx-group.collapsed .idx-group-head::after { transform: rotate(-45deg) translate(-1px, 1px); }
 @media (min-width: 561px) and (max-width: 1023px) {
-  /* 横滑条：组头不参与折叠（display:contents 时也不出箭头） */
+  /* Horizontal strip: group headers don't collapse (no arrow when display:contents either) */
   .idx-group-head { pointer-events: none; }
   .idx-group-head::after { display: none; }
 }
@@ -515,9 +512,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   min-width: 0;
 }
 
-/* 榜片：图标 + 名字。**无描边** —— 39 个框同时出现在吸顶条里，会把版面切得
- * 比面板还碎，也与全站"扁平、去框"的取向相反（见文件顶部）。
- * 名字单行省略（`title` 里有全名），长名不会把行高顶上去。 */
+/* Chips: icon + name. **No outline** — 39 boxes at once in the sticky strip would fragment the layout
+ * even more than the panels, and runs against the site-wide "flat, frame-less" direction (see the top of the file).
+ * Names truncate to one line (the full name is in `title`), so long names can't push the row height up. */
 .idx-chip {
   display: inline-flex;
   align-items: center;
@@ -536,9 +533,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   transition: color .15s ease, background-color .15s ease;
 }
 .idx-chip:hover { color: var(--ink); background: var(--hover); }
-/* 键盘可达性：片是按钮，键盘 Tab 过去要看得见 */
+/* Keyboard accessibility: chips are buttons, so they must be visible when tabbed to */
 .idx-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-/* 选中态：底色 + 强调色 + 加粗，不只靠颜色（色觉障碍的访客也能看出选的是哪一个） */
+/* Selected state: background + accent color + bold, not color alone (so visitors with color-vision deficiency can tell which is selected) */
 .idx-chip.on {
   color: var(--accent);
   background: var(--accent-soft);
@@ -559,18 +556,18 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 .idx-ic > svg { width: 100%; height: 100%; }
 
-/* 中窄屏（≤1023px）：**整条压成一行横滑**。
+/* Medium-narrow screens (≤1023px): **the whole strip compresses into one horizontally scrolling row**.
  *
- * 宽屏是左右分栏（左列固定分类栏，见文件末尾的 `min-width: 1024px` 块）；
- * 这一档没有左列的余地，退回上下布局，索引条吸在页头下方。
- * 六个主题各占一行时，768px 上换行折成 280px 高；整条还要**吸顶**
- * （owner 要求顶部选择器一直可用），那就等于常驻占掉小半屏。所以这里把
- * 六组合并成一排：组名夹在榜与榜之间当分隔（`::before` 的竖线），
- * 高度约 45px —— 吸顶时只让出一条窄边，"换一个榜"随时可用。
- * 右缘渐隐提示"右边还有"。 */
+ * Wide screens use the two-column layout (fixed category bar on the left, see the `min-width: 1024px` block at the end of the file);
+ * this range has no room for the left column, so it falls back to the stacked layout with the index strip sticky below the header.
+ * With six theme rows, at 768px it wraps to 280px tall; and since the strip must also be **sticky**
+ * (the owner requires the top selector to stay available), that would permanently eat a good half of the screen. So here
+ * the six groups merge into one row: group names sit between boards as separators (the `::before` vertical bar),
+ * height about 45px — when sticky it only takes a thin edge, and "switch a board" is always available.
+ * A right-edge fade hints "there's more to the right". */
 @media (max-width: 1023px) {
   .board-index {
-    top: 52px; /* 页头在这档仍是 52px（54px 只在 ≤560px，见下面那条） */
+    top: 52px; /* The header is still 52px in this range (54px only at ≤560px, see the rule below) */
     padding: 6px 0;
   }
   .idx-groups {
@@ -614,38 +611,38 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .idx-chip { flex: none; font-size: 11.5px; padding: 6px 6px; }
 }
 
-/* 手机再收一档字号（★ 2026-10-19 移动端适配：不再往下压字号——小屏反而要放大到
-   可读下限。索引 chips / 单位 / 标签在 ≤560 升到 12px+，触摸目标保 28px+） */
+/* Phones get one more font-size step (★ 2026-10-19 mobile adaptation: no longer pushing font size down — small screens need it enlarged to
+   the readability floor. Index chips / units / tags rise to 12px+ at ≤560, and touch targets stay 28px+) */
 @media (max-width: 560px) {
-  .board-index { top: 54px; } /* 与 .header-inner 的手机断点对齐 */
+  .board-index { top: 54px; } /* Aligned with .header-inner's mobile breakpoint */
   .idx-group-label { font-size: 11px; }
   .idx-chip { font-size: 12.5px; padding: 8px 8px; min-height: 28px; }
   .idx-chip .idx-ic { width: 14px; height: 14px; }
-  /* 索引条右缘渐隐已有（900 档 mask）；小屏再补一条左缘对称渐隐 + 底部细滚动条提示，
-     让「可以横着滚」看得见（此前 scrollbar 隐藏 + 只右缘渐隐，用户不知道能滚） */
+  /* The index strip already has a right-edge fade (900 mask); on small screens add a symmetric left-edge fade + a thin bottom scrollbar hint,
+     so "you can scroll sideways" is visible (previously the scrollbar was hidden and only the right edge faded, so users didn't know they could scroll) */
   .idx-groups {
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 20px), transparent 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 20px), transparent 100%);
   }
-  /* 列表行触摸目标：手机上行高别低于 44px（Apple HIG 下限） */
+  /* List row touch targets: on phones row height must not drop below 44px (Apple HIG minimum) */
   .card-list li { min-height: 44px; }
 }
 
-/* ---------------- 面板 ---------------- */
+/* ---------------- Panels ---------------- */
 
-/* 扁平页的外层容器：#panels 里装六个主题段（`.topic`），不再直接装面板。
-   面板之间的间距因此落在 `.topic-grid` 上（见下），主题段之间另给一档更大的间隔。 */
+/* Outer container of the flat page: #panels holds six theme sections (`.topic`), not panels directly.
+   Panel spacing therefore lives on `.topic-grid` (see below), and a larger gap is given between theme sections. */
 #panels { margin-top: 18px; }
 
-/* 一个主题段（模型榜 / 评测榜 / …）：一个小标题 + 一组瀑布流列。
-   `scroll-margin-top` 让 `#panel-<id>` 锚点落下来时**别钻到吸顶索引条底下** ——
-   少了它，点索引跳过去会看到标题被索引条盖住。 */
+/* One theme section (model boards / benchmark boards / …): a small heading + a set of masonry columns.
+   `scroll-margin-top` keeps the `#panel-<id>` anchor from **landing under the sticky index strip** —
+   without it, clicking an index item to jump would show the heading covered by the strip. */
 .topic { scroll-margin-top: 96px; }
 .topic + .topic { margin-top: 30px; }
-/* 标题行：只有段标题（每个主题标题右侧的「刷新」2026-10-20 按 owner 要求移除，
-   数据由定时任务每 2 小时刷站内快照，页面不需要重新拉取的入口）。 */
-/* 段标题：左侧一小节强调色竖条 —— 右列里切榜时，这个 3px 的色条与下面那块
-   面板的标题对齐，读者一眼知道"当前是这一类里的哪一个榜"。 */
+/* Title row: only the section heading (the "Refresh" on the right of each theme heading was removed at the owner's request on 2026-10-20;
+   data is refreshed in a site-wide snapshot by a scheduled job every 2 hours, so the page needs no refetch entry). */
+/* Section heading: a small section accent bar on the left — when switching boards in the right column, this 3px bar lines up with
+   the panel heading below, so readers see at a glance which board in this category is current. */
 .topic-head {
   display: flex;
   align-items: center;
@@ -666,58 +663,58 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   flex: none;
 }
 
-/* ── 段内瀑布流：CSS 多列（2026-10-16 晚）──
- * `columns: 3 340px` = "想要 3 列，每列不窄于 340px"：宽屏 3 列，
- * 中屏 2 列，窄屏自动 1 列，不需要写任何断点 —— 列数由**可用宽度**决定，
- * 与 39 个面板各占多高无关。
- * 面板 `break-inside: avoid` 保证整块不被劈到两列；列内间距用 `.panel`
- * 的 margin-bottom（多列布局里 `gap` 只管列间，行间得自己给）。
- * 已知取舍：列内顺序是"先纵后横"，同一列自上而下读 —— 对热榜扫读
- * （前几名在列顶）反而顺；锚点跳转不受影响（scroll-margin 仍然有效）。
+/* ── In-section masonry: CSS multi-column (evening of 2026-10-16) ──
+ * `columns: 3 340px` = "want 3 columns, each no narrower than 340px": 3 columns on wide screens,
+ * 2 on medium, auto 1 on narrow, with no breakpoints needed — the column count is decided by **available width**,
+ * regardless of how tall each of the 39 panels is.
+ * `break-inside: avoid` on panels keeps a block from splitting across two columns; vertical spacing inside columns uses `.panel`'s
+ * margin-bottom (in multi-column, `gap` only handles column gaps; row gaps must be given explicitly).
+ * Known trade-off: column order is "vertical first, then horizontal", reading a column top to bottom — for scanning hot lists
+ * (top ranks at the top of a column) this reads naturally; anchor jumps are unaffected (scroll-margin still works).
  */
 .topic-grid { columns: 3 360px; column-gap: 16px; }
 
-/* ── 只看一个榜时（索引条点选后的常态，2026-10-19）──
- * 多列瀑布流里只剩一块面板时，它会**贴在最左一列**：宽屏上一张窄卡片飘在
- * 左边，右边空一大片，看起来像"没对齐"。单榜态于是把主题段整体收进一个
- * 居中的定宽列 —— 标题行与面板左缘仍然对齐，面板也不被拉成整屏宽。
- * （`trend.js` 的 `applyFilter` 往 `#panels` 上挂/摘 `is-single`。） */
+/* ── When viewing a single board (the normal state after picking from the index strip, 2026-10-19) ──
+ * When only one panel is left in the masonry, it **sticks to the leftmost column**: on wide screens a narrow card floats on
+ * the left with a large empty area to its right, looking "misaligned". Single-board mode therefore pulls the theme section into a
+ * centered fixed-width column — the title row and panel left edge stay aligned, and the panel isn't stretched to full width.
+ * (`applyFilter` in `trend.js` adds/removes `is-single` on `#panels`.) */
 #panels.is-single .topic {
   max-width: 720px;
   margin-left: auto;
   margin-right: auto;
-  /* 2026-10-22：单榜态只显示一个 topic，但它前面那些 hidden 的兄弟仍会触发
-     `.topic + .topic` 的 30px 上边距 —— 右侧顶部因此空出一大块，这里清零。 */
+  /* 2026-10-22: single-board mode shows only one topic, but its preceding hidden siblings still trigger
+     the 30px top margin of `.topic + .topic` — leaving a large empty area at the top right; zeroed here. */
   margin-top: 0;
 }
 #panels.is-single .topic-grid { columns: 1; column-gap: 0; }
 
-/* 面板：**没有描边** —— 与页面 `--bg` 差一档亮度就分开（`--surface`）。
-   瀑布流里每块之间靠 margin-bottom 分行（多列里 gap 不管纵向）。
-   hover 抬一档亮度（`--surface-hover`），39 块面板密排时它是"这块可以看"
-   的最轻提示；不位移（多列里 transform 会引发重排抖动）。 */
+/* Panel: **no outline** — one brightness step from the page's `--bg` is enough separation (`--surface`).
+   In the masonry, blocks are separated by margin-bottom (multi-column `gap` doesn't cover vertical spacing).
+   Hover raises brightness one step (`--surface-hover`); with 39 panels densely packed, it is the lightest hint that
+   "this block can be viewed"; no movement (transform would cause reflow jitter in multi-column). */
 .panel {
   background: var(--surface);
   border: 0;
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow);
   overflow: hidden;
-  break-inside: avoid;      /* 瀑布流：整块不许被劈到两列 */
-  margin-bottom: 14px;      /* 列内纵向间距 */
+  break-inside: avoid;      /* Masonry: never split a whole block across two columns */
+  margin-bottom: 14px;      /* Vertical spacing inside a column */
   transition: background-color .15s ease;
-  /* 锚点跳到这里时别贴住吸顶条 */
+  /* Don't sit flush against the sticky strip when an anchor jumps here */
   scroll-margin-top: 96px;
 }
 .panel:hover { background: var(--surface-hover); }
 
-/* 标题下不画分隔线：面板头靠"标题比正文重"与下面的留白分层就够，
-   一条通栏横线在 34 个面板密排时会让每条线都去跟相邻面板的标题抢注意力
-   （momoyu.cc 的面板头下也是空的）。 */
+/* No divider under the heading: the panel header is layered enough by "heading heavier than body" and the whitespace below;
+   a full-width horizontal line, with 34 panels densely packed, would make every line compete with the neighboring panel's heading
+   (momoyu.cc's panel header is empty below too). */
 .panel-head { padding: 12px 16px 8px; }
-/* ★ `:is(h1, h2, h3)` 不是随手写的兜底：单面板页（`data-board`）用 `<h1>` 承担
- * 面板标题，扁平页用 `<h3>`（页面 h1 是站点名、主题段 h2）—— 两半必须同时认这几个
- * 标签，否则标题退回浏览器默认的 `2em` + 上下 margin，比它下面所有内容都大一截。
- * （`trend.js` 的 `panel()` 里那句 `SINGLE_BOARD ? 'h1' : 'h3'` 就是那一半真值。） */
+/* ★ `:is(h1, h2, h3)` is not a casual catch-all: the single-panel page (`data-board`) uses `<h1>` for
+ * the panel title, while the flat page uses `<h3>` (the page h1 is the site name, the theme section is h2) — both halves must accept these
+ * tags, otherwise the title falls back to the browser's default `2em` + vertical margins, a size larger than everything below it.
+ * (The `SINGLE_BOARD ? 'h1' : 'h3'` in `panel()` of `trend.js` is that other half of the truth.) */
 .panel-head :is(h1, h2, h3) {
   margin: 0;
   font-size: 16px;
@@ -726,8 +723,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   gap: 8px;
 }
 
-/* 面板图标：SVG 而非 emoji（emoji 在 Windows/Android/iOS 上长得完全不同，
- * 对"全端一致"来说是缺陷）。图标用 currentColor，自动跟随主题。 */
+/* Panel icon: SVG, not emoji (emoji look completely different on Windows/Android/iOS,
+ * which is a defect for "consistent across platforms"). Icons use currentColor, so they follow the theme automatically. */
 .panel-icon {
   color: var(--src, var(--accent));
   width: 17px;
@@ -739,24 +736,24 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 .panel-icon svg { width: 100%; height: 100%; display: block; }
 
-/* ── 13 个中文热榜：各自一个来源色（2026-10-12）──
- * momoyu.cc 那一版每个来源都戴自己的颜色（知乎蓝、微博红、豆瓣绿…），
- * 一眼就能认出"这是哪个平台"，比统一的强调色信息量大。
+/* ── 13 Chinese hot lists: each with its own source color (2026-10-12) ──
+ * In that momoyu.cc version every source wears its own color (Zhihu blue, Weibo red, Douban green…),
+ * recognizable at a glance as "which platform this is", more informative than one shared accent.
  *
- * 颜色取自那一版站方给的 `icon_color` 字段（见 `scripts/fetch-momoyu-hot.mjs`
- * 注释里的来源说明），不是我们自己挑的 —— 各平台的品牌色本来就是它们的身份。
+ * The colors come from the `icon_color` field the site owner provided in that version (see the source notes in the comments of
+ * `scripts/fetch-momoyu-hot.mjs`), not picked by us — each platform's brand color is its identity.
  *
- * ## 为什么是把颜色写进 `--src`、而不是直接染 `.panel-icon` / `.idx-ic`
- * 同一个榜有两处图标要染：**面板头**（`#panel-<id>`，由 `trend.js` 的 `panel()`
- * 落在 section 上）与**索引条里的平铺片**（`button.idx-chip[data-jump="<id>"]` 里的
- * `.idx-ic`，构建期由 `src/site/nav.js` 落下）。与其写两份规则、将来加一个榜
- * 漏掉一处，不如**一条声明带两个选择器**，两处各自去取：
- *      图标规则写 `color: var(--src, var(--accent))`（无色时回落到强调色）。
+ * ## Why colors go into `--src` instead of tinting `.panel-icon` / `.idx-ic` directly
+ * The same board has two icon spots to tint: the **panel header** (`#panel-<id>`, placed on the section by `panel()` in
+ * `trend.js`) and the **flat chips in the index strip** (`.idx-ic` inside `button.idx-chip[data-jump="<id>"]`,
+ * placed at build time by `src/site/nav.js`). Rather than writing two rule sets and missing one spot when a board is added later,
+ * **one declaration with two selectors** lets each spot read the same value:
+ *      the icon rules write `color: var(--src, var(--accent))` (falls back to the accent when no color is set).
  *
- * ## 一处例外
- * 爱范儿站方给的是 `#fff` —— 白图标在浅色主题里等于没有，改用可读的灰。
+ * ## One exception
+ * Ifanr's site gives `#fff` — a white icon is as good as absent in the light theme, so a readable gray is used instead.
  *
- * 只染**图标**，不染标题与数值：一页里彩色的东西一多，就没人看正文了。 */
+ * Only **icons** are tinted, not titles or values: when there is too much color on a page, nobody reads the body text. */
 #panel-zhihu, .idx-chip[data-jump="zhihu"] { --src: #0177d7; }
 #panel-douban, .idx-chip[data-jump="douban"] { --src: #2e963d; }
 #panel-weibo, .idx-chip[data-jump="weibo"] { --src: #e30e24; }
@@ -770,8 +767,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #panel-huxiu, .idx-chip[data-jump="huxiu"] { --src: #a3a3a3; }
 #panel-zhidemai, .idx-chip[data-jump="zhidemai"] { --src: #f04848; }
 #panel-juejin, .idx-chip[data-jump="juejin"] { --src: #006cff; }
-/* 视频/生活方式热榜（2026-10-16）：抖音的品牌黑在两套主题里都等于"没有颜色"，
-   用它的抖音红 #FE2C55；小红书就是品牌红 #FF2442（压两套卡片底都够对比）。 */
+/* Video/lifestyle hot lists (2026-10-16): Douyin's brand black is "no color" in both themes,
+   so use its Douyin red #FE2C55; Xiaohongshu is simply brand red #FF2442 (enough contrast on both card backgrounds). */
 #panel-douyin, .idx-chip[data-jump="douyin"] { --src: #fe2c55; }
 #panel-xiaohongshu, .idx-chip[data-jump="xiaohongshu"] { --src: #ff2442; }
 
@@ -787,13 +784,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   gap: 8px;
 }
 .panel-status[hidden] { display: none; }
-/* 状态行里的 `\n` 要真的换行（见 err.unknownBoard：那条消息有两段，
-   第二段是给读者的"怎么办"）。不写 `white-space` 的话它们会挤成一行。 */
+/* The `\n` in status lines must actually break the line (see err.unknownBoard: that message has two paragraphs,
+   the second telling the reader "what to do"). Without `white-space`, they would run together into one line. */
 .panel-status { white-space: pre-line; }
 .panel-status.ok { color: var(--ok); }
 .panel-status.warn { color: var(--warn); }
 .panel-status.err { color: var(--err); }
-/* 加载中：状态行前加一个旋转的圈，比纯文字更能说明"还在动" */
+/* Loading: a spinning circle before the status line says "still working" better than text alone */
 .panel-status.loading::before {
   content: '';
   width: 12px; height: 12px;
@@ -805,17 +802,17 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------------- 表格（★ 全端适配的重点）----------------
- * 评测榜有 9 列。窄屏下的做法不是把列压扁（数字会看不清），而是：
- *   1. 允许横向滚动，2. **首列（模型名）与表头粘住** —— 否则向右滚两屏后
- *   就不知道自己在看哪个模型了。这是移动端读多列表格的关键。
- *   3. 窄屏收起次要列（`.col-2`，见文末断点），因为横向滚动手势
- *   与页面纵向滚动在手机上体验割裂。
+/* ---------------- Tables (★ the focus of cross-platform adaptation) ----------------
+ * The benchmark boards have 9 columns. On narrow screens the approach is not to squash the columns (numbers become unreadable), but:
+ *   1. allow horizontal scrolling, 2. **keep the first column (model name) and the header stuck** — otherwise after scrolling right two screens
+ *   you no longer know which model you're looking at. This is the key to reading multi-column tables on mobile.
+ *   3. collapse secondary columns on narrow screens (`.col-2`, see the breakpoints at the end), because a horizontal swipe gesture
+ *   and vertical page scrolling feel disjointed on phones.
  */
 .table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain; /* 滚到表尾不要把整个页面也带着动 */
+  overscroll-behavior-x: contain; /* Don't drag the whole page along when scrolling to the end of a table */
 }
 
 table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
@@ -839,7 +836,7 @@ th {
   z-index: 3;
 }
 
-/* 首列粘在左侧（含表头那一格，所以要更高的 z） */
+/* First column sticks to the left (including its header cell, hence the higher z) */
 th:first-child, td:first-child {
   position: sticky;
   left: 0;
@@ -847,7 +844,7 @@ th:first-child, td:first-child {
   z-index: 2;
 }
 th:first-child { z-index: 4; }
-/* 粘性首列右边加一条分隔阴影，滚动时能看出"这一列是浮在上面的" */
+/* A divider shadow to the right of the sticky first column, so scrolling shows "this column floats above" */
 td:first-child, th:first-child { box-shadow: 1px 0 0 var(--line); }
 
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -855,9 +852,9 @@ tbody tr:hover td { background: var(--hover); }
 tbody tr:hover td:first-child { background: var(--hover); }
 tbody tr:last-child td { border-bottom: 0; }
 
-/* 名次徽章：前三名用奖牌色，其余是普通序号。
- * 尺寸收到 20px、圆角回到 6px —— 密集排布下它只是"第几名"的标记，
- * 不该比它右边的内容更抢眼。 */
+/* Rank badge: medal colors for the top three, plain numbers for the rest.
+ * Size reduced to 20px, radius back to 6px — at this density it is only a "which rank" marker,
+ * and shouldn't be more eye-catching than the content to its right. */
 .rank {
   display: inline-flex;
   align-items: center;
@@ -876,8 +873,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .rank.r2 { background: var(--silver); color: #10151c; }
 .rank.r3 { background: var(--bronze); color: #241206; }
 
-/* 迷你条形图：直观看出彼此差距。宽度相对**当前显示的这批行的最大值**，
- * 所以它表达的是"相对高低"，不是一个绝对的分数刻度（这点在 README 里说明）。 */
+/* Mini bar chart: shows differences at a glance. The width is relative to **the maximum among the rows currently shown**,
+ * so it expresses "relative height", not an absolute score scale (this is explained in the README). */
 .bar {
   display: inline-block;
   vertical-align: middle;
@@ -894,12 +891,12 @@ tbody tr:last-child td { border-bottom: 0; }
   width: var(--w, 0%);
   border-radius: 3px;
   background: var(--accent);
-  /* 入场时从 0 长到目标宽度，让"比较"这件事被看见 */
+  /* On entry, grow from 0 to the target width, so the "comparison" becomes visible */
   animation: grow .5s cubic-bezier(.2, .8, .2, 1) both;
 }
 @keyframes grow { from { width: 0; } to { width: var(--w, 0%); } }
 
-/* 任务标签 */
+/* Task tags */
 .tag {
   display: inline-block;
   padding: 1px 7px;
@@ -910,22 +907,22 @@ tbody tr:last-child td { border-bottom: 0; }
   color: var(--muted);
 }
 
-/* 方向箭头：涨/跌用颜色 + 图形双通道表达（不靠颜色单独承载信息，色盲可用） */
+/* Direction arrow: up/down expressed in two channels, color + shape (not color alone, usable with color blindness) */
 .delta { font-size: 12px; margin-left: 5px; }
 .delta.up { color: var(--ok); }
 .delta.down { color: var(--err); }
 
-/* 股票榜（stock-*）专用涨跌配色：A股习惯 —— 上涨红、下跌绿、平盘中性灰。
-   只挂在 .stock-delta 上，不影响其他分类的 .delta（那边沿用 ok/err 语义）。
-   颜色单独开变量而不是复用 --err/--ok：--err/--ok 表达的是"错误/成功"，
-   语义不同，将来单独调其中一个不会串到股票榜。 */
+/* Up/down colors specific to the stock boards (stock-*): A-share convention — up red, down green, flat neutral gray.
+   Applied only to .stock-delta, without affecting .delta in other categories (which keep the ok/err semantics).
+   The colors get their own variables instead of reusing --err/--ok: --err/--ok mean "error/success",
+   different semantics, so tuning one later won't spill into the stock boards. */
 .delta.stock-delta.up { color: var(--stock-up); }
 .delta.stock-delta.down { color: var(--stock-down); }
 .delta.stock-delta.flat { color: var(--muted); }
 
 .empty { padding: 16px; color: var(--muted); font-size: 13.5px; margin: 0; }
 
-/* 骨架屏：加载期间先铺几行灰条，让人知道"这里将会有内容"以及大致结构 */
+/* Skeleton screen: while loading, lay out a few gray bars first, so people know "content will be here" and roughly its structure */
 .skeleton { padding: 6px 0; }
 .skeleton span {
   display: block;
@@ -938,26 +935,26 @@ tbody tr:last-child td { border-bottom: 0; }
 }
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
-/* ---------------- 广告与同意横幅：没有 ---------------- */
+/* ---------------- Ads and consent banners: none ---------------- */
 
 /* ==================================================================
- * 全端适配：断点
+ * Cross-platform adaptation: breakpoints
  * ================================================================== */
 
-/* 平板/小笔记本：把评测榜的次要列收起来，优先保证"模型名 + 平均分"可读 */
+/* Tablet / small laptop: collapse the benchmark boards' secondary columns, prioritizing "model name + average score" readability */
 @media (max-width: 860px) {
   .col-2 { display: none; }
 }
 
-/* 手机：进一步收列，并把内边距收紧（窄屏上 20px 的留白占比太高） */
+/* Phone: collapse more columns and tighten padding (20px of whitespace takes too large a share on narrow screens) */
 @media (max-width: 560px) {
   .wrap { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
   .header-inner { height: 54px; gap: 8px; }
   .site-nav { gap: 0; font-size: 13.5px; --nav-h: 34px; }
   .site-nav a { padding: 0 8px; }
-  /* 窄屏上分隔线的留白换成实在的空间 */
+  /* On narrow screens, turn the divider's whitespace into real space */
   .site-nav .lang { margin-left: 6px; padding: 0 4px 0 9px; gap: 4px; }
-  /* 主题按钮：窄屏上也放大到 40 —— 触屏上是手指在点，36 偏小 */
+  /* Theme button: enlarged to 40 on narrow screens too — on touch screens a finger is tapping, and 36 is small */
   .site-nav .theme-btn { width: 40px; height: 40px; }
   .site-nav .theme-btn svg { width: 19px; height: 19px; }
   th, td { padding: 8px 11px; font-size: 12.5px; }
@@ -966,7 +963,7 @@ tbody tr:last-child td { border-bottom: 0; }
   .skeleton span { margin-left: 14px; margin-right: 14px; }
 }
 
-/* 触屏设备：hover 效果没有意义，还会"粘住"（点一下后样式一直留着） */
+/* Touch devices: hover effects are meaningless and "stick" (the style stays after a tap) */
 @media (hover: none) {
   tbody tr:hover td { background: transparent; }
   tbody tr:hover td:first-child { background: var(--surface); }
@@ -975,36 +972,36 @@ tbody tr:last-child td { border-bottom: 0; }
   a.li:hover { background: transparent; }
 }
 
-/* ★ 尊重系统的"减弱动态效果"设置。
- * 这不是可选项：前庭功能敏感的用户会因为持续动画而眩晕/恶心。
- * 一个到处都在动的趋势页，对他们是不可用，而不是不好看。 */
+/* ★ Respect the system's "reduce motion" setting.
+ * This is not optional: users sensitive to vestibular motion get dizzy/nauseous from continuous animation.
+ * A trending page that moves everywhere is unusable for them, not just less pretty. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .001ms !important;
   }
-  /* 条形图不再"长大"，直接显示最终宽度 */
+  /* Bar charts no longer "grow", they just show the final width */
   .bar > i { width: var(--w, 0%); }
 }
 
-/* 打印：去掉装饰与粘性定位，只留数据。
-   瀑布流在纸上没有意义（分栏会把一个榜劈到两页），打印时回单列。 */
+/* Print: drop decoration and sticky positioning, keep only the data.
+   Masonry makes no sense on paper (columns would split one board across two pages), so print returns to a single column. */
 @media print {
   .site-header, .ad, .icon-btn { display: none; }
-  /* 索引条是屏幕上的导航控件，纸上没有意义；而且横滑/吸顶在纸上都会截成一条 */
+  /* The index strip is an on-screen navigation control, meaningless on paper; and horizontal scroll / sticky get cut to a single strip on paper anyway */
   .board-index { display: none; }
   .panel { break-inside: avoid; box-shadow: none; }
   .topic-grid { columns: 1; }
-  /* 屏幕上整行链接是正文色、没有框（靠 hover 提示可点），纸上没有 hover ——
-     下划线是纸面上唯一还认得出"这是一条链接"的东西。 */
+  /* On screen a full-row link is body-colored with no box (hover hints clickability); paper has no hover —
+     an underline is the only thing left that still says "this is a link". */
   a.li { text-decoration: underline; }
   th, td { position: static !important; }
 }
 
-/* ---------------- 动作按钮（`.btn-sm` / `.btn-ghost`） ----------------
- * 刷新按钮现在住在榜单页页脚（trend.js 生成），不再是"首屏动作区"，
-   所以 `.hero-actions` 那个包裹层也没有调用方了。 */
+/* ---------------- Action buttons (`.btn-sm` / `.btn-ghost`) ----------------
+ * The refresh button now lives in the board page footer (generated by trend.js), not in the "hero actions",
+   so the `.hero-actions` wrapper has no caller anymore. */
 
 .btn-ghost {
   display: inline-flex;
@@ -1020,9 +1017,9 @@ tbody tr:last-child td { border-bottom: 0; }
   cursor: pointer;
 }
 
-/* 小号动作按钮（首屏的"刷新数据"）。
- * 它是个次要动作，不该和主标题抢视线 —— 尺寸收到接近正文，
- * 但仍保留 40px 的最小触控高度（手机上仍然好点）。 */
+/* Small action button (the "Refresh data" on the hero).
+ * It is a secondary action and shouldn't compete with the main heading — the size is reduced to near body text,
+ * while keeping the 40px minimum touch height (still easy to tap on phones). */
 .btn-sm {
   display: inline-flex;
   align-items: center;
@@ -1044,29 +1041,29 @@ tbody tr:last-child td { border-bottom: 0; }
 .btn-sm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn-sm .ic { display: inline-flex; color: currentColor; }
 .btn-sm .ic svg { width: 14px; height: 14px; display: block; }
-/* 刷新中让图标转起来，给一个"正在做事"的反馈 */
+/* Spin the icon while refreshing, for a "working on it" feedback */
 .btn-sm:disabled .ic svg { animation: spin .8s linear infinite; }
 .btn-ghost:hover { border-color: var(--muted); background: var(--surface); }
 .btn-ghost:disabled { opacity: .55; cursor: default; }
 .btn-ghost .ic { display: inline-flex; color: var(--accent); }
 .btn-ghost .ic svg { width: 16px; height: 16px; display: block; }
-/* 刷新中让图标转起来，给一个"正在做事"的反馈 */
+/* Spin the icon while refreshing, for a "working on it" feedback */
 .btn-ghost:disabled .ic svg { animation: spin .8s linear infinite; }
 
 /* ==================================================================
- * 榜单列表（前 20 行）
+ * Board list (first 20 rows)
  * ==================================================================
- * 一行一条，照 momoyu.cc 的形态：**无行分隔线、无行底色、无每行卡片**，
- * 只有"名次 / 标题 / 数值"三列与 12px 的行距 —— 行高本身就是分隔。
+ * One row per item, following momoyu.cc's form: **no row dividers, no row background, no per-row cards**,
+ * only the three columns "rank / title / value" with 12px row spacing — the row spacing itself is the separator.
  *
- * 布局用 grid 而不是 flex：行内是两层（名次 + 标题/数值，标签行在下面通栏），
- * 用 flex 行会把标签挤成右侧一条窄柱。名次跨两行（`rank` 同时占两个 row），
- * 所以它跟标题首行对齐、而标签行不会缩进到名次右边。
+ * Layout uses grid rather than flex: a row has two layers (rank + title/value, with the tag row full-width below),
+ * and a flex row would squeeze the tags into a narrow column on the right. The rank spans two rows (`rank` occupies both rows),
+ * so it aligns with the first line of the title, and the tag row doesn't indent past the rank.
  *
- * ## 行什么时候可点
- * 有地址的榜整行是 `<a class="li">`（hover 提亮、键盘可聚焦），没地址的是
- * `<span class="li">` —— 两者的**几何完全一样**，差别只在交互与光标。
- * 屏幕上看起来一样很重要：不可点的行不该长成一个按钮样。
+ * ## When a row is clickable
+ * Boards with a URL use a whole-row `<a class="li">` (brightens on hover, keyboard-focusable); those without use
+ * `<span class="li">` — the **geometry is completely identical**, differing only in interaction and cursor.
+ * Looking the same on screen matters: a non-clickable row shouldn't look like a button.
  */
 
 .card-list {
@@ -1080,28 +1077,28 @@ tbody tr:last-child td { border-bottom: 0; }
 .li {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  /* 标签行通栏在标题下面；行没有标签时第二行自然塌掉（不占高度） */
+  /* The tag row runs full-width under the title; when a row has no tags the second row collapses naturally (takes no height) */
   grid-template-areas:
     'rank title value'
     'rank meta meta';
   column-gap: 9px;
   align-items: start;
   padding: 3px 7px;
-  /* 负外边距把内边距抵回去：hover 底色因此比文字宽出一圈，但整行的**位置**不变，
-     不会因为多了 padding 就让标题跟上面一行对不齐。 */
+  /* Negative margin offsets the padding: the hover background thus extends a ring beyond the text, but the row's **position** is unchanged,
+     so adding padding doesn't misalign the title with the row above. */
   margin: -3px -7px;
   border-radius: 8px;
-  color: inherit; /* 覆盖全局 a{color:var(--accent)} —— 整行链接不该是蓝的 */
+  color: inherit; /* Override the global a{color:var(--accent)} — a whole-row link shouldn't be blue */
   text-decoration: none;
 }
-/* 已访问的行也保持正文色：紫色会让"看过的榜"整列变色，读起来像坏了
-   （与文件头"不用 filter 反色"同一个理由：链接的紫会和正文糊在一起） */
+/* Visited rows also stay body-colored: purple would make a whole column of "seen boards" change color and look broken
+   (same reason as "no filter inversion" in the file header: link purple blurs into the body text) */
 a.li:visited { color: inherit; }
 a.li:hover { background: var(--hover); }
 a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* 名次：列表里是**无底色**的染色数字（momoyu.cc 的形态）。
-   表格里（完整列表）的 `.rank` 仍是填充药丸 —— 那里的行挤在一起，填充比数字更好定位。 */
+/* Rank: in the list it is a **backgroundless** tinted number (momoyu.cc's form).
+   The `.rank` in tables (the full list) is still a filled pill — rows there are packed together, where a fill locates better than a number. */
 .card-list .rank {
   grid-area: rank;
   background: transparent;
@@ -1116,12 +1113,12 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .card-list .rank.r2 { color: var(--rank-2); }
 .card-list .rank.r3 { color: var(--rank-3); }
 
-/* 标题最多两行再截断。
- * ★ 原来是一行 `white-space: nowrap` —— 在中文热榜上那是**看不见的损失**：
- * 列表本来就是"扫一眼最靠前的是谁"，而中文标题一行只能装十来个字，
- * 于是十条里有八条都是几乎一样的开头（"如何看待…"／"为什么…"），
- * 读者反而分不出它们。放成两行，标题才真的有信息量。
- * momoyu.cc 那一版也是两到三行。 */
+/* Titles truncate after at most two lines.
+ * ★ It used to be one line of `white-space: nowrap` — on Chinese hot lists that was an **invisible loss**:
+ * the list is meant to be "a glance at who is at the top", but a Chinese title fits only a dozen or so characters per line,
+ * so eight of ten entries start almost identically ("How should we view…" / "Why…"),
+ * and readers couldn't tell them apart. At two lines, titles actually become informative.
+ * That momoyu.cc version used two to three lines too. */
 .li-title {
   grid-area: title;
   font-weight: 600;
@@ -1134,7 +1131,7 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   -webkit-box-orient: vertical;
 }
 
-/* 数值 + 单位：右对齐、不换行（换行会让一行的数字跳来跳去，正是榜最难扫的样子） */
+/* Value + unit: right-aligned, no wrap (wrapping makes the numbers jump around in a row, exactly what makes a board hardest to scan) */
 .li-val {
   grid-area: value;
   display: flex;
@@ -1155,8 +1152,8 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 .li-val .v-unit { font-size: 11.2px; }
 
-/* 标签行：去描边、去底色 —— 它是行的附注，不该再长成一颗颗小按钮。
-   （表格里的 `.tag` 仍是描边药丸，不动：那里每个标签是一个独立的可读单元。） */
+/* Tag row: no outline, no background — it is a row footnote and shouldn't grow into little buttons again.
+   (The `.tag` in tables is still an outlined pill and left alone: there each tag is an independent readable unit.) */
 .li-meta {
   grid-area: meta;
   display: flex;
@@ -1174,12 +1171,12 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 .li-meta .tag svg { width: 11px; height: 11px; }
 
-/* 榜单数据块的更新时间一行（2026-12-22 需求）：从列表底部挪到**面板顶部**——
-   标题（panel-head 的 h1/h2/h3）下方、数据列表上方，右对齐。
-   时间取该榜自己快照的 fetchedAt（`st.updated` 文案），不是页面级时间。
-   手机上 `white-space: nowrap` 保证单行不换行错位；右对齐 + 与列表同宽的内边距，
-   不会遮挡标题（它在标题**下方**的独立一行）。颜色/字号沿用 `--muted` 主题变量，
-   跟随暗色/亮色。 */
+/* The board data block's update-time line (2026-12-22 request): moved from the bottom of the list to the **top of the panel** —
+   below the title (panel-head's h1/h2/h3) and above the data list, right-aligned.
+   The time comes from that board's own snapshot fetchedAt (the `st.updated` message), not a page-level time.
+   On phones `white-space: nowrap` keeps it on one line without wrapping misalignment; right-aligned with padding matching the list width,
+   it won't cover the title (it is a separate line **below** the title). Color/size follow the `--muted` theme variable,
+   tracking dark/light. */
 .board-updated {
   margin: 0;
   padding: 0 16px 8px;
@@ -1190,18 +1187,18 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   white-space: nowrap;
 }
 
-/* 详情层（`<dialog>`）整段已随"卡片 → 列表"一起去掉：列表行直接去来源，
-   不再有"点开看详情"这一步（2026-10-12 第八轮）。可排序的完整表格也在
-   2026-10-19 随折叠区一起去掉 —— 每个面板固定给前 20 行（个别榜 30–60 行）。 */
+/* The detail layer (`<dialog>`) was removed entirely along with "cards → lists": list rows go straight to the source,
+   with no "open to view details" step anymore (2026-10-12, round 8). The sortable full table was also removed
+   on 2026-10-19 along with the collapsed section — each panel now gives a fixed first 20 rows (some boards 30–60 rows). */
 
 @media (max-width: 560px) {
   .card-list { padding: 6px 14px 12px; }
   .board-updated { padding-left: 13px; padding-right: 13px; font-size: 11px; }
 }
 
-/* ═══ 2026-10-19 移动端可读性收尾（置于文件末尾以确保层叠优先）═══
-   基础 .li-val .v-unit / .li-meta .tag 定义在上方 1100+ 行，若把覆盖写进
-   早前的 560px 媒体块会被后文同特异性规则反超——所以手机档的字号修正统一放这里。 */
+/* ═══ 2026-10-19 mobile readability wrap-up (placed at the end of the file to ensure cascade priority) ═══
+   The base .li-val .v-unit / .li-meta .tag definitions live 1100+ lines above; writing the override into
+   an earlier 560px media block would be outranked by later rules of equal specificity — so phone-tier font-size fixes all go here. */
 @media (max-width: 560px) {
   .li-val .v-unit { font-size: 12px; }
   .li-meta .tag { font-size: 12px; }
@@ -1209,15 +1206,15 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tag { font-size: 12px; }
 }
 
-/* ═══ 2026-10-19 手机折叠索引（与 trend.js wireMobileIndex 配套）═══
-   39 个榜片在一屏宽里只能看见 2 个、要横滚约 13 屏 —— 横滚索引在手机上不可用。
-   ≤560px：索引条默认只剩一行「当前榜 ▾」按钮（.idx-current，JS 注入），
-   点开是全宽换行面板（按组分段、组内 chips 换行，最多 62vh 内部滚动）。
-   ≥561px：按钮 display:none，桌面/平板行为与原来完全一致。 */
+/* ═══ 2026-10-19 mobile collapsible index (paired with trend.js wireMobileIndex) ═══
+   With 39 board chips, only 2 fit across a phone screen, needing about 13 screens of horizontal scroll — a horizontal index is unusable on phones.
+   ≤560px: the index strip defaults to a single row, the "current board ▾" button (.idx-current, injected by JS),
+   opening into a full-width wrapping panel (split by group, chips wrap within each group, internal scroll up to 62vh).
+   ≥561px: the button is display:none, and desktop/tablet behavior is exactly as before. */
 @media (max-width: 560px) {
   .board-index { padding: 0; }
   .board-index .idx-groups {
-    display: none;                 /* 默认收起（覆盖 900 档的横滚布局） */
+    display: none;                 /* Collapsed by default (overrides the 900-tier horizontal-scroll layout) */
     -webkit-mask-image: none;
     mask-image: none;
     overflow-y: auto;
@@ -1264,11 +1261,11 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   }
   .idx-current .cur-arrow { flex: none; color: var(--muted); transition: transform .2s ease; }
   .board-index.idx-open .idx-current .cur-arrow { transform: rotate(180deg); }
-  /* 面板展开时吸顶条自身不再需要独立滚动锁（sticky 元素超出视口会自动收顶） */
+  /* When the panel is expanded, the sticky strip itself no longer needs an independent scroll lock (sticky elements cap automatically when exceeding the viewport) */
 }
-/* 桌面（≥561px）也收进「当前榜 ▾」—— 这一档只在 561–1023px 生效（宽屏
-   ≥1024px 是左右分栏，分类栏常驻，见文件末尾；那里用更高优先级把按钮隐藏）。
-   注意：.idx-current 的核心样式原本只写在 ≤560 块里，这里复制一份并收紧。 */
+/* Desktop (≥561px) also collapses into "current board ▾" — this tier applies only at 561–1023px (wide screens
+   ≥1024px use the two-column layout, with the category bar always visible, see the end of the file; a higher-priority rule hides the button there).
+   Note: the core .idx-current styles were originally only written in the ≤560 block; here they are copied and tightened. */
 @media (min-width: 561px) and (max-width: 1023px) {
   .idx-current {
     display: flex;
@@ -1297,8 +1294,8 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .board-index.idx-open .idx-current .cur-arrow { transform: rotate(180deg); }
 
   .board-index { padding: 0; margin-top: 8px; }
-  /* 收起态隐藏六行平铺；展开 = 卡片化两列网格（高度约原来的 1/2.5），
-     宽度收在 1020px 居中，不再整行 1225px 全宽铺满。 */
+  /* Collapsed state hides the six flat rows; expanded = card-style two-column grid (about 1/2.5 of the original height),
+     width capped at 1020px centered, instead of the former full-width 1225px row. */
   .board-index .idx-groups {
     display: none;
     -webkit-mask-image: none;
@@ -1325,10 +1322,10 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .idx-chip { font-size: 12.5px; padding: 5px 9px; }
 }
 
-/* ═══ 2026-10-19 每日视图（#daily）：**取消选中**时的落点 ═══
-   （2026-10-20 起默认选中微博，所以它平时是 hidden 的。）
-   左缘与右列面板对齐（分栏之后它和面板同处 `.home-main`）：只给宽度上限，
-   **不**用 `margin: 0 auto` —— 居中会让它比左边那块面板往右缩一截。 */
+/* ═══ 2026-10-19 daily view (#daily): the landing spot when **nothing is selected** ═══
+   (Since 2026-10-20 Weibo is selected by default, so it is normally hidden.)
+   Its left edge aligns with the right-column panel (after the split it shares `.home-main` with panels): only an upper width limit is given,
+   **not** `margin: 0 auto` — centering would indent it further right than the panel on the left. */
 .daily {
   max-width: 860px;
   margin: 0 0 20px;
@@ -1416,51 +1413,51 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .daily-card-img { height: 96px; }
 }
 
-/* ═══ 2026-10-20 左右分栏（PC）═══
- * owner 定：**左边分类栏固定、不折叠、不跟随页面滚动；右边正文**。
- * 这一块写在文件末尾，因为它要覆盖上面那些"吸顶索引条 / 折叠按钮 / 横向滚动"
- * 的窄屏规则 —— 同特异性时后写的赢，宽屏只需把那一整套关掉、换成两列网格。
+/* ═══ 2026-10-20 two-column layout (PC) ═══
+ * Owner's decision: **left category bar fixed, not collapsible, doesn't follow page scroll; right side is the content**.
+ * This block is at the end of the file because it must override the narrow-screen rules above for "sticky index strip / collapse button / horizontal scroll"
+ * — at equal specificity the later rule wins, and wide screens only need to turn that whole set off and switch to a two-column grid.
  *
- *   · `.home-layout`：两列。左列 240–280px（`clamp`，随屏宽微调），右列吃掉余下宽度。
- *   · `.board-index`：`position: sticky; top: 页头高` —— 它**自己不滚**（不折叠、
- *     不需要展开），左列高度超出视口时栏内滚动（`overflow:auto`），39 个榜一屏
- *     放不下时滚的是这一栏，而不是整页。
- *   · `.idx-current`（折叠按钮）整块 `display:none`：它是窄屏的交互，PC 上不要。
- *   · 右列 `#panels` 收进定宽（`max-width: 860px`）：一页一个榜，不该被拉成整屏宽。
+ *   · `.home-layout`: two columns. Left column 240–280px (`clamp`, adjusting with screen width), right column takes the rest.
+ *   · `.board-index`: `position: sticky; top: header height` — it **doesn't scroll on its own** (not collapsible,
+ *     no expansion needed); when the left column exceeds the viewport, it scrolls within the column (`overflow:auto`), so when 39 boards
+ *     don't fit on one screen, it is this column that scrolls, not the whole page.
+ *   · `.idx-current` (the collapse button) is entirely `display:none`: it is a narrow-screen interaction, not wanted on PC.
+ *   · Right column `#panels` is capped in width (`max-width: 860px`): one board per page shouldn't be stretched to full width.
  */
 @media (min-width: 1024px) {
   .home-layout {
     display: grid;
     grid-template-columns: clamp(228px, 20vw, 272px) minmax(0, 1fr);
     gap: 28px;
-    /* ★ 左右等高（2026-10-20 晚）：网格默认就是 stretch —— 左栏从"内容多高就多高"
-       变成与右列**通栏等高**，右侧那条分隔线一路画到内容底部，
-       不再是"左边一截、右边老长"的半截栏。 */
+    /* ★ Equal heights left/right (evening of 2026-10-20): the grid defaults to stretch — the left column goes from "as tall as its content"
+       to **full-height** with the right column, and the divider on the right is drawn all the way to the content bottom,
+       no longer a "short left, long right" half column. */
     align-items: stretch;
   }
 
-  /* ── 左列：常驻分类栏（通高等高）──
-   * 栏本体不再吸顶 —— 它现在与右列**等高**，右侧边线贯穿整页内容；
-   * 吸顶交给栏内的 `.idx-groups`：滚动时组列表钉在页头下方，栏内滚完为止。
-   * 这样"栏在视觉上一直到底"与"菜单始终可用"两件事同时成立。 */
+  /* ── Left column: always-visible category bar (full height, equal) ──
+   * The column itself is no longer sticky — it is now **equal height** with the right column, with the right border spanning the page content;
+   * Sticking is handed to `.idx-groups` inside it: when scrolling, the group list pins below the header until the column's own scroll ends.
+   * Thus both "the bar visually reaches the bottom" and "the menu stays available" hold at once. */
   .board-index {
-    position: static;                /* 不再自己吸顶（吸顶移到 .idx-groups） */
+    position: static;                /* No longer sticky itself (sticking moved to .idx-groups) */
     z-index: auto;
     margin: 0;
     padding: 2px 0 14px 4px;
     max-height: none;
     overflow: visible;
-    background: transparent;         /* 不再是一条压在内容上的横带 */
+    background: transparent;         /* No longer a horizontal band pressed over the content */
     border-bottom: 0;
     border-right: 1px solid var(--line);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
-  /* 栏内滚动 + 吸顶的是组列表：它自己比视口矮（超出才滚），
-     滚动条也是它的 —— 收窄（Chrome/Safari 不认 scrollbar-width）。
-     padding-right 给滚动条留位，不压住榜名。 */
+  /* The column scrolls and the group list is what sticks: it is shorter than the viewport (scrolls only on overflow),
+     and the scrollbar belongs to it — made narrow (Chrome/Safari don't understand scrollbar-width).
+     padding-right leaves room for the scrollbar so it doesn't cover board names. */
   .board-index .idx-groups {
-    display: flex;                   /* 常驻展开（覆盖 561–1023 的 display:none） */
+    display: flex;                   /* Always expanded (overrides the 561–1023 display:none) */
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
@@ -1469,7 +1466,7 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     max-width: none;
     margin: 0;
     padding: 0 12px 0 0;
-    /* 吸顶 + 栏内滚动：滚动时组列表钉在页头下方，超出视口的部分栏内滚 */
+    /* Sticky + in-column scroll: on scroll the group list pins below the header, and what exceeds the viewport scrolls within the column */
     position: sticky;
     top: 52px;
     max-height: calc(100vh - 52px - 24px);
@@ -1487,15 +1484,15 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .board-index .idx-groups::-webkit-scrollbar { width: 6px; }
   .board-index .idx-groups::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
   .board-index .idx-groups::-webkit-scrollbar-track { background: transparent; }
-  /* 覆盖 `.idx-groups` 在窄屏档上的毛玻璃（同类特异性的 @supports 规则会跟上来；
-     这里只用关掉效果，不引入新色值）。 */
+  /* Overrides `.idx-groups`' backdrop blur at the narrow-screen tier (same-specificity @supports rules will follow;
+     here it only turns the effect off, introducing no new color values). */
   @supports (backdrop-filter: blur(8px)) {
     .board-index .idx-groups { backdrop-filter: none; -webkit-backdrop-filter: none; }
   }
-  /* 折叠按钮只在窄屏用得上；PC 分类栏本来就一直开着 */
+  /* The collapse button is only useful on narrow screens; the PC category bar is open anyway */
   .idx-current { display: none !important; }
 
-  /* 组头：组名 + 榜单数（数字只在宽屏出现，见基础块 display:none） */
+  /* Group header: group name + board count (the number appears only on wide screens, see display:none in the base block) */
   .idx-group-head {
     display: flex;
     align-items: baseline;
@@ -1522,7 +1519,7 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     width: auto;
     padding: 0 6px;
     font-size: 11px;
-    color: var(--muted);             /* 组名退一档：榜名列才是这一栏的主角 */
+    color: var(--muted);             /* Group names step back: the board name column is the star of this bar */
     opacity: 1;
   }
   .idx-group + .idx-group .idx-group-label::before { content: none; }
@@ -1541,17 +1538,17 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     font-size: 13px;
     padding: 6px 8px;
     border-radius: 7px;
-    white-space: normal;             /* 分类栏里名字可以折行，不截断 */
+    white-space: normal;             /* Names in the category bar can wrap instead of truncating */
   }
   .idx-chip.on { background: var(--accent-soft); }
   .idx-name { overflow: visible; text-overflow: clip; }
 
-  /* ── 右列：正文 ── */
+  /* ── Right column: content ── */
   .home-main { min-width: 0; }
-  /* 一个榜也收在 860px：右列更宽时不该把表格/列表拉成整屏宽 */
+  /* A single board is also capped at 860px: when the right column is wider, it shouldn't stretch tables/lists to full width */
   #panels { margin-top: 0; max-width: 860px; }
   #panels.is-single .topic { max-width: none; margin-left: 0; margin-right: 0; }
   #panels.is-single .topic-grid { columns: 1; }
-  /* 每日视图（取消选中时）：与面板同一左缘、同一列宽（860px 见上方 `.daily`） */
+  /* Daily view (when nothing is selected): same left edge and same column width as panels (860px, see `.daily` above) */
   .daily { margin: 0 0 20px; }
 }

@@ -1,48 +1,56 @@
 /**
- * Google Tag Manager 容器 —— **唯一来源**，与品牌名（`src/site/brand.js`）同一套做法。
+ * Google Tag Manager container — the **single source of truth**, same approach as the brand name (`src/site/brand.js`).
  *
- * ## 为什么 ID 与代码片段都要走占位符
- * 页面是**手写静态文件**，直接写入容器 ID 就等于把这个值复制到四个页面里：
- * 换容器要手改每一处，漏改一处就会出现"这个页面统计到了、那个没有"——
- * 而统计缺失**不报错**，报表上只是少一截，没人会立刻发现。
+ * ## Why both the ID and the snippet go through a placeholder
+ * The pages are **hand-written static files**; writing the container ID in
+ * directly would copy that value into four pages: changing the container means
+ * editing every spot by hand, and missing one produces "this page is tracked,
+ * that one is not" — and missing tracking **does not error**, the report is just
+ * shorter, so nobody notices right away.
  *
- * 所以页面里写 `{{GTM}}`（head 里的容器脚本）与 `{{GTM_NOSCRIPT}}`
- * （`<body>` 顶部、给禁用 JS 的访客用的 iframe，Google 要求的位置），
- * 由 `scripts/build-site.mjs` 在构建时一起落成真值。
+ * So the pages contain `{{GTM}}` (the container script in head) and
+ * `{{GTM_NOSCRIPT}}` (an iframe at the top of `<body>` for visitors with JS
+ * disabled, the position Google requires), both resolved together by
+ * `scripts/build-site.mjs` at build time.
  *
- * 好处是**门禁免费**：现有的"发布物里不许残留 `{{…}}` 占位符"那条断言
- * （`site.test.js`）会自动盯上漏落的页面 —— 不需要为 GTM 另写一套检查。
+ * The benefit is a **free gate**: the existing assertion "no `{{…}}` placeholder
+ * may remain in published output" (`site.test.js`) automatically catches pages
+ * missing a resolution — no separate GTM check needed.
  *
- * ## 为什么拆成两个占位符
- * Google 给的两个片段位置不同：脚本进 `<head>`（越早越好，早于页面绘制），
- * `noscript` 的 iframe 紧跟 `<body>` 开标签（放在 head 里是无效 HTML）。
- * 合成一个占位符就只能二选一，所以拆开。
+ * ## Why two placeholders
+ * The two snippets Google gives belong in different places: the script goes in
+ * `<head>` (as early as possible, before page paint), and the `noscript` iframe
+ * right after the opening `<body>` tag (inside head it is invalid HTML).
+ * A single placeholder would force a choice, so they are separate.
  *
- * ## 同意（consent）：这里是**直接加载**
- * 本站当前的选择是访客一到就加载容器（无同意横幅），与容器里配了什么标签
- * 无关 —— 只要容器里有 GA4/Ads 标签，未同意前就会写入 `_ga` / `_gcl` 这类
- * cookie。要改成"先同意后加载"，做法是只发布 `<meta name="gtm-id">`、
- * 把容器脚本的注入挪进一个 consent 脚本 —— 即把下面 gtmSnippet() 从构建期
- * 调用改成运行期调用，页面结构不用动。欧盟流量占比高时再评估这件事。
+ * ## Consent: here it is **loaded directly**
+ * The site currently loads the container as soon as a visitor arrives (no
+ * consent banner), regardless of which tags are configured in the container —
+ * with GA4/Ads tags it writes cookies such as `_ga` / `_gcl` before consent. To
+ * switch to "consent first, load later", publish only `<meta name="gtm-id">` and
+ * move container-script injection into a consent script — i.e. call
+ * gtmSnippet() at runtime instead of build time; the page structure need not
+ * change. Revisit this if EU traffic becomes a large share.
  */
 export const GTM_ID = 'GTM-MTW4XNQ';
 
-/** 手写静态页里的两个占位标记，构建期由 `injectGtm()` 替换 */
+/** The two placeholder markers in the hand-written static pages, replaced at build time by `injectGtm()` */
 export const GTM_PLACEHOLDER = '{{GTM}}';
 export const GTM_NOSCRIPT_PLACEHOLDER = '{{GTM_NOSCRIPT}}';
 
 /**
- * 容器 ID 形状校验：`GTM-` 加 4-12 位大写字母数字。
+ * Container ID shape check: `GTM-` plus 4-12 uppercase alphanumeric characters.
  *
- * 为什么值得写：这是个手抄进代码的常量，最典型的错误是把 GA4 的衡量 ID
- * （`G-XXXXXXXXXX`）填进来。形状不对时容器脚本会**加载不出来**，
- * 而页面上什么提示都没有 —— 统计静默全零。构建期直接失败比这好得多。
+ * Why bother: this is a constant copied in by hand, and the most typical mistake
+ * is pasting GA4's measurement ID (`G-XXXXXXXXXX`). With the wrong shape the
+ * container script **won't load**, and the page shows nothing — tracking is
+ * silently all zeros. Failing at build time is far better.
  */
 export function isValidGtmId(id = GTM_ID) {
   return /^GTM-[A-Z0-9]{4,12}$/.test(String(id || '').trim());
 }
 
-/** `<head>` 里的容器脚本 */
+/** The container script in `<head>` */
 export function gtmScript(id = GTM_ID) {
   return (
     `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});` +
@@ -52,7 +60,7 @@ export function gtmScript(id = GTM_ID) {
   );
 }
 
-/** 紧跟 `<body>` 开标签的 `noscript` 回退 */
+/** The `noscript` fallback right after the opening `<body>` tag */
 export function gtmNoScript(id = GTM_ID) {
   return (
     `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${id}" ` +
@@ -61,10 +69,11 @@ export function gtmNoScript(id = GTM_ID) {
 }
 
 /**
- * 把 `{{GTM}}` / `{{GTM_NOSCRIPT}}` 落成真值（页面上各出现一次，用 split/join）。
+ * Resolve `{{GTM}}` / `{{GTM_NOSCRIPT}}` to real values (each appears once per page, via split/join).
  *
- * ID 形状不合法时**直接抛错**：这一步在构建期跑，失败会让整个构建非零退出，
- * 而不是产出一个"统计悄悄不工作"的站点。
+ * An invalid ID shape **throws**: this step runs at build time, so failure makes
+ * the whole build exit non-zero instead of producing a site where "tracking
+ * quietly doesn't work".
  */
 export function injectGtm(text, id = GTM_ID) {
   if (!isValidGtmId(id)) {

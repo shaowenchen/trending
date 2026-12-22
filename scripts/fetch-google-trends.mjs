@@ -1,34 +1,34 @@
 #!/usr/bin/env node
 /**
- * Google 搜索趋势快照 —— `web/public/assets/data/google-trends.json`。
+ * Google Search Trends snapshot — `web/public/assets/data/google-trends.json`.
  *
- * ## 这是什么榜
- * Google 官方的**每日搜索趋势**（Daily Search Trends）。它是站内唯一的
- * **搜索引擎注意力**口径：别的榜量的是"谁在用什么"，这一张量的是
- * **"全世界此刻在搜什么"**。用户点名要的"google 关键字"就是它。
+ * ## What this board is
+ * Google's official **Daily Search Trends**. It is the site's only
+ * **search-engine attention** measure: other boards measure "who is using what"; this one measures
+ * **"what the world is searching for right now"**. The user's requested "google keywords" is this.
  *
- * ## 为什么必须快照
- * 实测 `trends.google.com/trending/rss` 返回中**没有任何 `access-control-*`
- * 头**（且带 `cross-origin-resource-policy: same-site`）—— 浏览器直连必被拦。
- * 所以与 GitHub Trending 同一条路：构建期抓 → 落 JSON → 页面读快照。
+ * ## Why it must be snapshotted
+ * Measured: `trends.google.com/trending/rss` returns **no `access-control-*`
+ * headers** (and sends `cross-origin-resource-policy: same-site`) — a direct browser fetch is always blocked.
+ * So it follows the same path as GitHub Trending: fetch at build time → write JSON → the page reads the snapshot.
  *
- * ## 端点的三个事实（实测）
- *   · `?geo=<区域码>` 取该区域的日榜，**一次给 10 条**（Google 就只给 10 条）；
- *   · 返回是 RSS 2.0，热度在**命名空间标签** `<ht:approx_traffic>` 里
- *     （形如 `2000+` / `100K+`，是**粗粒度字符串**，不是精确数字）；
- *   · 有 `geo=CN` 会 **400**，中文地区要用 HK / TW（这两个的内容确实是中文的）。
+ * ## Three facts about the endpoint (measured)
+ *   · `?geo=<region code>` gets that region's daily chart, **10 items at a time** (Google only gives 10);
+ *   · the response is RSS 2.0, with traffic in the **namespaced tag** `<ht:approx_traffic>`
+ *     (forms like `2000+` / `100K+`, a **coarse string**, not an exact number);
+ *   · `geo=CN` returns **400**; for Chinese-language regions use HK / TW (their content is indeed Chinese).
  *
- * ## 相关性过滤：按**区域的语言**过滤，不按 AI 关键词
- * 这张榜的价值是"大众在搜什么"，硬套 AI 关键词会把 90% 的条目筛掉、
- * 剩下的反而不是真实趋势。所以不做 AI 过滤，改为**按区域出面板**：
- * 读者想看哪个地区就切哪个（与 OpenRouter 的子视图同一种交互）。
- * `REGIONS` 里 CN 缺席是事实，不是遗漏 —— 端点上就没有。
+ * ## Relevance filtering: filter by **region language**, not by AI keywords
+ * The value of this board is "what the general public is searching", and forcing AI keywords would filter out 90% of items,
+ * leaving what isn't a real trend. So no AI filter; instead **one panel per region**:
+ * readers switch to the region they want (the same interaction as OpenRouter's sub-views).
+ * CN's absence from `REGIONS` is a fact, not an omission — the endpoint doesn't have it.
  *
- * ## 失败语义
- * 某区域取不到 → 跳过它（其它区域照常）；**全部**取不到才非零退出、不写文件。
- * 部分成功时快照记 `skipped`，页面如实标注缺了哪个区域。
+ * ## Failure semantics
+ * A region that can't be fetched → skip it (other regions proceed); only when **all** fail does the script exit non-zero and write nothing.
+ * On partial success the snapshot records `skipped`, and the page notes which region is missing.
  *
- * ## 手动跑
+ * ## Run manually
  *   npm run snap:trends
  */
 import fs from 'node:fs/promises';
@@ -45,11 +45,11 @@ const OUT_PATH = path.resolve(
 const UA = 'trend-snapshot/1.0 (https://github.com/shaowenchen/trending; mail@chenshaowen.com)';
 
 /**
- * 取哪几个区域。★ 顺序 = 面板里的切换片顺序：先是科技圈最常看的那几个，
- * 再是中文地区（HK/TW/SG，读者点名要中文内容时看这几个），最后是其它大区。
+ * Which regions to fetch. ★ Order = the switch-chip order in the panel: the ones the tech crowd watches most first,
+ * then Chinese-language regions (HK/TW/SG, where readers look when they want Chinese content), finally other major regions.
  *
- * ★ **没有 CN**：`geo=CN` 实测 400 —— Google 趋势没有中国大陆区域。
- * 与其硬凑一个（编不出来），不如在面板说明里写清"中国大陆无此区域"。
+ * ★ **No CN**: `geo=CN` measures 400 — Google Trends has no mainland China region.
+ * Rather than forcing one (which can't be made up), say clearly in the panel note that mainland China has no such region.
  */
 export const REGIONS = [
   { code: 'US', label: '美国' },
@@ -64,10 +64,10 @@ export const REGIONS = [
   { code: 'KR', label: '韩国' },
 ];
 
-const MIN_REGIONS = 3; // 少于这个数 = 结构变了/被限流，拒绝产出
-const MIN_ITEMS = 3;   // 单个区域少于这个数就丢掉那个区域
+const MIN_REGIONS = 3;  // Below this count = structure changed / rate limited; refuse to produce
+const MIN_ITEMS = 3;      // A region below this count gets dropped
 
-/** RSS 实体还原（Google 的 title 里会出现 &amp; / &#39;） */
+/** RSS entity restoration (Google titles contain &amp; / &#39;) */
 function unescapeXml(s) {
   return String(s)
     .replaceAll('&lt;', '<')
@@ -79,13 +79,13 @@ function unescapeXml(s) {
 }
 
 /**
- * 解析 Google Trends 的 RSS。
+ * Parse the Google Trends RSS.
  *
- * ★ 手写正则而不是引 XML 库：本站零依赖，而这份 feed 的形态极简单
- * （item 扁平、没有嵌套、CDATA 都不一定用）。`ainews.test.js` 里已有一份
- * 同路的 RSS/Atom 解析器；这里是它在**这个** feed 上的最小子集。
- * 上游若改版，`MIN_ITEMS` / `MIN_REGIONS` 两道门会让脚本非零退出，
- * 而不是静默产出一个空快照。
+ * ★ Hand-written regex instead of an XML library: this site has zero dependencies, and this feed's shape is very simple
+ * (flat items, no nesting, CDATA not even necessarily used). `ainews.test.js` already has a
+ * similar RSS/Atom parser; this is its minimal subset for **this** feed.
+ * If upstream changes, the `MIN_ITEMS` / `MIN_REGIONS` gates make the script exit non-zero
+ * rather than silently producing an empty snapshot.
  */
 export function parseTrendsRss(xml, region) {
   const items = [];
@@ -97,12 +97,12 @@ export function parseTrendsRss(xml, region) {
     };
     const title = pick(/<title>([\s\S]*?)<\/title>/);
     if (!title) continue;
-    // 热度：'2000+' / '100K+' —— 上游只给这个粒度，**保留原文**，
-    // 解析成数字会假装精确（我们只知道"至少 2000"）
+        // Traffic: '2000+' / '100K+' — upstream gives only this granularity, **keep the original text**;
+    // parsing it into a number would fake precision (we only know "at least 2000")
     const traffic = pick(/<ht:approx_traffic>([\s\S]*?)<\/ht:approx_traffic>/);
     const pubDate = pick(/<pubDate>([\s\S]*?)<\/pubDate>/);
     const picture = pick(/<ht:picture>([\s\S]*?)<\/ht:picture>/);
-    // 相关新闻：取第一条，给条目一个"点进去看什么"的落点
+        // Related news: take the first one, giving each item a "where to click to read more" landing point
     const newsTitle = pick(/<ht:news_item_title>([\s\S]*?)<\/ht:news_item_title>/);
     const newsUrl = pick(/<ht:news_item_url>([\s\S]*?)<\/ht:news_item_url>/);
     const newsSource = pick(/<ht:news_item_source>([\s\S]*?)<\/ht:news_item_source>/);
@@ -155,15 +155,15 @@ async function main() {
   const snapshot = {
     fetchedAt: new Date().toISOString(),
     skipped,
-    // 与其它快照同形（sources/items），页面可以用同一套摊平逻辑
+        // Same shape as other snapshots (sources/items); the page can use the same flattening logic
     sources: blocks.map((b) => ({
       key: b.region,
       name: b.label,
       fetchedAt: b.items[0]?.pubDate ? new Date(b.items[0].pubDate).toISOString() : new Date().toISOString(),
       items: b.items.map((it) => ({
         title: it.title,
-        // 没有条目级 URL（feed 的 <link> 是这份 feed 自己）—— 用"搜这个词"当落点，
-        // 那是读者点进去真正想做的事
+                // No item-level URL (the feed's <link> is the feed itself) — use "search for this term" as the landing point,
+        // which is what readers actually want to do when they click
         url: `https://trends.google.com/trends/explore?q=${encodeURIComponent(it.title)}&geo=${encodeURIComponent(b.region)}`,
         extra: it.traffic,
         newsTitle: it.newsTitle,

@@ -1,19 +1,22 @@
 #!/usr/bin/env node
 /**
- * 三张新榜的抓取器/摊平器测试（2026-10-16 新增）。
+ * Fetcher/flattener tests for the three new boards (added 2026-10-16).
  *
- * 覆盖三处**最容易静默出错**的逻辑，fixture 全部取自当日真实响应（只裁了条数，
- * 字段逐字保留）：
- *   · `fetch-hn-top.mjs` 的 `normalizeHn` —— 自帖（无 url）必须回落讨论页，
- *     而不是产出一个空链接（页面上"看着能点、点了跳回本页"）；
- *   · `fetch-wiki-attention.mjs` 的 `isAiArticle` —— 词根匹配实测撞到过三类误报
- *     （法国歌手 Claude Nougaro、五月风暴 Mai 68、俄文形容词「Искусственный」），
- *     它们都必须被排掉，而真 AI 词条不能被误伤；
- *   · `fetch-google-trends.mjs` 的 `parseTrendsRss` —— 热度在**命名空间标签**
- *     `<ht:approx_traffic>` 里，且是 '2000+' 这种粗粒度字符串（不能解析成数字）。
+ * Covers the three pieces of logic **most likely to fail silently**; fixtures are
+ * all from real responses that day (only item count trimmed, fields kept verbatim):
+ *   - `normalizeHn` in `fetch-hn-top.mjs`: self posts (no url) must fall back to
+ *     the discussion page instead of yielding an empty link ("looks clickable, jumps
+ *     back to this page");
+ *   - `isAiArticle` in `fetch-wiki-attention.mjs`: root matching hit three kinds
+ *     of false positives in testing (French singer Claude Nougaro, May 68, Russian
+ *     adjective "Искусственный"); all must be excluded while real AI articles are
+ *     not hurt;
+ *   - `parseTrendsRss` in `fetch-google-trends.mjs`: traffic is in the **namespaced
+ *     tag** `<ht:approx_traffic>` and is a coarse string like '2000+' (not parsed
+ *     as a number).
  *
- * 另有两条门禁：脚本必须有**直跑守卫**（import 不产生网络副作用），
- * 以及 trend.js 侧的两个纯摊平函数。
+ * Two other gates: scripts must have a **direct-run guard** (import causes no
+ * network side effects), plus the two pure flatteners on the trend.js side.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -37,9 +40,9 @@ const t = (name, fn) => {
 
 console.log('\n新榜抓取器测试（2026-10-16）');
 
-/* ---------------- HN 首页 ---------------- */
+/* ---------------- HN front page ---------------- */
 
-/** 真实响应片段（2026-10-16 取，字段名逐字保留） */
+/** Real response fragment (captured 2026-10-16; field names kept verbatim) */
 const HN_HIT = {
   title: 'Muse Spark Open', url: 'https://research.meta.ai/blog/muse-spark-open',
   points: 631, num_comments: 360, created_at: '2026-10-15T17:47:39Z', objectID: '50107379', author: 'bigwheels',
@@ -63,7 +66,7 @@ t('★ normalizeHn：自帖（url 为 null）回落到 HN 讨论页，不产出�
   assert.equal(rows.length, 1);
   assert.equal(rows[0].url, 'https://news.ycombinator.com/item?id=50100000');
   assert.equal(rows[0].external, '', 'external 是空的（页面据此标"讨论"）');
-  // ★ points 为 null 要保留 null —— 0 分与"还没统计"是两件事
+  // ★ Keep null when points is null -- 0 points and "not counted yet" are two different things
   assert.equal(rows[0].points, null, '缺失的分数不能被当成 0');
 });
 
@@ -89,7 +92,7 @@ t('★ flattenHnTop（trend.js 侧）：按 HN 名次排，不依赖数组顺序
   assert.deepEqual(flattenHnTop(null), []);
 });
 
-/* ---------------- 维基关注度 ---------------- */
+/* ---------------- Wikipedia attention ---------------- */
 
 t('★ isAiArticle：真 AI 词条命中（含各语种）', () => {
   const cases = [
@@ -105,21 +108,21 @@ t('★ isAiArticle：真 AI 词条命中（含各语种）', () => {
 });
 
 t('★ isAiArticle：实测撞到过的三类误报必须排掉', () => {
-  // ① 人名（fr 榜里真有 Claude Nougaro 这个歌手）
+  // 1) Person name (the French board really has singer Claude Nougaro)
   assert.equal(isAiArticle('Claude_Nougaro', 'fr.wikipedia'), false);
   assert.equal(isAiArticle('Claude_Monet', 'fr.wikipedia'), false);
-  // ② 子串误伤（Mai_68 里有 "ai"）
+  // 2) Substring false positive ("ai" inside Mai_68)
   assert.equal(isAiArticle('Mai_68', 'fr.wikipedia'), false);
-  // ③ 俄文的**形容词**「Искусственный」（"人造的"，正是消歧义页）
+  // 3) The Russian **adjective** "Искусственный" ("man-made", exactly the disambiguation page)
   assert.equal(isAiArticle('Искусственный', 'ru.wikipedia'), false);
-  // ④ 逗号后的限定从句：主题是色情内容，不是 AI
+  // 4) Qualifier clause after a comma: the topic is adult content, not AI
   assert.equal(isAiArticle('Порнография,_сгенерированная_искусственным_интеллектом', 'ru.wikipedia'), false);
 });
 
 t('★ isAiArticle：③④ 排掉的同时，白名单与"主角在开头"的条目不能被误伤', () => {
-  // Искусственный интеллект 的形容词在**开头且后面跟名词** —— 必须仍然通过
+  // The adjective in Искусственный интеллект is **at the start and followed by a noun** -- must still pass
   assert.ok(isAiArticle('Искусственный_интеллект', 'ru.wikipedia'));
-  // 白名单里的条目永远通过（哪怕形态特殊）
+  // Whitelisted entries always pass (even if shaped unusually)
   for (const [proj, arts] of Object.entries(AI_ARTICLES)) {
     for (const a of arts) assert.ok(isAiArticle(a, proj), `${proj} 白名单条目「${a}」被误伤`);
   }
@@ -158,14 +161,14 @@ t('★ flattenWikiAttention（trend.js 侧）：按浏览量降序，trend 缺�
   const rows = flattenWikiAttention(snap);
   assert.deepEqual(rows.map((r) => r.views), [56162, 8941, 670]);
   assert.equal(rows[1].trend, null, '没有走势就是 null，不是 1.0');
-  // 展示标题去掉了消歧义后缀
+  // Display title has the disambiguation suffix stripped
   const withParen = flattenWikiAttention({ sources: [{ key: 'zh', name: 'zh', items: [{ title: 'Claude_(语言模型)', url: 'u', views: 775 }] }] });
   assert.equal(withParen[0].label, 'Claude');
 });
 
-/* ---------------- Google 趋势 ---------------- */
+/* ---------------- Google Trends ---------------- */
 
-/** 真实 feed 片段（2026-10-16 取的 US 首条，命名空间标签逐字保留） */
+/** Real feed fragment (first US item captured 2026-10-16; namespaced tags kept verbatim) */
 const GT_ITEM = `
 		<title>sydney sweeney</title>
 		<ht:approx_traffic>2000+</ht:approx_traffic>
@@ -213,7 +216,7 @@ t('★ REGIONS：不含 CN（端点对 geo=CN 返回 400，这是事实不是遗
   const codes = REGIONS.map((r) => r.code);
   assert.ok(!codes.includes('CN'), '不该列 CN：Google 趋势没有中国大陆区域');
   assert.equal(new Set(codes).size, codes.length, '区域码重复');
-  // 用户点名的中文内容：HK / TW 必须在
+  // Chinese content requested by the user: HK / TW must be present
   assert.ok(codes.includes('HK') && codes.includes('TW'), '缺中文区域（HK/TW）');
   for (const r of REGIONS) assert.ok(r.label, `${r.code} 缺显示名`);
 });
@@ -229,11 +232,11 @@ t('★ flattenGoogleTrends（trend.js 侧）：只取选中区域的块；地区
   assert.deepEqual(flattenGoogleTrends(null, 'US'), []);
 });
 
-/* ---------------- 抖音 / 小红书（2026-10-16 晚，uapis 镜像通路） ---------------- */
+/* ---------------- Douyin / Xiaohongshu (2026-10-16 evening, uapis mirror route) ---------------- */
 
 import { BOARDS, formatHotValue, normalizeItems, buildSnapshot } from '../../../scripts/fetch-video-boards.mjs';
 
-/** 真实响应片段（2026-10-16 取自 uapis，字段名逐字保留，只留 2 条） */
+/** Real response fragment (from uapis 2026-10-16; field names kept verbatim, only 2 items kept) */
 const UAPIS_DOUYIN = {
   type: 'douyin', update_time: '2026-10-16T10:19:45.410Z',
   list: [
@@ -241,7 +244,7 @@ const UAPIS_DOUYIN = {
     { index: 2, title: '没有链接的坏行', url: '', hot_value: '1' },
   ],
 };
-/** 小红书的 hot_value 是带单位的串（"947.5w"），与抖音的原始数字不同形 */
+/** Xiaohongshu hot_value is a string with a unit ("947.5w"), unlike Douyin raw numbers */
 const UAPIS_XHS = {
   type: 'xiaohongshu', update_time: '2026-10-16T08:51:59.754Z',
   list: [
@@ -281,7 +284,7 @@ t('★ buildSnapshot：与 cn-hot.json 同形（sources/key/name/fetchedAt/items
   assert.equal(snap.sources[0].name, '抖音热榜');
   assert.equal(snap.sources[1].key, 'xiaohongshu');
   assert.ok(snap.sources[0].items[0].url.startsWith('https://www.douyin.com'));
-  // 与 flattenHotList 的消费约定对齐：title/url/extra 三件套
+  // Align with flattenHotList consumption contract: title/url/extra trio
   for (const s of snap.sources) for (const it of s.items) {
     assert.ok(it.title && it.url, '条目必须有标题与链接');
     assert.equal(typeof it.extra, 'string');
@@ -289,14 +292,14 @@ t('★ buildSnapshot：与 cn-hot.json 同形（sources/key/name/fetchedAt/items
 });
 
 t('★ BOARDS：key 与 boards.js 的来源 slug 对齐（面板/标签/索引都靠它）', () => {
-  // 2026-10-22：由 2 个扩到 6 个（同一镜像的百度 / V2EX / 腾讯新闻 / 快手）
+  // 2026-10-22: expanded from 2 to 6 (Baidu / V2EX / QQ News / Kuaishou from the same mirror)
   assert.deepEqual(BOARDS.map((b) => b.key), ['douyin', 'xiaohongshu', 'baidu', 'v2ex', 'qqnews', 'kuaishou']);
   assert.ok(BOARDS.every((b) => b.url.startsWith('https://')), '端点必须是 https');
-  // 每个 key 都必须是 boards.js 里真实存在的来源
+  // Every key must be a real source in boards.js
   for (const b of BOARDS) assert.ok(SOURCE_SLUGS.includes(b.key), `${b.key} 不在 SOURCE_SLUGS 里`);
 });
 
-/* ---------------- 门禁 ---------------- */
+/* ---------------- Gates ---------------- */
 
 t('★ 新抓取脚本都有直跑守卫（import 不产生网络副作用）', () => {
   for (const f of ['fetch-hn-top.mjs', 'fetch-wiki-attention.mjs', 'fetch-google-trends.mjs', 'fetch-video-boards.mjs']) {

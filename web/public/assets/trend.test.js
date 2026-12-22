@@ -1,13 +1,13 @@
 /**
- * trend.js 的纯逻辑测试。
+ * Pure-logic tests for trend.js.
  *
- * 为什么只测这几个函数：trend.js 其余部分是"取数据 + 塞进 DOM"，
- * 真正会**静默出错值**的是这两段 ——
- *   1. 手写的 YAML 子集解析（上游格式一变就可能解析出错值而不是报错）
- *   2. 评测行的字段提取与"同一模型取最高分"的合并规则
- * 所以测试集中打在这两处，并用**上游真实响应片段**做 fixture（不是编的样例）。
+ * Why only these functions are tested: the rest of trend.js is "fetch data + stuff it into the DOM",
+ * while the two pieces that can truly **fail silently with wrong values** are these --
+ *   1. the hand-written YAML subset parser (if upstream's format changes it may parse a wrong value instead of erroring)
+ *   2. eval-row field extraction and the "take the highest score per model" merge rule
+ * So the tests concentrate on these two, using **real upstream response fragments** as fixtures (not made-up samples).
  *
- * 用真实的 polyglot_leaderboard.yml 片段：前 3 个元素（含缩进与类型混合）。
+ * Uses a real polyglot_leaderboard.yml fragment: the first 3 elements (including indentation and mixed types).
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -38,7 +38,7 @@ const t = (name, fn) => {
   }
 };
 
-/** 异步版 t()：取数节奏（退避/重试）必须真实 await 才能验，计数与报告同一条路 */
+/** Async version of t(): fetch pacing (backoff/retry) must actually be awaited to verify; counting and reporting share one path */
 const ta = async (name, fn) => {
   try {
     await fn();
@@ -52,10 +52,10 @@ const ta = async (name, fn) => {
 
 console.log('\ntrend.js 纯逻辑测试');
 
-/* ---------------- YAML 子集解析 ---------------- */
+/* ---------------- YAML subset parsing ---------------- */
 
-// 取自 https://raw.githubusercontent.com/Aider-AI/aider/main/aider/website/_data/polyglot_leaderboard.yml
-// 的真实片段（2026-09 实测），保留原始缩进与值形态。
+// From https://raw.githubusercontent.com/Aider-AI/aider/main/aider/website/_data/polyglot_leaderboard.yml
+// -- a real fragment (measured 2026-09), keeping original indentation and value shapes.
 const REAL_YAML = `- dirname: 2025-02-25-20-23-07--gemini-pro
   test_cases: 225
   model: Gemini 2.0 Pro exp-02-05
@@ -97,7 +97,7 @@ t('解析出正确的键值（字符串 / 数字 / 带括号与空格的模型�
   assert.equal(a.model, 'Gemini 2.0 Pro exp-02-05');
   assert.equal(a.pass_rate_2, 35.6);
   assert.equal(a.edit_format, 'whole');
-  assert.equal(a.date, '2025-02-25'); // 日期保持字符串，**不做** Date 解析
+  assert.equal(a.date, '2025-02-25'); // Dates stay strings; **no** Date parsing
   assert.equal(a.total_cost, 0);
 });
 
@@ -119,14 +119,14 @@ t('顶层不是 "- " 开头的行 → 抛错', () => {
   assert.throws(() => parseFlatYamlList('model: x\n'), /超出最小 YAML 子集/);
 });
 
-/* ---------------- Aider 榜单合并规则 ---------------- */
+/* ---------------- Aider board merge rule ---------------- */
 
 t('同一模型的多行取最高 pass_rate_2，并按分数降序', () => {
   const rows = bestAiderRows([
     { model: 'A', pass_rate_2: 10 },
     { model: 'B', pass_rate_2: 50 },
-    { model: 'A', pass_rate_2: 30 }, // 更高 → 应取代 10
-    { model: 'A', pass_rate_2: 20 }, // 更低 → 应被忽略
+    { model: 'A', pass_rate_2: 30 }, // Higher → should replace 10
+    { model: 'A', pass_rate_2: 20 }, // Lower → should be ignored
   ]);
   assert.deepEqual(
     rows.map((r) => [r.model, r.rate]),
@@ -144,9 +144,9 @@ t('缺 model 或缺 pass_rate_2 的行被丢弃（不让 undefined 参与排序�
   assert.deepEqual(rows.map((r) => r.model), ['E']);
 });
 
-/* ---------------- 评测行规范化 ---------------- */
+/* ---------------- Eval row normalization ---------------- */
 
-// 字段名与形态取自 datasets-server 对 open-llm-leaderboard/contents 的真实响应
+// Field names and shapes from datasets-server's real response for open-llm-leaderboard/contents
 const EVAL_ROW = {
   eval_name: '01-ai_Yi-1.5-34B_bfloat16',
   fullname: '01-ai/Yi-1.5-34B',
@@ -157,7 +157,7 @@ const EVAL_ROW = {
   GPQA: 4.5,
   'MMLU-PRO': 40.732121749408975,
   '#Params (B)': 34.389,
-  // Model 字段是重 HTML，**不应**被使用
+  // The Model field is heavy HTML and **should not** be used
   Model: '<a target="_blank" href="https://huggingface.co/01-ai/Yi-1.5-34B">…</a>',
 };
 
@@ -182,7 +182,7 @@ t('某项子分数缺失时是 null，不是 NaN/0（避免把缺失画成 0 分
   assert.equal(m.gpqa, null);
 });
 
-/* ---------------- 展示工具 ---------------- */
+/* ---------------- Display helpers ---------------- */
 
 t('compact：千/百万缩写，边界正确', () => {
   assert.equal(compact(999), '999');
@@ -205,7 +205,7 @@ t('esc：上游文本里的尖括号/引号必须转义（模型名可能带奇�
   assert.equal(esc(`a"b'c`), 'a&quot;b&#39;c');
 });
 
-/* ---------------- 名次徽章与条形图 ---------------- */
+/* ---------------- Rank badges and bar charts ---------------- */
 
 t('rankBadge：前三名带奖牌 class，其余只有序号', () => {
   assert.equal(rankBadge(1), '<span class="rank r1">1</span>');
@@ -216,20 +216,20 @@ t('rankBadge：前三名带奖牌 class，其余只有序号', () => {
 t('bar：宽度相对本批最大值，且缺失/零值不会算成 NaN%', () => {
   assert.match(bar(50, 100), /--w:50\.0%/);
   assert.match(bar(100, 100), /--w:100\.0%/);
-  // 最大值缺失或为 0 时不该画（否则会算出 Infinity/NaN 宽度）
+  // When the max is missing or 0 it should not draw (otherwise widths compute to Infinity/NaN)
   assert.equal(bar(5, 0), '');
   assert.equal(bar(5, null), '');
   assert.equal(bar('abc', 10), '');
-  // 极小的值也要看得见那一条，所以有 2% 下限
+  // Tiny values still need a visible bar, hence the 2% floor
   assert.match(bar(0.1, 100), /--w:2\.0%/);
 });
 
-/* ---------------- 过滤 / 排序（applyBoardState） ---------------- */
+/* ---------------- Filtering / sorting (applyBoardState) ---------------- */
 
 const BS_ROWS = [
   { name: 'B', task: 'text', score: 10 },
   { name: 'A', task: 'image', score: 30 },
-  { name: 'C', task: 'text', score: null }, // 空值
+  { name: 'C', task: 'text', score: null }, // Empty value
   { name: 'D', task: 'image', score: 20 },
 ];
 const BS_COLS = [
@@ -244,7 +244,7 @@ t('applyBoardState：按数值降序', () => {
 });
 
 t('★ applyBoardState：空值恒排最后，**升序也不例外**', () => {
-  // 升序时如果不管空值，C(空)会跑到最前面，读者看到的是一个由空值组成的假榜
+  // If ascending ignores empty values, C(empty) would jump to the top and readers would see a fake board made of empty values
   const asc = applyBoardState(BS_ROWS, BS_COLS, { sort: { index: 2, dir: 'asc' } });
   assert.deepEqual(asc.map((r) => r.name), ['B', 'D', 'A', 'C'], '升序时空值没有排在最后');
   const desc = applyBoardState(BS_ROWS, BS_COLS, { sort: { index: 2, dir: 'desc' } });
@@ -254,7 +254,7 @@ t('★ applyBoardState：空值恒排最后，**升序也不例外**', () => {
 t('applyBoardState：分组过滤', () => {
   const out = applyBoardState(BS_ROWS, BS_COLS, { group: 'image' }, { groupField: 'task' });
   assert.deepEqual(out.map((r) => r.name).sort(), ['A', 'D']);
-  // '*' 表示不过滤
+  // '*' means no filtering
   assert.equal(applyBoardState(BS_ROWS, BS_COLS, { group: '*' }, { groupField: 'task' }).length, 4);
 });
 
@@ -282,7 +282,7 @@ t('applyBoardState：空输入与无效 sort 不炸', () => {
   assert.equal(applyBoardState(BS_ROWS, BS_COLS, {}).length, 4);
 });
 
-/* ---------------- 每日论文 ---------------- */
+/* ---------------- Daily papers ---------------- */
 
 t('normalizePaper：从 {paper:{…}} 里取出标题/点赞/日期', () => {
   const r = normalizePaper({
@@ -291,20 +291,20 @@ t('normalizePaper：从 {paper:{…}} 里取出标题/点赞/日期', () => {
   });
   assert.equal(r.title, 'A Paper');
   assert.equal(r.votes, 42);
-  assert.equal(r.date, '2026-09-21'); // 只留到日
-  assert.equal(normalizePaper({ paper: {} }), null); // 没标题就丢掉
+  assert.equal(r.date, '2026-09-21'); // Keep only down to the day
+  assert.equal(normalizePaper({ paper: {} }), null); // Drop entries with no title
 });
 
 t('rankPapers：按点赞降序，同一标题去重', () => {
   const rows = rankPapers([
     { paper: { title: 'B', upvotes: 5 } },
     { paper: { title: 'A', upvotes: 9 } },
-    { paper: { title: 'B', upvotes: 1 } }, // 重复标题
+    { paper: { title: 'B', upvotes: 1 } }, // Duplicate titles
   ]);
   assert.deepEqual(rows.map((r) => r.title), ['A', 'B']);
 });
 
-/* ---------------- GitHub 仓库榜 ---------------- */
+/* ---------------- GitHub repo board ---------------- */
 
 t('rankRepos：有当期增量就按增量排，否则退回总星标', () => {
   const withGain = rankRepos(
@@ -314,7 +314,7 @@ t('rankRepos：有当期增量就按增量排，否则退回总星标', () => {
     ],
     'stargazers_count'
   );
-  // 这个测试的 key 就是总星标，所以按总星标排
+  // This test's key is total stars, so sort by total stars
   assert.deepEqual(withGain.map((r) => r.full_name), ['a/x', 'b/y']);
 });
 
@@ -323,7 +323,7 @@ t('rankRepos：缺 full_name 的条目被丢弃（不让 undefined 进榜）', (
   assert.deepEqual(rows.map((r) => r.full_name), ['ok/r']);
 });
 
-/* ---------------- models.dev 摊平 ---------------- */
+/* ---------------- Flattening models.dev ---------------- */
 
 t('flattenModelsDev：把 provider→models 嵌套摊平，并按发布日期降序', () => {
   const rows = flattenModelsDev({
@@ -331,7 +331,7 @@ t('flattenModelsDev：把 provider→models 嵌套摊平，并按发布日期降
     prov2: { name: 'Prov Two', models: { 'y/new': { id: 'y/new', name: 'New', release_date: '2026-05-01', limit: { context: 1000000 }, cost: { input: 1.4, output: 4.4 } } } },
   });
   assert.equal(rows.length, 2);
-  assert.equal(rows[0].name, 'New'); // 新的在前
+  assert.equal(rows[0].name, 'New'); // Newest first
   assert.equal(rows[0].provider, 'Prov Two');
   assert.equal(rows[0].context, 1000000);
   assert.equal(rows[0].costIn, 1.4);
@@ -361,28 +361,28 @@ t('fmtCost：免费写"免费"，缺失写 —，不堆小数', () => {
 
 /* ---------------- SWE-bench ---------------- */
 
-// 形态取自 swe-bench.github.io/data/leaderboards.json 的真实响应（2026-09 实测）
+// Shapes from swe-bench.github.io/data/leaderboards.json's real response (measured 2026-09)
 const SWE_REAL = [
   {
     name: 'Verified',
     results: [
       { model_display: 'Claude 4.5 Opus', resolved: 79.2, date: '2025-12-05', model_org: 'Anthropic', cost: null },
-      { model_display: 'Claude 4.5 Opus', resolved: 75.0, date: '2025-11-01', model_org: 'Anthropic' }, // 同模型更早更低的提交
+      { model_display: 'Claude 4.5 Opus', resolved: 75.0, date: '2025-11-01', model_org: 'Anthropic' }, // An earlier, lower submission of the same model
       { model_display: 'Doubao-Seed-Code', resolved: 78.8, date: '2025-09-28', model_org: 'ByteDance' },
-      { model_display: 'No Score Model', resolved: null }, // 无成绩 → 丢弃
+      { model_display: 'No Score Model', resolved: null }, // No score → drop
       { model_display: 'Claude 4 Sonnet', resolved: 76.8, date: '2025-08-04', model_org: 'Anthropic', cost: 120.5 },
-      { agent: 'Only Agent No Model', resolved: 50.0, date: '2025-07-01' }, // 没 model_display → 用 agent 兜底
+      { agent: 'Only Agent No Model', resolved: 50.0, date: '2025-07-01' }, // No model_display → fall back to agent
     ],
   },
   { name: 'Lite', results: [{ model_display: 'X', resolved: 60.33, date: '2025-01-01' }] },
 ];
 
 t('★ SWE-bench 的 resolved 直接当百分数用，**不乘 100**', () => {
-  // 实测官方的 resolved 最大是 79.2（不是 0.792），所以这里绝不能 ×100
+  // Measured: the official maximum resolved is 79.2 (not 0.792), so it must never be ×100 here
   const rows = rankSweBench(SWE_REAL, 'Verified');
   assert.equal(rows[0].score, 79.2, 'resolved 被换算过了');
   assert.ok(rows.every((r) => r.score >= 0 && r.score <= 100), '有超出 0-100 的解决率');
-  // 页面上写的是 `num(r.score,1)+'%'`，即 79.2% 而不是 7920%
+  // The page writes `num(r.score,1)+'%'`, i.e. 79.2% not 7920%
   assert.equal(`${rows[0].score}%`, '79.2%');
 });
 
@@ -423,7 +423,7 @@ t('rankSweBench：指定不存在的子榜时回落到第一个（不返回空�
 t('rankSweBench：空输入不炸', () => {
   assert.deepEqual(rankSweBench([], 'Verified'), []);
   assert.deepEqual(rankSweBench(null), []);
-  assert.deepEqual(rankSweBench([{ name: 'X' }], 'X'), []); // 没有 results
+  assert.deepEqual(rankSweBench([{ name: 'X' }], 'X'), []); // No results
 });
 
 t('sweBoardNames：只取名字，过滤空值', () => {
@@ -431,7 +431,7 @@ t('sweBoardNames：只取名字，过滤空值', () => {
   assert.deepEqual(sweBoardNames(null), []);
 });
 
-/* ---------------- 榜单列表（前 N 行） ---------------- */
+/* ---------------- Board list (first N rows) ---------------- */
 
 const CARD_ROWS = [
   { __rank: 1, model: 'A/big', score: 79.2 },
@@ -452,14 +452,14 @@ t('cardList：有地址的行是整行 <a>（新标签、rel 齐全），带名�
 });
 
 t('★ cardList：没有地址的行不产出 <a>（不可点的行不该看着可点）', () => {
-  // 5 个榜单整个没有 link（aider / newmodels / swebench / orAuthors / orPerf）
+  // 5 boards have no link at all (aider / newmodels / swebench / orAuthors / orPerf)
   const noLink = cardList(CARD_ROWS, { title: (r) => esc(r.model), value: (r) => `${r.score}%` });
   assert.ok(!noLink.includes('<a '), '没有 link 却产出了链接');
   assert.equal((noLink.match(/<span class="li"/g) || []).length, 2);
 
-  // ★ 逐行判：link 存在但**这一行**取到空值时也必须回落到不可点 ——
-  //   `orApps` 给的就是 `link: (r) => r.url`，而个别行的 url 就是空。
-  //   按榜判会产出 `<a href="">`，一点跳回当前页。
+  // ★ Decided per row: when link exists but **this row** yields an empty value, it must still fall back to non-clickable --
+  //   `orApps` provides exactly `link: (r) => r.url`, and some rows' url is empty.
+  //   Deciding per board would produce `<a href="">`, and a click jumps back to the current page.
   const perRow = cardList(CARD_ROWS, {
     title: (r) => esc(r.model),
     link: (r) => (r.__rank === 1 ? 'https://example.com/a' : ''),
@@ -483,12 +483,12 @@ t('★ cardList：整行链接里不再套一层 <a>（本站踩过 <a> 套 <a> 
     title: (r) => esc(r.model),
     link: (r) => `https://example.com/${r.model}`,
   });
-  // 每行恰好一个 <a>：行本身。title / value / meta 一律不得产出 <a>
+  // Exactly one <a> per row: the row itself. title / value / meta must never produce <a>
   assert.equal((html.match(/<a /g) || []).length, CARD_ROWS.length);
 });
 
 t('★ cardList：标题必须由调用方转义 —— 不转义的 HTML 会被当结构执行', () => {
-  // 第二行的 model 是 <img src=x>，调用方规范用 esc() 包一层
+  // The second row's model is <img src=x>; callers should wrap it in esc()
   const html = cardList(CARD_ROWS, { title: (r) => esc(r.model), value: () => '', meta: () => '' });
   assert.ok(!html.includes('<img'), '列表里出现了未转义的 HTML');
   assert.ok(html.includes('&lt;img'));
@@ -498,20 +498,20 @@ t('cardList：空数据给一句空态，不是空白', () => {
   assert.match(cardList([], { title: () => '', value: () => '', meta: () => '' }), /没有数据/);
 });
 
-/* ---------------- OpenRouter 用量榜 ---------------- */
+/* ---------------- OpenRouter usage board ---------------- */
 
 /**
- * fixture 照抄真实的行形态（字段名与实测一致，见 docs/trend-sources.md）：
- * 同一模型的 standard / batch / free 是**三行**，日期是 `YYYY-MM-DD 00:00:00`。
+ * The fixture copies the real row shape (field names match measurements; see docs/trend-sources.md):
+ * standard / batch / free of the same model are **three rows**, and dates are `YYYY-MM-DD 00:00:00`.
  */
 const OR_ROWS = [
-  // 最新一天 D2
+  // Latest day D2
   { date: '2026-09-29 00:00:00', model_permaslug: 'openai/gpt-5-20260901', variant: 'standard', rankingMetricValue: 1000, count: 10 },
   { date: '2026-09-29 00:00:00', model_permaslug: 'openai/gpt-5-20260901', variant: 'batch', rankingMetricValue: 500, count: 5 },
   { date: '2026-09-29 00:00:00', model_permaslug: 'openai/gpt-5-20260901', variant: 'free', rankingMetricValue: 100, count: 3 },
   { date: '2026-09-29 00:00:00', model_permaslug: 'z-ai/glm-5-20260801', variant: 'standard', rankingMetricValue: 800, count: 7 },
-  { date: '2026-09-29 00:00:00', model_permaslug: '', variant: 'standard', rankingMetricValue: 999, count: 1 }, // 实测存在的空 slug
-  // 前一天 D1：不该进入榜单
+  { date: '2026-09-29 00:00:00', model_permaslug: '', variant: 'standard', rankingMetricValue: 999, count: 1 }, // An empty slug that really exists in the data
+  // Previous day D1: should not enter the board
   { date: '2026-09-28 00:00:00', model_permaslug: 'openai/gpt-5-20260901', variant: 'standard', rankingMetricValue: 77777, count: 999 },
 ];
 
@@ -520,7 +520,7 @@ t('★ openrouterBoard：只用最新一天的数据（旧日期不能混进来�
   assert.equal(date, '2026-09-29 00:00:00');
   assert.equal(total, 2400, `总量应为 1000+500+100+800，实得 ${total}`);
   assert.equal(rows.length, 2, '应当是 2 个模型（空 slug 那行不算）');
-  // 77777 属于前一天：出现在任何一行上都说明窗口没卡住
+  // 77777 belongs to the previous day: seeing it on any row means the window isn't clamped
   assert.ok(!rows.some((r) => r.tokens === 77777), '混进了旧日期的用量');
 });
 
@@ -558,7 +558,7 @@ const OR_MODELS = {
 t('★ openrouterNames：id 精确命中优先，其次 canonical_slug', () => {
   const nameOf = openrouterNames(OR_MODELS.data);
   assert.equal(nameOf('openai/gpt-5-20260901'), 'OpenAI: GPT-5');
-  // 用量行给的是 z-ai/glm-5-20260801，清单 id 是 z-ai/glm-5、canonical 才是长的那串
+  // The usage row gives z-ai/glm-5-20260801; the catalog id is z-ai/glm-5 and the canonical is the long one
   assert.equal(nameOf('z-ai/glm-5-20260801'), 'Z.ai: GLM 5 (batch)');
 });
 
@@ -570,8 +570,8 @@ t('★ openrouterNames：取不到就返回 null（不编名字）', () => {
 });
 
 t('★ openrouterNames：去日期后缀匹配时优先取非 (batch) 的名字', () => {
-  // 真实数据里同一个 canonical 可能只有 (batch) 那条在清单里；
-  // 但若两条都在，应当给读者基座名而不是 batch 名
+  // In real data, a given canonical may have only the (batch) row in the catalog;
+  // but if both are present, readers should get the base name, not the batch name
   const both = [
     { id: 'x/m-1', name: 'X: M (batch)', canonical_slug: 'x/m-1-20260101' },
     { id: 'x/m-2', name: 'X: M', canonical_slug: 'x/m-20260101' },
@@ -582,16 +582,16 @@ t('★ openrouterNames：去日期后缀匹配时优先取非 (batch) 的名字'
 t('★ openrouterLabel：有名字用名字，没名字回落成去日期去厂商的 slug', () => {
   const nameOf = openrouterNames(OR_MODELS.data);
   assert.equal(openrouterLabel('openai/gpt-5-20260901', nameOf), 'OpenAI: GPT-5');
-  // 取不到名字时，至少不要把 `vendor/` 前缀和日期一起甩给读者
+  // When no name can be found, at least don't dump the `vendor/` prefix and date on the reader
   assert.equal(openrouterLabel('typesafe/jev-1.13-20260917', nameOf), 'jev-1.13');
 });
 
 
-/* ---------------- OpenRouter 的四张榜 ---------------- */
+/* ---------------- OpenRouter's four boards ---------------- */
 
 t('★ growthPct：climbing 是百分数、breakouts 是比率（同一接口里两种单位）', () => {
-  // 实测：climbing 给 359.85（= +359.85%），breakouts 给 3.57（= +357%）。
-  // 不区分就会把突破榜整条压到上升榜末尾，而页面上不会报错。
+  // Measured: climbing gives 359.85 (= +359.85%), breakouts gives 3.57 (= +357%).
+  // Not distinguishing them would push the whole breakouts board to the bottom of the climbing board, with no page error.
   assert.equal(growthPct(359.85, 'climbing'), 359.85);
   assert.equal(growthPct(3.57, 'breakouts'), 357);
   assert.ok(Math.abs(growthPct(0.65, 'breakouts') - 65) < 1e-9);
@@ -643,7 +643,7 @@ t('★ rankPerformance：延迟越小越前、吞吐越大越前（两个视角�
   ];
   assert.deepEqual(rankPerformance(data, 'latency').map((r) => r.slug), ['b', 'a']);
   assert.deepEqual(rankPerformance(data, 'throughput').map((r) => r.slug), ['b', 'a']);
-  // 反过来构造：延迟高但吞吐也高，两个视角就应当给出不同顺序
+  // Constructed the other way around: high latency but also high throughput, so the two views should give different orders
   const data2 = [
     { slug: 'fast', p50_latency: 100, p50_throughput: 10 },
     { slug: 'big', p50_latency: 5000, p50_throughput: 900 },
@@ -669,7 +669,7 @@ t('rankApps：按 token 降序，取 app.title 与链接', () => {
 
 t('★ flattenMedia：video/stt 多套一层 data.data（按同一种形状解析只会出一行）', () => {
   const inner = { data: [{ x: '2026-09-28', ys: { 'a/one': 5, 'b/two': 9, Others: 100 } }] };
-  // 图像是 {data:[…]}，视频/语音是 {data:{data:[…]}}
+  // Image is {data:[…]}, video/speech are {data:{data:[…]}}
   assert.deepEqual(flattenMedia({ data: inner.data }).map((r) => r.slug), ['b/two', 'a/one']);
   assert.deepEqual(flattenMedia(inner).map((r) => r.slug), ['b/two', 'a/one']);
 });
@@ -692,22 +692,22 @@ t('flattenMedia：空输入不炸', () => {
   assert.deepEqual(flattenMedia({ data: [] }), []);
 });
 
-/* ---------------- cardList 的可选字段（真实故障复现） ---------------- */
+/* ---------------- cardList optional fields (real bug reproduced) ---------------- */
 
 /**
- * ★ 这一组对着一次真实故障：`cfg.meta` 没给的榜单（已移除的 aaBench）在渲染时
- * 抛 `cfg.meta is not a function`，整块面板变成"读取失败"。
+ * ★ This group targets a real bug: a board without `cfg.meta` (the removed aaBench) threw
+ * `cfg.meta is not a function` during rendering, turning the whole panel into "read failed".
  *
- * 成因是一个看着像判空、其实先调用了的写法：`cfg.value(r) ? … : ''`
- * —— `cfg.meta(r)` 在 `?` 之前就执行了。而详情路径（当时还在）用的是
- * `cfg.card.meta ? … : ''`（先判存在），两处语义不一致，于是"省略 meta"
- * 在一处没事、在另一处崩。
+ * The cause was code that looked like a null check but called first: `cfg.value(r) ? … : ''`
+ * -- `cfg.meta(r)` ran before the `?`. The detail path (still there then) used
+ * `cfg.card.meta ? … : ''` (existence check first), so the two sides disagreed, and "omitting meta"
+ * was fine in one place and crashed in the other.
  */
 t('★ cardList：没有 meta 时不能抛错（它就是那个真实故障）', () => {
   const html = cardList([{ __rank: 1, name: 'X' }], {
     title: (r) => esc(r.name),
     value: (r) => r.name,
-    // 故意不给 meta —— 这正是当年 aaBench 的样子
+    // Deliberately gives no meta -- exactly what aaBench looked like back then
   });
   assert.ok(html.includes('X'), '列表没渲染出来');
   assert.ok(!html.includes('li-meta'), '没有 meta 就不该产出那块 DOM');
@@ -728,19 +728,19 @@ t('cardList：meta 返回空串时不产出那块 DOM（空标签会占位但没
   assert.ok(!html.includes('li-meta'));
 });
 
-/* ---------------- 面板挂载：同 id 必须原地替换 ---------------- */
+/* ---------------- Panel mounting: the same id must be replaced in place ---------------- */
 
 /**
- * 一个够真的假容器 —— 只实现 attachPanel 用到的那几个方法。
+ * A fake container that's real enough -- implements only the few methods attachPanel uses.
  *
- * 为什么值得写这十几行：那个 bug（切子榜变成"追加"）**只有真的走一遍 DOM 行为
- * 才会暴露**，而本站的测试不跑浏览器。这个假容器把 `querySelector` /
- * `appendChild` / `replaceWith` / `children` 按真实语义实现，于是
- * "点击后容器里应当只有 1 个面板"这件事可以被断言。
+ * Why it's worth these ten-some lines: that bug (switching sub-boards becoming "appending") **only shows up by actually
+ * walking through DOM behavior**, and this site's tests don't run a browser. This fake container implements `querySelector` /
+ * `appendChild` / `replaceWith` / `children` with real semantics, so
+ * "after clicking, the container should hold exactly 1 panel" can be asserted.
  */
 function fakeRoot() {
-  // 只实现 attachPanel 用到的那几个方法，语义与真 DOM 一致：
-  // `replaceWith` = **新元素占据旧元素的位置**（旧元素被移出）。
+  // Implements only the methods attachPanel uses, with semantics matching the real DOM:
+  // `replaceWith` = **the new element takes the old element's place** (the old element is removed).
   const root = {
     _children: [],
     get children() { return this._children; },
@@ -750,8 +750,8 @@ function fakeRoot() {
     },
     appendChild(el) { this._children.push(el); return el; },
   };
-  // ★ 元素的 id 必须是 `panel-<id>`（与 panel() 里 `el.id = \`panel-${id}\`` 一致），
-  // 否则 attachPanel 的 `#panel-<id>` 查不到，测试会"永远走追加分支"而假装通过。
+  // ★ The element's id must be `panel-<id>` (matching `el.id = \`panel-${id}\`` in panel()),
+  // otherwise attachPanel's `#panel-<id>` lookup fails and the test "always takes the append branch" while pretending to pass.
   root.newPanel = (id, content = `panel:${id}`) => ({
     id: `panel-${id}`,
     className: 'panel',
@@ -759,7 +759,7 @@ function fakeRoot() {
     innerHTML: content,
     replaceWith(next) {
       const i = root._children.indexOf(this);
-      if (i >= 0) root._children[i] = next; // 新元素留在旧元素的位置上
+      if (i >= 0) root._children[i] = next; // The new element stays where the old one was
     },
   });
   return root;
@@ -770,7 +770,7 @@ t('★ attachPanel：同 id 再挂一次是**替换**，不是追加（切子榜
   attachPanel(root, root.newPanel('orApps'), 'orApps');
   assert.equal(root.children.length, 1, '第一次挂载后面板数应为 1');
 
-  // 模拟"点击子榜 chip"：loader 被重新调用，又挂一个同 id 的面板
+  // Simulates "clicking a sub-board chip": the loader is called again, mounting another panel with the same id
   const next = root.newPanel('orApps');
   next.innerHTML = 'panel:orApps:week';
   attachPanel(root, next, 'orApps');
@@ -790,21 +790,21 @@ t('attachPanel：替换时**保持原来的位置**（否则面板会被挪到�
   const root = fakeRoot();
   attachPanel(root, root.newPanel('a'), 'a');
   attachPanel(root, root.newPanel('b'), 'b');
-  attachPanel(root, root.newPanel('a'), 'a'); // 重挂 a
+  attachPanel(root, root.newPanel('a'), 'a'); // Remount a
   assert.deepEqual(root.children.map((c) => c.datasetBoard), ['a', 'b'], 'a 不该被挪到 b 后面');
 });
 
-/* ---------------- 源码级门禁：面板挂载的唯一入口 ---------------- */
+/* ---------------- Source-level gate: the only entry point for panel mounting ---------------- */
 
 /*
- * `panel()` 曾经无条件 `panelsRoot.appendChild(el)`，而**切换子榜**的路径是
- * "重新调用 loader"（chip 点击 → loadOrApps('week')），于是每次切换都往
- * `#panels` 里**再塞一个同 id 的面板**：旧的仍在 DOM 里显示老数据，
- * 新的排在下面。页面上不报错、也不抛异常，读者只觉得"点了没反应"。
+ * `panel()` used to call `panelsRoot.appendChild(el)` unconditionally, and the path for **switching sub-boards** is
+ * "call the loader again" (chip click → loadOrApps('week')), so every switch **stuffed another panel with the same id**
+ * into `#panels`: the old one stays in the DOM showing old data,
+ * and the new one sits below. No page error, no exception; readers just feel "clicking does nothing".
  *
- * 上面三条 attachPanel 测试盯的是那个函数本身；这一条盯的是**唯一的调用方**——
- * 只要有人把 `panel()` 改回 `appendChild`，整条修复就失效，而函数测试照样全绿。
- * 所以这里直接读源码，钉住"panel() 必须经由 attachPanel 挂载"。
+ * The three attachPanel tests above watch that function itself; this one watches **its only caller** --
+ * if anyone changes `panel()` back to `appendChild`, the whole fix is void while the function tests stay green.
+ * So this reads the source directly, pinning "panel() must mount via attachPanel".
  */
 t('★ panel() 只能经由 attachPanel 挂载（改回 appendChild 会让切子榜重新变成追加）', () => {
   const src = readFileSync(new URL('./trend.js', import.meta.url), 'utf8');
@@ -812,10 +812,10 @@ t('★ panel() 只能经由 attachPanel 挂载（改回 appendChild 会让切子
   const end = body.indexOf('\n}\n', body.indexOf('attachPanel(rootFor(id), el, id)'));
   assert.ok(end > 0, '没找到 panel() 的函数体 —— 上面的切片定位已失效，请同步本条');
   const fn = body.slice(0, end);
-  // ★ 挂的容器是 `rootFor(id)`（该面板所属**主题段**，扁平页）而不是 `panelsRoot` ——
-  //   扁平站把面板按主题分段铺开，`rootFor` 找不到段时回落到 `panelsRoot`。
+  // ★ The mount container is `rootFor(id)` (the panel's **topic section** on the flat page), not `panelsRoot` --
+  //   the flat site lays panels out by topic section, and `rootFor` falls back to `panelsRoot` when no section is found.
   assert.match(fn, /attachPanel\(rootFor\(id\), el, id\)/, 'panel() 不再经由 attachPanel 挂载');
-  // 反证：函数体里不该再出现直接往容器里塞元素/HTML 的写法
+  // Counter-check: the function body must no longer contain direct element/HTML insertion into the container
   assert.doesNotMatch(
     fn,
     /(panelsRoot|root)\.(appendChild|insertAdjacent|innerHTML)/,
@@ -823,42 +823,42 @@ t('★ panel() 只能经由 attachPanel 挂载（改回 appendChild 会让切子
   );
 });
 
-/* ---------------- 源码级门禁：详情层已删除 ---------------- */
+/* ---------------- Source-level gate: the detail layer is gone ---------------- */
 
 /*
- * 2026-10-12 第八轮把"卡片 → 点开详情浮层"改成了"列表行 → 直达来源"，
- * 于是 `openDetail` / `detailFromCols` / `detailRow` 与 `[data-card]` 点击绑定
- * 全部删掉，`site.css` 里的 `.detail*` 也一并删了。
+ * The eighth round on 2026-10-12 changed "card → open detail overlay" to "list row → straight to the source",
+ * so `openDetail` / `detailFromCols` / `detailRow` and the `[data-card]` click binding were all removed,
+ * along with `.detail*` in `site.css`.
  *
- * 这一条钉住"别再长回来"：单独一个 `<dialog id="detail">` 与一段点击绑定
- * 各自都能"看起来像个小功能"被加回来，但那样就同时出现了两个打开原始页面的
- * 入口（行 + 浮层），而浮层里的字段与列表行是同一份数据 —— 两处维护必然漂移。
- * 真要再加，应当是**显式的产品决定**并同步改这几条断言与 README，而不是顺手加回来。
+ * This pins "don't let it grow back": a lone `<dialog id="detail">` and a click binding
+ * can each "look like a small feature" and be added back, but then there would be two entry points
+ * to the original page (row + overlay), while the overlay's fields and the list row are the same data -- two places to maintain will inevitably drift.
+ * If it's really wanted again, that should be an **explicit product decision** with these assertions and the README updated together, not slipped back in.
  */
 t('★ 详情层已删除：trend.js 里不该再有 openDetail / detailFromCols / data-card', () => {
   const src = readFileSync(new URL('./trend.js', import.meta.url), 'utf8');
-  // 只看**代码**：注释里出现这些名字是合法的（说明"这东西为什么被删掉"本来就该
-  // 写进注释），所以先把块注释与整行 // 注释剥掉再断言。
+  // Look at **code** only: these names in comments are legitimate (explaining "why this was deleted" should be
+  // written in comments), so block comments and whole-line // comments are stripped before asserting.
   const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^[ \t]*\/\/.*$/gm, '');
   assert.doesNotMatch(code, /\bopenDetail\b/, 'openDetail 又回来了（列表行已直达来源，不需要浮层）');
   assert.doesNotMatch(code, /\bdetailFromCols\b/, 'detailFromCols 又回来了');
   assert.doesNotMatch(code, /\bdetailRow\b/, 'detailRow 又回来了');
   assert.doesNotMatch(code, /data-card/, 'data-card 点击绑定又回来了（行本身现在带 href）');
-  // 反证：剥注释这一步没把文件剥空（正则写错时上面几条会"永远通过"）
+  // Counter-check: stripping comments didn't empty the file (if the regex is wrong, the assertions above would "always pass")
   assert.ok(code.includes('export function cardList'), '剥注释后找不到 cardList —— 上面的正则大概写错了');
 });
 
-/* ---------------- 评测榜取数节奏（退避 / 重试 / 限速，fetch 用桩） ---------------- */
+/* ---------------- Eval board fetch pacing (backoff / retry / rate limiting, fetch stubbed) ---------------- */
 
 /*
- * 2026-09-30 实测：datasets-server 对匿名请求限"每秒请求数"。旧实现 8 并发连发
- * 46 页会撞 429（本机 46 连发 44×200 + 2×429；无头加载真实页面还见过 13/46 页
- * 失败、以及连第一页都没拿到 → 整块面板报错）。
- * 取数层因此改成"低并发 + 批间错峰 + 指数退避"。这一节盯三件事：
- *   1. 退避序列本身（evalBackoffMs）；
- *   2. 线上参数没被悄悄改回"高并发连发"（EVAL_FETCH）；
- *   3. 重试行为：首页一次 429 能救回、救不回的页计入 failed 且不拖垮整榜。
- * fetch 用桩、延迟注入为 0 —— 测试不联网也不真等退避（见 FAST 策略）。
+ * Measured 2026-09-30: datasets-server rate-limits anonymous requests "per second". The old implementation's 8 concurrent
+ * bursts across 46 pages hit 429 (locally 46 bursts = 44×200 + 2×429; headless loading of the real page also saw 13/46 pages
+ * fail, and even failing to get the first page → the whole panel errors).
+ * So the fetch layer became "low concurrency + spaced batches + exponential backoff". This section watches three things:
+ *   1. the backoff sequence itself (evalBackoffMs);
+ *   2. the production parameters haven't quietly been changed back to "high-concurrency bursts" (EVAL_FETCH);
+ *   3. retry behavior: a single 429 on the first page can be recovered, unrecoverable pages count as failed without sinking the whole board.
+ * fetch is stubbed and injected delay is 0 -- tests don't hit the network or really wait out backoff (see the FAST policy).
  */
 
 t('evalBackoffMs：指数放大且封顶 5s（800ms → 1.6s → 3.2s → 5s）', () => {
@@ -872,18 +872,18 @@ t('evalBackoffMs：指数放大且封顶 5s（800ms → 1.6s → 3.2s → 5s）'
 });
 
 t('★ evalRetryWaitMs：429 走长退避（等桶回填），其它失败走短退避', () => {
-  // 429 是"桶被打空"，实测要 60–70s 才回填 —— 秒级重试只会连环再撞
+  // 429 means "the bucket was drained", and measured refill takes 60–70s -- second-scale retries just hit it again
   assert.equal(evalRetryWaitMs(429, null, 1), 25000);
   assert.equal(evalRetryWaitMs(429, null, 2), 50000);
   assert.equal(evalRetryWaitMs(429, null, 3), 60000, '封顶 60s');
-  // 上游明说 Retry-After 就听上游的，无论什么状态码
+  // If upstream explicitly says Retry-After, obey upstream, whatever the status code
   assert.equal(evalRetryWaitMs(429, 8000, 1), 8000);
   assert.equal(evalRetryWaitMs(503, 12000, 2), 12000);
-  // 普通失败（5xx/网络层 status=null）：短退避就够
+  // Normal failures (5xx / network layer status=null): short backoff is enough
   assert.equal(evalRetryWaitMs(503, null, 1), 800);
   assert.equal(evalRetryWaitMs(503, null, 2), 1600);
   assert.equal(evalRetryWaitMs(null, null, 2), 1600, '网络层错误（Failed to fetch）同短退避');
-  // 基数可注入：测试与 live-check 用零等待跑得快
+  // The base is injectable: tests and live-check run fast with zero waits
   assert.equal(evalRetryWaitMs(429, null, 1, { rateLimitUnitMs: 0, backoffMs: 0 }), 0);
 });
 
@@ -895,7 +895,7 @@ t('★ EVAL_FETCH：线上策略钉在"低并发 + 批间错峰 + 429 长退避"
   assert.ok(EVAL_FETCH.rateLimitUnitMs >= 20000, `rateLimitUnitMs=${EVAL_FETCH.rateLimitUnitMs}，429 的退避单位不得低于 20s（实测桶回填要 60–70s）`);
 });
 
-/** datasets-server /rows 的响应桩：total 行、每页 rowsPerPage 行，模型名带页 offset */
+/** Response stub for datasets-server /rows: total rows, rowsPerPage rows per page, model names carrying the page offset */
 const evalPageStub = (offset, { total = 250, rowsPerPage = 2 } = {}) => ({
   ok: true,
   status: 200,
@@ -910,7 +910,7 @@ const evalPageStub = (offset, { total = 250, rowsPerPage = 2 } = {}) => ({
 
 const http429 = { ok: false, status: 429, headers: { get: () => null }, json: async () => ({}) };
 
-/** 临时换掉全局 fetch，跑完即还原（测试不联网） */
+/** Temporarily swap out global fetch, restore after the run (tests don't hit the network) */
 const withFetchStub = async (stub, fn) => {
   const orig = globalThis.fetch;
   globalThis.fetch = stub;
@@ -923,7 +923,7 @@ const withFetchStub = async (stub, fn) => {
 
 const offsetOf = (url) => Number(new URL(url).searchParams.get('offset'));
 
-// 零延迟策略：真实节奏（350ms 批间隔 / 600ms 退避）不该让测试干等
+// Zero-delay policy: real pacing (350ms batch gap / 600ms backoff) shouldn't make tests sit idle
 const FAST = { batch: 2, batchGapMs: 0, attempts: 3, firstAttempts: 3, backoffMs: 0, rateLimitUnitMs: 0 };
 
 await ta('fetchAllEvalPages：按页取全量（offset 0/100/200，行全到手、零失败）', async () => {
@@ -947,7 +947,7 @@ await ta('fetchAllEvalPages：第一页 429 一次 → 听 Retry-After 退避后
   await withFetchStub(async (url) => {
     const off = offsetOf(url);
     if (off === 0 && firstCalls++ === 0) {
-      // Retry-After 以秒计；给个极小值只为走"听上游"的分支，不真等 1 秒
+      // Retry-After is in seconds; a tiny value just to take the "obey upstream" branch without really waiting 1 second
       return { ...http429, headers: { get: () => '0.05' } };
     }
     return evalPageStub(off);
@@ -987,14 +987,14 @@ await ta('fetchAllEvalPages：onProgress 逐批推进（done 单调不减、末�
 });
 
 
-/* ---------------- GitHub Trending（构建期快照 + 原顺序、不再 AI 过滤） ---------------- */
+/* ---------------- GitHub Trending (build-time snapshot + original order, no more AI filtering) ---------------- */
 
 /*
- * fixture 取自 2026-10-01 的真实 github.com/trending 页面（两条 article 原文）。
- * 为了不让测试文件塞满 10KB 的图标，只做了三处**不影响解析**的省略：
- * octicon 的 <svg>…</svg> 整体、data-hydro-click 的 JSON 载荷、语言色块的 style。
- * 解析器读的标记（h2 链接 / p.col-9 描述 / stargazers·forks 链接后的数字 /
- * "N stars today" / programmingLanguage）全部逐字保留。
+ * The fixture is taken from the real github.com/trending page on 2026-10-01 (the raw text of two articles).
+ * To keep the test file from being stuffed with 10KB of icons, only three **parse-irrelevant** omissions were made:
+ * the octicon <svg>…</svg> markup, the data-hydro-click JSON payload, and the language swatch's style.
+ * The markup the parser reads (h2 link / p.col-9 description / numbers after stargazers·forks links /
+ * "N stars today" / programmingLanguage) is all kept verbatim.
  */
 const GH_ARTICLE_VOICESTUDIO = `<article class="Box-row"> <div class="float-right d-flex"> <div data-view-component="true" class="BtnGroup d-flex"> <a href="/login?return_to=%2Fdebpalash%2FVoiceStudio" rel="nofollow" data-hydro-click="{…}" data-hydro-click-hmac="…" aria-label="You must be signed in to star a repository" data-view-component="true" class="tooltipped tooltipped-sw btn-sm btn"> <svg>…</svg><svg>…</svg> <span data-view-component="true" class="d-none d-md-inline"> Star </span> </a></div> </div> <h2 class="h3 lh-condensed"> <a data-hydro-click="{…}" data-hydro-click-hmac="…" href="/debpalash/VoiceStudio" data-view-component="true" class="Link"><svg>…</svg> <span data-view-component="true" class="text-normal"> debpalash / </span> VoiceStudio</a> </h2> <p class="col-9 color-fg-muted my-1 tmp-pr-4"> VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription &amp; audiobook creation in 646 languages. </p> <div class="f6 color-fg-muted mt-2"> <span class="tmp-mr-3 d-inline-block ml-0 tmp-ml-0"> <span class="repo-language-color"></span> <span itemprop="programmingLanguage">Python</span> </span> <a href="/debpalash/VoiceStudio/stargazers" data-view-component="true" class="tmp-mr-3 Link Link--muted d-inline-block"><svg>…</svg> 50,428</a> <a href="/debpalash/VoiceStudio/forks" data-view-component="true" class="tmp-mr-3 Link Link--muted d-inline-block"><svg>…</svg> 5,597</a> <span data-view-component="true" class="tmp-mr-3 d-inline-block"> Built by <a class="d-inline-block" data-hydro-click="{…}" data-hydro-click-hmac="…" data-hovercard-type="user" data-hovercard-url="/users/debpalash/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="/debpalash"><img class="avatar mb-1 avatar-user" src="https://avatars.githubusercontent.com/u/4178343?s=40&amp;v=4" width="20" height="20" alt="@debpalash" /></a> <a class="d-inline-block" data-hydro-click="{…}" data-hydro-click-hmac="…" data-hovercard-type="user" data-hovercard-url="/users/claude/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="/claude"><img class="avatar mb-1 avatar-user" src="https://avatars.githubusercontent.com/u/81847?s=40&amp;v=4" width="20" height="20" alt="@claude" /></a> <a class="d-inline-block" data-hydro-click="{…}" data-hydro-click-hmac="…" data-hovercard-type="user" data-hovercard-url="/users/kevin9327/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="/kevin9327"><img class="avatar mb-1 avatar-user" src="https://avatars.githubusercontent.com/u/5299031?s=40&amp;v=4" width="20" height="20" alt="@kevin9327" /></a> <a class="d-inline-block" data-hydro-click="{…}" data-hydro-click-hmac="…" data-hovercard-type="user" data-hovercard-url="/users/jaketame/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="/jaketame"><img class="avatar mb-1 avatar-user" src="https://avatars.githubusercontent.com/u/1787973?s=40&amp;v=4" width="20" height="20" alt="@jaketame" /></a> <a class="d-inline-block" data-hydro-click="{…}" data-hydro-click-hmac="…" data-hovercard-type="user" data-hovercard-url="/users/velixio/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="/velixio"><img class="avatar mb-1 avatar-user" src="https://avatars.githubusercontent.com/u/270455167?s=40&amp;v=4" width="20" height="20" alt="@velixio" /></a> </span> <span data-view-component="true" class="d-inline-block float-sm-right"> <svg>…</svg> 3,483 stars today </span> </div> </article>`;
 const GH_ARTICLE_CLAUDE_SKILLS = `<article class="Box-row"> <div class="float-right d-flex"> <div data-view-component="true" class="BtnGroup d-flex"> <a href="/login?return_to=%2FComposioHQ%2Fawesome-claude-skills" rel="nofollow" data-hydro-click="{…}" data-hydro-click-hmac="…" aria-label="You must be signed in to star a repository" data-view-component="true" class="tooltipped tooltipped-sw btn-sm btn"> <svg>…</svg><svg>…</svg> <span data-view-component="true" class="d-none d-md-inline"> Star </span> </a></div> </div> <h2 class="h3 lh-condensed"> <a data-hydro-click="{…}" data-hydro-click-hmac="…" href="/ComposioHQ/awesome-claude-skills" data-view-component="true" class="Link"><svg>…</svg> <span data-view-component="true" class="text-normal"> ComposioHQ / </span> awesome-claude-skills</a> </h2> <p class="col-9 color-fg-muted my-1 tmp-pr-4"> A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows </p> <div class="f6 color-fg-muted mt-2"> <span class="tmp-mr-3 d-inline-block ml-0 tmp-ml-0"> <span class="repo-language-color"></span> <span itemprop="programmingLanguage">Python</span> </span> <a href="/ComposioHQ/awesome-claude-skills/stargazers" data-view-component="true" class="tmp-mr-3 Link Link--muted d-inline-block"><svg>…</svg> 76,124</a> <a href="/ComposioHQ/awesome-claude-skills/forks" data-view-component="true" class="tmp-mr-3 Link Link--muted d-inline-block"><svg>…</svg> 8,880</a> <span data-view-component="true" class="tmp-mr-3 d-inline-block"> Built by <a class="d-inline-block" data-hydro-click="{…}" data-hydro-click-hmac="…" data-hovercard-type="user" data-hovercard-url="/users/Prat011/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="/Prat011"><img class="avatar mb-1 avatar-user" src="https://avatars.githubusercontent.com/u/67639393?s=40&amp;v=4" width="20" height="20" alt="@Prat011" /></a> <a class="d-inline-block" data-hydro-click="{…}" data-hydro-click-hmac="…" data-hovercard-type="user" data-hovercard-url="/users/sohamganatra/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="/sohamganatra"><img class="avatar mb-1 avatar-user" src="https://avatars.githubusercontent.com/u/7982102?s=40&amp;v=4" width="20" height="20" alt="@sohamganatra" /></a> <a class="d-inline-block" data-hydro-click="{…}" data-hydro-click-hmac="…" data-hovercard-type="user" data-hovercard-url="/users/claude/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="/claude"><img class="avatar mb-1 avatar-user" src="https://avatars.githubusercontent.com/u/81847?s=40&amp;v=4" width="20" height="20" alt="@claude" /></a> <a class="d-inline-block" data-hydro-click="{…}" data-hydro-click-hmac="…" data-hovercard-type="user" data-hovercard-url="/users/sanjay3290/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="/sanjay3290"><img class="avatar mb-1 avatar-user" src="https://avatars.githubusercontent.com/u/24948667?s=40&amp;v=4" width="20" height="20" alt="@sanjay3290" /></a> <a class="d-inline-block" data-hydro-click="{…}" data-hydro-click-hmac="…" data-hovercard-type="user" data-hovercard-url="/users/mellson/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="/mellson"><img class="avatar mb-1 avatar-user" src="https://avatars.githubusercontent.com/u/167574?s=40&amp;v=4" width="20" height="20" alt="@mellson" /></a> </span> <span data-view-component="true" class="d-inline-block float-sm-right"> <svg>…</svg> 123 stars today </span> </div> </article>`;
@@ -1040,16 +1040,16 @@ t('parseGhTrending：h2 链接不是仓库形态（登录页/带查询串）的�
 });
 
 t('★ isAiRepo：词边界匹配 —— storage 里的 rag、html 里的 ml、array 里的 ai 都不命中', () => {
-  // 真实条目
+  // Real entry
   assert.equal(isAiRepo({ repo: 'debpalash/VoiceStudio', desc: 'voice cloning, dictation, transcription' }), true);
   assert.equal(isAiRepo({ repo: 'ComposioHQ/awesome-claude-skills', desc: 'A curated list of awesome Claude Skills' }), true);
   assert.equal(isAiRepo({ repo: 'firebase/firebase-ios-sdk', desc: 'Firebase SDK for Apple App Development' }), false);
   assert.equal(isAiRepo({ repo: 'NawfalMotii79/PLFM_RADAR', desc: 'low-cost 10.5 GHz PLFM phased array RADAR system' }), false);
-  // 误伤守卫（这些词都是真实 trending 里的高频非 AI 词）
+  // False-positive guards (these are all high-frequency non-AI words in real trending)
   assert.equal(isAiRepo({ repo: 'a/storage-engine', desc: 'fast storage with drag-and-drop' }), false, 'drag 里的 rag 不算 RAG');
   assert.equal(isAiRepo({ repo: 'a/html-renderer', desc: 'streaming html to ml dataset? no' }), false);
   assert.equal(isAiRepo({ repo: 'a/array-utils', desc: 'bit array helpers' }), false, 'array 里的 ai');
-  // 词边界正确命中
+  // Word boundaries match correctly
   assert.equal(isAiRepo({ repo: 'a/rag', desc: '' }), true);
   assert.equal(isAiRepo({ repo: 'a/app', desc: 'RAG pipeline with embeddings' }), true);
   assert.equal(isAiRepo({ repo: 'openai/cool', desc: '' }), true);
@@ -1061,8 +1061,8 @@ t('flattenGhTrending：快照 JSON → 面板行（数字归一、保留 ai 标�
     fetchedAt: '2026-10-01T01:02:30.141Z',
     entries: [
       { repo: 'a/ai-tool', desc: 'llm stuff', lang: 'Rust', stars: '12,682', forks: 1547, starsToday: '1,281' },
-      { repo: '', desc: 'x' }, // 空 repo：剔除
-      { repo: 'b/plain', desc: 'a plain todo app', stars: 'abc' }, // stars 非数字 → null；描述不含 AI 词
+      { repo: '', desc: 'x' }, // Empty repo: dropped
+      { repo: 'b/plain', desc: 'a plain todo app', stars: 'abc' }, // Non-numeric stars → null; description contains no AI words
       'not-an-object',
     ],
   };
@@ -1077,8 +1077,8 @@ t('flattenGhTrending：快照 JSON → 面板行（数字归一、保留 ai 标�
 });
 
 t('★ flattenGhTrending：**保持快照原顺序**（= GitHub 趋势排名），一条不丢', () => {
-  // 2026-10-28：这个榜改成"按 GitHub 原顺序展示全部仓库"，所以这里钉两件事：
-  //   ① 不按 AI 过滤（非 AI 仓库也要在结果里）；② 顺序与 entries 完全一致。
+  // 2026-10-28: this board changed to "show all repos in GitHub's original order", so two things are pinned here:
+  //   1) no AI filtering (non-AI repos must be in the results too); 2) order matches entries exactly.
   const entries = [
     { repo: 'z/last-by-stars', desc: 'plain tool', stars: 10, starsToday: 1 },
     { repo: 'a/first-by-stars', desc: 'popular llm thing', stars: 99999, starsToday: 5000 },
@@ -1099,9 +1099,9 @@ t('★ 源码门禁：loadGhTrending 不再按 ai 过滤，也不再默认排序
   assert.ok(/defaultSort:\s*null/.test(block), '必须 defaultSort: null 才能保持 GitHub 原顺序');
 });
 
-/* ---------------- OpenRouter 模型库 ---------------- */
+/* ---------------- OpenRouter model catalog ---------------- */
 
-// 真实条目（2026-09-30 的 /api/v1/models，第一条 gpt-6.1-sol-pro），只保留面板读的字段
+// Real entry (the first, gpt-6.1-sol-pro, from /api/v1/models on 2026-09-30), keeping only fields the panel reads
 const OR_CATALOG_ROW = {
   id: 'openai/gpt-6.1-sol-pro',
   name: 'OpenAI: GPT-6.1 Sol Pro',
@@ -1141,7 +1141,7 @@ t('flattenOrCatalog：免费是 0、缺价是 null、没上线日期排最后', 
   assert.equal(noprice.costIn, null, '缺价是 null（排序时恒在最后，不冒充 0 价）');
   assert.equal(noprice.release, '');
   assert.equal(noprice.context, null);
-  // 排序：有日期的按降序，没日期的最后
+  // Sort: dated ones descending, undated last
   assert.equal(rows[rows.length - 1].id, 'x/no-price');
   assert.ok(rows[0].release >= rows[1].release);
   assert.equal(flattenOrCatalog({}).length, 0, '空输入不炸');
@@ -1149,16 +1149,16 @@ t('flattenOrCatalog：免费是 0、缺价是 null、没上线日期排最后', 
 });
 
 
-/* ---------------- AI 新闻 / 摸摸鱼（快照面板的纯逻辑） ---------------- */
+/* ---------------- AI news / momoyu (pure logic of snapshot panels) ---------------- */
 
 t('★ isAiText：中文子串 + 英文词边界一起管（中文热榜与 ghTrending 共用）', () => {
-  // 中文（CJK 无词边界，直接子串）
+  // Chinese (CJK has no word boundaries, so plain substrings)
   assert.equal(isAiText('如何评价 10 月 1 号发布的 Gemini 4 Argon'), true, 'Gemini');
   assert.equal(isAiText(' OpenAI 发布新模型'), true);
   assert.equal(isAiText('通用大模型刷屏'), true, '中文关键词"大模型"');
   assert.equal(isAiText('买不到票被迫买长乘短'), false, '无关中文不命中');
   assert.equal(isAiText('国庆出游计划'), false);
-  // 英文词边界守卫（沿用 isAiRepo 的标准）
+  // English word-boundary guards (same standard as isAiRepo)
   assert.equal(isAiText('fast storage with drag-and-drop'), false);
   assert.equal(isAiText('RAG pipeline with embeddings'), true);
 });
@@ -1169,10 +1169,10 @@ t('flattenAiNews：快照 → 行（坏条目剔除、score 缺失为 null、来
     sources: [
       { key: 'hn', name: 'Hacker News · AI', fetchedAt: '2026-10-01T03:47:00.000Z', items: [
         { title: 't1', url: 'https://a/1', time: '2026-10-01T00:00:00Z', score: 88, author: 'alice' },
-        { title: '', url: 'https://a/2' },            // 无标题 → 剔除
-        { title: 't3', url: '' },                     // 无链接 → 剔除
+        { title: '', url: 'https://a/2' },            // No title → dropped
+        { title: 't3', url: '' },                     // No link → dropped
       ] },
-      { key: 'arxiv', fetchedAt: '2026-10-01T03:47:30.000Z', items: [   // 无 name → 用 key
+      { key: 'arxiv', fetchedAt: '2026-10-01T03:47:30.000Z', items: [   // No name → use key
         { title: 't4', url: 'http://arxiv.org/abs/1', time: '', score: 'x' },
       ] },
       'not-a-block',
@@ -1194,7 +1194,7 @@ t('flattenHotList：快照 → 行（AI 标记在客户端算、extra 保留原�
       { key: 'zhihu', name: '知乎热榜', fetchedAt: '2026-10-01T02:00:15.000Z', items: [
         { title: '如何评价 10 月 1 号发布的 Gemini 4 Argon', url: 'https://zhihu/q1', extra: '105 万' },
         { title: '张本智和被文春爆出私下频繁搭讪女性', url: 'https://zhihu/q2', extra: '79 万' },
-        { title: ' ', url: 'https://zhihu/q3' },       // 空标题 → 剔除
+        { title: ' ', url: 'https://zhihu/q3' },       // Empty title → dropped
       ] },
     ],
   };
@@ -1223,25 +1223,25 @@ t('★ flattenHotList 的 keys 过滤：13 块单榜面板各取各的块，共�
 t('★ HOT_LIST_KEYS：13 个中文热榜面板成员（用户返修：每个榜一个独立面板）', () => {
   assert.equal(HOT_LIST_KEYS.length, 13, '13 个都拆，一个不少（含值得买）');
   assert.equal(new Set(HOT_LIST_KEYS).size, 13, '键不得重复');
-  // 与聚合快照里的 source_key 对齐（2026-10-01 实测的 13 个，管道见 scripts/fetch-momoyu-hot.mjs）
+  // Aligned with the aggregate snapshot's source_keys (13 measured 2026-10-01; pipeline in scripts/fetch-momoyu-hot.mjs)
   for (const k of ['zhihu', 'douban', 'weibo', 'toutiao', 'hupu', 'bilibili', 'itzhijia',
                    'zhongguancun', 'aifaner', 'csdn', 'huxiu', 'zhidemai', 'juejin']) {
     assert.ok(HOT_LIST_KEYS.includes(k), `${k} 应在 13 榜成员里`);
   }
 });
 
-/* ---------------- 扁平页：分组、懒加载闸门、筛选（纯逻辑部分） ---------------- */
+/* ---------------- Flat page: grouping, lazy-load gate, filtering (pure-logic parts) ---------------- */
 
 /*
- * 扁平站把"一个面板一页"改成"一页装下 34 个面板"，于是多了几件**只在扁平页上
- * 才成立**的性质：面板按主题分段、滚到才加载、筛选收窄。这里盯住它们里
- * **不碰 DOM** 的那部分（其余靠 `site.test.js` 的静态门禁与本地无头实测）。
+ * The flat site changed "one panel per page" to "34 panels on one page", which added several properties **that only hold
+ * on the flat page**: panels grouped by topic, loaded on scroll, narrowed by filtering. Here we watch the part of them
+ * **that doesn't touch the DOM** (the rest relies on `site.test.js`'s static gates and local headless tests).
  */
 
 t('★ BOARD_ORDER：恰好 34 个面板、不重不漏，且按主题分段连续（与骨架铺法同源）', () => {
   assert.equal(BOARD_ORDER.length, BOARD_IDS.length, 'BOARD_ORDER 应恰好覆盖全部面板');
   assert.equal(new Set(BOARD_ORDER).size, BOARD_IDS.length, '不得出现重复面板');
-  // 每个面板都会被铺进去（一个都不能漏），且次序是"按主题、段内按 BOARD_IDS"
+  // Every panel gets laid out (not one may be missing), and the order is "by topic, BOARD_IDS within a section"
   const sortedA = [...BOARD_IDS].sort();
   const sortedB = [...BOARD_ORDER].sort();
   assert.deepEqual(sortedB, sortedA, 'BOARD_ORDER 与 BOARD_IDS 应是同一集合');
@@ -1252,7 +1252,7 @@ t('★ 主题分段：每个面板恰好落进一个主题段（分段重叠会�
   for (const id of BOARD_IDS) {
     assert.ok(topicOf(id), `${id} 没有主题 —— rootFor() 找不到它的段`);
   }
-  // 相邻同主题 → 段落连续（`BOARD_ORDER` 是 flatMap(boardsWithTag)，天然如此）
+  // Adjacent same-topic → contiguous sections (`BOARD_ORDER` is flatMap(boardsWithTag), naturally so)
   const seq = BOARD_ORDER.map(topicOf);
   const runs = seq.filter((v, i) => v !== seq[i - 1]);
   assert.equal(new Set(runs).size, runs.length, '同一主题的段应当连着，不该来回跳');
@@ -1267,79 +1267,79 @@ t('★ 面板头像都能被 ui.js 渲染（未知名字会让 icon() 抛错，�
 });
 
 t('★ 源码级：默认选中微博、启动只拉那一个面板', () => {
-  // 2026-10-20 语义变更（owner）：**默认选中「微博热搜」**，每日视图（名言 +
-  // 历史上的今天）只留给"取消选中"那种情况。左右分栏之后右列一次只放一个榜，
-  // 所以启动只该拉选中的那一个 —— 其余面板等被选中时再拉。
-  // 这条盯两个回归：
-  //  1) 有人把 startAll 改回 "for (id) startLoader(id)" / 重新引入 observePending(wantedIds)
-  //     → 进页面同时开拉十几个源（models.dev 4.8MB、SWE-bench 4MB、评测榜 46 页）。
-  //  2) 有人把 #daily 的显示/隐藏从 applyFilter 里拿掉 → 每日视图或面板互相盖住。
+  // Semantic change 2026-10-20 (owner): **"Weibo hot searches" selected by default**; the daily view (quote +
+  // this day in history) is reserved for the "deselect" case. After the left/right split the right column holds one board at a time,
+  // so startup should fetch only the selected one -- other panels fetch when selected.
+  // This watches two regressions:
+  //  1) someone changes startAll back to "for (id) startLoader(id)" / reintroduces observePending(wantedIds)
+  //     → on page entry it starts fetching a dozen sources at once (models.dev 4.8MB, SWE-bench 4MB, eval board 46 pages).
+  //  2) someone removes #daily's show/hide from applyFilter → the daily view or panels cover each other.
   const src = readFileSync(new URL('./trend.js', import.meta.url), 'utf8');
   const boot = src.slice(src.indexOf('function startAll()'));
   assert.ok(!/observePending\(wantedIds\)/.test(boot), 'startAll 又开始预载全部面板了');
-  // 扁平页那一条分支**只**拉选中的那一个（单面板页的 for 循环是 SINGLE_BOARD 专属）
+  // The flat-page branch **only** fetches the selected one (the single-panel page's for loop is SINGLE_BOARD-only)
   assert.match(boot, /filter\.board !== '\*'\) startLoader\(filter\.board\)/, '默认选中态没有走单面板加载');
   assert.match(src, /dailyEl\.hidden = !showDaily/, 'applyFilter 没有维护 #daily 的显隐');
   assert.match(src, /panelsRoot\.hidden = showDaily/, 'applyFilter 没有维护 #panels 的显隐');
   assert.match(src, /function mountDaily\(/, '没有 mountDaily（每日视图空壳）');
   assert.match(src, /function startLoader\(/, '没有 startLoader');
   assert.match(src, /BOARD_LOADERS\[id\]\(\)/, 'startLoader 没调 loader —— 上面的切片可能失效了');
-  // 刷新按钮已移除：不再有主题段的点击绑定，也不该残留观察器
+  // The refresh button was removed: no more click binding on topic sections, and no observer should remain
   assert.ok(!/wireTopicRefresh|data-refresh-topic/.test(src), 'trend.js 里还留着刷新按钮的绑定');
   assert.ok(!/observePending/.test(src), 'trend.js 里还留着 IntersectionObserver 那套（分栏后不再按滚动加载）');
 });
 
 t('★ boardVisible：索引条「只看这一个」的语义', () => {
   const all = { board: '*' };
-  // 不筛 → 全部可见
+  // No filtering → everything visible
   assert.equal(boardVisible('trending', all), true);
   assert.equal(boardVisible('weibo', all), true);
-  // 索引条点了某个榜 → 只剩它（39 个里其余全部隐藏）
+  // Index strip clicked a board → only it remains (the other 38 are hidden)
   assert.equal(boardVisible('weibo', { board: 'weibo' }), true);
   assert.equal(boardVisible('trending', { board: 'weibo' }), false);
-  // 缺省 board 按"全部"处理 —— 不能把整页藏空
+  // A missing board is treated as "all" -- the page must never be hidden empty
   assert.equal(boardVisible('trending', {}), true);
-  // ★ 旧的 tag 维度已去掉：即使调用方还传了 tag，也不该再收窄
-  //   （否则残留的调用会把页面悄悄藏掉一半，而界面上没有任何控件能取消它）
+  // ★ The old tag dimension is gone: even if a caller still passes tag, it must not narrow anymore
+  //   (otherwise leftover calls would quietly hide half the page, with no control on the UI to undo it)
   assert.equal(boardVisible('stockThs', { board: '*', tag: 'stock' }), true);
   assert.equal(boardVisible('weibo', { board: '*', tag: 'models' }), true);
-  // 未知 id → 不可见（不抛错）
+  // Unknown id → invisible (no throw)
   assert.equal(boardVisible('nope', all), false);
 });
 
 t('★ initialBoard：进页面默认选中「微博热搜」', () => {
-  // 2026-10-20 语义变更（owner）：进页面就有榜可看 —— 默认选中微博热搜；
-  // **只有取消选中**（再点一次同一片）才落到每日视图（名言 + 历史上的今天）。
-  // 函数签名保留（导出名与调用点不动），答案恒为 'weibo'。
+  // Semantic change 2026-10-20 (owner): on page entry there is a board to look at -- Weibo hot searches is selected by default;
+  // **only deselecting** (clicking the same chip again) lands on the daily view (quote + this day in history).
+  // The function signature is kept (export name and call sites untouched); the answer is always 'weibo'.
   assert.equal(initialBoard(BOARD_ORDER), 'weibo');
   assert.equal(initialBoard(['nope', 'weibo', 'zhihu']), 'weibo');
   assert.equal(initialBoard(['weibo']), 'weibo');
   assert.equal(initialBoard([]), 'weibo');
   assert.equal(initialBoard(undefined), 'weibo');
-  // 默认值必须是一个真面板（否则 applyFilter 会把整页藏空、还没有骨架可显示）
+  // The default must be a real panel (otherwise applyFilter hides the whole page empty, with no scaffolding to show)
   assert.ok(BOARD_IDS.includes(initialBoard(BOARD_ORDER)), '默认选中的 id 不在 BOARD_IDS 里');
 });
 
 t('★ boardFromHash：URL hash → 选中态（刷新/分享链接的定位依据）', () => {
-  // 有效面板 id：带 # 与不带 # 都认
+  // Valid panel ids: recognized with and without #
   assert.equal(boardFromHash('#weibo'), 'weibo');
   assert.equal(boardFromHash('zhihu'), 'zhihu');
-  // 每日视图有自己的锚点
+  // The daily view has its own anchor
   assert.equal(boardFromHash('#daily'), '*');
-  // 旧式 #panel-<id> 深链接向后兼容
+  // Old-style #panel-<id> deep links stay backward compatible
   assert.equal(boardFromHash('#panel-douyin'), 'douyin');
-  // 空 / 纯 # / 不认识的 → null（调用方落回默认榜，不猜）
+  // Empty / bare # / unrecognized → null (caller falls back to the default board, no guessing)
   assert.equal(boardFromHash(''), null);
   assert.equal(boardFromHash('#'), null);
   assert.equal(boardFromHash('#not-a-board'), null);
   assert.equal(boardFromHash('#panel-'), null);
   assert.equal(boardFromHash(undefined), null);
-  // 返回值必须落在真实面板集合里（非 daily 时）
+  // The return value must be in the real panel set (when not daily)
   const b = boardFromHash('#ghTrending');
   assert.ok(BOARD_IDS.includes(b), '解析结果不在 BOARD_IDS 里');
 });
 
-/* ---------- 2026-10-21 JSON 缓存穿透：snapCacheBust + 构建期接线 ---------- */
+/* ---------- 2026-10-21 JSON cache busting: snapCacheBust + build-time wiring ---------- */
 
 t('snapCacheBust：未落版本号（本地直开源码）时 URL 原样返回', () => {
   const saved = globalThis.__TREND_DATA_V__;
@@ -1408,14 +1408,14 @@ t('接线：两个源页面都有 DATA_V 落值脚本，build-site 负责替换�
   assert.match(bs, /fetchedAt/, 'build-site 的版本号没取自 fetchedAt');
 });
 
-/* ---------------- 每榜更新时间（面板顶部右侧一行） ---------------- */
+/* ---------------- Per-board updated line (one line at the top-right of the panel) ---------------- */
 
 /**
- * 2026-12-22 需求：每个榜的"数据更新于 {time}"（st.updated，时间取该榜自己
- * 快照的 fetchedAt）要显示在**面板顶部**——标题下方、数据列表上方、右对齐。
+ * 2026-12-22 requirement: each board's "data updated at {time}" (st.updated; the time comes from that board's own
+ * snapshot's fetchedAt) must appear at the **top of the panel** -- below the title, above the data list, right-aligned.
  *
- * mountBoard 只依赖面板句柄（`p.el` 的查询 + `p.body`），不需要真 DOM，
- * 用一个最小假柄就能整段驱动。
+ * mountBoard only depends on the panel handle (`p.el` queries + `p.body`), no real DOM needed,
+ * so a minimal fake handle can drive the whole thing.
  */
 t('★ mountBoard：更新时间行 board-updated 在列表上方（面板顶部），不在底部', () => {
   let out = '';

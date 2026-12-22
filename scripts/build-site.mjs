@@ -1,39 +1,39 @@
 #!/usr/bin/env node
 /**
- * 构建：把**该发布的文件**从 `web/public/` 复制到 `dist/`，落掉 `{{…}}` 占位符。
+ * Build: copy the **files to publish** from `web/public/` to `dist/`, resolving `{{…}}` placeholders.
  *
- * ## 为什么这一步存在（GitHub Pages 明明可以直接发仓库目录）
- * 有两个理由，都不是"想加构建步骤"：
+ * ## Why this step exists (GitHub Pages can serve the repo directory directly)
+ * Two reasons, neither of which is "we wanted a build step":
  *
- *  1. **占位符必须落成真值。** GTM 容器 ID（`src/site/gtm.js`）只有一处来源，
- *     页面里写 `{{GTM}}`；主题引导、导航、索引条、主题分段同理（各自的
- *     `{{…}}` 占位符）。站点是纯静态的，没有"响应时"，替换只能发生在构建这一步。
- *     发布出去的 HTML 里出现未替换的 `{{XXX}}` 就是缺陷（访客直接看到字面量），
- *     构建会为此失败。（品牌词曾是 `{{BRAND}}`，2026-10-20 晚起标题/页头改为
- *     各语言骨架文案，该占位符退役 —— 见 `src/site/brand.js` 顶部。）
+ *  1. **Placeholders must be resolved.** The GTM container ID (`src/site/gtm.js`) has one source of truth,
+ *     and the page writes `{{GTM}}`; the same goes for the theme bootstrap, navigation, index bar, and topic
+ *     sections (their own `{{…}}` placeholders). The site is pure static, with no "request time", so
+ *     replacement can only happen at the build step. An unresolved `{{XXX}}` in published HTML is a defect
+ *     (visitors see the literal), and the build fails for it. (The brand word used to be `{{BRAND}}`; from
+ *     the evening of 2026-10-20 the title/header switched to per-language skeleton copy, retiring that
+ *     placeholder — see the top of `src/site/brand.js`.)
  *
- *  2. **发布集合必须是白名单。** `web/public/assets/` 下同时住着运行时脚本与
- *     `*.test.js`。用"排除"式规则（复制一切、排除测试）的话，将来加一个
- *     `foo.local.js`、`.DS_Store`、草稿页，它会**静默上线**。
- *     白名单的失效方式是"新文件不发布"（看得见），排除式的失效方式
- *     是"不该发布的发布了"（看不见）。这里选前者。
+ *  2. **The publish set must be a whitelist.** `web/public/assets/` holds both runtime scripts and
+ *     `*.test.js`. With an "exclude" rule (copy everything, drop tests), a future `foo.local.js`, `.DS_Store`,
+ *     or draft page would **silently go live**. A whitelist fails as "a new file isn't published" (visible);
+ *     an exclusion list fails as "something that shouldn't be published is published" (invisible). This picks the former.
  *
- * ## 为什么写 `.nojekyll`
- * GitHub Pages 默认跑 Jekyll。本站不需要它，也不希望它：页面是**手写**的，
- * 多一层我们控制不了的变换，会让"本地打开 dist 看到的"与"线上真正跑的"出现差别。
- * 空的 `.nojekyll` 让 Pages 原样发布 dist/。
- * （Actions 那条路（upload-pages-artifact）本来就是原样打包，这个文件是给
- *  "从分支直接发布"那条路兜底的 —— 两条路都别让 Jekyll 插手。）
+ * ## Why write `.nojekyll`
+ * GitHub Pages runs Jekyll by default. This site doesn't need it and doesn't want it: the pages are **hand-written**,
+ * and an extra transform we can't control would make "what you see opening dist locally" differ from "what actually runs online".
+ * An empty `.nojekyll` makes Pages publish dist/ as-is.
+ * (The Actions path (upload-pages-artifact) already packages as-is; this file is a fallback for
+ *  publishing directly from a branch — neither path should let Jekyll interfere.)
  *
- * ## 校验（不通过就非零退出，别把坏产物发上去）
- *   · 任何发布文件里残留 `{{…}}` 占位符 → 失败；
- *   · 页面里引用的相对资源（css / js）不在发布集合里 → 失败
- *     （这是静态站最典型的"白屏"成因：路径写错、文件没复制进去，本地看还好，
- *      线上 404，而页面上什么都不会说）；
- *   · 发布出去的脚本里 `import` 了不在发布集合里的文件 → 失败
- *     （同上，只是另一个解析链：HTML 的 `href`/`src` 之外，ES module 还会
- *      顺着 import 继续取文件。这条曾漏过一次，见 `findMissingImports`）；
- *   · 发布集合里出现 `*.test.js` → 失败。
+ * ## Validation (non-zero exit on failure; don't ship a broken artifact)
+ *   · any `{{…}}` placeholder left in a published file → fail;
+ *   · any relative asset (css / js) referenced by a page but not in the publish set → fail
+ *     (this is the most typical cause of a blank static site: a wrong path or an uncopied file looks fine
+ *      locally, 404s online, and the page says nothing);
+ *   · a published script `import`ing a file outside the publish set → fail
+ *     (same idea, another resolution chain: besides HTML `href`/`src`, an ES module keeps fetching
+ *      along imports. This one was missed once, see `findMissingImports`);
+ *   · any `*.test.js` in the publish set → fail.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -41,31 +41,31 @@ import { fileURLToPath } from 'node:url';
 
 import { BRAND, findUnresolvedPlaceholders } from '../src/site/brand.js';
 import { injectGtm } from '../src/site/gtm.js';
-// 主题引导脚本（head 里那段同步内联脚本）：正文从 assets/theme.js 的
-// bootSnippet() 取，与主题模块共用同一个 localStorage 键 —— 见该文件顶部。
+// Theme bootstrap script (the synchronous inline script in head): its body comes from
+// bootSnippet() in assets/theme.js, sharing the same localStorage key as the theme module — see that file's header.
 import { injectThemeBoot } from '../src/site/theme-boot.js';
-// 面板 id 与标签的真值住在 `web/public/assets/` 下 —— 浏览器只能拿到发布集合里的
-// 文件，所以它必须在浏览器够得着的地方，Node 这边隔着目录引它没问题（见该文件顶部）。
+// The sources of truth for panel ids and tags live under `web/public/assets/` — the browser can only get files in the publish set,
+// so they must be somewhere the browser can reach; importing them across directories from Node is fine (see that file's header).
 import { injectNav, injectIndex, injectTopics } from '../src/site/nav.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /**
- * 发布集合 —— **白名单**，相对 `web/public/`。
+ * Publish set — a **whitelist**, relative to `web/public/`.
  *
- * 扁平站之后只有**两个页面**：`index.html`（中文）与 `en/index.html`（英文）。
- * 34 个榜单全部在这两页上铺开（`trend.js` 运行时建骨架 + 懒加载），
- * 原来的 34×2 个榜单页与 `tags.html` / `tag.html` 都已删除。
+ * After the flat-site change there are only **two pages**: `index.html` (Chinese) and `en/index.html` (English).
+ * All 34 boards are laid out on these two pages (`trend.js` builds skeletons at runtime + lazy loads);
+ * the old 34×2 board pages and `tags.html` / `tag.html` have been removed.
  *
- * 这份清单必须与源码目录**完全对齐** —— 少登记一个，线上 404（比如某个快照
- * JSON 没发布）；多登记一个不存在的文件，构建会因为读不到文件而失败
- * （`site.test.js` 另有一条断言比对两者）。
+ * This list must **match the source directory exactly** — omit one and it 404s online (e.g. a snapshot
+ * JSON that isn't published); list a nonexistent file and the build fails reading it
+ * (`site.test.js` has another assertion comparing the two).
  */
 export const SITE_FILES = [
   'index.html',
   'site.css',
   'en/index.html',
-  // ★ 2026-10-19 移动端标签页适配：favicon 全套 + PWA manifest（首页与 en 页 head 都引用）
+    // ★ 2026-10-19 mobile tab adaptation: full favicon set + PWA manifest (referenced by the head of both the home and en pages)
   'favicon.svg',
   'favicon-32.png',
   'favicon-48.png',
@@ -76,38 +76,38 @@ export const SITE_FILES = [
   'assets/boards.js',
   'assets/ui.js',
   'assets/i18n.js',
-  // 主题切换（三态 + 页头按钮）。★ 它必须在发布集合里：`index.html` 里有
-  // `<script src="assets/theme.js" type="module">`，而 `findMissingAssets`
-  // 会照着这条 src 校验 —— 漏登记不是"少一个功能"，是**构建直接失败**。
+    // Theme switch (three states + header button). ★ It must be in the publish set: `index.html` has
+  // `<script src="assets/theme.js" type="module">`, and `findMissingAssets`
+  // validates against that src — omitting it is not "one feature missing", it is **a hard build failure**.
   'assets/theme.js',
-  // 2026-10-19 每日视图：名言库（同步 import，必须随页发布）+ 历史上的今天快照
+    // 2026-10-19 daily view: quote library (synchronous import, must ship with the page) + on-this-day snapshot
   'assets/quotes.js',
   'assets/data/onthisday.json',
   'assets/data/onthisday-en.json',
-  // 构建期快照（scripts/fetch-*.mjs 生成并提交；在白名单里 = 文件缺失会让
-  // 构建直接失败，而不是线上悄悄 404）
+    // Build-time snapshots (generated and committed by scripts/fetch-*.mjs; being in the whitelist means a missing file
+  // fails the build instead of quietly 404ing online)
   'assets/data/gh-trending.json',
   'assets/data/ai-news.json',
   'assets/data/ai-press.json',
   'assets/data/cn-hot.json',
-  // 2026-10-16 新增三张榜的快照
+    // 2026-10-16: snapshots for three new boards
   'assets/data/hn-top.json',
   'assets/data/wiki-attention.json',
   'assets/data/google-trends.json',
-  // 视频/生活方式热榜的快照（抖音/小红书，uapis 镜像，见 fetch-video-boards.mjs）
+    // Video/lifestyle hot-board snapshots (Douyin/Xiaohongshu via the uapis mirror, see fetch-video-boards.mjs)
   'assets/data/video-boards.json',
-  // 2026-10-22：uapis 镜像的四家中文榜（拆分快照）
+    // 2026-10-22: four Chinese boards from the uapis mirror (split snapshots)
   'assets/data/baidu.json',
   'assets/data/v2ex.json',
   'assets/data/qqnews.json',
   'assets/data/kuaishou.json',
-  // 2026-10-28：新增 5 榜快照
+    // 2026-10-28: snapshots for 5 new boards
   'assets/data/lmarena.json',
   'assets/data/wiki-top.json',
   'assets/data/appstore.json',
   'assets/data/tbench.json',
   'assets/data/producthunt.json',
-  // ★ 2026-10-19 按面板拆分的逐榜快照（loadHotList 逐面板懒加载；缺失=构建失败）
+    // ★ 2026-10-19 per-panel split snapshots (loadHotList lazy-loads per panel; missing = build failure)
   'assets/data/aifaner.json',
   'assets/data/bilibili.json',
   'assets/data/csdn.json',
@@ -123,7 +123,7 @@ export const SITE_FILES = [
   'assets/data/zhidemai.json',
   'assets/data/zhihu.json',
   'assets/data/zhongguancun.json',
-  // 2026-10-20 逐榜快照（原"线上直拉"的 18 个榜全部落站内，fetch-live-boards.mjs 生成）
+    // 2026-10-20 per-board snapshots (the 18 boards formerly "fetched live on the page" are now all in-site, generated by fetch-live-boards.mjs)
   'assets/data/trending.json',
   'assets/data/liked.json',
   'assets/data/downloaded.json',
@@ -141,7 +141,7 @@ export const SITE_FILES = [
   'assets/data/orAuthors.json',
   'assets/data/orPerf.json',
   'assets/data/orApps.json',
-  // 2026-12-21：股票榜快照（fetch-stock-boards.mjs 生成，topic 'stock'）
+    // 2026-12-21: stock board snapshots (generated by fetch-stock-boards.mjs, topic 'stock')
   'assets/data/stock-ths.json',
   'assets/data/stock-xq.json',
   'assets/data/stock-em.json',
@@ -151,10 +151,10 @@ export const SITE_FILES = [
 ];
 
 /* ================================================================== */
-/* 校验                                                                */
+/* Validation */
 /* ================================================================== */
 
-/** 找出残留的占位符标记。返回 `[文件名, 标记]` 列表。 */
+/** Find leftover placeholder markers. Returns a list of `[filename, marker]`. */
 export function findPlaceholders(files) {
   const bad = [];
   for (const [rel, text] of Object.entries(files)) {
@@ -164,16 +164,16 @@ export function findPlaceholders(files) {
 }
 
 /**
- * 找出页面里引用的、**不在发布集合里**的相对资源。
+ * Find relative resources referenced by pages that are **not in the publish set**.
  *
- * 跳过这些（它们不是"要存在的文件"）：
- *   · 绝对 URL、协议相对、锚点、`mailto:` 之类的协议链接；
- *   · `<base href>` —— 它指的是**目录**，不是资源；
- *   · 模板占位（`{{…}}`，构建期才落成真值）。
+ * Skip these (they are not "files that must exist"):
+ *   · absolute URLs, protocol-relative URLs, anchors, `mailto:` and similar protocol links;
+ *   · `<base href>` — it points to a **directory**, not a resource;
+ *   · template placeholders (`{{…}}`, resolved only at build time).
  *
- * 指向**目录**的引用（`./`、`../`、`en/`）按静态托管的目录语义解析成该目录的
- * `index.html` —— 也就是"点这个链接会打开哪个文件"。这正是语言切换链接
- * （`en/index.html` 里的 `../`）能被校验到的原因：它写错一个层级就是 404。
+ * References that point to a **directory** (`./`, `../`, `en/`) resolve to that directory's
+ * `index.html` per static hosting directory semantics — i.e. "which file does clicking this link open".
+ * This is why the language-switch link (`../` in `en/index.html`) gets validated: one wrong level is a 404.
  */
 export function findMissingAssets(files) {
   const have = new Set(Object.keys(files));
@@ -181,7 +181,7 @@ export function findMissingAssets(files) {
   for (const [rel, text] of Object.entries(files)) {
     if (!rel.endsWith('.html')) continue;
     const dir = path.posix.dirname(rel);
-    // <base href> 指目录，不参与"资源是否存在"的校验
+        // <base href> points to a directory, so it is not part of the "does this resource exist" check
     const html = String(text).replace(/<base\b[^>]*>/gi, '');
     for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const raw = m[1].trim();
@@ -190,7 +190,7 @@ export function findMissingAssets(files) {
       const clean = raw.split(/[?#]/)[0];
       if (!clean) continue;
       const target = resolvePage(dir, clean);
-      if (target === null) continue; // 越出站点根：由服务器那条规则处理，这里不管
+      if (target === null) continue;  // Escapes the site root: handled by the server rule, ignored here
       if (have.has(target)) continue;
       missing.push(`${rel} → ${raw}`);
     }
@@ -199,8 +199,8 @@ export function findMissingAssets(files) {
 }
 
 /**
- * `dir` 目录下的一个相对引用，最终会打开哪个文件。
- * 目录引用补 `index.html`；越出站点根（`../../x`）返回 null。
+ * Which file a relative reference under `dir` ultimately opens.
+ * Directory references get `index.html`; escaping the site root (`../../x`) returns null.
  */
 function resolvePage(dir, ref) {
   const joined = path.posix.normalize(path.posix.join(dir === '.' ? '' : dir, ref));
@@ -211,32 +211,32 @@ function resolvePage(dir, ref) {
   return norm === '.' ? 'index.html' : norm;
 }
 
-/** 发布集合里不该出现的东西 */
+/** Things that must not appear in the publish set */
 export function findForbidden(files) {
   return Object.keys(files).filter((f) => f.endsWith('.test.js') || path.basename(f).startsWith('.'));
 }
 
 /**
- * 找出发布出去的**客户端脚本**里，import/export 指向了非发布文件的那些。
+ * Find **client scripts** in published output whose import/export targets are not published files.
  *
- * ## 为什么这条必须单独有（它漏过一次，整站白屏）
- * 上面 `findMissingAssets` 只看 HTML 的 `href` / `src`。而 ES module 的
- * `import` 是**另一个**解析链：浏览器拿到一个 `assets/*.js`，会按里面的
- * 说明符继续去取它依赖的文件 —— 那个文件不在发布集合里，就 404。
+ * ## Why this check must exist on its own (it was missed once and blanked the whole site)
+ * `findMissingAssets` above only looks at HTML `href` / `src`. But ES module `import` is **another**
+ * resolution chain: the browser gets an `assets/*.js` and keeps fetching its dependencies by
+ * their specifiers — if that file is not in the publish set, it 404s.
  *
- * 现实里踩到的样子：`assets/trend.js` 曾经写着
- * `import { BOARD_IDS } from '../../../src/site/boards.js'`。
- * `src/site/` 从来不在发布集合里，于是浏览器请求
- * `https://<域名>/src/site/boards.js` → 404 → **整个模块不执行**，
- * 所有榜单页都是一片空白。而本地怎么跑都成功：构建、测试、CI 全都按
- * **文件系统路径** import 那个文件，它就在那儿。
+ * What it looked like in practice: `assets/trend.js` once had
+ * `import { BOARD_IDS } from '../../../src/site/boards.js'`.
+ * `src/site/` was never in the publish set, so the browser requested
+ * `https://<domain>/src/site/boards.js` → 404 → **the whole module did not execute**,
+ * and every board page was blank. Yet locally everything passed: the build, tests, and CI all
+ * imported that file by **filesystem path**, where it exists.
  *
- * 所以这里按**发布物**的视角重算一遍：说明符必须相对本文件解析、且落在
- * 发布集合内。越出站点根（`../../..`）一律算错 —— 那是本地能解析、
- * 线上必然 404 的写法。
+ * So this recomputes from the **published artifact** perspective: specifiers must resolve relative to this file
+ * and land inside the publish set. Escaping the site root (`../../..`) always counts as an error — resolvable
+ * locally, guaranteed 404 online.
  *
- * 只认行首的 import/export 语句（本项目的 import 都是单行，写在行首）。
- * 注释里出现的示例不会被误判：JSDoc 的行首是 `*`。
+ * Only import/export statements at line start are recognized (this project's imports are single-line, at line start).
+ * Examples inside comments won't be misjudged: JSDoc lines start with `*`.
  */
 export function findMissingImports(files) {
   const have = new Set(Object.keys(files));
@@ -246,7 +246,7 @@ export function findMissingImports(files) {
     const dir = path.posix.dirname(rel);
     for (const m of String(text).matchAll(/^[ \t]*(?:import|export)\s[^\n]*?['"]([^'"]+)['"]/gm)) {
       const raw = m[1];
-      if (!raw.startsWith('.')) continue; // 裸标识符：无依赖站里不该出现，但也不归这条管
+      if (!raw.startsWith('.')) continue;  // Bare specifiers: shouldn't appear in a dependency-free site, but not this check's concern
       const target = path.posix.normalize(path.posix.join(dir === '.' ? '' : dir, raw));
       if (target.startsWith('..')) {
         missing.push(`${rel} → ${raw}（越出站点根，浏览器取不到）`);
@@ -259,24 +259,24 @@ export function findMissingImports(files) {
 }
 
 /* ================================================================== */
-/* 构建                                                                */
+/* Build */
 /* ================================================================== */
 
 /**
- * 构建前的一道保险：产物目录必须是**一个可以安全清空的子目录**。
+ * A safeguard before building: the output directory must be **a subdirectory that can be safely cleared**.
  *
- * 为什么值得写：下面有一句 `fs.rm(outDir, {recursive:true})` ——
- * 把 outDir 传成仓库根（或仓库的祖先目录）时，那行会**删掉源码**，
- * 而且是跑完才发现的。这类脚本通常由 CI 或别人传参调用，
- * 不能让一个参数失误造成不可逆的破坏。
+ * Why bother: below there is `fs.rm(outDir, {recursive:true})` — passing the repo root (or an ancestor)
+ * as outDir would **delete the source**, and you'd only notice after it finished. Scripts like this are
+ * usually called by CI or with someone else's arguments, and a single wrong argument must not cause
+ * irreversible damage.
  */
 export function assertSafeOutDir(outDir, repoRoot) {
   const out = path.resolve(outDir);
   const root = path.resolve(repoRoot);
   if (out === root) throw new Error(`拒绝构建：产物目录不能是仓库根目录（${out}）`);
-  // 文件系统根（`/`）是**所有**路径的祖先，但它不以 `${root}/` 开头 ——
-  // 单独判一次，否则 `outDir='/'` 会一路走到 fs.rm 把整块盘删掉。
-  // （判据是"自己的父目录还是自己"，`/` 与 Windows 的 `C:\` 都成立）
+    // The filesystem root (`/`) is an ancestor of **every** path but does not start with `${root}/` —
+  // check it separately, or `outDir='/'` would run straight into fs.rm and wipe the whole disk.
+  // (The test is "its parent is itself"; true for both `/` and Windows `C:\`.)
   if (path.dirname(out) === out) throw new Error(`拒绝构建：产物目录不能是文件系统根（${out}）`);
   if (root.startsWith(out + path.sep)) throw new Error(`拒绝构建：产物目录不能是仓库的祖先目录（${out}）`);
   if (path.basename(out) === '.git') throw new Error('拒绝构建：产物目录不能是 .git');
@@ -284,19 +284,19 @@ export function assertSafeOutDir(outDir, repoRoot) {
 }
 
 /**
- * 读发布集合 → 落占位符 → 校验 → 写进 outDir。
+ * Read the publish set → resolve placeholders → validate → write into outDir.
  *
- * 顺序是 brand 再 gtm：两者互不引用，但 GTM 那一步会校验容器 ID 形状，
- * 放在后面可以让"品牌名漏替换"这类更常见的问题先报出来。
+ * Order is brand then gtm: neither references the other, but the GTM step validates the container ID shape,
+ * so running it later lets more common problems such as "brand name not replaced" surface first.
  * @returns {Promise<{outDir:string, files:string[]}>}
  */
 export async function buildSite({ srcDir = path.join(ROOT, 'web', 'public'), outDir = path.join(ROOT, 'dist'), repoRoot = ROOT } = {}) {
   const safeOut = assertSafeOutDir(outDir, repoRoot);
   const files = {};
-  // ★ 数据版本号（2026-10-21 JSON 缓存穿透）：扫描快照目录，取全部
-  //   `assets/data/*.json` 里最新 `fetchedAt` 的毫秒时间戳。数据不动 v 不变
-  //   （老访客继续吃缓存），任何一次快照更新 v 必变（?v= 新 URL 穿透缓存）。
-  //   目录缺失/一个 fetchedAt 都读不到时退化为构建时刻（宁可多穿一次）。
+    // ★ Data version (2026-10-21 JSON cache busting): scan the snapshot directory for the millisecond timestamp of
+  //   the newest `fetchedAt` across all `assets/data/*.json`. Data unchanged = v unchanged
+  //   (returning visitors keep the cache); any snapshot update = v changes (?v= is a new URL that busts the cache).
+  //   When the directory is missing or no fetchedAt can be read, fall back to build time (prefer busting once too often).
   let dataV = 0;
   try {
     const dataDir = path.join(srcDir, 'assets', 'data');
@@ -306,48 +306,48 @@ export async function buildSite({ srcDir = path.join(ROOT, 'web', 'public'), out
         const j = JSON.parse(await fs.readFile(path.join(dataDir, name), 'utf8'));
         const t = Date.parse((j && j.fetchedAt) || '');
         if (Number.isFinite(t) && t > dataV) dataV = t;
-      } catch { /* 单个快照损坏不拖累整体版本号 */ }
+      } catch { /* One corrupt snapshot doesn't drag down the overall version */ }
     }
-  } catch { /* 快照目录缺失 → 构建时刻兜底 */ }
+  } catch { /* Snapshot directory missing → fall back to build time */ }
   if (!dataV) dataV = Date.now();
   for (const rel of SITE_FILES) {
     const buf = await fs.readFile(path.join(srcDir, rel), 'utf8');
-    // ★ 占位符只在 **HTML** 里替换。这里曾经对每个发布文件都跑一遍，于是
-    //   `site.css` 注释里作为**说明**出现的 `{{SITE_NAV}}` 被整段导航 HTML 顶替 ——
-    //   产物里是一段看着像损坏的 CSS。朴素字符串替换不认识"这只是注释"，
-    //   所以按文件类型收口，并让说明文字不再写出占位符字面量。
+        // ★ Placeholders are replaced only in **HTML**. This used to run over every published file, so
+    //   `{{SITE_NAV}}` appearing in a `site.css` comment **as documentation** was substituted with the whole navigation HTML —
+    //   leaving a piece of seemingly broken CSS in the artifact. Naive string replacement doesn't know "this is only a comment",
+    //   so it is restricted by file type, and the explanatory text no longer spells out placeholder literals.
     if (!rel.endsWith('.html')) {
       files[rel] = buf;
       continue;
     }
-    // 扁平站只有两个页面，但仍是"中文页在根、英文页在 `en/` 下"两种层级，
-    // 所以同一份导航要落成两套相对路径。见 `src/site/nav.js`。
+        // The flat site has only two pages, but still two levels — "Chinese page at the root, English page under `en/`" —
+    // so the same navigation must be emitted with two sets of relative paths. See `src/site/nav.js`.
     const isEn = rel === 'en/index.html' || rel.startsWith('en/');
     const lang = isEn ? 'en' : 'zh';
     let out = injectNav(buf, lang, isEn ? '../' : '');
-    // 首页正文：粘性索引条 + 六个主题分段的骨架，都由构建期落值
-    // （真值只有 `boards.js` 的面板/主题清单 + `i18n.js` 的文案各一处）
+        // Home page body: the sticky index bar + six topic-section skeletons, all resolved at build time
+    // (the sources of truth are `boards.js` panel/topic lists + `i18n.js` copy, one place each)
     out = injectTopics(injectIndex(out, lang), lang);
-    // 主题引导脚本（head 里的同步内联脚本）。★ 必须与 brand/gtm 同在这一串里
-    // 落值：漏了它，发布物里会留着 `{{THEME_BOOT}}` —— 下面的占位符门禁会失败，
-    // 而不是把一个字面量发给访客（这正是白名单 + 门禁的好处）。
+        // Theme bootstrap script (the synchronous inline script in head). ★ It must sit in this chain with brand/gtm
+    // and be resolved: miss it and `{{THEME_BOOT}}` remains in the artifact — the placeholder gate below would fail,
+    // rather than shipping a literal to visitors (this is the benefit of the whitelist + gate).
     out = injectThemeBoot(out);
-    // ★ 2026-10-19 CSS 缓存穿透：给样式表引用带内容版本号。静态站 + CDN 场景下
-    //   `site.css` 无版本参数会让老访客的浏览器一直用缓存的旧样式（改了移动端
-    //   适配却看不到）。以 site.css 的 mtime 秒级时间戳做 ?v=，每次构建自动变化。
+        // ★ 2026-10-19 CSS cache busting: append a content version to the stylesheet reference. For a static site + CDN,
+    //   `site.css` without a version parameter leaves returning visitors' browsers on cached old styles (mobile
+    //   adaptation changes invisible). Uses site.css's mtime in seconds as ?v=, changing automatically each build.
     const cssStat = await fs.stat(path.join(ROOT, 'web', 'public', 'site.css'));
-    // 相对引用有两种写法：首页 `site.css`、英文页 `../site.css` —— 都要带版本号
+        // Relative references come in two forms: the home page's `site.css`, the English page's `../site.css` — both need the version
     const cssV = Math.floor(cssStat.mtimeMs / 1000);
     out = out.replace(
       /(href=)(["'])site\.css\2/g,
       `$1$2site.css?v=${cssV}$2`).replace(
       /(href=)(["'])\.\.\/site\.css\2/g,
       `$1$2../site.css?v=${cssV}$2`);
-    // ★ 2026-10-21 JSON 缓存穿透（owner 提出）：数据快照 JSON 会被浏览器/CDN
-    //   缓存，每 2 小时的数据更新老访客可能看不到。HTML 里落的
-    //   `window.__TREND_DATA_V__` 取**全部快照里最新 fetchedAt 的毫秒时间戳**：
-    //   数据不动 v 不变（继续吃缓存），数据一动 v 必变（trend.js 拼的 ?v= 新
-    //   URL 必然穿透）。一个 fetchedAt 都读不到时退化为构建时刻（宁可多穿一次）。
+        // ★ 2026-10-21 JSON cache busting (owner's suggestion): data snapshot JSON is cached by browsers/CDN, so
+    //   returning visitors may not see the update every 2 hours. The HTML emits
+    //   `window.__TREND_DATA_V__` as **the millisecond timestamp of the newest fetchedAt across all snapshots**:
+    //   data unchanged = v unchanged (cache kept); data changes = v changes (the new ?v= URL trend.js builds
+    //   necessarily busts the cache). When no fetchedAt can be read, fall back to build time (prefer busting once too often).
     out = out.replace(/\{\{DATA_V\}\}/g, String(dataV));
     files[rel] = injectGtm(out);
   }
@@ -369,7 +369,7 @@ export async function buildSite({ srcDir = path.join(ROOT, 'web', 'public'), out
     await fs.mkdir(path.dirname(target), { recursive: true });
     await fs.writeFile(target, text);
   }
-  // 见文件头：别让 Jekyll 插手产物
+    // See the file header: don't let Jekyll touch the artifact
   await fs.writeFile(path.join(safeOut, '.nojekyll'), '');
 
   return { outDir: safeOut, files: Object.keys(files) };

@@ -1,26 +1,26 @@
 #!/usr/bin/env node
 /**
- * 上游数据源体检 —— **真实网络请求**，不进 `npm test`（测试不该依赖网络）。
+ * Upstream data-source health check — **real network requests**, not part of `npm test` (tests shouldn't depend on the network).
  *
- * ## 为什么需要它
- * 本站的关键假设是"浏览器能直接拉这些上游接口"，而这个假设**只由上游的
- * CORS 策略决定**，随时可能被对方改掉。一旦某个源关掉 CORS，页面会静默地
- * 只少一块数据（每个面板独立失败是刻意的设计），从站内看不出来。
- * 所以需要一个能主动跑、并把结论**打印出来**的检查。
+ * ## Why it is needed
+ * The site's key assumption is "the browser can fetch these upstream APIs directly", and that assumption is **decided solely by the
+ * upstream's CORS policy**, which may change at any time. Once a source turns off CORS, the page silently
+ * loses one block of data (per-panel independent failure is deliberate by design), invisible from inside the site.
+ * So we need a check that can be run on demand and **prints** its conclusions.
  *
- * ## 怎么用
+ * ## How to use
  *   npm run test:live
- * 它做的事：对每个源发一个带 `Origin:` 的请求，报告
- *   状态码 / Content-Type / 字节数 / **是否有 access-control-allow-origin** / 耗时。
- * 末尾给出一个结论行：哪些源今天可用、哪些不可用。
+ * What it does: send one request with `Origin:` to each source, reporting
+ *   status code / Content-Type / byte count / **whether there is an access-control-allow-origin** / duration.
+ * A final summary line says which sources are usable today and which are not.
  *
- * ## 关于评测榜
- * 它会真的把全部 46 页拉完，因为"页数是否还等于 46""字段名有没有变"
- * 恰恰是最需要被发现的漂移。字段解析用 web/public/assets/trend.js 里的**同一份**
- * 实现（normalizeEval），所以这里报"能解析出 N 行"就等于页面能出数。
- * 取数节奏也用**同一份**（EVAL_FETCH：3 并发 + 批间 350ms 错峰）——
- * 体检测的才是访客的真实路径，顺带验证这套节奏今天还不会撞上游限流
- * （2026-09-30 实测 8 并发连发会 429，见 docs/trend-sources.md §2）。
+ * ## About the eval boards
+ * It really pulls all 46 pages, because "is the page count still 46" and "have field names changed"
+ * are exactly the drift most worth discovering. Field parsing uses the **same** implementation in
+ * web/public/assets/trend.js (normalizeEval), so "N rows parsed" here means the page can show data.
+ * The fetch pacing is also the **same** (EVAL_FETCH: 3 concurrent + 350ms between batches) —
+ * the health check tests the visitor's real path, and incidentally verifies that this pacing still doesn't hit upstream rate limits
+ * (measured 2026-09-30: 8 concurrent requests return 429, see docs/trend-sources.md §2).
  */
 import {
   normalizeEval, parseFlatYamlList, bestAiderRows,
@@ -37,10 +37,10 @@ import { fileURLToPath } from 'node:url';
 const DATA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../web/public/assets/data');
 
 /**
- * `ORIGIN` 只影响一件事：请求里的 `Origin:` 头。HF 的多数端点会**回显**它，
- * Aider / models.dev / SWE-bench 那几个是 `*`。所以这个值填什么都行，
- * 它的作用是让体检的输出与"真实站点发出的请求"对齐，便于读日志。
- * 没设就按本机预览地址。
+ * `ORIGIN` affects only one thing: the request's `Origin:` header. Most HF endpoints **echo** it,
+ * while Aider / models.dev / SWE-bench return `*`. So this value can be anything; its purpose is to make the check's
+ * output line up with "what the real site sends", for easier log reading.
+ * If unset, use the local preview address.
  */
 const ORIGIN = process.env.SITE_ORIGIN || 'http://localhost:8788';
 
@@ -59,7 +59,7 @@ const SOURCES = [
   },
 ];
 
-/* 面板 6-9 的源。GitHub 的匿名搜索限流是 10 次/分钟，所以这里只发 1 个请求。 */
+/* Sources for panels 6-9. GitHub's anonymous search is limited to 10 requests/minute, so only 1 request is sent here. */
 const EXTRA = [
   {
     name: 'HF Spaces 趋势',
@@ -89,28 +89,28 @@ const EXTRA = [
   },
 ];
 
-/** 面板 10：models.dev（4.8MB，只验证能否摊平，不打印内容） */
+/** Panel 10: models.dev (4.8MB; only verify it can be flattened, don't print content) */
 const MODELS_DEV_URL = 'https://models.dev/api.json';
 
-/** 面板 12：OpenRouter（用量榜 + 模型清单，见下面的体检段） */
+/** Panel 12: OpenRouter (usage board + model list, see the health-check section below) */
 const OR_API = 'https://openrouter.ai/api/frontend/v1';
 const OPENROUTER_RANKINGS_URL = `${OR_API}/rankings/models`;
 const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models';
 
-/** 面板 11：SWE-bench（4MB）。★ 重点验证 resolved 的量纲没被上游改口径。 */
+/** Panel 11: SWE-bench (4MB). ★ Key check: upstream hasn't changed the scale of resolved. */
 const SWE_BENCH_URL =
   'https://raw.githubusercontent.com/swe-bench/swe-bench.github.io/master/data/leaderboards.json';
 
 const EVAL_ENDPOINT = 'https://datasets-server.huggingface.co/rows';
 const EVAL_PAGE = 100;
-// 并发与批间错峰不在本地定义：用 trend.js 的 EVAL_FETCH（页面真实节奏），
-// 这里改了没用、那里改了这里自动跟上 —— 两个消费者一份真值
+// Concurrency and inter-batch spacing are not defined locally: use trend.js's EVAL_FETCH (the page's real pacing)
+// changing it here does nothing, changing it there this follows automatically — one source of truth for two consumers
 const evalUrl = (offset) =>
   `${EVAL_ENDPOINT}?dataset=open-llm-leaderboard%2Fcontents&config=default&split=train&offset=${offset}&length=${EVAL_PAGE}`;
 
 let bad = 0;
 
-/** 发一个带 Origin 的请求，回报状态/类型/大小/CORS/耗时 */
+/** Send one request with Origin, reporting status/type/size/CORS/duration */
 async function probe(name, url, { kind = 'json' } = {}) {
   const t0 = Date.now();
   try {
@@ -137,7 +137,7 @@ async function probe(name, url, { kind = 'json' } = {}) {
 
 console.log(`\n上游数据源体检（Origin: ${ORIGIN}）\n`);
 
-/* ---------------- 三个模型榜 + Aider ---------------- */
+/* ---------------- Three model boards + Aider ---------------- */
 
 for (const s of SOURCES) {
   const r = await probe(s.name, s.url, { kind: s.kind });
@@ -157,7 +157,7 @@ for (const s of SOURCES) {
   }
 }
 
-/* ---------------- 面板 6-9 ---------------- */
+/* ---------------- Panels 6-9 ---------------- */
 
 console.log('');
 for (const src of EXTRA) {
@@ -172,13 +172,14 @@ for (const src of EXTRA) {
   }
 }
 
-/* ---------------- 面板 12：OpenRouter 用量榜 ----------------
- * 两个端点都要查，而且要点是**它们之间的关系**：
- *   · 用量榜（rankings）—— 主数据，按天的模型用量；
- *   · 模型清单（/api/v1/models）—— 只为拿显示名。
- * 名字连接率是这里最值得打印的数：清单只有对话模型，用量里却含音频/视频/
- * embedding，所以覆盖率是"这个面板好不好看"的实际指标。掉下去就说明
- * 上游改了 slug 或缩了清单，而页面上只会表现为"某些行显示 slug"。
+/*
+ * ---------------- Panel 12: OpenRouter usage board ----------------
+ * Both endpoints must be checked, and the point is **the relationship between them**:
+ *   · usage board (rankings) — the main data, daily model usage;
+ *   · model list (/api/v1/models) — only to get display names.
+ * The name coverage rate is the most worthwhile number to print here: the list has only chat models, while usage
+ * includes audio/video/embedding, so coverage is the practical metric for "how good this panel looks". If it drops,
+ * upstream changed slugs or shrank the list, and on the page it only shows up as "some rows display slugs".
  */
 {
   const r = await probe('OpenRouter 用量', OPENROUTER_RANKINGS_URL);
@@ -187,7 +188,7 @@ for (const src of EXTRA) {
     try {
       const { rows, date, total } = openrouterBoard(JSON.parse(r.buf.toString('utf8')).data);
       const nameOf = openrouterNames(rm?.res.ok ? JSON.parse(rm.buf.toString('utf8')).data : []);
-      // 覆盖率按**用量**加权，不按条数：读者关心的是"榜上大头的名字对不对"
+            // Coverage weights by **usage**, not item count: what readers care about is "are the names of the big items on the board right"
       const tok = (rr) => (nameOf(rr.key) ? rr.tokens : 0);
       const named = rows.reduce((a, rr) => a + tok(rr), 0);
       console.log(
@@ -202,10 +203,11 @@ for (const src of EXTRA) {
   }
 }
 
-/* ---------------- 面板 12-16：OpenRouter 的四张榜 ----------------
- * 都是 api/frontend 那一路，且**形状互不相同**（见 docs/trend-sources.md §4）。
- * 这里逐条打印"能解析出几行、榜首是谁"，因为这几张榜最容易出的错是
- * "形状变了但解析器还在按老形状取值" —— 页面上只表现为行数变少，不报错。
+/*
+ * ---------------- Panels 12-16: OpenRouter's four boards ----------------
+ * All go through the api/frontend route, and **their shapes differ** (see docs/trend-sources.md §4).
+ * Here we print per board "how many rows parse, who is top", because these boards' most likely failure is
+ * "the shape changed but the parser still reads the old shape" — on the page it only shows up as fewer rows, no error.
  */
 {
   const eps = [
@@ -214,13 +216,13 @@ for (const src of EXTRA) {
     ['厂商份额', 'discovery', (d) => rankAuthors(d.data.authors), (r) => `${r.author} ${r.share.toFixed(1)}%`],
     ['性能（延迟）', 'performance', (d) => rankPerformance(d.data, 'latency'), (r) => `${r.name} ${r.latency}ms`],
     ['性能（吞吐）', 'performance', (d) => rankPerformance(d.data, 'throughput'), (r) => `${r.name} ${r.throughput}tok/s`],
-    // AA 三榜 2026-12-21 移除：上游 schema 改为 aaData.indexes，旧解析 0 行
+        // The three AA boards were removed 2026-12-21: upstream schema changed to aaData.indexes, old parsing gets 0 rows
     ['应用（本日）', 'apps', (d) => rankApps(d.data.day), (r) => `${r.title} ${(r.tokens / 1e9).toFixed(0)}B`],
     ['图像模型', 'image-output', (d) => flattenMedia(d), (r) => r.slug],
     ['视频模型', 'video-output-hours', (d) => flattenMedia(d), (r) => r.slug],
     ['语音模型', 'stt-transcript-characters', (d) => flattenMedia(d), (r) => r.slug],
   ];
-  // discovery / performance / benchmarks / apps 各取一次，避免重复请求
+    // Fetch discovery / performance / benchmarks / apps once each to avoid duplicate requests
   const cache = new Map();
   for (const [name, ep, pick, fmt] of eps) {
     if (!cache.has(ep)) cache.set(ep, await probe(`OR ${name}`, `${OR_API}/rankings/${ep}`));
@@ -238,14 +240,15 @@ for (const src of EXTRA) {
   }
 }
 
-/* ---------------- 股票榜（2026-12-21，5 快照 3 来源） ----------------
- * 这些源**不走浏览器直连**（无 CORS / 要求特殊头），快照在 Actions 里抓，
- * 所以这里不查 CORS，只查"HTTP 通 + 用**同一份**归一化器能解析出条目"。
+/*
+ * ---------------- Stock boards (2026-12-21, 5 snapshots, 3 sources) ----------------
+ * These sources **don't use direct browser fetches** (no CORS / require special headers); the snapshots are fetched in Actions,
+ * so CORS isn't checked here — only "HTTP works + the **same** normalizer can parse items".
  */
 {
   console.log('');
   const fmt = (items) => `${items.length} 条；榜首 ${items[0]?.name}（${items[0]?.changePct ?? '?'}%）`;
-  // 三个来源各取一个代表榜：同花顺 / 东方财富（人气 + 行情两跳）/ 百度 A 股
+    // One representative board per source: Tonghuashun / Eastmoney (popularity + quotes, two hops) / Baidu A-shares
   const checks = [
     ['同花顺热榜', 'https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=hour&list_type=normal', normalizeThs],
   ];
@@ -261,7 +264,7 @@ for (const src of EXTRA) {
       console.log(`  ❌ ${name.padEnd(16)} ${e.message}`);
     }
   }
-  // 雪球热股榜：公开 SSR 页（HTML 不是 JSON），用同一个归一化器解析
+    // Xueqiu hot stocks: public SSR page (HTML not JSON), parsed with the same normalizer
   try {
     const res = await fetch(XQ_URL, {
       headers: { accept: 'text/html', 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36' },
@@ -274,7 +277,7 @@ for (const src of EXTRA) {
     bad += 1;
     console.log(`  ❌ 雪球热股榜     ${e.message}`);
   }
-  // 东方财富：人气榜（POST）+ push2 行情，两跳都要通
+    // Eastmoney: popularity board (POST) + push2 quotes; both hops must work
   try {
     const r1 = await fetch('https://emappdata.eastmoney.com/stockrank/getAllCurrentList', {
       method: 'POST',
@@ -293,7 +296,7 @@ for (const src of EXTRA) {
     bad += 1;
     console.log(`  ❌ 东方财富人气榜   ${e.message}`);
   }
-  // 百度股市通：三个市场同一接口，各试一个
+    // Baidu Gushitong: same endpoint for all three markets; try one each
   const baiduNow = new Date(Date.now() + 8 * 3600_000);
   const day = baiduNow.toISOString().slice(0, 10).replace(/-/g, '');
   const hour = baiduNow.toISOString().slice(11, 13);
@@ -312,7 +315,7 @@ for (const src of EXTRA) {
       console.log(`  ❌ ${label.padEnd(16)} ${e.message}`);
     }
   }
-  // 快照文件存在性（ Actions 抓取后应全部在）
+    // Snapshot file existence (all should be present after Actions fetches them)
   for (const b of STOCK_BOARDS) {
     try {
       const j = JSON.parse(await readFile(path.join(DATA_DIR, `${b.key}.json`), 'utf8'));
@@ -325,10 +328,10 @@ for (const src of EXTRA) {
   }
 }
 
-/* ---------------- 面板 10：models.dev（体量大，单独量一次） ---------------- */
+/* ---------------- Panel 10: models.dev (large; measured separately) ---------------- */
 
 {
-  // ★ 这两条现在都是**首屏**成本（进页面即加载），所以耗时值得盯着
+    // ★ Both of these are now **first-screen** cost (loaded on entering the page), so the duration is worth watching
   const r = await probe('models.dev 模型库', MODELS_DEV_URL);
   if (r && r.res.ok) {
     try {
@@ -342,7 +345,7 @@ for (const src of EXTRA) {
   }
 }
 
-/* ---------------- 面板 11：SWE-bench ---------------- */
+/* ---------------- Panel 11: SWE-bench ---------------- */
 
 {
   const r = await probe('SWE-bench 官方榜', SWE_BENCH_URL);
@@ -351,7 +354,7 @@ for (const src of EXTRA) {
       const boards = JSON.parse(r.buf.toString('utf8')).leaderboards;
       const names = sweBoardNames(boards);
       const rows = rankSweBench(boards, 'Verified');
-      // 量纲守卫：官方 resolved 是 0–100 的百分数。若哪天变成 0–1，这里会立刻报出来。
+            // Scale guard: official resolved is a 0–100 percentage. If it ever becomes 0–1, this reports it immediately.
       const outOfRange = rows.filter((x) => x.score < 0 || x.score > 100);
       console.log(`     └ 子榜 ${names.join('/')}；Verified 去重后 ${rows.length} 个模型；榜首 ${rows[0]?.model} ${rows[0]?.score}%`);
       if (outOfRange.length) {
@@ -365,7 +368,7 @@ for (const src of EXTRA) {
   }
 }
 
-/* ---------------- 评测榜（全量分页） ---------------- */
+/* ---------------- Eval boards (full pagination) ---------------- */
 
 console.log('');
 const t0 = Date.now();
@@ -384,7 +387,7 @@ try {
     for (let o = EVAL_PAGE; o < pageCount * EVAL_PAGE; o += EVAL_PAGE) offsets.push(o);
 
     for (let i = 0; i < offsets.length; i += EVAL_FETCH.batch) {
-      // 批间错峰与页面同节奏（EVAL_FETCH.batchGapMs）—— 不停顿的"分批"等于没降并发
+            // Inter-batch spacing matches the page (EVAL_FETCH.batchGapMs) — "batching" without pauses doesn't reduce concurrency
       if (i > 0) await new Promise((r) => setTimeout(r, EVAL_FETCH.batchGapMs));
       const batch = offsets.slice(i, i + EVAL_FETCH.batch);
       const got = await Promise.all(
@@ -421,7 +424,7 @@ try {
   console.log(`  ❌ 评测榜 失败：${e.message}`);
 }
 
-/* ---------------- 结论 ---------------- */
+/* ---------------- Conclusion ---------------- */
 
 console.log(
   bad === 0

@@ -1,49 +1,60 @@
 /**
- * 双语字典 —— **所有面向访客的文案只有这一处来源**。
+ * Bilingual dictionary -- **the single source for all visitor-facing copy**.
  *
- * ## 为什么不用"中英文字符串散在页面里 + 一个开关"
- * 页面骨架是**手写静态文件**（`web/public/*.html`），面板文案则全部由客户端
- * （`trend.js`）渲染。如果各自留一份文案，英文站点上线后必然出现
- * "英文页头 + 中文面板"这种半截状态，而且两边会越改越不一致。
- * 所以面板文案一律从这里取，页面骨架里的固定文案由人工保持双语一致。
+ * ## Why not "Chinese/English strings scattered in pages + a toggle"
+ * The page skeleton is **hand-written static files** (`web/public/*.html`),
+ * while panel copy is all rendered by the client (`trend.js`). If each kept its
+ * own copy, the English site would inevitably end up half-translated
+ * ("English header + Chinese panels"), and the two sides would drift further
+ * apart over time. So panel copy always comes from here; fixed skeleton copy is
+ * kept bilingual by hand.
  *
- * ## 为什么英文是独立目录（/en/）而不是页面上一个切换按钮
- * 前端切换只有一个 URL，搜索引擎只能收录一种语言，英文长尾流量拿不到。
- * 独立 URL 才能让两种语言各自被收录，也才能用 hreflang 明确声明
- * "这两个地址是同一页的两种语言"（避免被判成重复内容）。
- * 参数命名也用 `?lang=en` 这种形式**不做** —— 那会被当成同一个页面的参数版本。
+ * ## Why English is a separate directory (/en/) instead of a toggle button
+ * A client-side toggle has only one URL, so search engines index only one
+ * language and English long-tail traffic is lost. Separate URLs let both
+ * languages be indexed and let hreflang declare "these two addresses are the
+ * same page in two languages" (avoiding duplicate content).
+ * Query-param style like `?lang=en` is **not** used -- it would be treated as a
+ * parameter variant of the same page.
  *
- * ## 页面骨架的文案为什么不进字典
- * 本站没有服务端，页面骨架的文案**直接写在各自的页面文件里**（两种语言的文案
- * 各写各的，不会把两种语言都塞进同一页再靠 CSS 藏）。字典这里只保留
- * **客户端要用的**键。
+ * ## Why skeleton copy is not in the dictionary
+ * There is no server here; skeleton copy is **written directly in each page
+ * file** (each language's copy is its own, never stuffing both languages into
+ * one page and hiding one with CSS). The dictionary keeps only the keys the
+ * **client** needs.
  *
- * ## 约定
- * - 键用点号分层；两种语言的键**必须完全一致**，缺键会在测试里直接报错。
- * - 中文是"原文"，英文是译文；两边都是给**访客**看的，注释不进字典。
- * - 这里的字符串**不含 HTML**。需要插值的用 `{name}` 占位，由 `t()` 替换。
+ * ## Conventions
+ * - Dotted hierarchical keys; both languages **must have identical keys**, and
+ *   missing keys fail tests directly.
+ * - Chinese is the "source", English the translation; both are for **visitors**;
+ *   comments never enter the dictionary.
+ * - Strings here **contain no HTML**. Interpolation uses `{name}` placeholders
+ *   replaced by `t()`.
  */
 
 export const LOCALES = ['zh', 'en'];
 export const DEFAULT_LOCALE = 'zh';
 
 /**
- * ★ 关于 hreflang：本站**没有** hreflang（以及 canonical / og:url），
- * 这是有意去掉的，不是漏了：
+ * ★ About hreflang: this site has **no** hreflang (nor canonical / og:url),
+ * intentionally removed, not forgotten:
  *
- *   这些标记里的地址**必须是绝对 URL**，而绝对地址只能来自"部署在哪里"。
- *   本站是纯静态、路径全用相对（见 README「为什么全是相对路径」），
- *   没有任何地方知道站点挂在 `https://<用户名>.github.io/<仓库>/`
- *   还是自定义域名的根下 —— 写死一个就等于把站点钉死在一个地址上。
+ *   Addresses in those tags **must be absolute URLs**, and absolute URLs can
+ *   only come from "where it is deployed". This site is pure static with
+ *   relative paths (see README "Why everything is relative"), and nothing knows
+ *   whether the site is mounted at `https://<user>.github.io/<repo>/` or at a
+ *   custom domain root -- hard-coding one would pin the site to one address.
  *
- * 代价是明确的：两个语言版本之间**没有**对搜索引擎的互译声明，
- * 内容结构相近的中英两页有可能被当成重复内容。换来的是"换个地址部署不用改代码"。
- * 要接回来的话，正确做法是构建时读一个 `SITE_URL` 环境变量再注入，
- * 而不是把域名写进代码。
+ * The cost is explicit: there is **no** search-engine translation declaration
+ * between the two language versions, so structurally similar Chinese and English
+ * pages could be treated as duplicate content. What it buys is "deploy at
+ * another address without changing code". To bring it back properly, read a
+ * `SITE_URL` environment variable at build time and inject it, rather than
+ * hard-coding the domain in code.
  */
 
 const zh = {
-  // ── 面板标题 ──
+  // -- Panel titles --
   'p.trending.title': '正在流行的模型',
   'p.liked.title': '最受喜欢的模型',
   'p.downloaded.title': '下载最多的模型',
@@ -68,14 +79,14 @@ const zh = {
   'p.hupu.title': '虎扑步行街热榜',
   'p.douban.title': '豆瓣热话',
   'p.zhidemai.title': '值得买热榜',
-  // 视频/生活方式热榜（uapis 镜像快照，见 fetch-video-boards.mjs）。
+  // Video/lifestyle hot lists (uapis mirror snapshots; see fetch-video-boards.mjs).
   'p.douyin.title': '抖音热榜',
   'p.xiaohongshu.title': '小红书热榜',
   'p.baidu.title': '百度热搜',
   'p.v2ex.title': 'V2EX 热帖',
   'p.qqnews.title': '腾讯新闻热点',
   'p.kuaishou.title': '快手热榜',
-  // ── 2026-10-28 新增 5 榜 ──
+  // -- 2026-10-28: five new boards --
   'p.lmarena.title': 'LMArena 竞技场榜',
   'p.tbench.title': 'Terminal-Bench 终端任务榜',
   'p.wikiTop.title': '维基百科全球热词',
@@ -106,15 +117,17 @@ const zh = {
   'p.orApps.audio': '语音模型',
   'p.swebench.title': 'SWE-bench',
 
-  // ── 2026-10-16 新增三张榜 ──
+  // -- 2026-10-16: three new boards --
   'p.hnTop.title': 'Hacker News 首页',
   'p.wikiAttention.title': '维基百科 AI 词条关注度',
   'p.googleTrends.title': 'Google 搜索趋势',
 
-  // ── 标签（`boards.js` 的 slug → 面向访客的文字）──
-  // slug 进地址（`tag.html?t=models`，两种语言共用）；这里只放**显示文字**，
-  // 所以中文站显示"模型榜"、英文站显示"Models"，而地址始终是同一个。
-  // 主题四类互不重叠，每个榜恰好一个 —— 见 `boards.js` 的 BOARD_TAGS。
+  // -- Tags (`boards.js` slugs -> visitor-facing text) --
+  // Slugs go into URLs (`tag.html?t=models`, shared by both languages); here
+  // only **display text** lives, so the Chinese site shows the localized
+  // Chinese label and the English site shows "Models" while the URL stays the same.
+  // The four topic categories do not overlap and each board has exactly one --
+  // see BOARD_TAGS in `boards.js`.
   'tag.models': '模型榜',
   'tag.benchmarks': '评测榜',
   'tag.ecosystem': '社区生态',
@@ -128,14 +141,14 @@ const zh = {
   'tag.models-dev': 'models.dev',
   'tag.openrouter': 'OpenRouter',
   'tag.swe-bench': 'SWE-bench',
-  // 资讯两张榜都是多源聚合，没有单一来源方 —— 单独一个来源标签
+  // Both news boards are multi-source aggregates with no single outlet -- a separate source tag
   'tag.aggregator': '多源聚合',
-  // HN 首页实况是单一来源（Hacker News 自己）
+  // HN front-page live is a single source (Hacker News itself)
   'tag.hackernews': 'Hacker News',
-  // 大众注意力两榜的来源
+  // Sources of the two public-attention boards
   'tag.wikipedia': '维基百科',
   'tag.google': 'Google',
-  // 13 个中文热榜各自的平台（点它筛出该平台那一个榜）
+  // Platforms of the 13 Chinese hot lists (clicking filters to that one board)
   'tag.zhihu': '知乎',
   'tag.csdn': 'CSDN',
   'tag.juejin': '掘金',
@@ -164,7 +177,7 @@ const zh = {
   'tag.eastmoney': '东方财富',
   'tag.baidugushitong': '百度股市通',
 
-  // ── 列名 / 字段名 ──
+  // -- Column / field names --
   'col.rank': '#',
   'col.model': '模型',
   'col.app': '应用',
@@ -190,7 +203,7 @@ const zh = {
   'col.votes': '点赞',
   'col.likes': '喜欢',
   'col.downloads': '下载',
-  // OpenRouter 面板专用：它是唯一按 **token 用量**口径的榜
+  // OpenRouter panel only: the only board measured by **token usage**
   'col.orTokens': 'Token 用量',
   'col.orShare': '占比',
   'col.orRequests': '请求数',
@@ -206,10 +219,10 @@ const zh = {
   'col.source': '来源',
   'col.hot': '热度',
   'col.starsToday': '今日新增星',
-  // 2026-10-16 新增三张榜的列
+  // Columns for the three boards added 2026-10-16
   'col.comments': '评论',
   'col.views': '浏览量',
-  // 2026-10-28 新增 5 榜的列名
+  // Column names for the five boards added 2026-10-28
   'col.elo': 'Elo 分',
   'col.agent': 'Agent',
   'col.trials': '试验数',
@@ -229,12 +242,13 @@ const zh = {
   'col.popularity': '人气',
   'col.stockPrice': '最新价',
 
-  // ── 交互控件 ──
+  // -- Interactive controls --
   'ui.search': '搜索…',
   'ui.searchModels': '按模型名搜索…',
-  // OpenRouter 面板：清单（/api/v1/models，464 个对话模型）覆盖不到的那部分
-  // 用量行（音频/视频/embedding 等）拿不到显示名，只能显示 slug —— 标一下，
-  // 免得读者以为那一行本来就是这么写的
+  // OpenRouter panel: the part the catalog (/api/v1/models, 464 chat models)
+  // does not cover; usage rows (audio/video/embedding etc.) have no display
+  // name and can only show the slug -- label it so readers do not think that row
+  // was always written that way
   'ui.orSlugOnly': '无显示名',
   'ui.orImages': '张图像',
   'ui.orHours': '小时视频',
@@ -246,10 +260,10 @@ const zh = {
   'ui.searchModelsOrgs': '按模型或机构搜索…',
   'ui.searchRepos': '按仓库名或描述搜索…',
   'ui.searchNews': '按标题或来源搜索…',
-  // HN 首页：区分外链与自帖（Ask/Show HN 没有外部地址，落点是讨论页）
+  // HN front page: distinguish external links from self posts (Ask/Show HN have no external URL; destination is the discussion page)
   'ui.hnExternal': '外链',
   'ui.hnDiscuss': '讨论',
-  // Google 趋势：中国大陆没有这个区域（geo=CN 实测 400），说明一句免得读者以为漏了
+  // Google Trends: mainland China is not a region (geo=CN returned 400 in testing); note it so readers do not think it is missing
   'ui.allSources': '全部来源',
   'ui.allGroups': '全部分组',
   'ui.allTasks': '全部任务',
@@ -259,40 +273,41 @@ const zh = {
   'ui.allProviders': '全部服务商',
   'ui.noData': '没有数据',
   'ui.loading': '加载中…',
-  // 单面板页的页脚导航（由 trend.js 生成，不写进页面骨架）
+  // Footer nav for single-panel pages (generated by trend.js, not in the page skeleton)
   'ui.boardNav': '切换面板',
   'ui.boardTags': '本页标签：',
   'ui.sortHint': '点击排序',
   'ui.free': '免费',
 
-  // ── 主题切换（页头那个按钮的三态）──
-  // 三态而不是两态：见 assets/theme.js 顶部 —— "跟随系统"必须是一个能回去的
-  // 状态，不是"没选过"的残留。
+  // -- Theme switch (tri-state of the header button) --
+  // Tri-state, not two-state: see the top of assets/theme.js -- "follow system"
+  // must be a state you can return to, not the residue of "never chose".
   'theme.name': '主题',
   'theme.system': '跟随系统',
   'theme.light': '亮色',
   'theme.dark': '暗色',
   'theme.hint': '主题：{next}（点一下切换）',
 
-  // ── 列表与状态 ──
+  // -- Lists and status --
   'ui.loaded': '{n} 个',
 
-  // ── 面板状态 ──
+  // -- Panel status --
   'st.fetching': '正在拉取…',
   'st.fetchingPages': '正在按页拉取全量成绩（限速拉取，首次约需 30–60 秒）…',
   'st.progress': '已取 {got} 行 · {done}/{total} 页',
   'st.progressFailed': '已取 {got} 行 · {done}/{total} 页 · {failed} 页失败',
   'st.evalDonePartial': '{n} 个模型 · 覆盖 {pages} 页（{failed} 页失败，可能不完整）· 抓取于 {time}',
-  // 上游整个读不动时回退旧快照的说明：如实标"这是什么时候抓的、有多少"，不装成新数据
+  // Fallback-to-stale-snapshot note when the upstream is entirely unreachable: honestly state "when it was fetched and how many"; never pass it off as new data
   'st.evalStale': '本次没取到（{msg}）—— 显示 {time} 抓取的旧快照：{n} 个模型，可能不完整',
-  // 面板底部统一只有这一行（2026-10-21 按 owner 要求：底部不要太多信息）。
-  // 旧的"共 N 条 · 构建期快照 · 抓取于 … · 条目链接指向原平台 / 来源 …"整串退役
-  // —— 条数看列表自明。
+  // The unified bottom line (per owner request 2026-10-21: less info at the
+  // bottom). The old string "N items - build snapshot - fetched at ... - item
+  // links point to the source platform / source ..." is retired -- the list
+  // itself shows the count.
   'st.updated': '数据更新于 {time}',
   'st.staleSnap': '本次没取到（{msg}）—— 显示 {time} 抓取的旧快照，可能已过时',
   'st.pressSkipped': '观察项：{names}',
   'st.failed': '读取失败：{msg}',
-  // 2026-10-19 每日视图（未选中任何榜时的默认落点：名言 + 历史上的今天）
+  // Daily view added 2026-10-19 (the default landing when no board is selected: a quote + on this day)
   'daily.quoteTitle': '名人名言',
   'daily.next': '换一句',
   'daily.historyTitle': '历史上的今天',
@@ -301,14 +316,14 @@ const zh = {
   'daily.pickHint': '请从上方索引选择一个榜单 →',
   'st.bigDataHint': '点击下方按钮加载（该源数据较大，避免进页面就拉）',
   'st.loadingBig': '正在拉取 {size} 数据…',
-  // OpenRouter 状态行（数据每天更新，读者要能判断"这是哪一天的榜"）
+  // OpenRouter status line (data updates daily; readers need to tell "which day this board is from")
   'st.orTotal': '{date} 全平台 token 用量 {total}',
   'st.loadSwe': '加载 SWE-bench 榜',
   'st.loadModels': '加载最新发布模型',
   'st.rateLimited': '（上游接口不可用、跨域被拦或限流）',
   'st.distinct': '同模型取最高分',
 
-  // ── 错误 ──
+  // -- Errors --
   'err.notArray': '上游返回的不是数组',
   'err.noItems': '上游返回结构里没有 items',
   'err.noRows': '返回结构里没有 rows',
@@ -328,24 +343,32 @@ const zh = {
   'st.ghLimit': '（GitHub 匿名搜索限流 10 次/分钟，等一分钟或换个网络再试）',
   'st.retry': '，可点下方按钮重试',
   'st.retryRefresh': '，可用页面底部的「刷新数据」重试',
-  // ★ 上面这五个键原本**只被 trend.js 引用、字典里没有**：取到的是键名本身，
-  //   也就是说线上错误提示曾经直接显示 "err.evalFirst" 这种字符串。
-  //   翻译自检（两种语言键一致）抓不到它 —— 它俩"一致地都缺"。
-  //   web/public/assets/site.test.js 里加了一条"每个被引用的键都存在"的断言，
-  //   这类漏配以后会在本地暴露，而不是等到用户看见英文键名。
+  // ★ These five keys were originally **referenced only by trend.js and missing
+  //   from the dictionary**: the lookup returned the key name itself, meaning
+  //   production error messages once literally showed strings like
+  //   "err.evalFirst". The translation self-check (both languages have the same
+  //   keys) cannot catch it -- both were missing "consistently".
+  //   web/public/assets/site.test.js now has an assertion that "every referenced
+  //   key exists", so this kind of omission surfaces locally instead of users
+  //   seeing English key names.
   'err.init': '面板初始化失败：{msg}',
-  // ★ 这一条几乎总是**旧缓存**：页面按新代码发出去、脚本还是上一次构建的那份时，
-  //   就会出现"页面指名了一个老脚本不认识的 panel"。所以先把这条最可能的原因写在前面，
-  //   并给出**读者能自己做**的动作 —— 原来的措辞只对开发者有意义。
+  // ★ This is almost always a **stale cache**: when the page ships with new code
+  //   but the script is still from the previous build, you get "the page names a
+  //   panel the old script does not know". So put the most likely cause first
+  //   and give an action the **reader can take themselves** -- the old wording
+  //   only meant something to developers.
   'err.unknownBoard':
     '本页面指名了一个不存在的面板：{id}。\n（最可能是页面脚本是旧缓存 —— 刷新一下本页（Cmd/Ctrl+Shift+R）多半就好；若仍然如此，则是页面上的 data-board 写错、或面板 id 改过而白名单/导航没跟着改）',
 
-  // ── 这一版删掉的键（留着注释是为了让"原文案去哪了"有答案）──
-  // 曾有 site.* / nav.* / hero.title|sub|refresh|enter / home.* / footer.sources
-  // 等键，它们只服务于**页面骨架**。本站的骨架是手写静态文件（没有构建期之外的
-  // 注入层），所以这些键没有调用方，按"字典里不留死键"的既有规矩删掉。
-  // 2026-10-20：hero.refreshing 与 ui.refresh 随主题段「刷新」按钮一起删掉
-  // （数据由定时任务每 2 小时刷站内快照，页面不再提供重新拉取的入口）。
+  // -- Keys removed in this version (kept as a comment so "where did the old copy go" has an answer) --
+  // There used to be site.* / nav.* / hero.title|sub|refresh|enter / home.* /
+  // footer.sources keys serving only the **page skeleton**. This site's skeleton
+  // is hand-written static files (no injection layer outside the build), so
+  // those keys had no callers and were removed under the existing rule "no dead
+  // keys in the dictionary".
+  // 2026-10-20: hero.refreshing and ui.refresh were removed together with the
+  // topic-section "Refresh" button (data is refreshed by scheduled jobs every
+  // 2 hours; pages no longer offer a re-fetch entry).
 };
 
 const en = {
@@ -627,11 +650,12 @@ const en = {
 export const DICT = { zh, en };
 
 /**
- * 取一条文案，并替换 `{name}` 占位符。
+ * Look up one copy string and replace `{name}` placeholders.
  *
- * 缺键时**返回键名本身**（例如 `p.eval.title`）而不是空串或 undefined：
- * 空串会让页面上出现一个看不出问题的空标题，而键名一眼就知道是漏配。
- * 另外 `__tests__` 里有一条断言要求两种语言的键完全一致，正常不会走到这里。
+ * On a missing key, **returns the key name itself** (e.g. `p.eval.title`) instead
+ * of an empty string or undefined: an empty string yields a title that looks fine
+ * but is blank, while the key name makes the missing entry obvious. Tests also
+ * assert both languages have identical keys, so this path normally is not hit.
  */
 export function t(locale, key, vars = {}) {
   const dict = DICT[locale] || DICT[DEFAULT_LOCALE];
@@ -639,16 +663,17 @@ export function t(locale, key, vars = {}) {
   return String(s).replace(/\{(\w+)\}/g, (_, k) => (vars[k] === undefined ? `{${k}}` : String(vars[k])));
 }
 
-/** 某个语言下的全部键（测试用来对齐两种语言） */
+/** All keys for one language (used by tests to align the two languages) */
 export function keysOf(locale) {
   return Object.keys(DICT[locale] || {});
 }
 
 /**
- * 标签 slug 在当前语言下的显示文字。
+ * Display text for a tag slug in the current language.
  *
- * 缺键时 `t()` 会返回 `tag.<slug>` 本身（一眼能看出漏配，而不是空白）——
- * `site.test.js` 另有一条断言要求每个 slug 在两种语言下都有名字。
+ * On a missing key `t()` returns `tag.<slug>` itself (missing entry is obvious,
+ * not blank) -- `site.test.js` has another assertion that every slug has a name
+ * in both languages.
  */
 export function tagLabel(slug, locale = DEFAULT_LOCALE) {
   return t(locale, `tag.${slug}`);

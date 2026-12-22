@@ -1,26 +1,26 @@
 #!/usr/bin/env node
 /**
- * Product Hunt 今日新品快照 —— `web/public/assets/data/producthunt.json`。
+ * Product Hunt today's launches snapshot — `web/public/assets/data/producthunt.json`.
  *
- * ## 这是什么榜
- * Product Hunt 的当日新品流（Atom feed，50 条）。它回答的是"今天有什么新产品
- * 被做出来"—— 站内其它榜要么是模型/评测，要么是热榜，没有"新产品发布"这个维度。
+ * ## What this board is
+ * Product Hunt's daily launch feed (Atom feed, 50 items). It answers "what new products were
+ * made today" — every other board is models/evals or hot lists; none had the "new product launches" dimension.
  *
- * ## 数据通路
- * `https://www.producthunt.com/feed` 实测 200 + `application/atom+xml`，无 CORS
- * → 构建期快照。
+ * ## Data path
+ * `https://www.producthunt.com/feed` measured 200 + `application/atom+xml`, no CORS
+ * → build-time snapshot.
  *
- * ## 一个如实说明
- * 这个 feed **没有 votes/count 字段**（只有 id / published / link / title /
- * content / author）。所以面板上不给"票数"列，只给标题 + 一句话简介 + 作者 ——
- * 硬造一个热度数字比不显示更糟。
- *   · 一句话简介从 `<content type="html">` 的第一段 `<p>` 提取（实体已解码）；
- *   · 列表按 `published` 倒序（feed 本身即倒序，显式排序防止上游改序）。
+ * ## An honest note
+ * This feed **has no votes/count field** (only id / published / link / title /
+ * content / author). So the panel shows no "votes" column, only title + one-line summary + author —
+ * inventing a heat number would be worse than showing none.
+ *   · The one-line summary is extracted from the first `<p>` of `<content type="html">` (entities already decoded);
+ *   · the list is sorted by `published` descending (the feed is already descending; explicit sorting guards against upstream reorder).
  *
- * ## 失败语义
- * 抓不到 / 解析 < 5 条 → 非零退出、不写文件，旧快照保留。
+ * ## Failure semantics
+ * Cannot fetch / fewer than 5 parsed → non-zero exit, no file written, old snapshot kept.
  *
- * ## 手动跑
+ * ## Run manually
  *   npm run snap:producthunt
  */
 import fs from 'node:fs/promises';
@@ -47,7 +47,7 @@ const unescape = (s) =>
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&amp;/g, '&');
 
-/** atom → 标准条目（导出给测试） */
+/** atom → standard entries (exported for tests) */
 export function parseProductHunt(xml, limit = LIMIT) {
   const out = [];
   const entries = String(xml ?? '').match(/<entry>([\s\S]*?)<\/entry>/g) || [];
@@ -57,7 +57,7 @@ export function parseProductHunt(xml, limit = LIMIT) {
       /<link[^>]*href="([^"]+)"/.exec(e)?.[1] || '';
     if (!title || !url) continue;
     const content = unescape(/<content[^>]*>([\s\S]*?)<\/content>/.exec(e)?.[1] || '');
-    // 简介 = content 里第一个 <p> 的文字（第二个 <p> 是 Discussion/Link 导航）
+        // Summary = text of the first <p> in content (the second <p> is the Discussion/Link navigation)
     const firstP = /<p[^>]*>([\s\S]*?)<\/p>/i.exec(content)?.[1] || '';
     const tagline = unescape(firstP.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
     const author = unescape(/<name>([\s\S]*?)<\/name>/.exec(/<author>([\s\S]*?)<\/author>/.exec(e)?.[1] || '')?.[1] || '').trim();

@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 /**
- * 历史上的今天（on this day）快照 —— 维基媒体 REST API → `web/public/assets/data/onthisday.json`
- * （中文站用）与 `onthisday-en.json`（英文站用）。
+ * On-this-day snapshot — Wikimedia REST API → `web/public/assets/data/onthisday.json`
+ * (used by the Chinese site) and `onthisday-en.json` (used by the English site).
  *
- * ## 来源
+ * ## Source
  * `GET https://api.wikimedia.org/feed/v1/wikipedia/{zh|en}/onthisday/events/MM/DD`
- * （带注明联系方式的 UA —— wikimedia 的礼节要求；浏览器 fetch 设不了 UA，只能构建期抓）
+ * (with a UA carrying contact info — Wikimedia's etiquette requirement; browser fetch can't set a UA, so build-time fetch only)
  *
- * ## 口径
- * · 「今天」按 **Asia/Shanghai** 日期算（站点受众以中文区为主；Actions 的 cron 是 UTC，
- *   UTC 16:00 后就已经是北京的"明天"了，直接用 UTC 会错一天）。
- * · 每语言保留**带配图的事件**优先、至多 12 条（页面是"图文"卡片，无图事件价值低）；
- *   次序保持 API 返回序（大致按年代）。
- * · 每条裁剪成 {year, text, link, thumb, thumbTitle}：thumb 取该事件 pages 里第一张缩略图。
- * · 两语言都抓失败 → 非零退出、不写文件（与其它 fetch-* 脚本同一失败语义：宁可旧，不可错）。
+ * ## Scope
+ * · "Today" is computed by **Asia/Shanghai** date (the audience is mainly Chinese-speaking; Actions' cron is UTC,
+ *   and after UTC 16:00 it is already Beijing's "tomorrow", so using UTC directly would be off by a day).
+ * · Per language, prefer events **with an image**, up to 12 items (the page is a "text + image" card; image-less events have low value);
+ *   keep the API's returned order (roughly chronological).
+ * · Trim each to {year, text, link, thumb, thumbTitle}: thumb is the first thumbnail in that event's pages.
+ * · Both languages fail → non-zero exit, no file written (same failure semantics as other fetch-* scripts: better old than wrong).
  *
- * ## 手动跑
+ * ## Run manually
  *   npm run snap:onthisday
  */
 import fs from 'node:fs/promises';
@@ -28,9 +28,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const UA = 'trend-site/1.0 (https://github.com/shaowenchen/trending; contact: shaowenchen@users.noreply.github.com)';
 const MAX_EVENTS = 12;
 
-/** 北京时间今天的 MM/DD */
+/** Today's MM/DD in Beijing time */
 function cstToday() {
-  const now = new Date(Date.now() + 8 * 3600 * 1000); // UTC+8 固定偏移（中国无夏令时）
+  const now = new Date(Date.now() + 8 * 3600 * 1000);  // Fixed UTC+8 offset (China has no daylight saving)
   const m = String(now.getUTCMonth() + 1).padStart(2, '0');
   const d = String(now.getUTCDate()).padStart(2, '0');
   return { m, d, iso: `${now.getUTCFullYear()}-${m}-${d}` };
@@ -42,7 +42,7 @@ async function fetchLang(lang, { m, d }) {
   if (!res.ok) throw new Error(`${lang} → HTTP ${res.status}`);
   const data = await res.json();
   const events = Array.isArray(data?.events) ? data.events : [];
-  // 带图优先；同序保持
+    // With images first; keep order for ties
   const withImg = [];
   const noImg = [];
   for (const e of events) {
@@ -62,11 +62,11 @@ async function fetchLang(lang, { m, d }) {
 }
 
 /**
- * 繁→简转换：中文维基的 feed API 返回**繁體**（站内正文以繁體为主），
- * 而站点中文页是简体（owner 2026-10-20 要求：历史上的今天要随页面切换
- * **英文和简体中文**）。api.wikimedia.org 不认 `zh-cn` 变体（404），用
- * zh.wikipedia 的 action=parse + variant=zh-cn 逐条转换，剥掉 HTML 壳。
- * 单条失败就保留繁體原文 —— 繁體的真相好过没有事件。
+ * Traditional → Simplified conversion: the Chinese Wikipedia feed API returns **Traditional** (the wiki's own content is mostly Traditional),
+ * while the site's Chinese page is Simplified (owner's request 2026-10-20: on-this-day should switch with the page into
+ * **English and Simplified Chinese**). api.wikimedia.org doesn't recognize the `zh-cn` variant (404), so
+ * zh.wikipedia's action=parse + variant=zh-cn is used to convert each item, stripping the HTML shell.
+ * If one item fails, keep the Traditional original — Traditional truth is better than no event.
  */
 async function toSimplified(text) {
   if (!text) return text;
@@ -86,7 +86,7 @@ async function toSimplified(text) {
     const html = data?.parse?.text || '';
     const m = /<p[^>]*>([\s\S]*?)<\/p>/.exec(html);
     const plain = (m ? m[1] : html)
-      .replace(/<[^>]+>/g, '')      // 剥内层标签（事件文本偶尔带链接/斜体）
+      .replace(/<[^>]+>/g, '')            // Strip inner tags (event text occasionally carries links/italics)
       .replace(/\s+/g, ' ')
       .trim();
     return plain || text;
@@ -98,7 +98,7 @@ async function toSimplified(text) {
 async function main() {
   const today = cstToday();
   const out = {
-    date: today.iso,          // 快照按哪个"今天"抓的（前端展示用）
+    date: today.iso,                    // Which "today" the snapshot was fetched for (for front-end display)
     fetchedAt: new Date().toISOString(),
   };
   const failures = [];
@@ -107,7 +107,7 @@ async function main() {
       let events = await fetchLang(lang, today);
       if (!events.length) throw new Error(`${lang} 空事件列表`);
       if (lang === 'zh') {
-        // 繁→简（见 toSimplified 注释）；串行 + 150ms 间隔，对 wiki API 礼貌一点
+                // Traditional → Simplified (see the toSimplified comment); serial with 150ms gaps, a bit polite to the wiki API
         for (const e of events) {
           e.text = await toSimplified(e.text);
           if (e.thumbTitle) e.thumbTitle = await toSimplified(e.thumbTitle);

@@ -1,27 +1,27 @@
 #!/usr/bin/env node
 /**
- * 股票热榜快照 —— 5 份 `web/public/assets/data/stock-*.json`（2026-12-21）。
+ * Stock hot-board snapshots — 5 files `web/public/assets/data/stock-*.json` (2026-12-21).
  *
- * ## 背景
- * owner：股票榜单按来源分成多个榜、单独给一个分类（topic `stock`），
- * 只用**公开来源**。雪球的**热股接口**（`stock.xueqiu.com` 要登录 token，
- * 400016）不可公开访问，但 `ai.xueqiu.com/hot/stock` 公开页 SSR 出完整
- * 热股榜（`initStore.rankList`，免登录）→ 2026-12-21 起接入。富途
- * （webapi `hot-list` code -12006 要鉴权）实测不可公开访问 → 不接。
- * 接入的四个来源（全部无需 key）：
- *   · 同花顺热榜（A股）  —— dq.10jqka.com.cn/fuyao/hot_list_data（小时人气榜）
- *   · 东方财富人气榜（A股）—— emappdata getAllCurrentList + push2 补行情
- *   · 百度股市通热搜（A股 ab / 港股 hk / 美股 us 各一榜）
- *   · 雪球热股榜（A/HK/US 混合 8 条）—— ai.xueqiu.com/hot/stock SSR 页
+ * ## Background
+ * Owner: split the stock boards by source into several boards, giving them their own category (topic `stock`),
+ * using **public sources only**. Xueqiu's **hot-stock API** (`stock.xueqiu.com` needs a login token,
+ * 400016) isn't publicly accessible, but the public `ai.xueqiu.com/hot/stock` page SSRs the complete
+ * hot-stock board (`initStore.rankList`, no login) → connected since 2026-12-21. Futu
+ * (webapi `hot-list` code -12006 needs auth) measured inaccessible publicly → not connected.
+ * The four connected sources (all keyless):
+ *   · Tonghuashun hot board (A-shares) — dq.10jqka.com.cn/fuyao/hot_list_data (hourly popularity board)
+ *   · Eastmoney popularity board (A-shares) — emappdata getAllCurrentList + push2 for quotes
+ *   · Baidu Gushitong hot search (A-shares ab / HK hk / US us, one board each)
+ *   · Xueqiu hot stocks (mixed A/HK/US, 8 items) — ai.xueqiu.com/hot/stock SSR page
  *
- * ## 快照形状
- * 与 lmarena / appstore 同一套：`{ key, name, fetchedAt, items }`，
- * items 是**已归一化**的条目（前端 flatten 只做形状映射，不再解析上游文本）。
+ * ## Snapshot shape
+ * Same as lmarena / appstore: `{ key, name, fetchedAt, items }`,
+ * items are **normalized** entries (the front end's flatten only maps shapes; it no longer parses upstream text).
  *
- * ## 失败语义（与 fetch-live-boards 一致）
- * **单榜失败不炸整轮**：保留旧快照、日志列明；全部失败才非零退出。
+ * ## Failure semantics (consistent with fetch-live-boards)
+ * **One board failing doesn't blow up the whole round**: keep the old snapshot, list it in the log; only if all fail does it exit non-zero.
  *
- * ## 手动跑
+ * ## Run manually
  *   npm run snap:stock
  */
 import fs from 'node:fs/promises';
@@ -42,13 +42,13 @@ const THS_LIMIT = 50;
 const EM_PAGE_SIZE = 50;
 const BAIDU_LIMIT = 50;
 
-/* ---------------- 雪球热股榜（ai.xueqiu.com/hot/stock 公开 SSR 页） ---------------- */
+/* ---------------- Xueqiu hot stocks (ai.xueqiu.com/hot/stock public SSR page) ---------------- */
 
 const XQ_URL = 'https://ai.xueqiu.com/hot/stock';
 
 /**
- * `00100`（HK）→ `HK00100`；`SH603360` / `SZ300308` 已带前缀原样保留；
- * 美股 ticker（如 `NVDA`）原样保留 —— 这是雪球行情页 `/S/<symbol>` 的地址格式。
+ * `00100` (HK) → `HK00100`; `SH603360` / `SZ300308` already carry prefixes and are kept as-is;
+ * US tickers (e.g. `NVDA`) are kept as-is — this is the address format of Xueqiu's quote page `/S/<symbol>`.
  */
 export function xqPrefixedSymbol(symbol, exchange) {
   const s = String(symbol || '').trim().toUpperCase();
@@ -57,12 +57,12 @@ export function xqPrefixedSymbol(symbol, exchange) {
   return s || String(exchange || '').toUpperCase();
 }
 
-/** SSR 页 HTML → 条目（导出给测试；`initStore.rankList[]` 当前固定 8 条） */
+/** SSR page HTML → entries (exported for tests; `initStore.rankList[]` currently has 8 items) */
 export function normalizeXq(html) {
   const m = String(html || '').match(/<script id="initStore">([\s\S]*?)<\/script>/);
   if (!m) return [];
   let raw = m[1].replace(/window\.__INITIAL_STORE__\s*=\s*/, '').trim().replace(/;$/, '');
-  // 里面的 JSON 带 JS 的 undefined（":undefined"），解析前替换成 null
+    // Its JSON contains JS `undefined` (":undefined"); replace with null before parsing
   raw = raw.replace(/:undefined/g, ':null');
   let store;
   try {
@@ -92,7 +92,7 @@ export function normalizeXq(html) {
       rankChg: Number.isFinite(Number(s?.rank_change)) ? Number(s.rank_change) : null,
     });
   }
-  return out; // 页面本身只有 8 条，不截断也不臆造
+  return out;  // The page itself has only 8 items; no truncation and no inventing
 }
 
 async function fetchXq() {
@@ -104,12 +104,12 @@ async function fetchXq() {
   return normalizeXq(await res.text());
 }
 
-/* ---------------- 同花顺热榜（A股） ---------------- */
+/* ---------------- Tonghuashun hot board (A-shares) ---------------- */
 
 const THS_URL =
   'https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=hour&list_type=normal';
 
-/** 同花顺响应 → 条目（导出给测试） */
+/** Tonghuashun response → entries (exported for tests) */
 export function normalizeThs(json) {
   const list = Array.isArray(json?.data?.stock_list) ? json.data.stock_list : [];
   const out = [];
@@ -121,9 +121,9 @@ export function normalizeThs(json) {
       rank: Number.isFinite(Number(s?.order)) ? Number(s.order) : null,
       code,
       name,
-      // rise_and_fall 是百分数（7.5444 = +7.54%）
+            // rise_and_fall is a percentage (7.5444 = +7.54%)
       changePct: Number.isFinite(Number(s?.rise_and_fall)) ? Math.round(Number(s.rise_and_fall) * 100) / 100 : null,
-      // rate 是人气值（字符串 "681644.0"）
+            // rate is the popularity value (string "681644.0")
       hot: Number.isFinite(Number(s?.rate)) ? Number(s.rate) : null,
       rankChg: Number.isFinite(Number(s?.hot_rank_chg)) ? Number(s.hot_rank_chg) : null,
       concepts: Array.isArray(s?.tag?.concept_tag) ? s.tag.concept_tag.map(String) : [],
@@ -133,7 +133,7 @@ export function normalizeThs(json) {
   return out.slice(0, THS_LIMIT);
 }
 
-/* ---------------- 东方财富人气榜（A股） ---------------- */
+/* ---------------- Eastmoney popularity board (A-shares) ---------------- */
 
 const EM_RANK_URL = 'https://emappdata.eastmoney.com/stockrank/getAllCurrentList';
 const EM_RANK_PAYLOAD = {
@@ -144,7 +144,7 @@ const EM_RANK_PAYLOAD = {
   pageSize: EM_PAGE_SIZE,
 };
 
-/** SH600797 → "1.600797"；SZ→0、BJ→0（push2 的市场前缀） */
+/** SH600797 → "1.600797"; SZ→0, BJ→0 (push2's market prefix) */
 const emSecid = (sc) => {
   const m = String(sc || '').toUpperCase();
   const num = m.replace(/^(SH|SZ|BJ)/, '');
@@ -153,9 +153,9 @@ const emSecid = (sc) => {
 };
 
 /**
- * 人气榜（sc/rk）+ push2 行情（f14 名称 / f3 涨跌幅 / f2 最新价）→ 条目。
- * 行情接口失败时名称/价格留空 —— 人气榜本身仍然成立（榜的口径是 rk）。
- * 导出给测试。
+ * Popularity board (sc/rk) + push2 quotes (f14 name / f3 change % / f2 latest price) → entries.
+ * If the quote API fails, leave name/price blank — the popularity board itself still stands (its measure is rk).
+ * Exported for tests.
  */
 export function normalizeEm(rankJson, quoteJson) {
   const list = Array.isArray(rankJson?.data) ? rankJson.data : [];
@@ -205,14 +205,14 @@ async function fetchEm() {
     try {
       const res = await fetch(url, { headers: { accept: 'application/json', 'user-agent': UA }, signal: AbortSignal.timeout(30_000) });
       if (res.ok) quoteJson = await res.json();
-    } catch { /* 行情补不上就留空，人气榜仍然成立 */ }
+    } catch { /* Leave blank when quotes can't be filled in; the popularity board still stands */ }
   }
   return normalizeEm(rankJson, quoteJson);
 }
 
-/* ---------------- 百度股市通热搜（ab / hk / us） ---------------- */
+/* ---------------- Baidu Gushitong hot search (ab / hk / us) ---------------- */
 
-/** 百度响应 → 条目（导出给测试；三市场同一形状） */
+/** Baidu response → entries (exported for tests; same shape across the three markets) */
 export function normalizeBaidu(json) {
   const body = json?.Result?.list?.body;
   const out = [];
@@ -220,7 +220,7 @@ export function normalizeBaidu(json) {
     const name = String(s?.name ?? '').trim();
     const code = String(s?.code ?? '').trim();
     if (!name || !code) continue;
-    // pxChangeRate 是带符号文本 "+10.20%" / "-0.72%"
+        // pxChangeRate is signed text "+10.20%" / "-0.72%"
     const pct = parseFloat(String(s?.pxChangeRate ?? '').replace('%', ''));
     out.push({
       rank: out.length + 1,
@@ -236,8 +236,8 @@ export function normalizeBaidu(json) {
 }
 
 async function fetchBaidu(market) {
-  // type=今日 / day / hour 按北京时间取"今天"，不带这些参数实测返回空榜
-  const now = new Date(Date.now() + 8 * 3600_000); // UTC+8 不依赖本机时区
+    // type=<today> / day / hour takes "today" in Beijing time; without these params the measured response is an empty board
+  const now = new Date(Date.now() + 8 * 3600_000);  // UTC+8, independent of the local timezone
   const day = now.toISOString().slice(0, 10).replace(/-/g, '');
   const hour = now.toISOString().slice(11, 13);
   const url =
@@ -255,7 +255,7 @@ async function fetchBaidu(market) {
   return normalizeBaidu(await res.json());
 }
 
-/* ---------------- 榜清单：key → 取数函数 ---------------- */
+/* ---------------- Board list: key → fetch function ---------------- */
 
 export const STOCK_BOARDS = [
   { key: 'stock-xq', name: 'xueqiu', fetch: fetchXq },
@@ -272,7 +272,7 @@ async function getJson(url) {
   return res.json();
 }
 
-const MIN_ITEMS = 5; // 少于这个数视为上游结构变了，不写文件
+const MIN_ITEMS = 5;  // Below this count, treat upstream structure as changed and write no file
 
 async function main() {
   await fs.mkdir(DATA_DIR, { recursive: true });

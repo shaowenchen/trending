@@ -1,20 +1,24 @@
 #!/usr/bin/env bash
-# ── 本机兜底触发器：GitHub 的 cron 排程不可靠（丢触发/新排程注册延迟，实测
-#    2026-10-21 新排程 2 小时未生效），这台机器常开，由它按 15 分钟一档调
-#    workflow_dispatch 触发同一条 CI 流水线。
+# ── Local fallback trigger: GitHub's cron scheduling is unreliable (missed
+#    triggers / delayed registration of new schedules -- observed 2026-10-21 that a
+#    new schedule did not take effect for 2 hours). This machine is always on, so
+#    it calls workflow_dispatch every 15 minutes to trigger the same CI pipeline.
 #
-# 行为：
-#   · 先看**线上**数据的年龄（cn-hot.json 的 fetchedAt）：< 12 分钟 → 跳过
-#     （CI 自己也不会刷，不值得白跑一次流水线）；
-#   · ≥ 12 分钟 → workflow_dispatch；CI 里分组判龄再决定 fast/slow 刷什么，
-#     数据无变化的提交步骤会自动跳过，不会产生空提交。
+# Behavior:
+#   · Check the age of **production** data first (fetchedAt of cn-hot.json):
+#     < 12 min -> skip (CI would not refresh either, not worth an extra run);
+#   · >= 12 min -> workflow_dispatch; CI judges age per group to decide which
+#     fast/slow snapshots to refresh, and the commit step skips automatically
+#     when nothing changed (no empty commits).
 #
-# 凭据从 git credential store 现取现用（推送用的同一个 PAT），不写入任何文件。
-# 挂载：crontab 里 `*/15 * * * * …/scripts/dispatch-refresh.sh >> /tmp/trend-dispatch.log 2>&1`
+# Credentials are read on the fly from the git credential store (the same PAT
+# used for pushing) and never written to any file.
+# Install: crontab entry `*/15 * * * * .../scripts/dispatch-refresh.sh >> /tmp/trend-dispatch.log 2>&1`
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-# node 路径不写死版本：nvm 升级后旧路径会消失，cron 的 PATH 又没有 nvm。
+# Do not hard-code the node version: the old path disappears after an nvm upgrade,
+# and cron's PATH has no nvm.
 NODE=$(command -v node 2>/dev/null || true)
 if [ -z "${NODE}" ]; then
   for c in "$HOME"/.nvm/versions/node/*/bin/node /usr/local/bin/node /usr/bin/node; do
@@ -30,14 +34,14 @@ AGE=$(curl -sS -m 15 "https://www.chenshaowen.com/trending/assets/data/cn-hot.js
     });" 2>/dev/null || echo 9999)
 
 if [ "${AGE:-9999}" -lt 12 ] 2>/dev/null; then
-  echo "$(date -u +%FT%TZ) 数据新鲜（${AGE} 分钟前），跳过"
+  echo "$(date -u +%FT%TZ) data is fresh (${AGE} min old), skipping"
   exit 0
 fi
 
 TOKEN=$(printf 'protocol=https\nhost=github.com\n' | git credential fill 2>/dev/null | grep '^password=' | cut -d= -f2)
-[ -z "$TOKEN" ] && { echo "$(date -u +%FT%TZ) 无凭据，跳过"; exit 0; }
+[ -z "$TOKEN" ] && { echo "$(date -u +%FT%TZ) no credentials, skipping"; exit 0; }
 
 code=$(curl -sS -m 20 -X POST -H "Authorization: Bearer $TOKEN" \
   "https://api.github.com/repos/shaowenchen/trending/actions/workflows/pages.yml/dispatches" \
   -d '{"ref":"dev"}' -o /dev/null -w "%{http_code}")
-echo "$(date -u +%FT%TZ) 数据 ${AGE} 分钟前 → dispatch HTTP $code"
+echo "$(date -u +%FT%TZ) data ${AGE} min old -> dispatch HTTP $code"

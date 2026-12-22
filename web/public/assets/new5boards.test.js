@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * 2026-10-28 新增 5 榜的解析器测试。
+ * Parser tests for the 5 boards added 2026-10-28.
  *
- * fixture 全部取自当日真实响应（只裁条数，字段逐字保留）。盯的是三处最容易
- * 静默坏掉的逻辑：
- *   · LMArena：rank 缺失时按 rating 兜底排序，rating 取整到 1 位；
- *   · 维基热词：非条目页（首页 / Special: / Wikipedia:）必须被剔除；
- *   · App Store：feed.results → 条目，缺 name/url 的剔除；
- *   · Terminal-Bench：RSC flight payload 的双重转义解析 + 结构变化时返回 null；
- *   · Product Hunt：tagline 从 content 的第一个 <p> 提取，票数不存在的处理。
+ * Fixtures are all from real responses that day (only item count trimmed; fields
+ * kept verbatim). It targets the three spots most likely to fail silently:
+ *   - LMArena: fall back to rating order when rank is missing; round rating to 1 decimal;
+ *   - Wikipedia top reads: non-article pages (main page / Special: / Wikipedia:) must be dropped;
+ *   - App Store: feed.results -> items; drop entries missing name/url;
+ *   - Terminal-Bench: double-escaped RSC flight payload parsing + return null on shape change;
+ *   - Product Hunt: tagline from the first <p> of content; handling missing vote counts.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -117,8 +117,8 @@ t('flattenAppStore：名称/开发者/分类/链接都在', () => {
 /* ---------------- Terminal-Bench ---------------- */
 
 t('★ parseTbenchHtml：RSC flight payload（双重转义）能解析出 agent/score/trials', () => {
-  // 真实形态：flight 参数是 **JS 字符串字面量**，其内容才是 JSON 文本 ——
-  // 所以页面里看到的是 \" （两层），不是 \\\" （三层）。
+  // Real shape: the flight parameter is a **JS string literal**, whose content
+  // is the JSON text -- so the page shows \" (two layers), not \\\" (three layers).
   const flightText =
     '{"rows":' +
     JSON.stringify([
@@ -180,7 +180,7 @@ t('flattenProductHunt：忠实转述，不编造热度数字', () => {
   assert.ok(!('votes' in rows[0]), '不该凭空补一个 votes 字段');
 });
 
-/* ---------------- 门禁 ---------------- */
+/* ---------------- Gates ---------------- */
 
 t('★ 五个新抓取脚本都有直跑守卫（import 不产生网络副作用）', () => {
   for (const f of ['fetch-lmarena.mjs', 'fetch-wiki-top.mjs', 'fetch-appstore.mjs', 'fetch-tbench.mjs', 'fetch-producthunt.mjs']) {

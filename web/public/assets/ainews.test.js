@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /**
- * 快照抓取脚本的解析器测试（fetch-ai-news.mjs / fetch-momoyu-hot.mjs）。
+ * Parser tests for snapshot fetchers (fetch-ai-news.mjs / fetch-momoyu-hot.mjs).
  *
- * 为什么单独一个文件：解析器住在 scripts/ 下（页面不解析原始 XML/HTML ——
- * 快照在 CI 侧就解析好了），trend.test.js 只测 web/public/assets 的逻辑。
- * fixture 全部取自 2026-10-01 的真实响应（只裁剪了条数，标记逐字保留）。
- * ★ 两个脚本都有直跑守卫：import 不会触发任何网络请求（有断言盯着）。
+ * Why a separate file: the parsers live under scripts/ (pages do not parse raw
+ * XML/HTML -- snapshots are parsed on the CI side), while trend.test.js only
+ * tests logic in web/public/assets.
+ * Fixtures are all from real 2026-10-01 responses (only item count trimmed;
+ * markup kept verbatim).
+ * ★ Both scripts have a direct-run guard: importing triggers no network request
+ * (there are assertions watching this).
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -30,7 +33,7 @@ const t = (name, fn) => {
 
 console.log('\n快照解析器测试（真实响应 fixture）');
 
-/* ---------------- RSS（TechCrunch / substack 系） ---------------- */
+/* ---------------- RSS (TechCrunch / substack family) ---------------- */
 
 const TC_ITEM = "<item>\n\t\t<title>Google releases Gemini 4 Argon, called its most powerful model yet</title>\n\t\t<link>https://techcrunch.com/2026/09/30/google-releases-gemini-4-argon-called-its-most-powerful-model-yet/</link>\n\t\t\n\t\t<dc:creator><![CDATA[Lucas Ropek]]></dc:creator>\n\t\t<pubDate>Wed, 30 Sep 2026 23:43:07 +0000</pubDate>\n\t\t\t\t<category><![CDATA[AI]]></category>\n\t\t<category><![CDATA[gemini]]></category>\n\t\t<category><![CDATA[Google]]></category>\n\t\t<guid isPermaLink=\"false\">https://techcrunch.com/?p=3172532</guid>\n\n\t\t\t\t\t<description><![CDATA[Google has released its latest Gemini model, marketing it as a workhorse for coding and cybersecurity work. ]]></description>\n\t\t\n\t\t\n\t\t\n\t\t\t</item>";
 
@@ -90,7 +93,7 @@ t('parseAtomEntries：title 带属性（type="html"）也要认；空输入不�
   assert.equal(parseAtomEntries('').length, 0);
 });
 
-/* ---------------- JSON 源（HN / dev.to / lobste.rs） ---------------- */
+/* ---------------- JSON sources (HN / dev.to / lobste.rs) ---------------- */
 
 const HN_HIT = {"_highlightResult": {"author": {"matchLevel": "none", "matchedWords": [], "value": "theanonymousone"}, "story_text": {"matchLevel": "none", "matchedWords": [], "value": "See also: <i>Gemini 4 Argon</i> - <a href=\"https://news.ycombinator.com/item?id=49913571\">https://news.ycombinator.com/item?id=49913571</a>"}, "title": {"matchLevel": "none", "matchedWords": [], "value": "Gemini 4 Argon (High): Intelligence, Performance and Price Analysis"}, "url": {"fullyHighlighted": false, "matchLevel": "full", "matchedWords": ["ai"], "value": "https://artificialanalysis.<em>ai</em>/models/gemini-4-argon"}}, "_tags": ["story", "author_theanonymousone", "story_49914236"], "author": "theanonymousone", "children": [49914901, 49917145, 49916271, 49914865, 49914958, 49916538, 49914898, 49915345, 49914813, 49916081, 49914961, 49914864, 49914497, 49914663], "created_at": "2026-09-30T20:50:28Z", "created_at_i": 1790801428, "num_comments": 48, "objectID": "49914236", "points": 92, "story_id": 49914236, "story_text": "See also: <i>Gemini 4 Argon</i> - <a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=49913571\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=49913571</a>", "title": "Gemini 4 Argon (High): Intelligence, Performance and Price Analysis", "updated_at": "2026-10-01T03:57:58Z", "url": "https://artificialanalysis.ai/models/gemini-4-argon"};
 const DEVTO_ARTICLE = {"type_of": "article", "id": 4754094, "title": "Prompt Injection Is the New SQL Injection (and We're Not Ready)", "description": "In March 2026, a financial services company discovered that their customer-facing AI agent had been...", "readable_publish_date": "Sep 27", "slug": "prompt-injection-is-the-new-sql-injection-and-were-not-ready-4ea4", "path": "/james_anderson_h/prompt-injection-is-the-new-sql-injection-and-were-not-ready-4ea4", "url": "https://dev.to/james_anderson_h/prompt-injection-is-the-new-sql-injection-and-were-not-ready-4ea4", "comments_count": 90, "public_reactions_count": 99, "collection_id": null, "published_timestamp": "2026-09-27T05:32:50Z", "language": "en", "subforem_id": 1, "ai_disclosure_level": "not_disclosed", "ai_disclosure_label": "Not Disclosed", "positive_reactions_count": 99, "cover_image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs3naos2gu55mg9na6jui.png", "social_image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs3naos2gu55mg9na6jui.png", "canonical_url": "https://dev.to/james_anderson_h/prompt-injection-is-the-new-sql-injection-and-were-not-ready-4ea4", "created_at": "2026-09-27T05:32:50Z", "edited_at": null, "crossposted_at": null, "published_at": "2026-09-27T05:32:50Z", "last_comment_at": "2026-09-30T20:09:41Z", "reading_time_minutes": 7, "tag_list": ["ai", "security", "agents", "webdev"], "tags": "ai, security, agents, webdev", "user": {"name": "James Anderson", "username": "james_anderson_h", "twitter_username": null, "github_username": null, "user_id": 3968038, "website_url": null, "profile_image": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3968038%2F98bc34c8-0955-4e0c-8b23-182806d4b0d6.png", "profile_image_90": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3968038%2F98bc34c8-0955-4e0c-8b23-182806d4b0d6.png"}};
@@ -149,14 +152,14 @@ t('normalizeMomoyu：无名来源/空条目剔除；坏输入不炸', () => {
   assert.equal(normalizeMomoyu(null).length, 0);
 });
 
-/* ---------------- 源清单与守卫 ---------------- */
+/* ---------------- Source lists and guards ---------------- */
 
 t('★ NEWS_SOURCES：11 个源、key 唯一、URL 都成型（少一个源就是面板少一组）', () => {
-  // 2026-10-22 由 8 增到 11：补了三家中文媒体（量子位 / InfoQ 中文 / 少数派）
+  // 2026-10-22: 8 -> 11, adding three Chinese outlets (QbitAI / InfoQ China / Sspai)
   assert.equal(NEWS_SOURCES.length, 11);
   assert.equal(new Set(NEWS_SOURCES.map((s) => s.key)).size, 11, 'key 不得重复');
   for (const s of NEWS_SOURCES) assert.ok(/^https:\/\//.test(s.url), `${s.key} 的 URL 异常`);
-  // 三家中文源必须在列（英文源占满整张榜是这次要修的问题）
+  // The three Chinese sources must be present (English-only sources filling the board was the bug being fixed)
   for (const k of ['qbitai', 'infoq', 'sspai']) {
     assert.ok(NEWS_SOURCES.some((s) => s.key === k), `${k} 不在源列表里`);
   }

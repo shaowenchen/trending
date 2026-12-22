@@ -1,24 +1,24 @@
 #!/usr/bin/env node
 /**
- * GitHub Trending 快照抓取 —— 抓 `github.com/trending`（每日榜）→ 解析 → 落
- * `web/public/assets/data/gh-trending.json`。
+ * GitHub Trending snapshot fetcher — fetch `github.com/trending` (daily chart) → parse → write
+ * `web/public/assets/data/gh-trending.json`.
  *
- * ## 为什么是"构建期快照"而不是浏览器直连
- *   · github.com 的页面响应**不带 CORS**（2026-09-30 实测），浏览器直连必被拦；
- *   · 页面是 ~650KB 的 HTML，也不该让每个访客都拖一遍。
- * 所以由 GitHub Actions 每日跑一次这个脚本，把解析结果提交进仓库
- * （`.github/workflows/gh-trending-snapshot.yml`），构建原样发布。
+ * ## Why a "build-time snapshot" rather than a direct browser fetch
+ *   · github.com responses carry **no CORS** (measured 2026-09-30); a direct browser fetch is always blocked;
+ *   · the page is ~650KB of HTML, and not every visitor should have to pull it.
+ * So GitHub Actions runs this script daily and commits the parsed result into the repo
+ * (`.github/workflows/gh-trending-snapshot.yml`); the build publishes it as-is.
  *
- * ## 失败语义（这是设计，不是兜底）
- * 抓不到 / 解析不出 ≥5 条 → **非零退出、不写文件**。工作流侧"失败不提交"，
- * 仓库里的旧快照原样保留 —— 线上继续显示旧快照与它的旧抓取时刻，
- * 绝不拿残缺数据顶上，也不让页面白板。
+ * ## Failure semantics (this is the design, not a fallback)
+ * Cannot fetch / can't parse ≥5 items → **non-zero exit, no file written**. The workflow side "doesn't commit on failure",
+ * so the old snapshot in the repo stays as-is — the live site keeps showing the old snapshot and its old fetch time,
+ * never filling in incomplete data, and never blanking the page.
  *
- * ## 解析器与页面同一份
- * 解析逻辑 `parseGhTrending` 从 `web/public/assets/trend.js` import ——
- * 面面板与抓取脚本不会各养一份正则，GitHub 改版只需要修一处。
+ * ## Same parser as the page
+ * The parsing logic `parseGhTrending` is imported from `web/public/assets/trend.js` —
+ * the board and the fetch script don't each maintain their own regex; a GitHub redesign needs fixing in one place.
  *
- * ## 怎么手动跑
+ * ## Running manually
  *   npm run snap:gh-trending
  */
 import fs from 'node:fs/promises';
@@ -32,13 +32,13 @@ const OUT_PATH = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '../web/public/assets/data/gh-trending.json'
 );
-/** 少于这个数就认定"GitHub 改版了 / 页面结构变了"，拒绝产出坏快照 */
+/** Below this count, assume "GitHub redesigned / page structure changed" and refuse to produce a bad snapshot */
 const MIN_ENTRIES = 5;
 
 const res = await fetch(TRENDING_URL, {
   headers: {
     accept: 'text/html',
-    // 表明身份：抓取方是开源站的每日快照，不是匿名爬虫
+        // Identify ourselves: this is an open-source site's daily snapshot, not an anonymous crawler
     'user-agent': 'trend-site-snapshot/1.0 (+https://github.com/shaowenchen/trending)',
   },
 });
@@ -55,7 +55,7 @@ if (entries.length < MIN_ENTRIES) {
 
 const snapshot = {
   source: TRENDING_URL,
-  // 抓取时刻：页面上"构建期快照 · 抓取于 …"与回退判断都靠它，必须是真的
+    // Fetch time: the page's "build-time snapshot · fetched at …" and fallback logic rely on it; it must be real
   fetchedAt: new Date().toISOString(),
   entries,
 };

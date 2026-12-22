@@ -1,14 +1,16 @@
 /**
- * ui.js 的纯逻辑测试：图标表 + 占位回填。
+ * Pure logic tests for ui.js: icon table + placeholder fill-in.
  *
- * 主题切换按钮 2026-09-23 曾按 owner 要求去掉、2026-10-16 又加了回来
- * （三态：跟随系统 / 亮 / 暗）。它的逻辑不在本文件里 —— 在 `theme.test.js`。
- * 这里只剩图标这一件事：它是页面所有面板、按钮与主题按钮的图形来源，
- * 所以 `theme.test.js` 会反过来引本文件的 `ICONS` 来核对三个主题图标存在。
+ * The theme toggle button was removed per owner request on 2026-09-23 and added
+ * back on 2026-10-16 (tri-state: system / light / dark). Its logic is not in this
+ * file -- it is in `theme.test.js`.
+ * Only icons remain here: they are the graphic source for all panels, buttons,
+ * and the theme button, so `theme.test.js` imports `ICONS` from this file to
+ * verify the three theme icons exist.
  *
- * 本文件不碰真实 DOM：`injectIcons()` 接一个 root 参数，
- * 测试传一个最小桩进去，就能验证"回填"这件事本身，
- * 不必引 jsdom（本站零依赖）。
+ * This file touches no real DOM: `injectIcons()` takes a root parameter, and the
+ * test passes a minimal stub, so the fill-in itself can be verified without jsdom
+ * (zero deps).
  */
 import assert from 'node:assert/strict';
 import { ICONS, icon, injectIcons } from './ui.js';
@@ -32,9 +34,9 @@ t('每个图标都渲染出成对的 svg 标签与 currentColor', () => {
     const svg = icon(name);
     assert.match(svg, /^<svg /, `${name} 不是 svg 开头`);
     assert.match(svg, /<\/svg>$/, `${name} 没有闭合`);
-    // 跟随主题色：换配色时不需要为每个图标再写一套
+    // Follows theme color: no need for a second set per icon when recoloring
     assert.match(svg, /stroke="currentColor"/, `${name} 没跟随主题色`);
-    // 描边风格要求 fill=none，否则会变成一个实心黑块盖住背景
+    // Outline style requires fill=none, otherwise it becomes a solid black block covering the background
     assert.match(svg, /fill="none"/, `${name} 缺 fill=none`);
     assert.ok(!svg.includes('undefined'), `${name} 里有 undefined`);
   }
@@ -56,9 +58,9 @@ t('图标名唯一可查（表里没有重复键，count 与实际条目一致�
   assert.ok(names.length >= 11, `图标太少（${names.length}）—— 面板图标是否被误删？`);
 });
 
-/* ---------------- 占位回填 ---------------- */
+/* ---------------- Placeholder fill-in ---------------- */
 
-/** 最小 DOM 桩：只实现 injectIcons 用到的两个方法 */
+/** Minimal DOM stub: implements only the two methods injectIcons uses */
 const stub = (name, extra = {}) => ({
   attrs: { 'data-icon': name },
   html: '',

@@ -1,9 +1,11 @@
 /**
- * 字典自检 —— 这个文件存在的唯一理由是**在提交前抓住漏翻译**。
+ * Dictionary self-check -- the only reason this file exists is to **catch missing translations before commit**.
  *
- * 双语站最容易出现的坏法不是崩溃，而是"英文页里掺着中文行"：
- * 页面看起来正常，只有英文用户会发现。而且它一旦上线就没人再回头查。
- * 所以这里逐键断言两侧都有值、且英文侧确实不是中文。
+ * The most common failure mode of a bilingual site is not a crash but "Chinese
+ * lines mixed into the English page": the page looks fine, only English users
+ * notice. And once it ships, nobody goes back to check.
+ * So here we assert key by key that both sides have values and the English side
+ * really is not Chinese.
  */
 import assert from 'node:assert/strict';
 import { LOCALES, DEFAULT_LOCALE, DICT, t, keysOf } from './i18n.js';
@@ -43,8 +45,10 @@ t_('★ 每个键在两种语言下都非空', () => {
 });
 
 t_('★ 英文侧不得含中日韩字符（漏译会在这里现形）', () => {
-  // 这一版没有例外：原来放行的 nav.langSwitch（英文页上的「中文」链接）
-  // 已经写进页面骨架，不再经过字典 —— 所以英文侧应当**一个汉字都没有**。
+  // No exceptions in this version: nav.langSwitch (the language-switch link on
+  // the English page), previously allowed, is now in the page skeleton and no
+  // longer goes through the dictionary -- so the English side should have **zero
+  // Chinese characters**.
   const bad = [];
   for (const k of enKeys) {
     const v = t('en', k);
@@ -54,8 +58,9 @@ t_('★ 英文侧不得含中日韩字符（漏译会在这里现形）', () => 
 });
 
 t_('语言切换标签已移出字典：双语链接现在写在页面骨架里', () => {
-  // 不是"随便删了个键"，而是这个键**不该**再回来：它一旦回来，就说明
-  // 页面骨架又开始依赖运行时的文案注入，而本站是纯静态、没有这一层。
+  // Not "a key was deleted casually", but this key **must not** come back: if it
+  // did, the page skeleton would again depend on runtime copy injection, which
+  // this pure-static site does not have.
   assert.equal(t('zh', 'nav.langSwitch'), 'nav.langSwitch');
   assert.equal(t('en', 'nav.langSwitch'), 'nav.langSwitch');
 });
@@ -63,14 +68,15 @@ t_('语言切换标签已移出字典：双语链接现在写在页面骨架里'
 t_('LOCALES 恰好是 zh/en，默认语言是 zh', () => {
   assert.deepEqual(LOCALES, ['zh', 'en']);
   assert.equal(DEFAULT_LOCALE, 'zh');
-  // 这里原来还断言 HREFLANG 有 zh/en 两个键。本站没有 hreflang（纯静态、
-  // 没有绝对地址可用），那个常量已随注释一并删除 —— 见 i18n.js 里的说明。
+  // This used to assert HREFLANG had zh/en keys. This site has no hreflang
+  // (pure static, no absolute URL available), and that constant was deleted
+  // along with the comment -- see the note in i18n.js.
 });
 
 t_('t()：插值替换，未提供的占位符原样保留（便于发现问题）', () => {
   assert.equal(t('zh', 'st.progress', { got: 1, done: 2, total: 3 }), '已取 1 行 · 2/3 页');
   assert.equal(t('en', 'st.progress', { got: 1, done: 2, total: 3 }), '1 rows · 2/3 pages');
-  // 漏传变量时保留 {name}，而不是变成 "undefined"
+  // Missing variables keep {name} instead of becoming "undefined"
   assert.match(t('zh', 'st.progress', { got: 1 }), /\{done\}/);
 });
 
@@ -93,20 +99,23 @@ t_('全部插值占位符在两种语言下**同名同数**（不然替换会漏
 });
 
 t_('字典里没有不再被引用的骨架键（服务端注入那一层已经不存在）', () => {
-  // site.* / nav.* / hero.* / home.* 只服务于服务端渲染的页面骨架；
-  // 本站的骨架是手写静态文件，这些键没有调用方，留着就是死键。
-  // （`hero.*` 最后一个客户端调用方 `hero.refreshing` 随刷新按钮一起在
-  //  2026-10-20 移除 —— 所以现在 hero.* 一个都该没有。）
+  // site.* / nav.* / hero.* / home.* only served the server-rendered page
+  // skeleton; this site's skeleton is hand-written static files, so these keys
+  // have no callers and would be dead keys.
+  // (The last client caller of `hero.*`, `hero.refreshing`, was removed with the
+  //  refresh button on 2026-10-20 -- so there should now be zero hero.* keys.)
   const ORPHAN_PREFIXES = ['site.', 'nav.', 'home.', 'hero.'];
   const dead = zhKeys.filter((k) => ORPHAN_PREFIXES.some((p) => k.startsWith(p)));
   assert.deepEqual(dead, [], `页面已不存在却仍有这些键：${dead}`);
 });
 
 t_('★ 面向用户的**名称**里不许出现括号（中英都算）', () => {
-  // 2026-10-28 owner 令：分类/榜单名称不带括号（全角（）与半角()都算）。
-  // 括号里的限定词应移进 hint/描述，而不是留在标题 —— 名称是"这叫什么"，
-  // 括号里那半句是"它是什么"，两者混在一起读起来啰嗦、也占标题宽度。
-  // 这条盯三类键：面板名 `p.<id>.title`、主题/来源标签 `tag.*`、以及 daily 区块标题。
+  // 2026-10-28 owner rule: category/board names carry no parentheses (both full-width
+  // and half-width count). Qualifiers in parentheses belong in hint/description,
+  // not in the title -- the name says "what is it called", the parenthetical
+  // says "what it is"; mixing them reads wordily and takes title width.
+  // This checks three key groups: panel names `p.<id>.title`, topic/source tags
+  // `tag.*`, and daily section titles.
   const NAME_RE = /(^p\.[A-Za-z0-9]+\.title$)|(^tag\.[A-Za-z0-9-]+$)|(^daily\.[A-Za-z]+Title$)/;
   const bad = [];
   for (const locale of LOCALES) {

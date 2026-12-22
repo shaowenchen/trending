@@ -1,24 +1,24 @@
 #!/usr/bin/env node
 /**
- * Terminal-Bench 榜快照 —— `web/public/assets/data/tbench.json`。
+ * Terminal-Bench board snapshot — `web/public/assets/data/tbench.json`.
  *
- * ## 这是什么榜
- * Terminal-Bench 衡量的是**在真实终端里把任务做完**的能力（装包、改配置、跑
- * 命令），测的是 agent 而不是裸模型。站内评测榜里它是唯一的"终端/运维"维度。
+ * ## What this board is
+ * Terminal-Bench measures the ability to **get a task done in a real terminal** (install packages, edit config, run
+ * commands); it tests the agent, not the bare model. Among the site's eval boards it is the only "terminal/ops" dimension.
  *
- * ## 数据通路（为什么是"解析页面"而不是 API）
- * `www.tbench.ai` 没有公开 API，数据以 Next.js **RSC flight payload** 内嵌在
- * HTML 里：`self.__next_f.push([1,"…"])`，payload 内的 JSON 是**双重转义**
- * （`\\"`）。解析步骤：
- *   1. 整页把 `\"` 还原成 `"`（payload 原样是 HTML 里的转义串）；
- *   2. 找 `"rows":[` 并做括号配对切出数组；
- *   3. JSON.parse → 每行取 metadata.agent_display / model_display / metrics.accuracy。
+ * ## Data path (why it "parses the page" instead of using an API)
+ * `www.tbench.ai` has no public API; the data is embedded in the HTML as a Next.js **RSC flight payload**:
+ * `self.__next_f.push([1,"…"])`, and the JSON inside the payload is **double-escaped**
+ * (`\\"`). Parsing steps:
+ *   1. Unescape `\"` back to `"` across the page (the payload is an escaped string in HTML);
+ *   2. Find `"rows":[` and bracket-match to extract the array;
+ *   3. JSON.parse → per row take metadata.agent_display / model_display / metrics.accuracy.
  *
- * ## 失败语义（★ 任务书硬性要求）
- * 解析失败时**保留上一快照并告警** —— 不写文件、但也不让页面变空。
- *   页面改版导致结构变化时，这一条就是"线上仍有榜可看"的保险。
+ * ## Failure semantics (★ a hard requirement of the task spec)
+ * On parse failure **keep the previous snapshot and raise a warning** — write no file, but don't blank the page either.
+ *   When a page redesign changes the structure, this is the insurance that "the board is still viewable online".
  *
- * ## 手动跑
+ * ## Run manually
  *   npm run snap:tbench
  */
 import fs from 'node:fs/promises';
@@ -37,13 +37,13 @@ const PAGE_URL = 'https://www.tbench.ai/leaderboard';
 const MIN_ITEMS = 3;
 
 /**
- * 从页面 HTML 提取 leaderboard 行（导出给测试）。
- * 返回 null 表示"页面结构里找不到数据"（调用方据此保留旧快照）。
+ * Extract leaderboard rows from the page HTML (exported for tests).
+ * Returns null when "the data isn't found in the page structure" (the caller keeps the old snapshot based on that).
  */
 export function parseTbenchHtml(html) {
   const raw = String(html ?? '');
   if (!raw.includes('__next_f')) return null;
-  // flight payload 在 HTML 里是 \" 转义；还原后才是合法 JSON 文本
+    // The flight payload is `\"`-escaped in the HTML; only after unescaping is it valid JSON text
   const unescaped = raw.replace(/\\"/g, '"').replace(/\\n/g, '\n');
   const start = unescaped.indexOf('"rows":[');
   if (start === -1) return null;
@@ -83,7 +83,7 @@ export function parseTbenchHtml(html) {
       agent,
       model,
       org: String(md?.agent_org?.label ?? md?.model_org?.label ?? '').trim(),
-      // 上游 accuracy 已是百分数（64.85 = 64.85%），**不乘 100**
+            // Upstream accuracy is already a percentage (64.85 = 64.85%); **do not multiply by 100**
       score: Math.round(acc * 100) / 100,
       trials: Number.isFinite(Number(metrics?.n_trials)) ? Number(metrics.n_trials) : null,
       date: String(md?.date ?? '').trim(),

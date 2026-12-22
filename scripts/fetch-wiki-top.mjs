@@ -1,28 +1,28 @@
 #!/usr/bin/env node
 /**
- * 维基百科「全球热词」快照 —— `web/public/assets/data/wiki-top.json`。
+ * Wikipedia "global hot terms" snapshot — `web/public/assets/data/wiki-top.json`.
  *
- * ## 与站内 `wikiAttention` 的分工
- * `wikiAttention` 是**手挑出来的 AI 词条**的浏览量（回答"AI 这个词被看多少"）。
- * 这一张是**维基官方当日全站阅读 Top**（回答"全世界此刻在查什么"）—— 前者是
- * 主题切片，后者是大众注意力全景。两张榜共用同一个上游，但口径完全不同。
+ * ## Division of labor with the site's `wikiAttention`
+ * `wikiAttention` is views of **hand-picked AI articles** (answers "how much is this AI article read").
+ * This one is **Wikipedia's official daily all-site read top** (answers "what the world is looking up right now") — the former is
+ * a topic slice, the latter a panorama of general attention. Both share one upstream, but the measures differ completely.
  *
- * ## 数据通路
+ * ## Data path
  * `wikimedia.org/api/rest_v1/metrics/pageviews/top/{zh,en}.wikipedia/all-access/{Y}/{M}/{D}`
- * 实测 `access-control-allow-origin: *` → 浏览器可直连（`trend.js` 直连优先），
- * 本快照是兜底。
- *   · 取**前一日 UTC**（当日数据尚未结算）；
- *   · 中英两榜各取前 20，合并成一个面板，每条带语言标签。
+ * measured `access-control-allow-origin: *` → the browser can fetch directly (`trend.js` prefers a direct fetch);
+ * this snapshot is a fallback.
+ *   · Fetch **the previous UTC day** (today's data isn't finalized yet);
+ *   · take the top 20 each for zh and en, merge into one panel, each item with a language label.
  *
- * ## 过滤
- * 维基的 top 榜里混着大量非条目页：`Main_Page`、`Special:*`、`Wikipedia:*`、
- * `Portal:*`、`File:*`、`Help:*`，以及首页的各语言写法（`Wikipedia:首页` 等）。
- * 这些不是"大家在查的东西"，全部剔除。
+ * ## Filtering
+ * Wikipedia's top board is mixed with many non-article pages: `Main_Page`, `Special:*`, `Wikipedia:*`,
+ * `Portal:*`, `File:*`, `Help:*`, and the main page in each language's spelling (e.g. the localized Wikipedia: main page).
+ * These aren't "what people are looking up" and are all removed.
  *
- * ## 失败语义
- * 单语种失败 → 跳过并记 skipped；两语种都失败 → 非零退出、不写文件。
+ * ## Failure semantics
+ * One language fails → skip it and record skipped; both languages fail → non-zero exit, no file written.
  *
- * ## 手动跑
+ * ## Run manually
  *   npm run snap:wiki-top
  */
 import fs from 'node:fs/promises';
@@ -40,27 +40,27 @@ const UA =
 const PER_LANG = 20;
 const MIN_TOTAL = 5;
 
-/** 中英两个语种（顺序 = 面板里的排列顺序） */
+/** The two languages, zh and en (order = the order in the panel) */
 export const WIKI_TOP_LANGS = [
   { code: 'zh', label: '中文维基' },
   { code: 'en', label: '英文维基' },
 ];
 
-/** 非条目页：导航页、特殊页、名字空间页、首页的各种写法 */
+/** Non-article pages: navigation, special, namespace pages, and the various main-page spellings */
 const SKIP_RE =
   /^(Main_Page|Special:|Wikipedia:|Portal:|File:|Help:|Template:|Category:|Talk:|User:|MediaWiki:|Draft:|Module:|Book:|TimedText:)/;
 
-/** 判定一条是否"真条目"（导出给测试） */
+/** Determine whether an item is a "real article" (exported for tests) */
 export function isArticleTitle(title) {
   const t = String(title ?? '').trim();
   if (!t) return false;
   if (SKIP_RE.test(t)) return false;
-  // 首页的多语言写法：Wikipedia:首页 / メインページ / Заглавная_страница …
+    // Main-page spellings across languages: the localized Wikipedia: variants (Chinese, Japanese, Russian, ...)
   if (/^(首页|首頁|メインページ|대문|Заглавная_страница|Hauptseite|Portada|Accueil)$/.test(t)) return false;
-  return t.includes('_') || t.length > 1; // 单词标题也算（如 "Python"）
+  return t.includes('_') || t.length > 1;  // Single-word titles also count (e.g. "Python")
 }
 
-/** 上游响应 → 标准条目（导出给测试） */
+/** Upstream response → standard entries (exported for tests) */
 export function normalizeWikiTop(json, langLabel, limit = PER_LANG) {
   const items = json?.items?.[0]?.articles;
   const rows = Array.isArray(items) ? items : [];
@@ -71,7 +71,7 @@ export function normalizeWikiTop(json, langLabel, limit = PER_LANG) {
       title: String(a.article).replace(/_/g, ' '),
       views: Number.isFinite(Number(a.views)) ? Number(a.views) : null,
       lang: langLabel,
-      url: `https://${a.article ? '' : ''}`, // 由调用方按语种补全
+      url: `https://${a.article ? '' : ''}`,  // Filled in by the caller per language
       article: String(a.article),
     }));
 }
@@ -82,9 +82,9 @@ function ymd(d) {
 }
 
 /**
- * wikimedia pageviews 的结算延迟实测是 **T+2**（T-1 常返回 404 "we either do not
- * have data for those date(s)"），不是注释里早先假设的 T+1。逐日回退到能取到数据
- * 的那天，最多回退 RETRY_DAYS 天，避免整条工作流因为一天的数据没结算就红。
+ * Wikimedia pageviews' finalization delay measured at **T+2** (T-1 often returns 404 "we either do not
+ * have data for those date(s)"), not the T+1 a comment earlier assumed. Step back day by day to a day with data,
+ * at most RETRY_DAYS days, so the whole workflow doesn't go red just because one day's data isn't finalized.
  */
 const RETRY_DAYS = 3;
 
@@ -124,12 +124,12 @@ async function main() {
         break;
       } catch (e) {
         lastErr = e;
-        // 只有 404（该日未结算）才值得继续回退；其他错误直接放弃该语种
+                // Only a 404 (that day not finalized) is worth stepping back for; other errors abandon that language directly
         if (e.status && e.status !== 404) break;
       }
     }
     if (rows) {
-      // 条目地址按语种拼（标题里的空格换回下划线）
+            // Article addresses are assembled per language (spaces in the title go back to underscores)
       for (const r of rows) {
         r.url = `https://${code}.wikipedia.org/wiki/${encodeURIComponent(r.article)}`;
         r.project = code;
@@ -150,7 +150,7 @@ async function main() {
     fetchedAt: new Date().toISOString(),
     date: day,
     skipped,
-    // 与站内其它多来源快照同形（sources/items），页面用同一个摊平函数
+        // Same shape as other multi-source snapshots on the site (sources/items); the page uses the same flattening function
     sources: blocks.map((b) => ({ key: b.key, name: b.name, fetchedAt: new Date().toISOString(), items: b.items })),
   };
   await fs.mkdir(path.dirname(OUT_PATH), { recursive: true });

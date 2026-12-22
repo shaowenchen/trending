@@ -1,38 +1,38 @@
 #!/usr/bin/env node
 /**
- * AI 官方要闻快照 —— 8 家一手信源的官方博客 → `web/public/assets/data/ai-press.json`。
+ * AI official press snapshot — official blogs of 8 first-party sources → `web/public/assets/data/ai-press.json`.
  *
- * ## 与 aiNews 面板的分工
- *   · aiNews（fetch-ai-news.mjs）：聚合/社区源（HN、dev.to、substack 系、arXiv…）
- *   · aiPress（本脚本）：**一手信源** —— 厂商与媒体的官方博客原文
+ * ## Division of labor with the aiNews panel
+ *   · aiNews (fetch-ai-news.mjs): aggregator/community sources (HN, dev.to, Substack family, arXiv…)
+ *   · aiPress (this script): **first-party sources** — original posts from vendors' and media outlets' official blogs
  *
- * ## 源清单与实测（2026-10-01，逐个 curl + parseRssItems 验证）
- *   · OpenAI          openai.com/news/rss.xml            200 RSS（全量档案 1240 条，取前 20）
- *   · TechCrunch · AI techcrunch.com/category/…/feed/    200 RSS（19 条）
- *   · Ars Technica    arstechnica.com/ai/feed/           200 RSS（20 条）
- *   · GitHub Blog     github.blog/feed/                  200 RSS（10 条；AI 分类 feed 404）
- *   · DeepMind        deepmind.google/blog/rss.xml       200 RSS（100 条，单行 XML）
- *   · 微软研究院      microsoft.com/en-us/research/feed/ 200 RSS（10 条）
- *   · NVIDIA          blogs.nvidia.com/feed/             200 RSS（18 条）
- *   · The Decoder     thedecoder.com — ❌ **域名已挂牌出售**（停靠页 307 跳
- *     forsale.godaddy.com），全部 feed 路径只回 114B 跳转壳 → **观察项，不硬上**；
- *     快照的 skipped 字段如实记录，页面上可见。
+ * ## Source list and testing (2026-10-01, each verified with curl + parseRssItems)
+ *   · OpenAI          openai.com/news/rss.xml            200 RSS (full archive 1240 items, take first 20)
+ *   · TechCrunch · AI techcrunch.com/category/…/feed/    200 RSS (19 items)
+ *   · Ars Technica    arstechnica.com/ai/feed/           200 RSS (20 items)
+ *   · GitHub Blog     github.blog/feed/                  200 RSS (10 items; the AI category feed 404s)
+ *   · DeepMind        deepmind.google/blog/rss.xml       200 RSS (100 items, single-line XML)
+ *   · Microsoft Research  microsoft.com/en-us/research/feed/ 200 RSS (10 items)
+ *   · NVIDIA          blogs.nvidia.com/feed/             200 RSS (18 items)
+ *   · The Decoder     thedecoder.com — ❌ **domain listed for sale** (parking page 307 redirects
+ *     to forsale.godaddy.com), all feed paths return only a 114B redirect shell → **watch item, not forced in**;
+ *     the snapshot's skipped field records this faithfully and it is visible on the page.
  *
- * ## 失败语义（与 fetch-ai-news.mjs 同一套纪律）
- * 逐源独立回退：某源今天抓不到 → 保留它上次的块与旧 fetchedAt；全部失败
- * 才非零退出（不提交、旧快照原样保留）。
+ * ## Failure semantics (same discipline as fetch-ai-news.mjs)
+ * Per-source fallback: if a source can't be fetched today → keep its previous block and old fetchedAt; only when all fail
+ * does it exit non-zero (no commit; the old snapshot is left untouched).
  *
- * ## 手动跑
+ * ## Run manually
  *   npm run snap:ai-press
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-// 解析器与 aiNews 一份（都对着真实响应写的，有 ainews.test.js 盯着）
+// Parsers shared with aiNews (both written against real responses, watched by ainews.test.js)
 import { parseRssItems } from './fetch-ai-news.mjs';
 
-/** 只有"直接运行"才跑主流程 —— 测试 import 源清单时不能触发抓取 */
+/** Only runs the main flow when "run directly" — importing the source list in tests must not trigger fetching */
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 const OUT_PATH = path.resolve(
@@ -40,12 +40,12 @@ const OUT_PATH = path.resolve(
   '../web/public/assets/data/ai-press.json'
 );
 const FETCH_TIMEOUT_MS = 25000;
-const PER_SOURCE_GAP_MS = 800; // 一手博客的 RSS 都不小（OpenAI 756KB），逐个来、不赶
-const LIMIT = 20; // 每源最多保留条数
+const PER_SOURCE_GAP_MS = 800; // First-party blog RSS feeds are sizable (OpenAI 756KB); one at a time, no rush
+const LIMIT = 20;  // Max entries kept per source
 const UA =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36 trend-snapshot/1.0 (+https://github.com/shaowenchen/trending)';
 
-/** 一手信源（全部 RSS 2.0，2026-10-01 逐个实测可解析） */
+/** First-party sources (all RSS 2.0, each verified parseable on 2026-10-01) */
 export const PRESS_SOURCES = [
   { key: 'openai', name: 'OpenAI', url: 'https://openai.com/news/rss.xml' },
   { key: 'techcrunch', name: 'TechCrunch · AI', url: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
@@ -57,9 +57,9 @@ export const PRESS_SOURCES = [
 ];
 
 /**
- * 观察项 —— 用户点名的源里取不到的，如实记录原因，不硬上。
- * 页面把这份清单显示在快照说明里（"观察项：The Decoder（域名已挂牌出售）"），
- * 哪天它恢复了，把条目从这里挪进 PRESS_SOURCES 即可。
+ * Watch items — sources the user named that we can't get; record the reason faithfully, don't force them in.
+ * The page shows this list in the snapshot note ("Watch items: The Decoder (domain listed for sale)");
+ * when one recovers, just move its entry from here into PRESS_SOURCES.
  */
 export const PRESS_OBSERVED = [
   {
@@ -80,7 +80,7 @@ async function fetchOnce(src) {
   return items;
 }
 
-/** 一次重试：瞬时抖动（连接被掐/限流一闪）占失败的大头 */
+/** One retry: transient glitches (dropped connection / a brief rate limit) account for most failures */
 async function fetchSource(src) {
   try {
     return await fetchOnce(src);
@@ -94,7 +94,7 @@ async function readOldSnapshot() {
   try {
     return JSON.parse(await fs.readFile(OUT_PATH, 'utf8'));
   } catch {
-    return null; // 首跑：没有旧快照
+    return null;  // First run: no old snapshot
   }
 }
 
@@ -113,7 +113,7 @@ async function main() {
       console.log(`  ✓ ${src.name.padEnd(18)} ${items.length} 条`);
     } catch (e) {
       if (prev?.items?.length) {
-        // 逐源回退：今天抓不到的源，保留上次的块与它的旧时间 —— 绝不拿空块顶上
+                // Per-source fallback: sources that can't be fetched today keep their previous block and its old time — never fill in an empty block
         sources.push(prev);
         console.log(`  ⚠ ${src.name.padEnd(18)} 抓取失败（${e.message}）→ 保留 ${prev.items.length} 条旧快照（${prev.fetchedAt}）`);
       } else {
@@ -129,8 +129,8 @@ async function main() {
   }
 
   const snapshot = {
-    fetchedAt: new Date().toISOString(), // 文件级时间；每源另有自己的 fetchedAt
-    // 观察项跟着快照走：页面上"观察项：…"的说明来自这里，不写在代码里硬编码
+    fetchedAt: new Date().toISOString(),  // File-level time; each source has its own fetchedAt
+        // Watch items travel with the snapshot: the page's "Watch items: …" note comes from here, not hard-coded in code
     skipped: PRESS_OBSERVED,
     sources,
   };

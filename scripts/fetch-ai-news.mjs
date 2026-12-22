@@ -1,31 +1,32 @@
 #!/usr/bin/env node
 /**
- * AI 新闻快照 —— 8 个来源 → `web/public/assets/data/ai-news.json`。
+ * AI news snapshot — 8 sources → `web/public/assets/data/ai-news.json`.
  *
- * ## 来源与形状（全部 2026-10-01 实测）
- *   · Hacker News · AI   hn.algolia.com/api/v1/search（query=AI OR LLM OR GPT，
- *                        points>50，近 7 天；CORS 其实通，但为统一节奏一并快照）
- *   · dev.to · AI        dev.to/api/articles?tag=ai&top=7（近 7 天高热）
- *   · TechCrunch · AI    RSS（无 CORS → 只能构建期抓）
- *   · The Verge · AI     RSS（同上）
- *   · Latent Space       substack RSS（同上）
- *   · Interconnects      substack RSS（同上）
- *   · arXiv · cs.AI      Atom（最新提交）
- *   · lobste.rs · AI     /t/ai.json（ai 标签订阅；最热榜里 ai 标签稀疏，订阅才稳）
+ * ## Sources and shape (all tested 2026-10-01)
+ *   · Hacker News · AI   hn.algolia.com/api/v1/search (query=AI OR LLM OR GPT,
+ *                        points>50, last 7 days; CORS actually works, but snapshotted anyway for consistency)
+ *   · dev.to · AI        dev.to/api/articles?tag=ai&top=7 (high heat in the last 7 days)
+ *   · TechCrunch · AI    RSS (no CORS → build-time fetch only)
+ *   · The Verge · AI     RSS (same)
+ *   · Latent Space       substack RSS (same)
+ *   · Interconnects      substack RSS (same)
+ *   · arXiv · cs.AI      Atom (latest submissions)
+ *   · lobste.rs · AI     /t/ai.json (ai tag subscription; the ai tag is sparse in the top list, so a subscription is more reliable)
  *
- * ## 失败语义（与 ghTrending 同一套纪律）
- * **逐源独立**：某源今天抓不到/解析不出 → 保留该源**上一次**的块（旧 fetchedAt
- * 如实保留），其余源照常更新。全部源都失败才非零退出（不提交、旧文件原样保留）。
- * 页面标注"最老来源抓取于 …"，读者能看到最旧的块有多旧 —— 不装新。
+ * ## Failure semantics (same discipline as ghTrending)
+ * **Per-source independence**: if a source can't be fetched/parsed today → keep that source's **previous** block
+ * (its old fetchedAt preserved as-is), while other sources update as usual. Only when all sources fail does the script exit non-zero
+ * (no commit; the old file is left untouched). The page notes "oldest source fetched at …" so readers can see how
+ * old the oldest block is — no faking freshness.
  *
- * ## 手动跑
+ * ## Run manually
  *   npm run snap:ai-news
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-/** 只有"直接运行"才跑主流程 —— 测试 import 解析器时不能触发抓取 */
+/** Only runs the main flow when "run directly" — importing the parsers in tests must not trigger fetching */
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 const OUT_PATH = path.resolve(
@@ -35,17 +36,18 @@ const OUT_PATH = path.resolve(
 const UA =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36 trend-snapshot/1.0';
 const FETCH_TIMEOUT_MS = 25000;
-const PER_SOURCE_GAP_MS = 600; // 不同主机也逐个来：快照是每天一次的事，不赶这几百毫秒
-const LIMIT = 20; // 每源最多保留条数（快照体积可控，页面信息量也够）
+const PER_SOURCE_GAP_MS = 600;  // Different hosts are also handled one at a time: snapshots are a once-a-day job, a few hundred milliseconds don't matter
+ // Max entries kept per source (keeps snapshot size in check while the page still has enough information)
+const LIMIT = 20;  // Max entries kept per source (keeps snapshot size in check while the page still has enough information)
 
-/* ---------------- 解析器（导出给测试，全部对着真实响应写的） ---------------- */
+/* ---------------- Parsers (exported for tests; all written against real responses) ---------------- */
 
 const stripCdata = (s) => String(s ?? '').replace(/^\s*<!\[CDATA\[/, '').replace(/\]\]>\s*$/, '').trim();
 
 /**
- * 还原 XML 实体（&amp; 必须放最后，否则会把 &amp;lt; 错拆成 &lt;）。
- * 不还原的话，页面标题会显示成字面的 "&amp;" —— 快照测试里那条 CDATA
- * 断言盯的就是这件事。
+ * Restore XML entities (`&amp;` must come last, or `&amp;lt;` gets wrongly split into `&lt;`).
+ * Without restoring, page titles would show a literal "&amp;" — the CDATA
+ * assertion in the snapshot tests targets exactly this.
  */
 const unescapeXml = (s) =>
   String(s ?? '')
@@ -54,10 +56,10 @@ const unescapeXml = (s) =>
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&amp;/g, '&');
-/** 折叠标题里的换行与连续空白（arXiv 标题是折行写的） */
+/** Fold newlines and runs of whitespace in titles (arXiv titles are wrapped across lines) */
 const oneLine = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
-/** RSS 2.0（TechCrunch / The Verge / substack 系）→ [{title, url, time, author}] */
+/** RSS 2.0 (TechCrunch / The Verge / substack family) → [{title, url, time, author}] */
 export function parseRssItems(xml, limit = LIMIT) {
   const out = [];
   const items = String(xml || '').match(/<item[\s>][\s\S]*?<\/item>/g) || [];
@@ -76,9 +78,9 @@ export function parseRssItems(xml, limit = LIMIT) {
 }
 
 /**
- * Atom（arXiv / The Verge）→ [{title, url, time, author}]。
- * 链接优先 `<link href>`（Verge 的 `<id>` 是 `tag:theverge.com,…` 这种 tag URI，
- * 不是可打开的地址）；没有 link 再回落 `<id>`（arXiv 的 id 恰好就是 abs 页）。
+ * Atom (arXiv / The Verge) → [{title, url, time, author}].
+ * Prefer `<link href>` for the link (Verge's `<id>` is a tag URI like `tag:theverge.com,…`,
+ * not an openable address); fall back to `<id>` when there is no link (arXiv's id happens to be its abs page).
  */
 export function parseAtomEntries(xml, limit = LIMIT) {
   const out = [];
@@ -102,7 +104,7 @@ export function parseAtomEntries(xml, limit = LIMIT) {
   return out;
 }
 
-/** HN Algolia 命中 → 标准条目（链接指到 HN 讨论页，那里才有评论与语境） */
+/** HN Algolia hit → standard entry (link points to the HN discussion page, where the comments and context are) */
 export function normalizeHn(json, limit = LIMIT) {
   return (json?.hits || []).slice(0, limit).map((h) => ({
     title: String(h.title || ''),
@@ -113,7 +115,7 @@ export function normalizeHn(json, limit = LIMIT) {
   })).filter((x) => x.title && x.url);
 }
 
-/** dev.to 文章 → 标准条目（分数用 positive_reactions_count） */
+/** dev.to article → standard entry (score uses positive_reactions_count) */
 export function normalizeDevTo(json, limit = LIMIT) {
   return (Array.isArray(json) ? json : []).slice(0, limit).map((a) => ({
     title: String(a.title || ''),
@@ -124,7 +126,7 @@ export function normalizeDevTo(json, limit = LIMIT) {
   })).filter((x) => x.title && x.url);
 }
 
-/** lobste.rs（/t/ai.json）→ 标准条目（外链缺失时回落到站内页） */
+/** lobste.rs (/t/ai.json) → standard entry (falls back to the site page when the external link is missing) */
 export function normalizeLobsters(json, limit = LIMIT) {
   return (Array.isArray(json) ? json : []).slice(0, limit).map((x) => ({
     title: String(x.title || ''),
@@ -135,13 +137,13 @@ export function normalizeLobsters(json, limit = LIMIT) {
   })).filter((x) => x.title && x.url);
 }
 
-/* ---------------- 源清单 ---------------- */
+/* ---------------- Source list ---------------- */
 
 /**
- * HN 查询：按**时间倒序** + points>10。
- * 为什么不用"近 7 天 + points>50"：实测特定一周可能一条都没有（AI 命中率
- * ~1 条/周·50 分）—— 空窗会让源整天缺席。按时间序取 + 10 分质量线，
- * 结果永远新鲜且不空。
+ * HN query: **time descending** + points>10.
+ * Why not "last 7 days + points>50": in testing a particular week could have none at all (AI hit rate
+ * ~1 per week at 50 points) — an empty window makes the source absent all day. Taking by time order with a 10-point quality floor
+ * keeps results always fresh and never empty.
  */
 const HN_URL = () => {
   const q = encodeURIComponent('AI OR LLM OR GPT');
@@ -162,10 +164,10 @@ export const NEWS_SOURCES = [
     kind: 'atom',
   },
   { key: 'lobsters', name: 'lobste.rs · AI', url: 'https://lobste.rs/t/ai.json', kind: 'lobsters' },
-  // ── 中文 AI / 科技媒体（2026-10-22 增）──
-  // 前 8 个源全是英文（HN / dev.to / TechCrunch / Verge / 两个 Substack / arXiv /
-  // lobste.rs），中文读者在这张榜上看不到母语的一手报道 —— 补三家。
-  // 三家都用标准 RSS 2.0（`<item>`），共用 parseRssItems，无需新解析器。
+    // ── Chinese AI / tech media (added 2026-10-22) ──
+  // The first 8 sources are all English (HN / dev.to / TechCrunch / Verge / two Substacks / arXiv /
+  // lobste.rs), so Chinese readers see no native-language first-hand reporting on this board — add three.
+  // All three use standard RSS 2.0 (`<item>`) and share parseRssItems; no new parser needed.
   { key: 'qbitai', name: '量子位', url: 'https://www.qbitai.com/feed', kind: 'rss' },
   { key: 'infoq', name: 'InfoQ 中文', url: 'https://www.infoq.cn/feed', kind: 'rss' },
   { key: 'sspai', name: '少数派', url: 'https://sspai.com/feed', kind: 'rss' },
@@ -178,8 +180,8 @@ async function fetchOnce(src) {
         src.kind === 'rss' || src.kind === 'atom'
           ? 'application/xml, application/rss+xml, text/xml, */*'
           : 'application/json',
-      // ★ 中文站（量子位 / InfoQ）对无 UA 的请求返回 **200 + 空响应体** ——
-      //   不报错、解析出 0 条，最容易被当成"这一源没内容"。统一带浏览器 UA。
+            // ★ Chinese sites (QbitAI / InfoQ) return **200 + an empty body** for requests with no UA —
+      //   no error, 0 items parsed, easily mistaken for "this source has no content". Send a browser UA uniformly.
       'user-agent': UA,
     },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
@@ -202,7 +204,7 @@ async function fetchOnce(src) {
   }
 }
 
-/** 一次重试：瞬时抖动（连接被掐/限流一闪）占失败的大头，等 2s 再来一次 */
+/** One retry: transient glitches (dropped connection / a brief rate limit) account for most failures; wait 2s and try again */
 async function fetchSource(src) {
   try {
     return await fetchOnce(src);
@@ -212,13 +214,13 @@ async function fetchSource(src) {
   }
 }
 
-/* ---------------- 主流程：逐源更新 + 失败保旧 ---------------- */
+/* ---------------- Main flow: update per source + keep old on failure ---------------- */
 
 async function readOldSnapshot() {
   try {
     return JSON.parse(await fs.readFile(OUT_PATH, 'utf8'));
   } catch {
-    return null; // 首跑：没有旧快照
+    return null;  // First run: no old snapshot
   }
 }
 
@@ -238,7 +240,7 @@ async function main() {
       console.log(`  ✓ ${src.name.padEnd(18)} ${items.length} 条`);
     } catch (e) {
       if (prev?.items?.length) {
-        // 逐源回退：今天抓不到的源，保留上次的块与它的旧时间 —— 绝不拿空块顶上
+                // Per-source fallback: sources that can't be fetched today keep their previous block and its old time — never fill in an empty block
         sources.push(prev);
         console.log(`  ⚠ ${src.name.padEnd(18)} 抓取失败（${e.message}）→ 保留 ${prev.items.length} 条旧快照（${prev.fetchedAt}）`);
       } else {
@@ -254,7 +256,7 @@ async function main() {
   }
 
   const snapshot = {
-    // 文件级时间 = 本次构建期抓取时刻；每源另有自己的 fetchedAt（页面按"最老来源"标注）
+        // File-level time = this build-time fetch moment; each source has its own fetchedAt (the page labels by the "oldest source")
     fetchedAt: new Date().toISOString(),
     sources,
   };

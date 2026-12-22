@@ -1,23 +1,23 @@
 #!/usr/bin/env node
 /**
- * App Store 中国区免费榜快照 —— `web/public/assets/data/appstore.json`。
+ * App Store China top-free snapshot — `web/public/assets/data/appstore.json`.
  *
- * ## 这是什么榜
- * Apple 官方 marketing tools RSS 的**中国区免费 App 榜**（25 条）。它给的是
- * "中国大陆用户此刻在装什么"—— 与站内其它榜的维度都不同：既不是开发者用量
- * （OpenRouter / PyPI 系），也不是话题热度，而是**真实下载行为**。
+ * ## What this board is
+ * Apple's official marketing tools RSS **China top-free App chart** (25 items). It shows
+ * "what mainland Chinese users are installing right now" — a different dimension from every other board on the site: not developer usage
+ * (OpenRouter / PyPI family), not topic heat, but **actual download behavior**.
  *
- * ## 数据通路
+ * ## Data path
  * `rss.applemarketingtools.com/api/v2/cn/apps/top-free/25/apps.json`
- * 实测**无 CORS** → 只能构建期快照。
- * ★ 该端点会**偶发 502**（Apple 侧边缘节点抖动）—— 所以抓取带重试，
- *   退避 2s / 5s / 10s，累计 4 次尝试；仍失败才非零退出（旧快照保留）。
+ * measured to have **no CORS** → build-time snapshot only.
+ * ★ This endpoint **occasionally returns 502** (Apple's edge nodes glitch) — so fetching retries,
+ *   with backoff 2s / 5s / 10s, 4 attempts total; only then exit non-zero (old snapshot kept).
  *
- * ## 口径
- *   只收 name / artistName / genres / url / artwork；**不收图标 URL**（页面不加载
- *   第三方图片，与站内取向一致，也免得页面上线后一堆 404）。
+ * ## Scope
+ *   Keep only name / artistName / genres / url / artwork; **no icon URL** (the page loads no
+ *   third-party images, matching the site's stance, and avoids a pile of 404s after launch).
  *
- * ## 手动跑
+ * ## Run manually
  *   npm run snap:appstore
  */
 import fs from 'node:fs/promises';
@@ -33,11 +33,11 @@ const OUT_PATH = path.resolve(
 const UA =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36 trend-snapshot/1.0';
 const API_URL = 'https://rss.applemarketingtools.com/api/v2/cn/apps/top-free/25/apps.json';
-/** 重试退避（毫秒）：共 4 次尝试 */
+/** Retry backoff (ms): 4 attempts total */
 export const RETRY_DELAYS = [2000, 5000, 10000];
 const MIN_ITEMS = 5;
 
-/** feed → 标准条目（导出给测试） */
+/** feed → standard entry (exported for tests) */
 export function normalizeAppStore(json) {
   const results = Array.isArray(json?.feed?.results) ? json.feed.results : [];
   const out = [];

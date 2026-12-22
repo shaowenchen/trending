@@ -1,35 +1,35 @@
 #!/usr/bin/env node
 /**
- * 快照"是否该刷新"的判断 —— 给 CI 用，也给人看。
+ * Snapshot "should it refresh" decision — for CI, and for humans.
  *
- * ## 为什么需要它（2026-10-20 的真实故障）
- * 工作流原来只在 `schedule` / `workflow_dispatch` 时刷快照，push 只部署。
- * 但 GitHub 的 cron **不保证准点，负载高时整次触发会被丢掉** —— 实测
- * `23 * {}` 的节奏连丢三轮（00:23 / 02:23 / 04:23Z 全无运行），页面上
- * 于是拿的是一份 4 小时前的快照，`抓取于 08:00` 一直不动。
+ * ## Why it is needed (a real incident on 2026-10-20)
+ * The workflow used to refresh snapshots only on `schedule` / `workflow_dispatch`; pushes only deployed.
+ * But GitHub's cron **doesn't guarantee punctuality, and under load an entire trigger can be dropped** — measured:
+ * a `23 * {}` cadence missed three rounds in a row (no runs at 00:23 / 02:23 / 04:23Z), so the page
+ * showed a 4-hour-old snapshot with `fetched at 08:00` not moving.
  *
- * 所以刷新条件改成"**数据够旧就刷**"，而不是"只有定时任务才刷"：
- *   · 定时触发的正常路径不变（每 2 小时一次）；
- *   · 任何一次 push 都成了兜底 —— cron 被丢时，下一次推代码就把旧数据补上；
- *   · 数据新鲜时 push **什么都不做**，不会叠着打上游（这是 owner 要的）。
- * 这条同时把"刷新 → 提交 → push → 又触发布署"这条链断在第二次：第二轮
- * 看到的是刚写进去的新时间戳，直接跳过，不会自我循环。
+ * So the refresh condition became "**refresh when the data is old enough**" rather than "only scheduled tasks refresh":
+ *   · the normal scheduled path is unchanged (once every 2 hours);
+ *   · any push becomes a fallback — when cron is dropped, the next code push fills in the old data;
+ *   · when data is fresh, a push **does nothing**, avoiding hitting upstream repeatedly (owner's request).
+ * This also breaks the "refresh → commit → push → deploy again" chain at the second step: the second round
+ * sees the just-written new timestamp and skips directly, so there is no self-loop.
  *
- * ## 口径：取所有快照里**最新**的 fetchedAt
- * 它回答的是"这条流水线上一次成功抓取是什么时候"，正好是要判断的东西。
- * 不能用最早的那个：不同上游的时间戳来源不同（微博等用站方 create_time，
- * 本来就可能落后几小时），拿它当准会每一轮都判"该刷"。
+ * ## Measure: take the **newest** fetchedAt across all snapshots
+ * It answers "when was this pipeline's last successful fetch", which is exactly what we need to judge.
+ * We can't use the oldest: different upstreams' timestamps come from different sources (Weibo etc. use the site's create_time,
+ * which may lag by hours), and using it as the benchmark would judge "should refresh" every round.
  *
- * ## 分组（2026-10-21）：热榜与重榜分开判龄
- * 不同榜的"该多新"差着量级：微博/抖音这类分钟级热榜，2 小时一刷就是"慢"；
- * 而 eval（46 页限速拉取）/ swebench（4MB）/ HF 全量每 15 分钟打一次上游是骚扰。
- * 所以支持 `--group fast|slow`：
- *   · fast —— 只看 cn-hot.json + video-boards.json（momoyu 15 榜 + 抖音/小红书），
- *     阈值 20 分钟；
- *   · slow —— 其余全部快照，阈值 120 分钟；
- *   · 不带参数 —— 全部快照、90 分钟（`npm run snap:age` 的人工口径，行为不变）。
- * 输出：`stale=true|false` 写进 `$GITHUB_OUTPUT`（本地跑时只打印），
- * 并以退出码 0 表示"需要刷新"、1 表示"还新鲜" —— 方便 `if:` 之外的地方用。
+ * ## Grouping (2026-10-21): judge age separately for hot boards and heavy boards
+ * Different boards' "how fresh should it be" differs by orders of magnitude: minute-level boards like Weibo/Douyin are "slow" at 2 hours;
+ * while eval (46 rate-limited pages) / swebench (4MB) / full HF hitting upstream every 15 minutes is harassment.
+ * So `--group fast|slow` is supported:
+ *   · fast — only cn-hot.json + video-boards.json (momoyu's 15 boards + Douyin/Xiaohongshu),
+ *     threshold 20 minutes;
+ *   · slow — all other snapshots, threshold 120 minutes;
+ *   · no argument — all snapshots, 90 minutes (the manual `npm run snap:age` measure, unchanged).
+ * Output: `stale=true|false` is written to `$GITHUB_OUTPUT` (just printed locally),
+ * and exit code 0 means "needs refresh", 1 means "still fresh" — convenient for use outside `if:` too.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -44,29 +44,29 @@ import { SITE_FILES } from './build-site.mjs';
 const DATA_DIR = path.join(ROOT, 'web', 'public', 'assets', 'data');
 
 /**
- * 判"旧"的阈值。定时任务每 2 小时一次，所以：
- *   · 90 分钟 —— 踩在两次正常刷新之间；正常路径不会触发它（上一轮刚抓过），
- *     只有"漏了一轮"才会变陈旧。留 30 分钟余量给 cron 的常见延迟。
- *   · 可用 `SNAP_MAX_AGE_MINUTES` 覆盖（应急时临时调小/调大）。
+ * Threshold for "old". Scheduled tasks run once every 2 hours, so:
+ *   · 90 minutes — sits between two normal refreshes; the normal path never triggers it (previous round just fetched),
+ *     only a "missed round" makes it stale. 30 minutes of margin covers common cron delays.
+ *   · Overridable with `SNAP_MAX_AGE_MINUTES` (temporarily lower/raise it for emergencies).
  */
 const MAX_AGE_MIN = Number(process.env.SNAP_MAX_AGE_MINUTES || 90);
 
-// ── fast 组的文件清单：**从两个 fast 脚本的导出推导**（单一真值）──
-// 新增拆分文件（比如 momoyu 加源）时，改 trend.js 的 HOT_LIST_KEYS /
-// fetch-video-boards 的 BOARDS，这里的清单自动跟上 —— 不然新文件会掉进
-// slow 组污染判龄（慢组的"最新文件年龄"被它压成 0，snap:slow 永远不触发，
-// 2026-10-21 实测踩过）。
+// ── fast group file list: **derived from the two fast scripts' exports** (single source of truth) ──
+// When adding a split file (e.g. momoyu adds a source), changing HOT_LIST_KEYS in trend.js /
+// BOARDS in fetch-video-boards makes the list follow automatically — otherwise a new file falls into
+// the slow group and pollutes age judgment (the slow group's "newest file age" gets pressed to 0, so snap:slow never triggers,
+// encountered in testing 2026-10-21).
 const FAST_FILES = [
-  'cn-hot.json',                       // fetch-momoyu-hot（聚合）
-  'video-boards.json',                 // fetch-video-boards（聚合）
-  ...HOT_LIST_KEYS.map((k) => `${k}.json`),        // momoyu 13 榜拆分
-  ...VIDEO_BOARDS.map((b) => `${b.key}.json`),     // 抖音/小红书拆分
+  'cn-hot.json',                                              // fetch-momoyu-hot (aggregate)
+  'video-boards.json',                                  // fetch-video-boards (aggregate)
+  ...HOT_LIST_KEYS.map((k) => `${k}.json`),                // momoyu 13 boards split
+  ...VIDEO_BOARDS.map((b) => `${b.key}.json`),          // Douyin/Xiaohongshu split
 ];
 
-/** 分组定义：组名 → [文件清单, 阈值分钟]。fast = 分钟级热榜；slow = 其余全部。 */
+/** Group definitions: group name → [file list, threshold minutes]. fast = minute-level hot boards; slow = all the rest. */
 const GROUPS = {
   fast: { files: FAST_FILES, maxAge: Number(process.env.SNAP_FAST_MAX_AGE_MINUTES || 10) },
-  slow: { files: null, maxAge: Number(process.env.SNAP_SLOW_MAX_AGE_MINUTES || 120) }, // null = 除 fast 外全部
+  slow: { files: null, maxAge: Number(process.env.SNAP_SLOW_MAX_AGE_MINUTES || 120) },  // null = all except fast
 };
 
 const args = process.argv.slice(2);
@@ -78,9 +78,9 @@ if (groupArg && !GROUPS[groupArg]) {
 const GROUP = groupArg ? GROUPS[groupArg] : null;
 const maxAge = GROUP ? GROUP.maxAge : MAX_AGE_MIN;
 
-/** 指定文件集合里最新的 fetchedAt（= 上一次成功抓取的时刻），没有/全坏返回 null */
+/** Newest fetchedAt in the given file set (= last successful fetch time); null if missing/all corrupt */
 const now = Date.now();
-/** 发布集合里要求的快照文件在磁盘上缺了哪些（缺 = 该刷，否则构建会失败） */
+/** Which snapshot files required by the publish set are missing on disk (missing = should refresh, else the build fails) */
 async function missingSnapshots() {
   const expected = SITE_FILES.filter((f) => f.startsWith('assets/data/')).map((f) => path.basename(f));
   const have = new Set(await readdir(DATA_DIR));
@@ -97,11 +97,11 @@ async function latestFetchedAt() {
     try {
       const j = JSON.parse(await readFile(path.join(DATA_DIR, f), 'utf8'));
       const t = Date.parse(j?.fetchedAt ?? '');
-      // 未来时刻 = 时区解析事故（站方时刻没带时区之类），不能让它把 age 压成
-      // 负数、把整组判成"永远新鲜"—— 直接不参与计算
+            // A future timestamp = a timezone-parsing accident (a site timestamp without a timezone, etc.); it must not press age into
+      // negative numbers and make the whole group "always fresh" — just leave it out of the calculation
       if (Number.isFinite(t) && t <= now + 5 * 60000 && (newest === null || t > newest)) newest = t;
     } catch {
-      // 坏文件不参与判断：读不出来的是"不知道"，不该被当成"很旧"
+            // Corrupt files don't take part: unreadable is "unknown", not "very old"
     }
   }
   return newest;
@@ -110,9 +110,9 @@ async function latestFetchedAt() {
 const newest = await latestFetchedAt();
 const missing = await missingSnapshots();
 const ageMin = newest === null ? Infinity : Math.round((now - newest) / 60000);
-// ★ 分组阈值（上一版只改了显示、没改判定——31>20 却判'新鲜'）。
-// 快照**缺文件**（新榜上线、文件还没抓过）也算"该刷"—— 否则按时间判"新鲜"
-// 会直接跳过抓取，构建读到不存在的文件当场失败（2026-12-21 股票榜上线前想到的）。
+// ★ Group thresholds (the previous version changed only the display, not the decision — 31>20 still judged 'fresh').
+// A **missing snapshot file** (a new board launched, file not yet fetched) also counts as "should refresh" — otherwise judging "fresh" by time
+// would skip the fetch, and the build would fail on reading a nonexistent file (thought of ahead of the 2026-12-21 stock board launch).
 const stale = newest === null || missing.length > 0 || ageMin > maxAge;
 
 const when = newest === null ? '没有任何可读快照' : `${new Date(newest).toISOString()}（${ageMin} 分钟前）`;

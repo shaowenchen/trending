@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 /**
- * 本机预览服务器 —— **零依赖**的静态文件服务器。
+ * Local preview server — a **zero-dependency** static file server.
  *
- * ## 为什么不直接 `python3 -m http.server`
- * 能用，但要先 `npm run build` 再切目录，而且它不知道"未构建"这件事该怎么表现。
- * 这个脚本 `npm start` 一步到位：构建 → 起服务 → 打印各页地址。
+ * ## Why not just `python3 -m http.server`
+ * It works, but you'd have to `npm run build` then change directory, and it doesn't know how "unbuilt" should behave.
+ * This script `npm start` does it in one step: build → start server → print each page's address.
  *
- * ## 为什么强调"模仿 GitHub Pages 的目录语义"
- * 静态站的坑几乎都在路径解析上：`/eval.html/` 这种带尾斜杠的地址、
- * 目录下的 `index.html` 回落、相对路径相对谁解析 —— 本地用什么服务器预览，
- * 就该和线上**同一个语义**，否则"本地好好的、线上白屏"这类问题查不出来。
- * 所以这里显式实现了两条：
- *   · 目录请求 → 该目录下的 `index.html`
- *   · 找不到 → 404（附一句人话，说明入口页在哪个地址）
+ * ## Why emphasize "mimic GitHub Pages' directory semantics"
+ * Static-site pitfalls are almost all in path resolution: trailing-slash addresses like `/eval.html/`,
+ * the `index.html` fallback for a directory, which base relative paths resolve against — whatever server you preview
+ * locally should have the **same semantics** as online, or problems like "works locally, blank online" can't be found.
+ * So two rules are implemented explicitly here:
+ *   · a directory request → that directory's `index.html`
+ *   · not found → 404 (with a plain-language line saying where the entry page is)
  *
- * 刻意**不**做美化 URL（`/eval` → `eval.html`）：GitHub Pages 不做这件事，
- * 本地做了就会掩盖"链接写错了但本地能用"的问题。
+ * Deliberately **no** pretty URLs (`/eval` → `eval.html`): GitHub Pages doesn't do it,
+ * and doing it locally would hide "the link is wrong but works locally" problems.
  */
 import http from 'node:http';
 import fs from 'node:fs/promises';
@@ -39,13 +39,13 @@ const TYPES = {
 };
 
 /**
- * 把一个 URL 路径解析成 dist 下的真实文件路径。
- * 返回 null 表示"这个地址没有对应的文件"。
+ * Resolve a URL path into a real file path under dist.
+ * Returns null when "this address has no corresponding file".
  */
 export function resolveRequest(distDir, urlPath) {
   let p = decodeURIComponent(String(urlPath).split(/[?#]/)[0]);
   if (!p.startsWith('/')) p = `/${p}`;
-  // 归一化并挡住 `..` 穿越：解析后必须仍在 distDir 内
+    // Normalize and block `..` traversal: after resolution it must still be inside distDir
   const target = path.normalize(path.join(distDir, p));
   if (target !== distDir && !target.startsWith(distDir + path.sep)) return null;
   return p.endsWith('/') ? path.join(target, 'index.html') : target;
@@ -73,10 +73,10 @@ async function main() {
       const buf = await fs.readFile(file);
       res.writeHead(200, {
         'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream',
-        // 本地刻意不缓存：改完文件刷新就能看到。
-        // ★ 线上**不是**这样：GitHub Pages 会给 HTML 与资源加上自己的缓存头，
-        //   所以"本地刷新就变"不代表"线上刷新就变" —— 换部署后看不到新内容的
-        //   时候，先怀疑缓存，别怀疑构建（见 docs/deploy.md 排错表）。
+                // Deliberately no local caching: edit a file, refresh, and see it.
+        // ★ Online is **not** like this: GitHub Pages adds its own cache headers to HTML and assets,
+        //   so "local refresh updates" does not mean "online refresh updates" — when a deployment doesn't show new content,
+        //   suspect the cache first, not the build (see the troubleshooting table in docs/deploy.md).
         'cache-control': 'no-cache',
       });
       res.end(buf);

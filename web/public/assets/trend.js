@@ -1,27 +1,27 @@
 /**
- * 趋势大盘 —— 客户端数据层。
+ * Trend dashboard -- client data layer.
  *
- * ## 为什么全部在浏览器里跑
- * 榜单数据由**浏览器直接请求上游公开接口**，服务端只发静态页。
- * 代价是跨域能否成功由上游决定，所以每个源都必须实测过（见 docs/trend-sources.md）。
+ * ## Why everything runs in the browser
+ * Board data is **requested directly by the browser from public upstream APIs**; the server only serves static pages.
+ * The cost is that whether CORS succeeds is up to upstream, so every source must have been tested for real (see docs/trend-sources.md).
  *
- * ## 三条设计约束
- *  1. **一个面板坏了不拖垮整页**：每个面板各自 fetch、各自渲染、各自显示错误。
- *  2. **不静默失败**：拿不到数据时明确说出是哪个源、什么错误，以及部分成功时的
- *     "已取 N/M 页" —— 这个项目的历史教训是"静默降级"最难查。
- *  3. **不猜数据**：源里没有的字段就不显示；不做单位换算。
+ * ## Three design constraints
+ *  1. **One broken panel must not take down the page**: each panel fetches, renders, and shows its own error.
+ *  2. **Never fail silently**: when data is unavailable, say which source and what error, and on partial success
+ *     "fetched N/M pages" -- this project's historical lesson is that "silent degradation" is the hardest bug to track down.
+ *  3. **Don't guess data**: fields the source lacks are not shown; no unit conversion.
  *
- * ## 评测榜为什么这么绕（重要）
- * `datasets-server/rows` 有两条硬约束，实测得来：
- *   · 一页最多 100 条（length=500 → 422）；全量 4576 行 = 46 页；
- *   · 分页是**按 eval_name 字母序**，不是按分数 —— 所以"榜"必须自己取全量再排序。
- * 于是这里并发拉 46 页（分批，避免打爆连接），合并后按 Average 降序。
- * 结果写 sessionStorage（TTL 10 分钟），否则每次进页面都要拉 46 次。
+ * ## Why the eval leaderboard is so convoluted (important)
+ * `datasets-server/rows` has two hard constraints, found by measurement:
+ *   - at most 100 rows per page (length=500 → 422); 4576 rows total = 46 pages;
+ *   - pagination is **alphabetical by eval_name**, not by score -- so the "leaderboard" must fetch everything and sort itself.
+ * So this fetches 46 pages concurrently (in batches, to avoid hammering connections), merges them, and sorts by Average descending.
+ * Results go into sessionStorage (TTL 10 minutes); otherwise every page visit would make 46 requests.
  *
- * ## 为什么手写最小 YAML 解析而不引依赖
- * 本站零外部依赖（这是既有约定，见 README）。Aider 的榜是 YAML，但形态极简单 ——
- * 扁平数组、元素是标量映射、没有嵌套/锚点/多行块。所以解析器只需要认识这一种子集。
- * 若上游改用超出该子集的写法，本面板会**明确报错并只影响自己**，不会静默出错值。
+ * ## Why a hand-written minimal YAML parser instead of a dependency
+ * This site has zero external dependencies (an established rule; see README). Aider's board is YAML, but in a very simple shape --
+ * a flat array whose elements are scalar maps, with no nesting/anchors/multiline blocks. So the parser only needs this subset.
+ * If upstream starts using syntax beyond that subset, this panel **fails loudly and affects only itself** instead of silently producing wrong values.
  */
 
 import { icon } from './ui.js';
@@ -29,29 +29,29 @@ import { t } from './i18n.js';
 import { QUOTES } from './quotes.js';
 
 /**
- * 当前页面的语言。
+ * The current page's language.
  *
- * 为什么不从 URL 里现推、而要读 <html lang>：语言在**服务端**就定了（/en/* 是英文），
- * 客户端只需照办。读 lang 保证两边说的是同一件事 —— 若客户端自己推一遍，
- * 一旦规则不同步就会出现"英文页头 + 中文面板"。
+ * Why read <html lang> instead of deriving it from the URL: the language is decided **server-side** (/en/* is English),
+ * and the client just follows. Reading lang ensures both sides say the same thing -- if the client derived it itself,
+ * any rule drift would produce "English header + Chinese panels".
  */
 export const LOCALE =
   typeof document === 'undefined'
-    ? 'zh' // Node（测试/构建脚本）里没有 DOM，按默认语言即可
+    ? 'zh' // Node (tests/build scripts) has no DOM; the default language is fine
     : String(document.documentElement.getAttribute('lang') || 'zh').toLowerCase().startsWith('en')
       ? 'en'
       : 'zh';
 
-/** 取当前语言的一条文案（面板全部文案都走这里） */
+/** One localized string for the current language (all panel copy goes through here) */
 const L = (key, vars) => t(LOCALE, key, vars);
 
 /* ================================================================== */
-/* 小的工具函数                                                        */
+/* Small utility helpers                                                        */
 /* ================================================================== */
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
-/** 把数字格式化成好读的样子；非数字返回 null（调用方据此不显示） */
+/** Format a number for readability; non-numbers return null (callers use that to hide the field) */
 export function num(v, digits = 2) {
   const n = typeof v === 'number' ? v : parseFloat(v);
   if (!Number.isFinite(n)) return null;
@@ -59,8 +59,8 @@ export function num(v, digits = 2) {
 }
 
 /**
- * 把时间戳格式化成"9月30日 14:30"这种带日期的时刻，用于标注快照的抓取时间。
- * 只标到分钟：榜单是"这一批数据"而不是"这一秒的数据"，更细只会假精确。
+ * Format a timestamp as a dated moment like "Sep 30, 14:30", used to label a snapshot's capture time.
+ * Only down to the minute: a leaderboard is "this batch of data", not "this second's data"; more precision would only be false precision.
  */
 export function fmtStamp(ts) {
   return new Date(ts).toLocaleString(LOCALE === 'en' ? 'en-US' : 'zh-CN', {
@@ -71,7 +71,7 @@ export function fmtStamp(ts) {
   });
 }
 
-/** 大数缩写：12345 → 12.3k */
+/** Abbreviate large numbers: 12345 → 12.3k */
 export function compact(v) {
   const n = typeof v === 'number' ? v : parseFloat(v);
   if (!Number.isFinite(n)) return null;
@@ -80,7 +80,7 @@ export function compact(v) {
   return `${(n / 1e6).toFixed(1)}M`;
 }
 
-/** 转义：模型名/描述来自上游，直接插进 DOM 会把它们的标记当 HTML 执行 */
+/** Escape: model names/descriptions come from upstream; inserting them into the DOM raw would execute their markup as HTML */
 export function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -91,21 +91,21 @@ export function esc(s) {
 }
 
 /**
- * 带缓存的取 JSON。
- * 为什么不用 fetch 的 cache 选项：那是 HTTP 缓存，受上游响应头支配；
- * 我们要的是"这个页面这次会话里别再重复拉 46 页"，所以自己存。
+ * Fetch JSON with caching.
+ * Why not use fetch's cache option: that is the HTTP cache, controlled by upstream response headers;
+ * what we want is "don't re-fetch 46 pages during this page visit in this session", so we store it ourselves.
  *
- * ★ 这一版加了一层捕获：`sessionStorage` 这个**属性访问本身**在部分浏览器里会抛
- * SecurityError（Cookie/站点数据被完全拦掉时，例如"阻止所有 Cookie"的 Chrome、
- * 内嵌 WebView、或某些隐私模式）。原来的写法把这个访问放在 try 外面，
- * 于是一个存储策略就能让整页脚本在求值时死掉 —— 而它只是缓存，不该有这种权力。
- * 存储层整体降级为"永远未命中"（每次直接走网络），其余一切照常。
+ * ★ This version adds one more catch: the **property access itself** on `sessionStorage` throws
+ * SecurityError in some browsers (when cookies/site data are fully blocked, e.g. Chrome with "block all cookies",
+ * embedded WebViews, or some private modes). The old code had this access outside the try,
+ * so a storage policy alone could kill the whole page script at evaluation time -- and it's only a cache; it shouldn't have that power.
+ * The storage layer degrades wholesale to "always miss" (hit the network every time); everything else works as usual.
  */
 const CACHE_TTL_MS = 10 * 60 * 1000;
 const CACHE_PREFIX = 'trend-panel-cache:';
 const cacheKey = (k) => `${CACHE_PREFIX}${k}`;
 
-/** 取缓存条目（连写入时刻 t 一起返回，供"抓取于 HH:MM"这类标注用）；过期/异常返回 null */
+/** Get a cache entry (returned together with its write time t, for labels like "fetched at HH:MM"); expired/error returns null */
 function readCacheEntry(key, ttl) {
   try {
     const raw = sessionStorage.getItem(cacheKey(key));
@@ -125,14 +125,14 @@ function writeCache(key, value) {
   try {
     sessionStorage.setItem(cacheKey(key), JSON.stringify({ t: Date.now(), v: value }));
   } catch {
-    /* 存不下就算了（配额/隐私模式/存储被禁），不影响本次展示 */
+    /* If it can't be stored, so be it (quota/private mode/storage disabled); it doesn't affect this render */
   }
 }
 
 /**
- * 清空本页缓存（诊断用；页面上的刷新按钮 2026-10-20 已移除）。返回清掉的条数。
- * 只清 sessionStorage 的 10 分钟缓存；localStorage 里的**快照不清** ——
- * 快照是"上游读不动时"的回退物，刷新求的是新数据，不是丢掉唯一的旧数据。
+ * Clear this page's cache (diagnostic use; the refresh button on the page was removed 2026-10-20). Returns how many entries were cleared.
+ * Only clears the 10-minute sessionStorage cache; **snapshots in localStorage are not cleared** --
+ * snapshots are the fallback when "upstream is unreadable", and refreshing wants new data, not to throw away the only old data.
  */
 export function clearCache() {
   let n = 0;
@@ -144,25 +144,25 @@ export function clearCache() {
       }
     }
   } catch {
-    /* 存储不可用时没有缓存可清 —— 面板本来就每次都走网络 */
+    /* No cache to clear when storage is unavailable -- panels hit the network every time anyway */
   }
   return n;
 }
 
-/* ── localStorage 快照层：给"上游读不动"时回退，比 sessionStorage 长命 ──
+/* ── localStorage snapshot layer: fallback for "upstream is unreadable", longer-lived than sessionStorage ──
  *
- * 两层存储职责不同：
- *   · sessionStorage 缓存（上面那组）= "这 10 分钟内不重复拉"的**新鲜缓存**，
- *     标签页关了就没关系 —— 丢了就再拉一次；
- *   · localStorage 快照 = "这台浏览器最后一次成功抓取"的**存底**，
- *     跨标签页、关浏览器还在 —— 回退物的价值就在于"还在"。
+ * The two storage layers have different jobs:
+ *   - sessionStorage cache (the group above) = a **fresh cache** of "don't re-fetch within these 10 minutes";
+ *     losing it when the tab closes is fine -- just fetch again;
+ *   - localStorage snapshot = the **record** of "this browser's last successful fetch",
+ *     which survives tab switches and browser restarts -- the value of a fallback is precisely that it's still there.
  *
- * 快照永远带着写入时刻（t），展示时如实标注"抓取于几时"：旧数据标着旧时间，
- * 不冒充新数据。隐私模式/配额满时存不下，就当没有回退物，不影响本次展示。
+ * A snapshot always carries its write time (t), and the UI labels it honestly ("fetched at ..."): old data shows an old time
+ * and never poses as new. If it can't be stored (private mode/quota full), treat it as no fallback; this render is unaffected.
  */
 const SNAP_PREFIX = 'trend-snap:';
 
-/** 读快照（连写入时刻一起返回）；超龄/不存在/存储不可用返回 null */
+/** Read a snapshot (returned with its write time); too old/missing/storage unavailable returns null */
 function readSnapshot(key, maxAgeMs = Number.MAX_SAFE_INTEGER) {
   try {
     const raw = localStorage.getItem(SNAP_PREFIX + key);
@@ -178,15 +178,15 @@ function writeSnapshot(key, v) {
   try {
     localStorage.setItem(SNAP_PREFIX + key, JSON.stringify({ t: Date.now(), v }));
   } catch {
-    /* 存不下就没有回退物，不影响本次展示 */
+    /* If it can't be stored there is no fallback; this render is unaffected */
   }
 }
 
 /**
- * "刷新数据"的**强制重拉**标记 —— 2026-10-20 起页面不再有刷新按钮
- * （数据由定时任务每 2 小时刷站内快照），这个标记与 `clearCache()` 一起保留为
- * **诊断用的暗门**：手动在 sessionStorage 里设一下 `trend-force-refetch=1`，
- * 下一次评测榜加载就会跳过 7 天快照直拉上游。没有按钮调用它，所以不占界面。
+ * The **force refetch** flag for "refresh data" -- since 2026-10-20 the page no longer has a refresh button
+ * (a scheduled job refreshes in-site snapshots every 2 hours), so this flag and `clearCache()` remain as
+ * a **diagnostic back door**: manually set `trend-force-refetch=1` in sessionStorage and
+ * the next eval board load skips the 7-day snapshot and fetches upstream directly. No button calls it, so it takes no UI space.
  */
 const FORCE_KEY = 'trend-force-refetch';
 
@@ -197,19 +197,19 @@ function forceRefetch() {
       return true;
     }
   } catch {
-    /* 读不了就当没有标记 —— 顶多这次不强制，不会出错 */
+    /* If it can't be read, treat it as unset -- at worst this load isn't forced; it cannot error */
   }
   return false;
 }
 
 /**
- * 2026-10-21 JSON 缓存穿透（owner 提出）：站内数据快照会被浏览器/CDN 缓存，
- * 数据每 2 小时更新后，老访客可能一直拿到旧 JSON。给 `assets/data/` 下的引用
- * 统一拼 `?v=<数据版本>`：版本号由 build-site 在构建期落值（全部快照里最新
- * `fetchedAt` 的毫秒时间戳）——数据不动 v 不变（老访客继续吃缓存），数据一动
- * v 必变（新 URL 必然穿透缓存）。外部源、已带查询串的一律不碰。
- * 版本号在**调用时**读全局：构建产物里由 HTML 内联脚本先落
- * `window.__TREND_DATA_V__`，模块加载晚于它；未构建/占位符泄漏时原样返回。
+ * 2026-10-21 JSON cache busting (proposed by owner): in-site data snapshots get cached by browsers/CDNs,
+ * so after data updates every 2 hours, returning visitors may keep getting the old JSON. All references under `assets/data/`
+ * uniformly get `?v=<data version>` appended: build-site writes the version at build time (the millisecond timestamp of the
+ * newest `fetchedAt` among all snapshots) -- if data doesn't change, v doesn't change (returning visitors keep their cache); if data changes,
+ * v must change (a new URL necessarily busts the cache). External sources and URLs that already have a query string are left alone.
+ * The version is read from the global **at call time**: in built output an inline HTML script sets
+ * `window.__TREND_DATA_V__` first, and the module loads after it; when unbuilt/placeholder leaked, return the URL as-is.
  */
 export function snapCacheBust(url) {
   if (typeof url !== 'string') return url;
@@ -230,15 +230,15 @@ async function cachedJson(key, url, { ttl = CACHE_TTL_MS } = {}) {
 }
 
 /**
- * 逐榜站内快照优先（2026-10-20 owner 定：**每个分类一个独立 json、全部定时更新**）。
+ * Per-board in-site snapshots take priority (owner decision 2026-10-20: **one independent json per category, all refreshed on a schedule**).
  *
- * 39 个榜的数据文件统一为 `./data/<key>.json`（`{key, name, fetchedAt, payload}`，
- * 由 `scripts/fetch-live-boards.mjs` + 各 fetch-* 脚本在定时任务里刷新）。这里先读
- * 站内快照；文件缺失/损坏时才回落 `liveFallback()`（线上直拉）—— 本地开发没跑过
- * 快照脚本、或某个上游刚换地址时，面板不至于直接空掉。
+ * The 39 boards' data files are uniformly `./data/<key>.json` (`{key, name, fetchedAt, payload}`,
+ * refreshed in scheduled jobs by `scripts/fetch-live-boards.mjs` + the various fetch-* scripts). Here we read
+ * the in-site snapshot first; only when the file is missing/corrupt do we fall back to `liveFallback()` (direct online fetch) -- if local dev
+ * never ran the snapshot scripts, or an upstream just changed address, the panel doesn't just go empty.
  *
- * 快照 TTL 放宽到 6 小时：定时任务每 2 小时刷一次文件，浏览器没必要每 10 分钟
- * 重拉同一个（newmodels 4.8MB / swebench 4MB，按默认 TTL 白烧流量）。
+ * Snapshot TTL is relaxed to 6 hours: the scheduled job refreshes files every 2 hours, so the browser needn't
+ * re-fetch the same file every 10 minutes (newmodels 4.8MB / swebench 4MB would burn traffic at the default TTL).
  */
 async function boardData(key, liveFallback) {
   try {
@@ -247,18 +247,18 @@ async function boardData(key, liveFallback) {
     });
     if (snap && snap.payload !== undefined) return snap.payload;
   } catch {
-    /* 无站内快照 → 线上直拉兜底 */
+    /* No in-site snapshot → direct online fetch as fallback */
   }
   if (typeof liveFallback === 'function') return liveFallback();
   throw new Error(L('err.noBoard'));
 }
 
 /**
- * 站内逐榜快照的抓取时刻（`fetchedAt`），给底部"数据更新于"用。
- * 与 boardData 用**同一个缓存键**（`pb-<key>`）—— 第二次调用命中缓存，
- * 不会重复请求；缓存过期也只是重读同一个静态文件，不打上游。
- * 读不到（无快照 / 字段缺失）返回 null：调用方就不显示那行 ——
- * 宁可没有，也不拿"现在"冒充数据的新鲜度。
+ * The capture time of the per-board in-site snapshot (`fetchedAt`), used for the bottom "data updated at".
+ * It uses **the same cache key** as boardData (`pb-<key>`) -- the second call hits the cache and
+ * doesn't re-request; an expired cache only re-reads the same static file without hitting upstream.
+ * If unreadable (no snapshot / missing field), return null: the caller then omits that line --
+ * better absent than passing "now" off as the data's freshness.
  */
 async function snapTime(key) {
   try {
@@ -271,65 +271,65 @@ async function snapTime(key) {
 }
 
 /* ================================================================== */
-/* 面板骨架                                                            */
+/* Panel scaffolding                                                    */
 /* ================================================================== */
 
 /**
- * 面板容器。
+ * Panel container.
  *
- * 为什么这里要判 `typeof document`：本文件同时被 Node 里的测试 import
- * （测 YAML 解析与分页合并这两段纯逻辑）。顶层直接摸 `document` 会让测试
- * 连模块都加载不了，于是"最容易出错的两段"反而测不到。
+ * Why check `typeof document` here: this file is also imported by Node tests
+ * (to test the two pure-logic pieces, YAML parsing and page merging). Touching `document` at top level would stop tests
+ * from even loading the module, so the "two most error-prone parts" would go untested.
  */
 const panelsRoot = typeof document === 'undefined' ? null : document.querySelector('#panels');
 
 /**
- * 全部面板的 id —— **页面地址契约**。
+ * All panel ids -- **the page-address contract**.
  *
- * 每个面板 id 同时是三样东西：DOM 契约（`#panel-<id>`）、索引条平铺片的
- * `data-jump` 值、`BOARD_ICONS` 的键。
- * 改 id = 改地址，必须与发布集合和页头导航一起改（`site.test.js` 盯着）。
+ * Each panel id is three things at once: a DOM contract (`#panel-<id>`), the `data-jump` value on
+ * index-strip chips, and a key in `BOARD_ICONS`.
+ * Changing an id = changing the address; it must be changed together with the publish set and header nav (`site.test.js` watches it).
  *
- * 真值住在 `./boards.js`（同级文件）：浏览器只能拿到发布集合里的文件，
- * 所以它必须在 `assets/` 下，`trend.js` 才 import 得到。那三个在 Node 下跑的
- * 消费者（构建脚本、站点测试、页头生成器）隔着目录引它没问题，反过来则不然。
- * 这里再导出一次，是为了让测试继续从同一个地方取（也免得 `./trend.js` 的
- * 既有引用者改 import）。
+ * The truth lives in `./boards.js` (a sibling file): the browser only gets files in the publish set,
+ * so it must live under `assets/` for `trend.js` to import it. The three consumers running in Node
+ * (build script, site tests, header generator) can import it across directories, but not the reverse.
+ * Re-exporting it here lets tests keep taking it from the same place (and saves existing users of
+ * `./trend.js` from changing their imports).
  */
 export { BOARD_IDS, BOARD_TAGS, BOARD_ICONS, BOARD_ORDER } from './boards.js';
 import { BOARD_IDS, BOARD_TAGS, BOARD_ICONS, BOARD_ORDER, TOPIC_SLUGS } from './boards.js';
 
 /**
- * 本页要跑哪个面板：`data-board` 指名的那一个；**没写就是全部**。
+ * Which panel this page should run: the one named by `data-board`; **if absent, all of them**.
  *
- * 扁平站之后**首页正是"没写 `data-board`"** —— 一页装下全部 34 个面板。
- * 这条兜底因此从"忘了写属性的退路"变成了主路径：没写 → 跑全部（慢一点但正确），
- * 写了名字不认识 → 硬错误（见 startAll 里的报错，静默空白是本站最不想要的失败）。
- * 页面要跑的顺序取 `BOARD_ORDER`（按主题分段），不是 `BOARD_IDS`（那是稳定清单）。
+ * After the flat site, **the home page is exactly the "no `data-board`" case** -- one page holds all 34 panels.
+ * So this fallback went from "the path for when the attribute was forgotten" to the main path: absent → run all (slower but correct),
+ * unknown name → hard error (see the error in startAll; silent blank is the failure this site least wants).
+ * The order panels run in comes from `BOARD_ORDER` (grouped by topic), not `BOARD_IDS` (that's the stable list).
  */
 const requestedBoard = String(panelsRoot?.dataset?.board || '').trim();
 const wantedIds = requestedBoard ? BOARD_IDS.filter((id) => id === requestedBoard) : BOARD_ORDER;
 
 /**
- * 单面板页：本页只有一个面板，于是这个面板就是页面的主体 ——
- * 它的标题升级成 `<h1>`（一页一个 h1，且不另写一遍 hero 标题）。
- * 这样"面板叫什么"仍然只有 `i18n.js` 一处来源，页面文件里一个字都不重复。
+ * Single-panel page: this page has only one panel, so that panel is the page's main content --
+ * its title is promoted to `<h1>` (one h1 per page, and no duplicate hero title).
+ * That way "what the panel is called" still has one source, `i18n.js`, with not a word repeated in page files.
  *
- * 扁平站之后"单面板页"不再存在（首页装下全部），但 `data-board` 这个入口保留：
- * `trend.js` 仍支持"只跑一个面板"，测试也用它验证骨架的铺法。
+ * After the flat site, "single-panel page" no longer exists (the home page holds them all), but the `data-board` entry remains:
+ * `trend.js` still supports "run only one panel", and tests use it to verify how scaffolding is laid out.
  */
 const SINGLE_BOARD = Boolean(requestedBoard);
 
 /**
- * 某个面板该挂进哪个容器。
+ * Which container a panel should be mounted into.
  *
- * 扁平页把 `#panels` 分成 6 个**主题段**（`<section class="topic" id="topic-<slug>">`
- * 里的 `<div class="topic-grid" data-panels>`）。一个面板挂到自己主题那一段里，
- * 于是"同一类的榜挨在一起"。`attachPanel` 的"同 id 原地替换"因此是在**段内**
- * 生效的 —— 切子榜时面板留在原地，不会跳到别的段里。
+ * The flat page splits `#panels` into 6 **topic sections** (`<div class="topic-grid" data-panels>` inside
+ * `<section class="topic" id="topic-<slug>">`). A panel mounts into its own topic's section, so
+ * "boards of the same kind sit together". `attachPanel`'s "replace in place for the same id" therefore takes effect
+ * **within the section** -- switching sub-boards leaves the panel in place instead of jumping to another section.
  *
- * 找不到主题容器时回落到 `panelsRoot`：那是单面板页与 Node 测试的情形
- * （没有主题分段，只有一个容器）。
+ * When the topic container isn't found, fall back to `panelsRoot`: that's the single-panel page and Node test case
+ * (no topic sections, just one container).
  */
 function rootFor(id) {
   const topic = BOARD_TAGS[id]?.topic;
@@ -338,9 +338,9 @@ function rootFor(id) {
 }
 
 /**
- * 取一个已存在的面板句柄（`#panel-<id>` 的操作柄），没有就返回 null。
- * 句柄的形状与 `panel()` 的返回值一致，所以 loader 不关心面板是
- * "刚建的"还是"骨架阶段就建好的"。
+ * Get an existing panel handle (the handle for `#panel-<id>`), or null if absent.
+ * The handle's shape matches what `panel()` returns, so the loader doesn't care whether the panel was
+ * "just created" or "created during scaffolding".
  */
 function panelHandle(el) {
   return {
@@ -349,7 +349,7 @@ function panelHandle(el) {
       const p = $('.panel-status', el);
       if (!p) return;
       p.textContent = text;
-      // 转圈只在"还在动"的时候出现；拿到结果或报错就停下
+      // The spinner shows only while it's still working; it stops when a result or an error arrives 
       p.className = `panel-status ${kind}${kind ? '' : ' loading'}`;
       p.hidden = !text;
     },
@@ -361,18 +361,18 @@ function panelHandle(el) {
 }
 
 /**
- * 确保某个面板的骨架存在，并返回它的句柄。
+ * Ensure a panel's scaffolding exists and return its handle.
  *
- * ## 为什么需要它（扁平站的核心一环）
- * 懒加载要"先有骨架、再观察、滚到了才拉数据"。而今天面板外壳是在 loader
- * **内部**才建的 —— 那就没有东西可观察。于是启动时先给每个面板 `ensurePanel`
- * 出一块骨架（同步、零网络），观察器盯着这些骨架；滚到时调 loader，loader 复用
- * 同一块骨架填数据（`ensurePanel` 幂等：`#panel-<id>` 已在就原样返回）。
+ * ## Why it's needed (a core piece of the flat site)
+ * Lazy loading wants "scaffolding first, then observe, fetch when scrolled to". But today the panel shell is created
+ * **inside** the loader -- leaving nothing to observe. So at startup we `ensurePanel` a block of scaffolding for each panel
+ * (synchronous, zero network); the observer watches those blocks; on scroll it calls the loader, which fills the
+ * same block (`ensurePanel` is idempotent: if `#panel-<id>` exists, return it as-is).
  *
- * ## 为什么 loader 也调它
- * 子榜切换走的是"重新调用 loader"（chip 点击 → `loadRepos('month')`）。那条路径上
- * 骨架已经在了，`ensurePanel` 直接返回它，于是**不重建、不重排** —— 这正是
- * `attachPanel` 那条"同 id 原地替换"修复想保住的行为（见那些测试）。
+ * ## Why the loader also calls it
+ * Sub-board switching works by "calling the loader again" (chip click → `loadRepos('month')`). On that path the
+ * scaffolding is already there, and `ensurePanel` returns it directly, so **no rebuild, no re-layout** -- exactly the behavior
+ * the `attachPanel` "replace in place for the same id" fix wanted to preserve (see those tests).
  */
 function ensurePanel(meta) {
   const existing = panelsRoot?.querySelector?.(`#panel-${meta.id}`);
@@ -380,23 +380,23 @@ function ensurePanel(meta) {
   return panel(meta);
 }
 
-/** 加载中的骨架：铺几行灰条，让人知道"这里会有内容"以及大致是表格的形状 */
+/** Loading skeleton: lay down a few gray bars so people know "content will be here" and roughly the shape of a table */
 function skeleton(lines = 5) {
   return `<div class="skeleton" aria-hidden="true">${'<span></span>'.repeat(lines)}</div>`;
 }
 
 /**
- * 面板骨架的**头像是唯一必需的信息** —— 建骨架时得先把头像摆上去，
- * 否则懒加载的观察器没有东西可盯、面板会一直只有一排灰条。
+ * The panel scaffolding's **icon is the only required piece of information** -- it must be placed when scaffolding is built,
+ * otherwise the lazy-loading observer has nothing to watch and the panel stays a row of gray bars.
  *
- * 以前头像名是各 loader 里的字面量（`panel({ iconName: 'trophy' })`）。
- * 扁平站之后骨架要**在 loader 之前**建，头像就成了"渲染会不会炸"的真值
- * （`ui.js` 的 `icon()` 遇到未登记的名字**直接抛错**），所以它搬进了
- * `boards.js`（`BOARD_ICONS`）—— 那里是面板 id 与标签的真值所在，
- * 也是浏览器够得着的地方。标题与说明仍由 loader 在填充阶段落值。
+ * Icon names used to be literals in each loader (`panel({ iconName: 'trophy' })`).
+ * After the flat site, scaffolding has to be built **before the loader**, so the icon became the truth for "will rendering blow up"
+ * (`icon()` in `ui.js` **throws** on an unregistered name), which is why it moved into
+ * `boards.js` (`BOARD_ICONS`) -- where panel ids and labels have their truth,
+ * and where the browser can reach it. Titles and descriptions are still set by the loader during fill-in.
  *
- * 漏登记一个 id 时回落 `'box'`：`icon('box')` 是有效图标，骨架不炸；
- * 真正的头像对不对由 loader 那一次 `ensurePanel` 覆盖过来。
+ * When an id is missing from the registry, fall back to `'box'`: `icon('box')` is a valid icon, so scaffolding won't blow up;
+ * the real icon is overwritten by the loader's `ensurePanel`.
  */
 function shellMeta(id) {
   return {
@@ -407,40 +407,40 @@ function shellMeta(id) {
 }
 
 /**
- * 把一个新建的面板挂进容器 —— **同 id 已存在就原地替换**。
+ * Mount a newly created panel into a container -- **replace in place if the same id already exists**.
  *
- * ★ 这里曾是一个真实故障：`panel()` 无条件 `appendChild`，于是"切换子榜"
- * （点击 chip 会重新调用 loader）不是切换，而是**又追加一个同 id 的面板**，
- * 旧的那个还在 DOM 里 —— 读者看到的仍是原来的数据，像是"点了没反应"。
- * 页面上不报错，同一页出现两个同 id 元素也不会被浏览器指出。
+ * ★ This was a real bug: `panel()` called `appendChild` unconditionally, so "switching sub-boards"
+ * (a chip click re-calls the loader) wasn't a switch but **appending another panel with the same id**,
+ * with the old one still in the DOM -- readers still saw the old data, as if "clicking did nothing".
+ * No page error, and the browser doesn't point out two elements with the same id either.
  *
- * 抽成独立函数是为了能测：它只依赖一个"像 parent 的东西"（`querySelector`
- * / `appendChild` / `replaceWith`），不必造一整个假 DOM。
+ * Extracting it into its own function made it testable: it only needs something "parent-like" (`querySelector`
+ * / `appendChild` / `replaceWith`), not a whole fake DOM.
  */
 export function attachPanel(root, el, id) {
   const existing = root.querySelector(`#panel-${id}`);
-  // 原地替换而不是"删了再追加"：后者会把面板挪到列表末尾，
-  // 多面板页面上会看到顺序莫名其妙地变。
+  // Replace in place rather than "remove then append": the latter moves the panel to the end of the list,
+  // and on multi-panel pages the order changing would be baffling.
   if (existing) existing.replaceWith(el);
   else root.appendChild(el);
   return el;
 }
 
 /**
- * 建一个面板并返回它的操作柄。
- * 面板先以"加载中"出现，填好后替换 —— 避免整页空白等最慢的那个源。
+ * Create a panel and return its handle.
+ * The panel appears as "loading" first and is replaced when filled -- avoiding a blank page waiting on the slowest source.
  *
- * ★ 挂载**只能经由 `attachPanel`**（`trend.test.js` 有一条源码级断言盯着）：
- * 直接 `panelsRoot.appendChild` 会让"切换子榜"退化成"又追加一个同 id 的面板"。
+ * ★ Mounting **only goes through `attachPanel`** (`trend.test.js` has a source-level assertion watching this):
+ * calling `panelsRoot.appendChild` directly would turn "switch sub-board" back into "append another panel with the same id".
  */
 function panel({ id, iconName, title }) {
   const el = document.createElement('section');
   el.className = 'panel';
   el.id = `panel-${id}`;
-  // 整页只有这一个面板时（`data-board` 页），它的标题就是页面的标题 —— 用 h1 承担
-  // （一页一个 h1；读屏器也能靠它一眼报出"这是什么页"）。
-  // 扁平页上不是：页面 h1 是站点标题、主题段是 h2，所以面板落到 h3，
-  // 层级才一以贯之（`site.css` 的 `.panel-head :is(h1, h3)` 是另一半）。
+  // When the whole page has only this panel (a `data-board` page), its title is the page's title -- h1 carries it 
+  // (one h1 per page; screen readers can also announce immediately what page this is).
+  // On the flat page it isn't: the page h1 is the site title and topic sections are h2, so the panel falls to h3,
+  // keeping the hierarchy consistent (`site.css`'s `.panel-head :is(h1, h3)` is the other half).
   const heading = SINGLE_BOARD ? 'h1' : 'h3';
   el.innerHTML = `
     <header class="panel-head">
@@ -454,7 +454,7 @@ function panel({ id, iconName, title }) {
     status: (text, kind = '') => {
       const p = $('.panel-status', el);
       p.textContent = text;
-      // 转圈只在"还在动"的时候出现；拿到结果或报错就停下
+      // The spinner shows only while it's still working; it stops when a result or an error arrives 
       p.className = `panel-status ${kind}${kind ? '' : ' loading'}`;
       p.hidden = !text;
     },
@@ -465,44 +465,44 @@ function panel({ id, iconName, title }) {
 }
 
 /* ================================================================== */
-/* 榜单列表（前 N 名）                                                  */
+/* Board list (top N)                                                  */
 /* ================================================================== */
 
 /**
- * 榜单列表：一屏放前 N 个（默认 20），**一行一条，照 momoyu.cc 的形态**。
+ * Board list: show the top N (default 20) in one view, **one row per entry, following momoyu.cc's form**.
  *
- * 为什么不再用卡片栅格：卡片是"卡中卡"—— 面板本身已经是一张带背景的卡，
- * 里面再放一圈描边圆角的小卡，一页 34 个面板时整版的视觉重量全在"框"上，
- * 而卡里能放下的标题只占一小块。momoyu.cc 那一版是**单列无框列表**：
- * 名次 / 标题 / 数值三列 + 12px 行距，行高本身就是分隔，信息密度高得多。
+ * Why no more card grid: cards are "cards inside a card" -- the panel is already a card with a background,
+ * and putting a ring of bordered round cards inside means that with 34 panels per page the visual weight is all in "frames",
+ * while the title a card can hold is only a small part. The momoyu.cc version is a **single-column borderless list**:
+ * rank / title / value in three columns + 12px row spacing; row height itself separates, and information density is much higher.
  *
- * ## 行什么时候是链接
- * **逐行判**（不是整榜判一次）：`cfg.link` 给了、且**这一行**取到非空地址 → 整行是
- * `<a target="_blank">`；否则是不可点的 `<span>`。两个理由：
- *   · 有 5 个榜（aider / newmodels / swebench / orAuthors / orPerf）在数据里拿不到
- *     一个体面的原始页地址 —— 这些榜整体没有 `link`；
- *   · 而 `orApps` 给的是 `link: (r) => r.url`，**个别行**的 url 就是空。
- * 按榜判会在第二种情况里产出 `<a href="">`：看着能点，一点跳回本页。
- * 宁可少一个链接，也不要一个假的。
+ * ## When a row is a link
+ * **Per row** (not once for the whole board): `cfg.link` is provided and **this row** yields a non-empty address → the whole row is
+ * `<a target="_blank">`; otherwise it's a non-clickable `<span>`. Two reasons:
+ *   - 5 boards (aider / newmodels / swebench / orAuthors / orPerf) can't get a decent original-page address from their data --
+ *     those boards have no `link` at all;
+ *   - while `orApps` provides `link: (r) => r.url`, and **some rows**' url is empty.
+ * Deciding per board would produce `<a href="">` in the second case: it looks clickable and jumps back to this page.
+ * Better one link fewer than one fake link.
  *
- * ## ★ `href` 必须 esc —— 它进的是**属性**位置
- * 以前链接只出现在 `openDetail` 的文案与 `<a href>` 里，走的是 `esc(link)`；
- * 现在它由上游原始 URL 直接来（`r.url` / `r.html_url` 不过 `encodeURI`），
- * 带一个 `"` 就能闭合属性、往行里插标签。所以这里**无条件 `esc(href)`**。
+ * ## ★ `href` must be escaped -- it goes into an **attribute** position
+ * Links used to appear only in `openDetail` copy and `<a href>`, via `esc(link)`;
+ * now it comes straight from upstream raw URLs (`r.url` / `r.html_url` without `encodeURI`),
+ * so a single `"` closes the attribute and injects tags into the row. So here it's **unconditionally `esc(href)`**.
  *
- * ## ★ value / meta 仍是**可选**的，判空必须在调用之前
- * 早先这里写的是 `cfg.value(r) ? … : ''` —— 看着像判空，其实**先调了再判**：
- * `meta` 没给的榜单会在这里直接抛 `cfg.meta is not a function`，整块面板变成
- * "读取失败"（早年已移除的 aaBench 榜那次）。现在两边一致：**先判函数是否存在，再调**。
+ * ## ★ value / meta are still **optional**; the null check must come before the call
+ * Earlier this was `cfg.value(r) ? … : ''` -- it looked like a null check but **called first, checked after**:
+ * a board without `meta` would throw `cfg.meta is not a function` right here, turning the whole panel into
+ * "read failed" (the aaBench board removed earlier). Now both sides agree: **check the function exists first, then call**.
  *
- * `title` 仍是必需的 —— 没有标题的行没有意义，缺了就该在开发时炸，
- * 而不是渲染一行空白。
+ * `title` is still required -- a row without a title is meaningless; missing it should blow up in development,
+ * not render a blank row.
  *
- * ## 转义责任在调用方（与 table() 同一条约定）
- * `title` / `value` / `meta` 的产物原样落进 HTML，各 loader 已经用 `esc()` 包好。
- * 这里**不再包一层**：包了会把配置里刻意留的 `<span class="v-num">` 也转义掉。
- * 一条活约束随之而来：这三个函数的产物里**不许出现 `<a>`**（本站曾因 `<a>` 套 `<a>`
- * 把整片栅格撑坏），所以整行是链接时不会再嵌一层。
+ * ## Escaping is the caller's job (same convention as table())
+ * `title` / `value` / `meta` output lands in HTML as-is; each loader already wraps it in `esc()`.
+ * Here we **don't wrap again**: wrapping would also escape the `<span class="v-num">` deliberately kept in config.
+ * One live constraint follows: these three functions' output **must not contain `<a>`** (the site once broke the whole grid
+ * by nesting `<a>` inside `<a>`), so when the whole row is a link there is no nested layer.
  */
 export function cardList(rows, cfg) {
   if (!rows.length) return `<p class="empty">${L('ui.noData')}</p>`;
@@ -516,7 +516,7 @@ export function cardList(rows, cfg) {
         (value ? `<span class="li-val">${value}</span>` : '') +
         (meta ? `<span class="li-meta">${meta}</span>` : '');
       const href = cfg.link ? cfg.link(r) : null;
-      // 空串 / null / undefined 一律回落到不可点的 <span>
+      // Empty string / null / undefined all fall back to a non-clickable <span>
       return href
         ? `<li><a class="li" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${inner}</a></li>`
         : `<li><span class="li">${inner}</span></li>`;
@@ -526,23 +526,23 @@ export function cardList(rows, cfg) {
 }
 
 /**
- * 从一行里取用于比较的值。
- * 优先 `col.value(row)`（渲染之外单独给一个取值函数，避免为了排序去解析 HTML），
- * 没有就用 `row[col.field]`。
+ * Extract a row's value for comparison.
+ * Prefer `col.value(row)` (a separate value function for rendering, avoiding HTML parsing for sorting),
+ * otherwise use `row[col.field]`.
  */
 function cellValue(col, row) {
   return col.value ? col.value(row) : row[col.field];
 }
 
 /**
- * 对一批行做「分组过滤 → 文本搜索 → 排序」。
+ * On a batch of rows: "group filter → text search → sort".
  *
- * 抽成一份纯函数的原因：11 个面板都要这三件事，而数据形态各不相同
- * （模型/应用/数据集/论文/仓库/成绩）。写成一份，规则才不会每个面板一个样 ——
- * 尤其是下面「空值恒排最后」这条，逐处手写必然会有几处漏掉。
+ * Extracted as a pure function because 11 panels all need these three, with different data shapes
+ * (models/apps/datasets/papers/repos/scores). One implementation keeps the rules from differing per panel --
+ * especially the "empty values always sort last" rule below, which hand-writing per site would inevitably miss somewhere.
  *
- * ★ 空值恒排在最后（无论升序降序）：否则一升序，"缺数据的"会全聚到榜首，
- * 读者看到的就是一个由空值组成的假榜。
+ * ★ Empty values always sort last (in both ascending and descending order): otherwise, ascending would bunch "no data" at the top,
+ * and what readers see is a fake leaderboard made of empty values.
  */
 export function applyBoardState(rows, cols, state, { searchFields = [], groupField = null } = {}) {
   let out = Array.isArray(rows) ? rows : [];
@@ -566,7 +566,7 @@ export function applyBoardState(rows, cols, state, { searchFields = [], groupFie
       const ea = va === null || va === undefined || va === '';
       const eb = vb === null || vb === undefined || vb === '';
       if (ea && eb) return 0;
-      if (ea) return 1; // 空的恒在最后
+      if (ea) return 1; // Empty values always go last
       if (eb) return -1;
       const na = typeof va === 'number' ? va : Number(va);
       const nb = typeof vb === 'number' ? vb : Number(vb);
@@ -578,10 +578,10 @@ export function applyBoardState(rows, cols, state, { searchFields = [], groupFie
 }
 
 /**
- * 挂一个可过滤/可排序的榜到面板上。
+ * Attach a filterable/sortable board to a panel.
  *
- * 状态（搜索词、分组、排序）留在闭包里；每次变化只重画面板 body，
- * 并**重新绑定**事件 —— 因为 DOM 被整块替换了。这是本站统一的榜渲染入口。
+ * State (search term, group, sort) lives in the closure; each change re-renders only the panel body
+ * and **re-binds** events -- because the DOM was replaced wholesale. This is the site's single board-rendering entry point.
  */
 export function mountBoard(p, cfg) {
   const state = { q: '', group: '*', sort: cfg.defaultSort || null };
@@ -589,34 +589,34 @@ export function mountBoard(p, cfg) {
 
   const draw = () => {
     let rows = applyBoardState(baseRows, cfg.cols, state, cfg);
-    // transform 在"过滤 + 排序"**之后**套 —— 名次徽章必须按当前显示顺序重算，
-    // 否则筛掉一半后序号还停在原始位置上（1,3,7,…）
+    // transform is applied **after** "filter + sort" -- rank badges must be recomputed in the currently shown order,
+    // otherwise after filtering half away the numbers still sit at their original positions (1,3,7,…)
     if (cfg.transform) rows = cfg.transform(rows);
     const shown = cfg.limit ? rows.slice(0, cfg.limit) : rows;
-    // 默认给**前 50 行**（2026-10-19 按 owner 要求："默认给出前面的 50 或者
-    // 一定数量"）。上游多数源本来就只取 50 条（HF 三个榜、papers、datasets、
-    // spaces、eval），个别榜取 30/40 —— 有多少给多少，不再折叠。
+    // Default is **the first 50 rows** (owner request 2026-10-19: "by default give the first 50 or
+    // some number"). Most upstream sources already only fetch 50 (the three HF boards, papers, datasets,
+    // spaces, eval); a few fetch 30/40 -- give as many as there are, no more collapsing.
     const limit = cfg.cardLimit ?? 50;
-    // ── 列表区：只放前 N 行，不展开 ──
-    // 列表在**过滤/排序之后**取，所以搜索时看到的就是命中的那几个。
-    // 2026-10-19 起不再提供"完整列表"折叠区：一页 39 个面板，展开区把每一块
-    // 都拉长一倍，扫读反而更难；默认给前 50 行（个别榜 30–60 行）已经覆盖了
-    // 绝大多数读者的"看到前几名就够"的用法。
+    // ── List area: only the first N rows, not expanded ──
+    // The list is taken **after filtering/sorting**, so what you see while searching is exactly the matching rows.
+    // Since 2026-10-19 there is no "full list" collapsed section: with 39 panels per page, an expanded section doubles
+    // the height of every block, making skimming harder; defaulting to the first 50 rows (some boards 30–60) already covers
+    // the "seeing the top few is enough" usage for the vast majority of readers.
     const list = cfg.card ? cardList(shown.slice(0, limit), cfg.card) : '';
-    // 更新时间一行（2026-12-22 需求）：从底部挪到**面板顶部**——标题下方、
-    // 列表上方的右侧（`.board-updated`，右对齐）。文案仍是 loader 给的
-    // `st.updated`（"数据更新于 {time}"），时间取**该榜自己**的 `fetchedAt`。
-    // loader 没给 note（拿不到抓取时刻）就不显示这一行：
-    // 宁可没有，也不拿"现在"冒充数据的新鲜度。
+    // The updated-at line (2026-12-22 requirement): moved from the bottom to the **top of the panel** -- below the title,
+    // on the right above the list (`.board-updated`, right-aligned). The copy is still the loader's
+    // `st.updated` ("data updated at {time}"), with the time taken from **that board's own** `fetchedAt`.
+    // If the loader gives no note (capture time unavailable), don't show this line:
+    // better absent than passing "now" off as the data's freshness.
     const note = cfg.note || '';
     const head = note ? `<p class="board-updated">${esc(note)}</p>` : '';
 
     p.body(head + list);
 
-    // 行本身在渲染时就带了 href（有地址的榜整行是 <a>），这里不再需要点击绑定 ——
-    // 以前的"点卡片弹详情"随详情层一起去掉了（行直达来源，少一次点击）。
-    // 重新绑定（DOM 已换）。搜索做 ~120ms 防抖：扁平页上"边打字边重画"
-    // 可能意味着每次按键重排几万行（`eval`），键盘手感会顿。
+    // The row itself already carries href at render time (boards with addresses make the whole row an <a>), so no click binding is needed here --
+    // the old "click a card for details" went away with the detail layer (rows go straight to the source, one click fewer).
+    // Re-bind (the DOM was replaced). Search is debounced ~120ms: on the flat page "redraw on every keystroke"
+    // could mean re-sorting tens of thousands of rows (`eval`) per keypress, and typing would stutter.
     const q = p.el.querySelector('[data-q]');
     if (q) {
       let timer = null;
@@ -626,11 +626,11 @@ export function mountBoard(p, cfg) {
         clearTimeout(timer);
         timer = setTimeout(() => {
           draw();
-          // 保持焦点与光标位置，否则每敲一个字都会掉焦点
+          // Preserve focus and cursor position, or focus is lost with every character typed
           const nq = p.el.querySelector('[data-q]');
           if (nq) {
             nq.focus();
-            try { nq.setSelectionRange(pos, pos); } catch { /* 该类型不支持就算了 */ }
+            try { nq.setSelectionRange(pos, pos); } catch { /* If the type isn't supported, so be it */ }
           }
         }, 120);
       });
@@ -641,7 +641,7 @@ export function mountBoard(p, cfg) {
       const idx = Number(th.getAttribute('data-sort'));
       const toggle = () => {
         const cur = state.sort;
-        // 同一列再点一次 → 反向；换一列 → 从降序开始（榜最常要看的是"最大的"）
+        // Clicking the same column again → reverse; switching columns → start descending (the board most often wants "the biggest")
         state.sort = cur && cur.index === idx
           ? { index: idx, dir: cur.dir === 'desc' ? 'asc' : 'desc' }
           : { index: idx, dir: 'desc' };
@@ -658,8 +658,8 @@ export function mountBoard(p, cfg) {
 }
 
 /**
- * 名次徽章。前三名用奖牌色 —— 这是"榜"最需要的信息，不该让人自己数序号。
- * 颜色之外还有数字本身，所以不依赖颜色单独传达信息（色盲可用）。
+ * Rank badge. The top three use medal colors -- the most important information on a "leaderboard" shouldn't require counting yourself.
+ * Besides color there is the number itself, so information isn't conveyed by color alone (color-blind friendly).
  */
 export function rankBadge(n) {
   const cls = n <= 3 ? ` r${n}` : '';
@@ -667,28 +667,28 @@ export function rankBadge(n) {
 }
 
 /**
- * 迷你条形图：宽度相对**当前这一批行里的最大值**。
- * 它表达的是"相对高低"，不是绝对刻度 —— 同一张表内可比，跨表不可比。
- * 这对"一眼看出差距"够用，而且不需要坐标轴。
+ * Mini bar chart: width relative to **the maximum among the currently displayed rows**.
+ * It expresses "relative height", not an absolute scale -- comparable within a table, not across tables.
+ * That's enough to "see the gaps at a glance", and needs no axes.
  */
 export function bar(value, max) {
   const v = Number(value);
   const m = Number(max);
   if (!Number.isFinite(v) || !Number.isFinite(m) || m <= 0) return '';
-  const pct = Math.max(2, Math.min(100, (v / m) * 100)); // 最小 2%：0 分也要看得见那一条
+  const pct = Math.max(2, Math.min(100, (v / m) * 100)); // Minimum 2%: even a 0 score must show its bar
   return `<span class="bar" aria-hidden="true"><i style="--w:${pct.toFixed(1)}%"></i></span>`;
 }
 
-/** 模型名 → HuggingFace 页面链接（模型名是 [org/name] 形态） */
+/** Model name → HuggingFace page link (model names have the [org/name] form) */
 const hfLink = (id) => `<a href="https://huggingface.co/${encodeURI(id)}" target="_blank" rel="noopener noreferrer">${esc(id)}</a>`;
 
 /* ================================================================== */
-/* 面板 1-3：HuggingFace 模型榜（趋势 / 喜欢 / 下载）                  */
+/* Boards 1-3: HuggingFace model boards (trending / likes / downloads)                  */
 /* ================================================================== */
 
 const HF_MODELS = 'https://huggingface.co/api/models';
 
-/** 三个排行共用一套渲染，只有 sort 与那"一列关键数字"不同 */
+/** The three rankings share one renderer, differing only in sort and that "one key number" */
 function modelBoardCols(metric) {
   return [
     { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
@@ -700,7 +700,7 @@ function modelBoardCols(metric) {
       cell: (r) => (r.pipeline_tag ? `<span class="tag">${esc(r.pipeline_tag)}</span>` : ''),
     },
     {
-      // 表头用图标 + 视觉隐藏的文字：图标省地方，文字让读屏器念得出来
+      // Table headers use an icon + visually hidden text: the icon saves space, the text lets screen readers announce them
       html: `${icon(metric.icon)}<span class="sr-only">${esc(metric.label)}</span>`,
       num: true,
       field: metric.field,
@@ -723,7 +723,7 @@ function modelBoardCols(metric) {
   ];
 }
 
-/** 名次徽章要在**过滤/排序之后**重算，否则筛掉一半后序号还是原始的 */
+/** Rank badges must be recomputed **after filtering/sorting**, or after filtering half away the numbers are still original */
 function withRank(rows) {
   return rows.map((r, i) => ({ ...r, __rank: i + 1 }));
 }
@@ -744,7 +744,7 @@ async function loadModelBoard({ id, iconName, title, sort, metric }) {
       groupField: 'pipeline_tag',
       groupLabel: L('ui.allTasks'),
       placeholder: L('ui.searchModels'),
-      // 行本身要带序号：重排后序号得跟着走
+      // The row itself must carry the rank: numbers must follow after reordering
       transform: withRank,
       note: updated ? L('st.updated', { time: fmtStamp(updated) }) : '',
       card: {
@@ -764,7 +764,7 @@ async function loadModelBoard({ id, iconName, title, sort, metric }) {
 }
 
 /* ================================================================== */
-/* 面板 4：HuggingFace 开源模型评测榜                                   */
+/* Board 4: HuggingFace open-model eval board                                   */
 /* ================================================================== */
 
 const EVAL_DS = 'open-llm-leaderboard%2Fcontents';
@@ -773,31 +773,31 @@ const EVAL_PAGE = 100;
 const EVAL_TOP = 50;
 
 /**
- * 取数节奏 —— **降并发 + 错峰 + 分级退避**，参数全部来自 2026-09-30 的实测校准：
+ * Fetch pacing -- **lower concurrency + spaced batches + tiered backoff**, all parameters calibrated from measurements on 2026-09-30:
  *
- * datasets-server 对匿名 IP 是"突发容量 + 慢回填"的令牌桶：
- *   · 桶满时 46 页 8 并发连发也能全 200（实测 11.9s）；
- *   · 桶被前面的请求耗过后，429 `Too Many Requests` 会持续 **约 60–70 秒**才回填
- *     （实测：46 连发后每 10s 探测一次，+10s…+60s 全 429，+70s 恢复 200）；
- *   · 旧实现 8 并发 + 失败后**立刻原样重发**，在半空的桶上就是连环 429：
- *     线上真实出现过 13/46 页失败（71% 覆盖）和"第一页都没拿到"两种残局。
+ * datasets-server for anonymous IPs is a token bucket of "burst capacity + slow refill":
+ *   - when the bucket is full, 46 pages at 8 concurrent can all return 200 (measured 11.9s);
+ *   - after earlier requests drain the bucket, 429 `Too Many Requests` persists **about 60–70 seconds** before refilling
+ *     (measured: after 46 bursts, probing every 10s, +10s…+60s all 429, +70s back to 200);
+ *   - the old implementation used 8 concurrent and **immediately resent the same request** on failure, causing chained 429s on a half-empty bucket:
+ *     production actually saw 13/46 pages fail (71% coverage) and "couldn't even get the first page".
  *
- * 所以策略是：3 并发 + 批间 700ms（持续 ~1.2 请求/秒，桶满时 ~35s 拉完全量）；
- * 普通失败短退避（800ms 起指数放大）；**429 单独长退避**（25s×次数，封顶 60s ——
- * 等的是桶回填，不是网络恢复，短退避只会再撞一次）。
- * `live-check.mjs` 复用这一份策略，体检跑的就是访客的真实节奏。
+ * So the policy is: 3 concurrent + 700ms between batches (~1.2 requests/sec sustained, ~35s for the full set when the bucket is full);
+ * normal failures use short backoff (starting at 800ms, growing exponentially); **429 gets its own long backoff** (25s × attempt count, capped at 60s --
+ * waiting for the bucket to refill, not for the network to recover; short backoff just hits it again).
+ * `live-check.mjs` reuses this policy, so the health check runs at the visitor's real pacing.
  */
 export const EVAL_FETCH = {
-  batch: 3, // 每批并发页数
-  batchGapMs: 700, // 批与批之间停一拍：限流按"每秒请求数"计，无缝连发等于没降并发
-  attempts: 3, // 单页尝试次数（含首次）
-  firstAttempts: 5, // 第一页决定总页数与整块面板的去留，多给两次机会
-  backoffMs: 800, // 普通失败（网络抖动/5xx）的退避基数：800ms → 1.6s → 3.2s…封顶 5s
-  rateLimitUnitMs: 25000, // 429 的退避单位：25s×次数，封顶 60s（等桶回填，见 evalRetryWaitMs）
+  batch: 3, // Pages fetched per batch
+  batchGapMs: 700, // Pause between batches: rate limiting counts requests per second, so back-to-back sending means concurrency was never lowered
+  attempts: 3, // Attempts per page (including the first)
+  firstAttempts: 5, // The first page decides the total page count and the whole panel's fate, so give it two extra chances
+  backoffMs: 800, // Backoff base for normal failures (network jitter/5xx): 800ms → 1.6s → 3.2s… capped at 5s
+  rateLimitUnitMs: 25000, // Backoff unit for 429: 25s × attempt count, capped at 60s (waiting for bucket refill; see evalRetryWaitMs)
 };
 
-/** 评测榜快照的"直用窗口"：数据源 2025-03 已归档，快照就是最新全量，
- *  7 天内的快照直接用、不再打上游 46 个请求（见 loadEvalBoard）。 */
+/** The eval board snapshot's "direct-use window": the data source was archived in 2025-03, so the snapshot is the latest full set;
+ *  snapshots within 7 days are used directly without hitting upstream for 46 requests (see loadEvalBoard). */
 const EVAL_SNAPSHOT_MS = 7 * 24 * 60 * 60 * 1000;
 
 const evalRowsUrl = (offset) =>
@@ -805,18 +805,18 @@ const evalRowsUrl = (offset) =>
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** 第 n 次失败后等多久再试（普通失败）：基数按 2 的幂放大，封顶 5s。纯函数，测试盯着它 */
+/** How long to wait before retrying after the nth failure (normal failures): base grows as a power of 2, capped at 5s. Pure function, tests watch it */
 export function evalBackoffMs(attempt, base = EVAL_FETCH.backoffMs) {
   return Math.min(base * 2 ** (attempt - 1), 5000);
 }
 
 /**
- * 第 n 次失败后等多久再试（**分失败类型**）：
- *   · 上游 429 带 Retry-After → 听上游的（它说的比自家猜的准）；
- *   · 429 没说 → `rateLimitUnitMs` × 尝试次数，封顶 60s。**不是网络问题，
- *     是桶要回填**：实测耗尽的桶约 60–70s 才恢复，秒级重试只会连环再撞；
- *   · 其它失败（网络抖动 / 5xx / 解析异常）→ 短退避（evalBackoffMs）就够。
- * 纯函数；`pacing` 参数给测试注入零等待用，浏览器永远用 EVAL_FETCH 默认值。
+ * How long to wait before retrying after the nth failure (**by failure type**):
+ *   - upstream 429 with Retry-After → do what upstream says (it knows better than our guess);
+ *   - 429 without one → `rateLimitUnitMs` × attempt count, capped at 60s. **It's not a network problem,
+ *     it's the bucket needing to refill**: measured, a drained bucket takes ~60–70s to recover; retrying every second just hits it again;
+ *   - other failures (network jitter / 5xx / parse errors) → short backoff (evalBackoffMs) is enough.
+ * Pure function; the `pacing` parameter lets tests inject zero waits; browsers always use the EVAL_FETCH defaults.
  */
 export function evalRetryWaitMs(status, retryAfterMs, attempt, pacing = EVAL_FETCH) {
   if (Number.isFinite(retryAfterMs) && retryAfterMs > 0) return retryAfterMs;
@@ -824,7 +824,7 @@ export function evalRetryWaitMs(status, retryAfterMs, attempt, pacing = EVAL_FET
   return evalBackoffMs(attempt, pacing.backoffMs);
 }
 
-/** 一个原始行 → 我们展示需要的字段；分数缺失的行返回 null（不让空值参与排序） */
+/** One raw row → the fields we need to display; rows missing a score return null (keep nulls out of sorting) */
 export function normalizeEval(row) {
   const model = String(row.fullname || '').trim();
   if (!model) return null;
@@ -846,11 +846,11 @@ export function normalizeEval(row) {
   };
 }
 
-/** 取一页原始成绩；重试耗尽仍失败返回 null（单页失败不该让整个榜消失） */
+/** Fetch one page of raw scores; returns null if retries are exhausted (a single failed page shouldn't make the whole board vanish) */
 async function fetchEvalPage(offset, attempts = EVAL_FETCH.attempts, pacing = EVAL_FETCH) {
   for (let attempt = 1; attempt <= attempts; attempt++) {
-    let status = null; // 本轮失败的 HTTP 状态（网络层错误时是 null）
-    let retryAfterMs = null; // 上游 429 时会明确说"多久再来"
+    let status = null; // This round's failed HTTP status (null for network-layer errors)
+    let retryAfterMs = null; // On upstream 429 it says clearly "how soon to come back"
     try {
       const res = await fetch(evalRowsUrl(offset), { headers: { accept: 'application/json' } });
       status = res.status;
@@ -863,24 +863,24 @@ async function fetchEvalPage(offset, attempts = EVAL_FETCH.attempts, pacing = EV
       if (!Array.isArray(j?.rows)) throw new Error(L('err.noRows'));
       return j;
     } catch (e) {
-      // 退避时长按失败类型分（见 evalRetryWaitMs）：429 等桶回填，其它等网络缓过来。
-      // 旧实现是失败后立刻原样重发 —— 对 429 恰好是再撞一次限流
+      // Backoff duration differs by failure type (see evalRetryWaitMs): 429 waits for bucket refill, others for the network to recover.
+      // The old implementation retried the same request immediately on failure -- for 429 that's exactly hitting the rate limit again
       if (attempt === attempts) return null;
       await sleep(evalRetryWaitMs(status, retryAfterMs, attempt, pacing));
     }
   }
-  return null; // 循环正常走不出这里；这行写给读代码的人
+  return null; // The loop shouldn't reach here normally; this line is for people reading the code
 }
 
 /**
- * 拉全量（第一页探总数 → 分批限速取余下页）。
+ * Fetch the full set (first page probes the total → remaining pages in paced batches).
  *
- * 为什么必须先拉第一页：**页数只能在拿到 `num_rows_total` 之后才知道**
- * （46 页这个数字不是写死的，上游加模型时会变）。第一页失败就直接报错 ——
- * 没有总数就无法判断"取了多少比例"，与其显示一个残榜不如明说拿不到。
+ * Why the first page must come first: **the page count is only known after `num_rows_total` arrives**
+ * (46 isn't hardcoded; it changes as upstream adds models). If the first page fails, fail explicitly --
+ * without a total there's no way to judge "what fraction was fetched", and better to say it failed than show a partial board.
  *
- * `policy` 参数是给测试与 `live-check.mjs` 用的（传零延迟跑得快）；
- * 浏览器里永远用上面那份 EVAL_FETCH 默认值。
+ * The `policy` parameter is for tests and `live-check.mjs` (pass zero delay to run fast);
+ * in the browser the EVAL_FETCH defaults above always apply.
  */
 export async function fetchAllEvalPages(onProgress, policy = EVAL_FETCH) {
   const first = await fetchEvalPage(0, policy.firstAttempts, policy);
@@ -897,7 +897,7 @@ export async function fetchAllEvalPages(onProgress, policy = EVAL_FETCH) {
   onProgress?.({ done: 1, total: pageCount, got: rows.length, failed });
 
   for (let i = 0; i < rest.length; i += policy.batch) {
-    // 批间错峰：限流按"每秒请求数"计，一批接一批无缝连发就等于没降并发
+    // Batch spacing: rate limiting counts requests per second, so seamless back-to-back batches equal no reduced concurrency
     if (i > 0) await sleep(policy.batchGapMs);
     const batch = rest.slice(i, i + policy.batch);
     const results = await Promise.all(batch.map((o) => fetchEvalPage(o, policy.attempts, policy)));
@@ -915,8 +915,8 @@ function evalBoardCols(max) {
     { label: '#', sortable: false, cell: (r) => rankBadge(r.rank) },
     { label: L('col.model'), field: 'model', cell: (r) => hfLink(r.model) },
     { label: L('col.avg'), num: true, field: 'score', cell: (r) => `${bar(r.score, max)}${num(r.score, 1) ?? '—'}` },
-    // 以下几列在窄屏收起（site.css 的 .col-2）：手机上横向滚 9 列很难用，
-    // 优先保证"哪个模型、多少分"这两件事可读
+    // The following columns collapse on narrow screens (`.col-2` in site.css): horizontally scrolling 9 columns on a phone is hard to use,
+    // keeping "which model, what score" readable as the priority
     { label: L('col.params'), num: true, cls: 'col-2', field: 'params', cell: (r) => num(r.params, 1) ?? '—' },
     { label: 'IFEval', num: true, cls: 'col-2', field: 'ifeval', cell: (r) => num(r.ifeval, 1) ?? '—' },
     { label: 'BBH', num: true, cls: 'col-2', field: 'bbh', cell: (r) => num(r.bbh, 1) ?? '—' },
@@ -926,12 +926,12 @@ function evalBoardCols(max) {
   ];
 }
 
-/** 评测榜：每次都要按当前顺序重排名次 */
+/** Eval board: rank must be recomputed in the current order every time */
 function rankEvalRows(rows) {
   return rows.map((r, i) => ({ ...r, rank: i + 1 }));
 }
 
-/** 评测榜的挂载：limit 用 EVAL_TOP，并把"覆盖多少页"这类口径放进说明 */
+/** Mounting the eval board: limit uses EVAL_TOP, and put scope like "how many pages covered" in the description */
 function mountEvalBoard(p, models, note) {
   mountBoard(p, {
     rows: models,
@@ -957,9 +957,9 @@ function mountEvalBoard(p, models, note) {
 async function loadEvalBoard() {
   const p = ensurePanel(shellMeta('eval'));
 
-  // ★ 站内逐榜快照（2026-10-20）：data/eval.json 由定时任务刷新（数据源 2025-03
-  //   已归档，脚本侧 7 天窗口才重抓）。有它就不打上游 46 个限流敏感的请求，
-  //   normalize + 按模型名去重（保留分高的版本）与直拉路径同一段逻辑。
+  // ★ Per-board in-site snapshot (2026-10-20): data/eval.json is refreshed by a scheduled job (the data source was archived
+  //   in 2025-03, so the script side only refetches when older than the 7-day window). With it, upstream doesn't get 46 rate-limit-sensitive requests;
+  //   normalize + dedupe by model name (keeping the higher-scoring version) is the same logic as the direct-fetch path.
   try {
     const snap = await cachedJson('pb-eval', new URL('./data/eval.json', import.meta.url).href, {
       ttl: 6 * 60 * 60 * 1000,
@@ -985,11 +985,11 @@ async function loadEvalBoard() {
       }
     }
   } catch {
-    /* 无站内快照 → 走原有链路（本浏览器缓存 → localStorage 快照 → 直拉） */
+    /* No in-site snapshot → the original chain (this browser's cache → localStorage snapshot → direct fetch) */
   }
 
-  // 走 readCacheEntry()/readSnapshot() 而不是直接碰存储：存储被禁用时要降级成
-  // "没有缓存"，而不是让整块面板崩掉（它只是缓存，不该有这种权力）
+  // Use readCacheEntry()/readSnapshot() rather than touching storage directly: when storage is disabled it must degrade to
+  // "no cache" instead of crashing the whole panel (it's only a cache; it shouldn't have that power)
   const cached = readCacheEntry('eval-board', CACHE_TTL_MS);
   if (cached && Array.isArray(cached.v) && cached.v.length) {
     p.status('', 'ok');
@@ -997,9 +997,9 @@ async function loadEvalBoard() {
     return;
   }
 
-  // 7 天内的快照直接用（除非"刷新数据"点了强制重拉）：数据源 2025-03 已归档，
-  // 快照就是最新全量 —— 与其每次进页面都打上游 46 个限流敏感的请求，
-  // 不如把"每台浏览器每 7 天拉一次全量"作为常态。时刻照实标注。
+  // Snapshots within 7 days are used directly (unless "refresh data" forced a refetch): the data source was archived in 2025-03,
+  // so the snapshot is the latest full set -- rather than hitting upstream with 46 rate-limit-sensitive requests on every page visit,
+  // make "each browser fetches the full set once every 7 days" the normal case. Label the time honestly.
   const forced = forceRefetch();
   const snap = readSnapshot('eval-board', EVAL_SNAPSHOT_MS);
   if (!forced && snap && Array.isArray(snap.v) && snap.v.length) {
@@ -1009,7 +1009,7 @@ async function loadEvalBoard() {
   }
 
   p.status(L('st.fetchingPages'));
-  const seen = new Map(); // 以模型名去重：同一模型可能有多个精度版本，保留分高的那个
+  const seen = new Map(); // Dedupe by model name: the same model may have several precision versions; keep the higher-scoring one
   let lastStatus = '';
   try {
     const { rows, failed, pageCount } = await fetchAllEvalPages(({ done, total, got, failed }) => {
@@ -1031,23 +1031,23 @@ async function loadEvalBoard() {
     const models = [...seen.values()];
     if (!models.length) throw new Error(L('err.noBoard'));
 
-    // 只有**零缺页**的完整结果才进 10 分钟缓存；部分成功不进 ——
-    // 否则一次 71% 覆盖会在缓存期内被当成完整榜反复展示
+    // Only a complete result with **zero missing pages** enters the 10-minute cache; partial success does not --
+    // otherwise a 71% coverage fetch would be shown repeatedly as a complete board for the cache's lifetime
     if (!failed) writeCache('eval-board', models);
-    // 快照（localStorage）无论完整与否都写：它只当回退物与 7 天直用窗口的来源
+    // The snapshot (localStorage) is written regardless of completeness: it is only a fallback and the source of the 7-day direct-use window
     writeSnapshot('eval-board', models);
 
-    // 底部行与其他榜统一：只说"数据更新于 {time}"（2026-10-21）。
-    // "N 页失败、可能不完整"是**这次抓取**的事，放状态行（顶部、warn 色），
-    // 不占常驻底部。
+    // The bottom line matches other boards: it only says "data updated at {time}" (2026-10-21).
+    // "N pages failed, may be incomplete" is about **this fetch**, so it goes in the status line (top, warning color),
+    // not in the permanent bottom.
     p.status(
       failed ? L('st.evalDonePartial', { n: models.length, pages: pageCount, failed, time: fmtStamp(Date.now()) }) : '',
       failed ? 'warn' : 'ok'
     );
     mountEvalBoard(p, models, L('st.updated', { time: fmtStamp(Date.now()) }));
   } catch (e) {
-    // 全量都没拿到：回退"最近一次成功抓取"的快照（可能早已过 7 天，仍如实标时刻），
-    // 而不是给一个空面板加一句干巴巴的报错 —— 不编数据，但也不让读者白来一趟
+    // Nothing at all was fetched: fall back to the "last successful fetch" snapshot (possibly older than 7 days, time still labeled honestly),
+    // rather than giving an empty panel a dry error message -- don't fabricate data, but don't make the reader's trip pointless either
     const last = readSnapshot('eval-board');
     if (last && Array.isArray(last.v) && last.v.length) {
       p.status('', 'warn');
@@ -1060,50 +1060,50 @@ async function loadEvalBoard() {
 }
 
 /* ================================================================== */
-/* 面板 5：Aider 编程能力榜（YAML 子集）                                */
+/* Board 5: Aider coding ability board (YAML subset)                                */
 /* ================================================================== */
 
 const AIDER_URL =
   'https://raw.githubusercontent.com/Aider-AI/aider/main/aider/website/_data/polyglot_leaderboard.yml';
 
 /**
- * 最小 YAML 子集解析器。
+ * Minimal YAML subset parser.
  *
- * 只认识这一种形态（Aider 榜单的实际写法）：
+ * Only recognizes this shape (how Aider's leaderboard actually looks):
  *   - dirname: xxx
  *     model: Gemini 2.0 Pro
  *     pass_rate_2: 35.6
  *     date: 2025-02-25
- * 即：**扁平的数组，元素是"键: 标量值"**。不支持嵌套、锚点、多行块、行内数组。
+ * i.e. **a flat array whose elements are "key: scalar value"**. No nesting, anchors, multiline blocks, or inline arrays.
  *
- * ## 遇到嵌套必须抛错，而不是继续解析（这条有测试盯着）
- * 一个嵌套映射（`- a:` 换行后跟更深缩进的 `b: 1`）在 YAML 里表示 `{a: {b: 1}}`，
- * 但按本解析器"逐行取 key: value"的写法会**静默拍平**成 `{a: null, b: 1}` ——
- * 键还在、值却挂错了地方，页面上看不出异常。所以这里显式比较缩进：
- * 续行的键缩进若比本元素的键缩进更深，就判定为嵌套并抛错。
- * 宁可这个面板报"上游格式变了"，也不要显示一个悄悄错位的值。
+ * ## Nesting must throw rather than keep parsing (tests watch this)
+ * A nested mapping (`- a:` followed by a more deeply indented `b: 1` on the next line) means `{a: {b: 1}}` in YAML,
+ * but this parser's "read key: value line by line" would **silently flatten** it to `{a: null, b: 1}` --
+ * the key remains while its value hangs in the wrong place, with nothing visibly wrong on the page. So indentation is compared explicitly:
+ * if a continuation line's key is indented deeper than this element's key, it's nesting and throws.
+ * Better that this panel reports "upstream format changed" than shows a quietly misplaced value.
  */
 export function parseFlatYamlList(text) {
   const items = [];
   let cur = null;
-  let keyIndent = null; // 本元素里键的缩进列（用于识别嵌套）
+  let keyIndent = null; // This element's key indentation column (used to detect nesting)
   const lines = String(text).split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i];
     if (/^\s*#/.test(raw) || /^\s*$/.test(raw) || /^---\s*$/.test(raw)) continue;
 
-    // 顶层数组元素：以 "- " 开头（"-" 后可以是键、也可以是空）
+    // Top-level array element: starts with "- " (after "-" may be a key, or nothing)
     const newItem = /^(\s*)-\s*(.*)$/.exec(raw);
     if (newItem) {
       cur = {};
       items.push(cur);
-      const indentAfterDash = newItem[1].length + 2; // "- " 占两列
+      const indentAfterDash = newItem[1].length + 2; // "- " takes two columns
       keyIndent = indentAfterDash;
       const rest = newItem[2].trim();
       if (rest) {
         const kv = /^([^:]+):\s*(.*)$/.exec(rest);
         if (!kv) throw new Error(L('err.yamlNotKV', { line: i + 1, text: raw.trim() }));
-        // "- key:" 后面什么都没有 = 值在更深缩进的下一行（嵌套）→ 直接判错
+        // "- key:" with nothing after it = the value is on the next, more deeply indented line (nesting) → throw right away
         if (kv[2].trim() === '') {
           throw new Error(L('err.yamlNested', { line: i + 1, key: kv[1].trim() }));
         }
@@ -1114,7 +1114,7 @@ export function parseFlatYamlList(text) {
 
     const kv = /^(\s+)([^:]+):\s*(.*)$/.exec(raw);
     if (kv && cur) {
-      // 缩进比本元素的键更深 → 这是嵌套，不是兄弟键
+      // Deeper indent than this element's key → this is nesting, not a sibling key
       if (keyIndent !== null && kv[1].length > keyIndent) {
         throw new Error(L('err.yamlIndent', { line: i + 1 }));
       }
@@ -1129,7 +1129,7 @@ export function parseFlatYamlList(text) {
   return items;
 }
 
-/** 标量转换：去掉引号、识别数字/布尔/null。**不做**日期解析（保持原样字符串） */
+/** Scalar conversion: strip quotes, recognize numbers/booleans/null. **No** date parsing (keeps the raw string) */
 function scalar(s) {
   let v = String(s ?? '').trim();
   if (/^".*"$/.test(v) || /^'.*'$/.test(v)) return v.slice(1, -1);
@@ -1141,8 +1141,8 @@ function scalar(s) {
 }
 
 /**
- * Aider 的榜每个模型有**多行**（同一模型的不同尝试/日期各一行），
- * 取每个模型的最高 pass_rate_2 作为它的成绩。
+ * Each model in Aider's board has **multiple rows** (different attempts/dates of the same model, one row each),
+ * and each model's highest pass_rate_2 is taken as its score.
  */
 export function bestAiderRows(entries) {
   const best = new Map();
@@ -1159,7 +1159,7 @@ export function bestAiderRows(entries) {
 async function loadAiderBoard() {
   const p = ensurePanel(shellMeta('aider'));
   try {
-    // 站内快照 data/aider.json 的 payload 是 YAML 原文（前端自带最小 YAML 解析器）
+    // The payload of the in-site snapshot data/aider.json is the raw YAML text (the frontend has its own minimal YAML parser)
     const [yml, updated] = await Promise.all([
       boardData('aider', async () => {
         const res = await fetch(AIDER_URL, { headers: { accept: 'text/plain' } });
@@ -1200,7 +1200,7 @@ async function loadAiderBoard() {
 }
 
 /* ================================================================== */
-/* 面板 6：HF Spaces 趋势（AI 应用榜）                                   */
+/* Board 6: HF Spaces trending (AI apps board)                                   */
 /* ================================================================== */
 
 async function loadSpaces() {
@@ -1250,7 +1250,7 @@ async function loadSpaces() {
 }
 
 /* ================================================================== */
-/* 面板 7：HF 数据集趋势                                                 */
+/* Board 7: HF datasets trending                                                 */
 /* ================================================================== */
 
 async function loadDatasets() {
@@ -1298,10 +1298,10 @@ async function loadDatasets() {
 }
 
 /* ================================================================== */
-/* 面板 8：HF 每日论文（热榜）                                           */
+/* Board 8: HF daily papers (hot list)                                           */
 /* ================================================================== */
 
-/** 论文条目 → 展示需要的字段。upvotes 是"热度"信号，缺了就不排它。 */
+/** A paper entry → the fields we need to display. upvotes is the "heat" signal; without it the entry isn't ranked. */
 export function normalizePaper(entry) {
   const p = entry?.paper || {};
   const title = String(p.title || entry?.title || '').trim();
@@ -1376,11 +1376,11 @@ async function loadPapers() {
 }
 
 /* ================================================================== */
-/* 面板 9：GitHub 高星 AI 项目（可按时间段 / 语言切换）                   */
+/* Board 9: GitHub high-star AI projects (switchable by time range / language)                   */
 /* ================================================================== */
 
-// 只有一个查询了：时间段切换已去掉（2026-10-19）。保留对象形状是为了
-// 让"换成月榜/总星标榜"时只改这一处。
+// Only one query is left: the time-range switch was removed (2026-10-19). The object shape is kept so that
+// "switch to monthly / all-star boards" only changes this one place.
 const GH_QUERIES = {
   week: { labelKey: 'col.weekStars', q: 'topic:llm created:>@WEEK@' },
 };
@@ -1388,10 +1388,10 @@ const GH_QUERIES = {
 const isoDaysAgo = (days) => new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
 
 /**
- * 只留真正的 AI 仓库并排序。
- * 为什么不用 GitHub 返回的顺序：它的 `sort=stars` 对"本周新增"没有意义
- * （按总星标排，永远是那几个大仓库），而热门榜要看的是**当期**增量。
- * 所以按当期索引排序，并把当期增量与总星标分开显示。
+ * Keep only real AI repos and sort them.
+ * Why not use the order GitHub returns: its `sort=stars` is meaningless for "added this week"
+ * (it sorts by total stars, always the same big repos), while a hot board wants the **period's** gain.
+ * So sort by the period's index, and show the period's gain separately from total stars.
  */
 export function rankRepos(items, metricKey) {
   const rows = (items || [])
@@ -1401,17 +1401,17 @@ export function rankRepos(items, metricKey) {
       html_url: r.html_url,
       description: String(r.description || '').trim(),
       stars: Number(r.stargazers_count) || 0,
-      gained: Number(r[metricKey]) || 0, // 本期新增星标（GitHub 只在带日期条件的搜索里给）
+      gained: Number(r[metricKey]) || 0, // Stars gained this period (GitHub only provides it in date-filtered searches)
       lang: r.language || null,
       created: String(r.created_at || '').slice(0, 10),
     }));
-  // 有当期增量就按增量排，否则退回总星标
+  // Sort by the period's gain if present, otherwise fall back to total stars
   const useGained = rows.some((r) => r.gained > 0);
   return rows.sort((a, b) => (useGained ? b.gained - a.gained : b.stars - a.stars));
 }
 
 async function loadRepos() {
-  const range = 'week'; // 只有这一个视图了：时间段切换已去掉（2026-10-19）
+  const range = 'week'; // This is the only view left: the time-range switch was removed (2026-10-19)
   const p = ensurePanel(shellMeta('repos'));
   try {
     const q = GH_QUERIES[range].q.replace('@WEEK@', isoDaysAgo(7)).replace('@MONTH@', isoDaysAgo(30));
@@ -1456,23 +1456,23 @@ async function loadRepos() {
 }
 
 /* ================================================================== */
-/* 面板 9.5：GitHub Trending 每日榜（构建期快照，AI 关键词过滤）         */
+/* Board 9.5: GitHub Trending daily board (build-time snapshot, AI keyword filter)         */
 /* ================================================================== */
 
 /**
- * 快照地址：相对**本模块**（import.meta.url）而不是页面解析 —— 中文页在 `/`、
- * 英文页在 `/en/`，同一个相对路径在两边会解析到不同目录；钉在脚本自身上，
- * 两种页面取到的都是 `assets/data/gh-trending.json`。
+ * Snapshot URL: resolved relative to **this module** (import.meta.url), not the page -- the Chinese page is at `/`,
+ * the English page at `/en/`, so the same relative path resolves to different directories on the two sides; pinned to the script itself,
+ * both pages get `assets/data/gh-trending.json`.
  *
- * 为什么是快照而不是浏览器直连：github.com 的页面响应**不带 CORS**
- * （2026-09-30 实测），浏览器直连必被拦；页面是 650KB 的 HTML 也不适合每次
- * 进页面都拖一遍。快照由 `scripts/fetch-gh-trending.mjs` 在**构建期**生成
- * （GitHub Actions 每日跑），抓取失败就不提交、旧快照原样保留 ——
- * 页面上继续显示旧快照与它的抓取时刻，绝不拿残缺数据顶上。
+ * Why a snapshot instead of direct browser fetch: github.com's page responses **have no CORS**
+ * (measured 2026-09-30), so a direct browser fetch is always blocked; and a 650KB HTML page isn't something to
+ * drag along on every visit. Snapshots are generated at **build time** by `scripts/fetch-gh-trending.mjs`
+ * (GitHub Actions runs daily); if fetching fails nothing is committed and the old snapshot stays as-is --
+ * the page keeps showing the old snapshot and its capture time, never padding with partial data.
  */
 const GH_TRENDING_SNAP_URL = new URL('./data/gh-trending.json', import.meta.url).href;
 
-/** 极小的 HTML 实体还原（解析描述里的 &amp; 这类用，五样够覆盖 GitHub 的输出） */
+/** Tiny HTML entity decoder (for things like &amp; in descriptions; five entries cover GitHub's output) */
 function unescapeHtml(s) {
   return String(s)
     .replaceAll('&amp;', '&')
@@ -1482,24 +1482,24 @@ function unescapeHtml(s) {
     .replaceAll('&#39;', "'");
 }
 
-/** "1,281" → 1281；"abc"/缺失 → null（空值恒排最后，不冒充 0 星） */
+/** "1,281" → 1281; "abc"/missing → null (empty values always sort last, never masquerading as 0 stars) */
 const intOrNull = (s) => {
   const n = parseInt(String(s ?? '').replace(/,/g, ''), 10);
   return Number.isFinite(n) ? n : null;
 };
 
 /**
- * 解析 github.com/trending 的 HTML → 结构化条目。
- * 页面与 CI 抓取脚本用的是**同一份**实现（脚本 import 这里的导出），
- * 字段对不上只会在一处修。依赖的标记都取自 2026-09-30 的真实页面；
- * GitHub 改版时这里解析出的条目会骤减，抓取脚本按"少于 5 条"拒绝提交 ——
- * 坏快照进不了仓库，门禁在 CI 侧而不是靠人眼。
+ * Parse github.com/trending's HTML → structured entries.
+ * The page and the CI fetch script use **the same** implementation (the script imports the export here),
+ * so a field mismatch is fixed in one place. The markup relied on all comes from the real page on 2026-09-30;
+ * if GitHub redesigns, entries parsed here drop sharply, and the fetch script refuses to commit at "fewer than 5 entries" --
+ * bad snapshots can't enter the repo; the gate is on the CI side, not left to human eyes.
  */
 export function parseGhTrending(html) {
   const out = [];
   const articles = String(html || '').match(/<article class="Box-row">[\s\S]*?<\/article>/g) || [];
   for (const a of articles) {
-    // 仓库：h2 里的链接（article 里第一个 <a> 是"登录加星"按钮，指到 /login，不能要）
+    // Repo: the link in h2 (the first <a> in an article is the "sign in to star" button pointing to /login, not wanted)
     const repo = /<h2[^>]*>\s*<a[^>]*href="\/([^"]+)"/.exec(a)?.[1];
     if (!repo || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) continue;
     out.push({
@@ -1515,10 +1515,10 @@ export function parseGhTrending(html) {
 }
 
 /**
- * AI 关键词 —— 判断一个 trending 仓库是否与 AI 相关。**词边界**匹配：
- * "storage" 里的 rag、"detail" 里的 ai、"html" 里的 ml 都不该命中。
- * 取舍是**宁缺勿滥**：模糊的词（smart / data / app）不进清单 ——
- * 把无关仓库拉进"仅 AI"视图，比漏掉一个边缘仓库更伤这个榜的可信度。
+ * AI keywords -- whether a trending repo is AI-related. **Word-boundary** matching:
+ * rag inside "storage", ai inside "detail", ml inside "html" should not match.
+ * The tradeoff is **better to miss than to over-include**: vague words (smart / data / app) stay out of the list --
+ * pulling unrelated repos into the "AI only" view hurts this board's credibility more than missing an edge repo.
  */
 const AI_KEYWORDS = [
   'ai', 'agi', 'llm', 'llms', 'gpt', 'chatgpt', 'claude', 'gemini', 'deepseek',
@@ -1538,24 +1538,24 @@ const AI_KEYWORDS = [
 const AI_RE = new RegExp(`(?:^|[^a-z0-9])(?:${AI_KEYWORDS.join('|')})(?:[^a-z0-9]|$)`, 'i');
 
 /**
- * 中文 AI 关键词 —— CJK 没有词边界，直接子串匹配即可（不存在"大模型"嵌在
- * 别的词里"的问题）。选词仍是宁缺勿滥：'智能'/'模型'这种单看会误伤的词不进表。
+ * Chinese AI keywords -- CJK has no word boundaries, so plain substring matching works (there's no "LLM"
+ * nested inside another word" problem). Word choice is still better missing than over-including: words like 'smart'/'model' that would misfire on their own stay out.
  */
 const AI_TEXT_ZH_RE =
   /大模型|人工智能|智能体|深度学习|机器学习|神经网络|文生图|图生视频|语音识别|自动驾驶|多模态|生成式|AIGC|文心|通义|混元|豆包|智谱|开源模型|大语言模型/i;
 
-/** 一段文本是否 AI 相关（中英一起看：英语词边界 + 中文子串）。GitHub Trending 与中文热榜共用 */
+/** Whether a piece of text is AI-related (Chinese and English together: English word boundaries + Chinese substrings). Shared by GitHub Trending and the Chinese hot lists */
 export function isAiText(text) {
   const s = String(text ?? '');
   return AI_TEXT_ZH_RE.test(s) || AI_RE.test(s);
 }
 
-/** 一个 trending 条目是否 AI 相关：仓库名 + 描述一起看 */
+/** Whether a trending entry is AI-related: repo name + description together */
 export function isAiRepo(entry) {
   return isAiText(`${entry?.repo ?? ''} ${entry?.desc ?? ''}`);
 }
 
-/** 快照 JSON → 面板行（数字归一、AI 标记、空仓库名剔除） */
+/** Snapshot JSON → panel rows (number normalization, AI flag, empty repo names dropped) */
 export function flattenGhTrending(snap) {
   const entries = Array.isArray(snap?.entries) ? snap.entries : [];
   const rows = [];
@@ -1566,8 +1566,8 @@ export function flattenGhTrending(snap) {
       repo,
       desc: String(e?.desc || '').trim(),
       lang: String(e?.lang || '').trim(),
-      // 快照是 CI 用 parseGhTrending 生成的（数字），这里仍走 intOrNull：
-      // 手工修过/旧版快照里的 "12,682" 字符串也能归一，坏值一律 null 不冒充 0
+      // The snapshot is generated by CI with parseGhTrending (numbers), yet intOrNull still runs here:
+      // hand-fixed/old-snapshot strings like "12,682" get normalized too; bad values are always null, never masquerading as 0
       stars: intOrNull(e?.stars),
       forks: intOrNull(e?.forks),
       starsToday: intOrNull(e?.starsToday),
@@ -1578,20 +1578,20 @@ export function flattenGhTrending(snap) {
 }
 
 /**
- * 面板：GitHub Trending 每日榜 —— **全部仓库、GitHub 原顺序**（2026-10-28 改）
+ * Panel: GitHub Trending daily board -- **all repos, GitHub's original order** (changed 2026-10-28)
  *
- * 这一榜原来只显示命中 AI 关键词的仓库（标题里标着"AI 过滤"）。owner 要求改成
- * "直接按 GitHub 自己的趋势顺序展示全部仓库"：
- *   · 不再过滤 —— `ai` 字段仍由 flattenGhTrending 算出来（别的逻辑可能引用），
- *     但**不参与本榜的展示与筛序**；
- *   · **不重排** —— `defaultSort: null`，数组顺序即快照里的顺序，也就是 GitHub
- *     页面上 1..N 的趋势排名。改成按 starsToday 排序会把"GitHub 认为的趋势"
- *     换成"我们算的热度"，那就不是这个榜了。
+ * This board used to show only repos matching AI keywords (titled "AI filtered"). The owner asked to change it to
+ * "display all repos directly in GitHub's own trending order":
+ *   - no more filtering -- the `ai` field is still computed by flattenGhTrending (other logic may reference it),
+ *     but **does not take part in this board's display or ordering**;
+ *   - **no re-sorting** -- `defaultSort: null`, so array order is snapshot order, which is GitHub's
+ *     page ranking 1..N. Sorting by starsToday would replace "what GitHub thinks is trending"
+ *     with "the heat we computed", and that isn't this board anymore.
  */
 async function loadGhTrending() {
   const p = ensurePanel(shellMeta('ghTrending'));
   try {
-    // 快照很小（几十 KB），10 分钟内的会话缓存足够 —— 数据本来就是每日一更
+    // The snapshot is small (tens of KB); a 10-minute session cache is plenty -- the data only updates daily anyway
     const snap = await cachedJson('gh-trending', GH_TRENDING_SNAP_URL);
     const fetchedAt = Date.parse(snap?.fetchedAt);
     const rows = flattenGhTrending(snap);
@@ -1611,14 +1611,14 @@ async function loadGhTrending() {
         { label: L('col.lang'), cls: 'col-2', field: 'lang', cell: (r) => (r.lang ? `<span class="tag">${esc(r.lang)}</span>` : '—') },
         { label: L('col.desc'), field: 'desc', cell: (r) => esc(r.desc) || '—' },
       ],
-      // ★ 不排序：数组顺序 = 快照顺序 = GitHub 页面的趋势排名 1..N
+      // ★ No sorting: array order = snapshot order = GitHub page's trending ranking 1..N
       defaultSort: null,
       searchFields: ['repo', 'desc', 'lang'],
       groupField: 'lang',
       groupLabel: L('ui.allLangs'),
       placeholder: L('ui.searchRepos'),
       transform: withRank,
-      // 快照声明：这是构建期抓的、什么时候抓的 —— 每榜都要能回答这两句
+      // Snapshot declaration: this was captured at build time, and when -- every board must be able to answer both
       note: L('st.updated', { time: fmtStamp(Number.isFinite(fetchedAt) ? fetchedAt : Date.now()) }),
       card: {
         title: (r) => esc(r.repo),
@@ -1636,25 +1636,25 @@ async function loadGhTrending() {
 }
 
 /* ================================================================== */
-/* 面板 9.6：AI 新闻热点（8 源构建期快照）与 13 个中文热榜（聚合快照）    */
+/* Board 9.6: AI news hotspots (8-source build-time snapshot) and 13 Chinese hot lists (aggregate snapshot)    */
 /* ================================================================== */
 
 /**
- * 三份快照的地址：相对**本模块**解析（与 ghTrending 同一理由 —— 中英文页面
- * 在不同目录，钉死在脚本自身上两种页面才取到同一个文件）。
- * 由 scripts/ 下的抓取脚本在构建期生成（管道的工程记录见仓库 docs），
- * `.github/workflows/refresh-snapshots.yml` 每日刷新；抓取失败不提交，
- * 旧快照原样保留（页面照常显示旧快照与它的抓取时刻）。
+ * The three snapshot URLs: resolved relative to **this module** (same reason as ghTrending -- Chinese and English pages
+ * are in different directories, and pinning to the script makes both pages fetch the same file).
+ * Generated at build time by the fetch scripts under scripts/ (engineering notes on the pipeline are in the repo's docs),
+ * refreshed daily by `.github/workflows/refresh-snapshots.yml`; a failed fetch commits nothing,
+ * and the old snapshot stays as-is (the page keeps showing it and its capture time).
  */
 const AI_NEWS_SNAP_URL = new URL('./data/ai-news.json', import.meta.url).href;
 const AI_PRESS_SNAP_URL = new URL('./data/ai-press.json', import.meta.url).href;
 const CN_HOT_SNAP_URL = new URL('./data/cn-hot.json', import.meta.url).href;
-// 抖音 / 小红书：独立的镜像快照（uapis 聚合，见 fetch-video-boards.mjs）。
-// 与 cn-hot.json 同形（{fetchedAt, sources:[{key,name,fetchedAt,items}]}），
-// 所以面板走同一个 loadHotList，只是地址与缓存键不同。
+// Douyin / Xiaohongshu: separate mirror snapshots (uapis aggregate, see fetch-video-boards.mjs).
+// Same shape as cn-hot.json ({fetchedAt, sources:[{key,name,fetchedAt,items}]}),
+// so the panels go through the same loadHotList, just with different URLs and cache keys.
 const VIDEO_SNAP_URL = new URL('./data/video-boards.json', import.meta.url).href;
 
-/** AI 新闻快照 → 面板行（坏条目剔除；score 缺失为 null，空值恒排最后） */
+/** AI news snapshot → panel rows (bad entries dropped; missing score is null, empty values always sort last) */
 export function flattenAiNews(snap) {
   const out = [];
   for (const s of snap?.sources || []) {
@@ -1676,10 +1676,10 @@ export function flattenAiNews(snap) {
 }
 
 /**
- * 新闻类面板的公共骨架：aiNews（聚合/社区源）与 aiPress（一手信源）形状相同
- * （都是 {fetchedAt, sources:[{key,name,fetchedAt,items}]}），只差面板身份与
- * 快照地址 —— 抽成一个工厂，避免两份 100 行的复制（复制的失效方式就是
- * 改了这边忘了那边）。
+ * The shared skeleton for news panels: aiNews (aggregate/community sources) and aiPress (primary sources) have the same shape
+ * (both {fetchedAt, sources:[{key,name,fetchedAt,items}]}), differing only in panel identity and
+ * snapshot URL -- extracted into a factory to avoid two 100-line copies (the way copies rot is
+ * changing one side and forgetting the other).
  */
 async function mountNewsPanel({ id, iconName, snapUrl, cacheKey, showScore = true }) {
   const p = ensurePanel({ id, iconName, title: L(`p.${id}.title`) });
@@ -1687,11 +1687,11 @@ async function mountNewsPanel({ id, iconName, snapUrl, cacheKey, showScore = tru
     const snap = await cachedJson(cacheKey, snapUrl);
     const rows = flattenAiNews(snap);
     if (!rows.length) throw new Error(L('err.noNews'));
-    // 标"最老来源"的抓取时刻：有源失联时读者能看到最旧的块有多旧 ——
-    // 比标"最新"诚实（快照的价值判断权在读的人，不在写的人）
+    // Label the capture time of the "oldest source": when a source is down, readers can see how old the oldest block is --
+    // more honest than labeling "newest" (the snapshot's value is for the reader to judge, not the writer)
     const times = (snap.sources || []).map((x) => Date.parse(x.fetchedAt)).filter(Number.isFinite);
     const oldest = times.length ? Math.min(...times) : Date.now();
-    // 观察项（一手源里取不到的，如实跟着快照走）：aiPress 用，aiNews 没有
+    // Observation items (what a primary source can't provide, carried faithfully with the snapshot): aiPress uses it, aiNews doesn't
     const skipped = (snap.skipped || []).map((x) => x.name).filter(Boolean);
     const note =
       L('st.updated', { time: fmtStamp(oldest) }) +
@@ -1708,8 +1708,8 @@ async function mountNewsPanel({ id, iconName, snapUrl, cacheKey, showScore = tru
         },
         { label: L('col.source'), cls: 'col-2', field: 'source', cell: (r) => `<span class="tag">${esc(r.source)}</span>` },
         { label: L('col.date'), cls: 'col-2', field: 'time', cell: (r) => (r.time ? fmtStamp(Date.parse(r.time)) : '—') },
-        // 一手博客没有统一的热度口径（官方 RSS 不带浏览/点赞数）—— aiPress 不显示这列，
-        // 硬造一个口径反而是编数据
+        // Primary blogs have no unified heat metric (official RSS carries no view/like counts) -- aiPress doesn't show this column,
+        // fabricating a metric would be making up data
         ...(showScore
           ? [{ label: L('col.hot'), num: true, cls: 'col-2', field: 'score', cell: (r) => compact(r.score) ?? '—' }]
           : []),
@@ -1739,21 +1739,21 @@ async function mountNewsPanel({ id, iconName, snapUrl, cacheKey, showScore = tru
   }
 }
 
-/** 面板：AI 新闻热点（8 个聚合/社区源，带热度口径） */
+/** Panel: AI news hotspots (8 aggregate/community sources, with heat metrics) */
 function loadAiNews() {
   return mountNewsPanel({ id: 'aiNews', iconName: 'file', snapUrl: AI_NEWS_SNAP_URL, cacheKey: 'ai-news' });
 }
 
-/** 面板：AI 官方要闻（8 家一手信源，无热度口径但带观察项声明） */
+/** Panel: AI official news (8 primary sources, no heat metric but an observation-item declaration) */
 function loadAiPress() {
   return mountNewsPanel({ id: 'aiPress', iconName: 'file', snapUrl: AI_PRESS_SNAP_URL, cacheKey: 'ai-press', showScore: false });
 }
 
 /**
- * 中文热榜快照 → 面板行（AI 标记在客户端算，"全部 / 仅 AI"由读者切换）。
- * `allowedKeys`：只保留这些 source_key 的块 —— 13 块单榜面板共用同一份
- * 全量快照，各取各的块，不为每个面板单独抓一份（抓取管道的工程记录
- * 见仓库 scripts/ 与 docs/trend-sources.md §9）。
+ * Chinese hot-list snapshot → panel rows (the AI flag is computed client-side; "all / AI only" is toggled by the reader).
+ * `allowedKeys`: keep only blocks for these source_keys -- the 13 single-board panels share the same
+ * full snapshot and each takes its own block; we don't fetch a separate copy per panel (engineering notes on the fetch pipeline
+ * are in the repo's scripts/ and docs/trend-sources.md §9).
  */
 export function flattenHotList(snap, allowedKeys = null) {
   const allow = Array.isArray(allowedKeys) ? new Set(allowedKeys) : null;
@@ -1767,7 +1767,7 @@ export function flattenHotList(snap, allowedKeys = null) {
         title,
         url: String(it?.url || ''),
         source: String(s.name || ''),
-        // 站方的热度文字（'552 万' / '59回复'）：保留原文，不解析成数字
+        // The source's heat text ('5.52M' / '59 replies'): keep the original text, don't parse it into a number
         extra: String(it?.extra || '').trim(),
         ai: isAiText(title),
       });
@@ -1777,17 +1777,17 @@ export function flattenHotList(snap, allowedKeys = null) {
 }
 
 /**
- * 13 个中文热榜的面板成员（用户返修定的形态：**每个榜一个独立面板/路由**）。
- * 顺序 = 首页索引条里的跳转顺序：先技术/科技社区，再全站热搜，最后促销榜。
- * 真值只有这一处：BOARD_IDS / 页面 / 首页索引条 / BOARD_LOADERS 都从它推导，
- * 漏一个会在 site.test.js 的对齐断言里炸出来。
+ * The 13 Chinese hot-list panel members (the shape the user settled after rework: **one independent panel/route per board**).
+ * Order = the jump order in the home index strip: tech/developer communities first, then site-wide hot searches, then promo boards.
+ * The truth is only here: BOARD_IDS / pages / home index strip / BOARD_LOADERS all derive from it;
+ * missing one blows up in site.test.js's alignment assertions.
  */
 export const HOT_LIST_KEYS = [
   'zhihu', 'csdn', 'juejin', 'itzhijia', 'huxiu', 'aifaner', 'zhongguancun', 'bilibili',
   'weibo', 'toutiao', 'hupu', 'douban', 'zhidemai',
 ];
 
-/** 每个榜的面板图标（src/site/nav.js 的 BOARD_ICONS 用同一份对应） */
+/** Each board's panel icon (src/site/nav.js's BOARD_ICONS uses the same mapping) */
 export const HOT_LIST_ICONS = {
   zhihu: 'file',
   csdn: 'code',
@@ -1805,27 +1805,27 @@ export const HOT_LIST_ICONS = {
 };
 
 /**
- * 单个热榜面板：同一份全量快照里取这一个 source_key 的块。
- * 13 块面板同形（列 / 搜索 / AI 切换 / 快照声明），共用这一个加载器 ——
- * 与 mountNewsPanel 同一个理由：同形面板抽一个实现，防复制漂移。
+ * A single hot-list panel: take this one source_key's block from the same full snapshot.
+ * The 13 panels share the same shape (columns / search / AI toggle / snapshot declaration) and this one loader --
+ * same reason as mountNewsPanel: shape-identical panels get one implementation, preventing copy drift.
  *
- * 快照声明用**该榜块内的站方抓取时刻**（比整份快照的抓取时刻更贴近
- * "这条榜是什么时候的"）。条目链接指向原平台，如实呈现。
+ * The snapshot declaration uses **the source's own capture time inside that board's block** (closer to
+ * "when this list is from" than the whole snapshot's capture time). Entry links point to the original platform, presented as-is.
  *
- * `snapUrl` / `cacheKey`：默认读 momoyu 那份 13 源聚合快照；抖音 / 小红书
- * 的面板传独立的镜像快照（video-boards.json，见 fetch-video-boards.mjs）
- * —— 面板形状完全一致，只是数据文件不同，所以并进同一个加载器而不是另抄一份。
+ * `snapUrl` / `cacheKey`: by default read momoyu's 13-source aggregate snapshot; the Douyin / Xiaohongshu
+ * panels pass separate mirror snapshots (video-boards.json, see fetch-video-boards.mjs)
+ * -- the panel shape is identical, only the data file differs, so they join the same loader instead of another copy.
  */
 async function loadHotList(key, snapUrl = CN_HOT_SNAP_URL, cacheKey = `cn-hot-${key}`) {
-  // ★ 2026-10-19 按面板拆分：每个榜有自己的 `data/<key>.json`（形状 = 来源块本身
-  //   {key, name, fetchedAt, items}），不再为看一个榜拉整份聚合快照。
-  //   兜底链：拆分文件 → 旧聚合文件（老发布物上拆分文件不存在时，取 sources 里
-  //   的同 key 块）——两条路都走 `cachedJson(cacheKey)`，缓存键不变，缓存天然复用。
+  // ★ Split per panel on 2026-10-19: each board has its own `data/<key>.json` (shape = the source block itself
+  //   {key, name, fetchedAt, items}), no longer pulling the whole aggregate snapshot to view one board.
+  //   Fallback chain: split file → old aggregate file (when the split file doesn't exist on an old deployment, take the same-key
+  //   block from sources) -- both paths go through `cachedJson(cacheKey)`; the cache key doesn't change, so the cache naturally reuses.
   const perBoardUrl = new URL(`./data/${key}.json`, import.meta.url).href;
-  // 固定显示全部条目（"仅 AI 相关"切换已去掉）
+  // Always shows all entries (the "AI only" toggle was removed)
   const view = 'all';
-  // 头像优先取 `boards.js` 的 `BOARD_ICONS`（骨架阶段用的同一份），
-  // 缺了才回落到 `HOT_LIST_ICONS`（13 个中文热榜的历史表）与 `'monitor'`。
+  // The icon prefers `BOARD_ICONS` from `boards.js` (the same one used at scaffolding time),
+  // falling back only when missing to `HOT_LIST_ICONS` (the legacy table for the 13 Chinese hot lists) and `'monitor'`.
   const p = ensurePanel({
     id: key,
     iconName: BOARD_ICONS[key] || HOT_LIST_ICONS[key] || 'monitor',
@@ -1834,12 +1834,12 @@ async function loadHotList(key, snapUrl = CN_HOT_SNAP_URL, cacheKey = `cn-hot-${
   try {
     let block = null;
     try {
-      // 缓存键与聚合分开（`pb-` 前缀）：避免旧缓存里存的聚合对象被当成拆分文件命中
+      // Keep the cache key separate from the aggregate (`pb-` prefix): avoids an aggregate object cached earlier being hit as a split file
       block = await cachedJson(`pb-${key}`, perBoardUrl);
       if (!block || !Array.isArray(block.items)) block = null;
     } catch { block = null; }
     if (!block) {
-      // 兜底：聚合快照里找同 key 的块（拆分文件缺失/旧发布物）
+      // Fallback: find the same-key block in the aggregate snapshot (split file missing / old deployment)
       const snap = await cachedJson(cacheKey, snapUrl);
       block = (snap?.sources || []).find((x) => x.key === key) || null;
     }
@@ -1879,21 +1879,21 @@ async function loadHotList(key, snapUrl = CN_HOT_SNAP_URL, cacheKey = `cn-hot-${
 }
 
 /* ================================================================== */
-/* 面板 9.7：三张 2026-10-16 新增的榜                                    */
-/*  · hnTop         —— Hacker News 首页实况（构建期快照）                */
-/*  · wikiAttention —— 维基百科 AI 词条的大众关注度（构建期快照）         */
-/*  · googleTrends  —— Google 每日搜索趋势，按区域（构建期快照）          */
+/* Board 9.7: three boards added 2026-10-16                                    */
+/*  · hnTop         -- Hacker News front page live (build-time snapshot)                */
+/*  · wikiAttention -- public attention for Wikipedia AI articles (build-time snapshot)         */
+/*  · googleTrends  -- Google daily search trends, by region (build-time snapshot)          */
 /*                                                                     */
-/* 三张都走**构建期快照**，但理由各不相同（不是"懒得直连"）：             */
-/*  · hnTop：hn.algolia.com 的 CORS 实测是**通**的，浏览器能直连。仍然     */
-/*    快照，是为了与站内其它社区热度榜统一口径（一次抓取对 Algolia 最友好、 */
-/*    标注一致）。要改成直连只需删掉快照、在这里 fetch 同一个 URL。         */
-/*  · wikiAttention：wikimedia 要求一个带联系方式的 **User-Agent**，       */
-/*    而 `User-Agent` 是浏览器的 forbidden header（fetch 里设不了）——      */
-/*    无 UA 实测 403。所以浏览器直连这条路是**死的**，只能构建期抓。        */
-/*  · googleTrends：`trends.google.com/trending/rss` 响应里**没有任何         */
-/*    `access-control-*` 头**（还有 `cross-origin-resource-policy: same-site`）， */
-/*    浏览器直连必被拦。                                                */
+/* All three use **build-time snapshots**, but for different reasons (not "too lazy to fetch directly"):             */
+/*  · hnTop: hn.algolia.com's CORS is **open**, measured; the browser can fetch directly. It still     */
+/*    uses a snapshot to keep the same scope as the site's other community heat boards (one fetch is friendliest to Algolia,     */
+/*    and the labeling stays consistent). To switch to direct fetch, just delete the snapshot and fetch the same URL here.         */
+/*  · wikiAttention: wikimedia requires a **User-Agent** with contact info,       */
+/*    and `User-Agent` is a forbidden header in browsers (can't be set in fetch) --      */
+/*    without a UA, measured 403. So direct browser fetch is **dead**; it can only be captured at build time.        */
+/*  · googleTrends: the `trends.google.com/trending/rss` response has **no         */
+/*    `access-control-*` headers** (plus `cross-origin-resource-policy: same-site`), */
+/*    so a direct browser fetch is always blocked.                                                */
 /* ================================================================== */
 
 const HN_TOP_SNAP_URL = new URL('./data/hn-top.json', import.meta.url).href;
@@ -1901,10 +1901,10 @@ const WIKI_SNAP_URL = new URL('./data/wiki-attention.json', import.meta.url).hre
 const GOOGLE_TRENDS_SNAP_URL = new URL('./data/google-trends.json', import.meta.url).href;
 
 /**
- * HN 快照 → 面板行。
+ * HN snapshot → panel rows.
  *
- * ★ 自帖（Ask/Show HN）没有外部链接，`external` 为空 —— 那时行指向 HN 讨论页。
- * 页面上给个标签区分（"讨论"），让读者知道点过去是评论区而不是原文。
+ * ★ Self posts (Ask/Show HN) have no external link, so `external` is empty -- those rows point to the HN discussion page.
+ * The page gives them a distinguishing tag ("discussion") so readers know the click goes to comments, not the original.
  */
 export function flattenHnTop(snap) {
   return (snap?.items || [])
@@ -1930,11 +1930,11 @@ export function flattenHnTop(snap) {
       };
     })
     .filter(Boolean)
-    // 按 HN 的首页名次排（快照里已带 rank，不依赖数组顺序）
+    // Sort by HN's front-page rank (the snapshot already has rank; doesn't rely on array order)
     .sort((a, b) => a.rank - b.rank);
 }
 
-/** 面板：Hacker News 首页实况（构建期快照，一次 30 条） */
+/** Panel: Hacker News front page live (build-time snapshot, 30 entries at a time) */
 async function loadHnTop() {
   const p = ensurePanel(shellMeta('hnTop'));
   try {
@@ -1958,11 +1958,11 @@ async function loadHnTop() {
           label: L('col.source'),
           cls: 'col-2',
           field: 'external',
-          // 自帖没有外链 —— 这一列因此不空着，而是明说"讨论"
+          // Self posts have no external link -- so this column isn't empty; it says "discussion" plainly
           cell: (r) => `<span class="tag">${esc(r.external ? L('ui.hnExternal') : L('ui.hnDiscuss'))}</span>`,
         },
       ],
-      defaultSort: null, // 默认就是 HN 的首页名次，不另排（那才是"首页实况"）
+      defaultSort: null, // Default is HN's front-page rank, no re-sorting (that's what "front page live" means)
       searchFields: ['title', 'author'],
       placeholder: L('ui.searchNews'),
       transform: withRank,
@@ -1983,8 +1983,8 @@ async function loadHnTop() {
 }
 
 /**
- * 维基快照 → 面板行。快照按语种分块（`sources`），每块一个语种。
- * 条目里的 `views` / `trend` 是抓取器算好的（见 `scripts/fetch-wiki-attention.mjs`）。
+ * Wiki snapshot → panel rows. The snapshot is split into blocks by language (`sources`), one block per language.
+ * The `views` / `trend` in entries are computed by the fetcher (see `scripts/fetch-wiki-attention.mjs`).
  */
 export function flattenWikiAttention(snap) {
   const out = [];
@@ -1998,7 +1998,7 @@ export function flattenWikiAttention(snap) {
         project: String(s.key || ''),
         projectName: String(s.name || ''),
         article: title,
-        // 展示用标题：下划线换空格、去掉消歧义后缀（'Claude_(语言模型)' → 'Claude'）
+        // Display title: underscores to spaces, drop the disambiguation suffix ('Claude_(language model)' → 'Claude')
         label: String(title).replaceAll('_', ' ').replace(/\s*\([^)]*\)\s*$/, '').trim(),
         url: String(it?.url || ''),
         views: Number.isFinite(views) ? views : null,
@@ -2007,12 +2007,12 @@ export function flattenWikiAttention(snap) {
       });
     }
   }
-  // 浏览量降序（跨语种混排时，英文榜的量级远大于小语种 —— 那是真实的，
-  // 读者可以按"语种"分组收窄）
+  // Descending by views (when ordering across languages, English boards are an order of magnitude larger than small languages -- that's real,
+  // and readers can narrow using the "language" grouping)
   return out.sort((a, b) => (b.views ?? -1) - (a.views ?? -1));
 }
 
-/** 面板：维基百科 AI 词条关注度（按语种分组） */
+/** Panel: Wikipedia AI article attention (grouped by language) */
 async function loadWikiAttention() {
   const p = ensurePanel(shellMeta('wikiAttention'));
   try {
@@ -2037,7 +2037,7 @@ async function loadWikiAttention() {
           num: true,
           cls: 'col-2',
           field: 'trend',
-          // 没有走势就显示 '—'（不拿 1.0 冒充"持平"：那是编出来的）
+          // Without a trend value, show '—' (don't pass 1.0 off as "flat": that would be making it up)
           cell: (r) => (r.trend === null ? '—' : `${r.trend >= 1 ? '↑' : '↓'}${num(Math.abs(r.trend - 1) * 100, 0)}%`),
         },
       ],
@@ -2066,12 +2066,12 @@ async function loadWikiAttention() {
 }
 
 /**
- * Google 趋势快照 → 面板行（**只取当前选中的区域**）。
+ * Google Trends snapshot → panel rows (**only the currently selected region**).
  *
- * 与中文热榜那 13 个面板同一种模式：同一份快照、各取各的块，
- * 不为每个区域单独抓一份。区别是这里把"选哪个区域"做成了**子视图切换片**
- * （13 个热榜是各自独立的面板，因为它们各自是一个"榜"；而这是同一个榜的
- * 十个区域视图，读者通常只关心自己所在的那个）。
+ * Same pattern as the 13 Chinese hot-list panels: one snapshot, each taking its own block,
+ * no separate fetch per region. The difference is that "which region" is a **sub-view switch chip**
+ * (the 13 hot lists are independent panels because each is its own "board"; this is ten region views of the same board,
+ * and readers usually only care about their own).
  */
 export function flattenGoogleTrends(snap, region) {
   const block = (snap?.sources || []).find((s) => s.key === region);
@@ -2083,7 +2083,7 @@ export function flattenGoogleTrends(snap, region) {
       return {
         title,
         url: String(it?.url || ''),
-        // 上游只给 '2000+' / '100K+' 这种粗粒度文字 —— 保留原文，不解析成数字
+        // Upstream only gives coarse text like '2000+' / '100K+' -- keep the original text, don't parse it into a number
         traffic: String(it?.extra || ''),
         newsTitle: String(it?.newsTitle || ''),
         newsUrl: String(it?.newsUrl || ''),
@@ -2095,9 +2095,9 @@ export function flattenGoogleTrends(snap, region) {
     .filter(Boolean);
 }
 
-/** 面板：Google 每日搜索趋势（按区域切换） */
+/** Panel: Google daily search trends (region switch) */
 async function loadGoogleTrends() {
-  // 只取美国区（区域切换已去掉；中国大陆没有这个区域，geo=CN 实测 400）
+  // Only the US region is taken (the region switch was removed; mainland China has no such region, geo=CN measured 400)
   const region = 'US';
   const p = ensurePanel(shellMeta('googleTrends'));
   try {
@@ -2106,7 +2106,7 @@ async function loadGoogleTrends() {
     if (!rows.length) throw new Error(L('err.noRows'));
     const fetchedAt = Date.parse(snap?.fetchedAt);
     const skipped = (snap?.skipped || []).map((x) => x.region).filter(Boolean);
-    // 区域切换片：顺序沿用快照里 sources 的顺序（抓取脚本 REGIONS 的顺序）
+    // Region switch chips: order follows the snapshot's sources order (the fetch script's REGIONS order)
     const views = Object.fromEntries((snap?.sources || []).map((s) => [s.key, s.name]));
     p.status('', 'ok');
     mountBoard(p, {
@@ -2116,7 +2116,7 @@ async function loadGoogleTrends() {
         {
           label: L('col.keyword'),
           field: 'title',
-          // 没有条目级原文地址 —— 落点是"在 Google 上搜这个词"，那正是读者要做的
+          // No per-entry source address -- the destination is "search this term on Google", which is what the reader wants to do anyway
           cell: (r) => (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>` : esc(r.title)),
         },
         { label: L('col.hot'), field: 'traffic', cell: (r) => (r.traffic ? `<span class="tag">${esc(r.traffic)}</span>` : '—') },
@@ -2127,7 +2127,7 @@ async function loadGoogleTrends() {
           cell: (r) => (r.newsUrl ? `<a href="${esc(r.newsUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.newsTitle || r.newsSource)}</a>` : '—'),
         },
       ],
-      defaultSort: null, // 默认就是 Google 的名次（热度本来也只有粗粒度，排序没意义）
+      defaultSort: null, // Default is Google's rank (heat is coarse-grained anyway, so sorting is meaningless)
       searchFields: ['title', 'newsTitle', 'newsSource'],
       placeholder: L('ui.searchNews'),
       transform: withRank,
@@ -2148,17 +2148,17 @@ async function loadGoogleTrends() {
 }
 
 /* ================================================================== */
-/* 面板 10：最新发布的模型（models.dev，体积大 → 点击才加载）             */
+/* Board 10: latest released models (models.dev, large → click to load)             */
 /* ================================================================== */
 
 const MODELS_DEV_URL = 'https://models.dev/api.json';
 
 /**
- * 把 models.dev 的 `provider → models` 嵌套结构摊平成模型数组。
+ * Flatten models.dev's `provider → models` nested structure into a model array.
  *
- * 为什么这个源值得单独处理：它是**唯一**带 `release_date` 的源，
- * 所以能做"最新发布"这种别处拿不到的榜。代价是体积 4.8MB，
- * 所以做成点击加载而不是进页面就拉。
+ * Why this source deserves special handling: it is the **only** source with `release_date`,
+ * so it can power a "latest releases" board found nowhere else. The cost is 4.8MB,
+ * so it loads on click rather than on page entry.
  */
 export function flattenModelsDev(json) {
   const out = [];
@@ -2178,7 +2178,7 @@ export function flattenModelsDev(json) {
       });
     }
   }
-  // 按发布日期降序；没有日期的排在最后（而不是被当成 1970 年排到开头）
+  // Descending by release date; undated models go last (not treated as 1970 and put at the top)
   return out.sort((a, b) => {
     if (!a.release && !b.release) return a.name.localeCompare(b.name);
     if (!a.release) return 1;
@@ -2187,7 +2187,7 @@ export function flattenModelsDev(json) {
   });
 }
 
-/** 价格格式化：$/百万 token，两位有效数字就够，不堆小数 */
+/** Price formatting: $/million tokens; two significant digits are enough, no pile of decimals */
 export function fmtCost(v) {
   if (!Number.isFinite(v)) return '—';
   if (v === 0) return L('ui.free');
@@ -2196,8 +2196,8 @@ export function fmtCost(v) {
 
 async function loadNewModels() {
   const p = ensurePanel(shellMeta('newmodels'));
-  // ★ 进页面就拉（4.8MB）—— 与 SWE-bench 同理：这一页只有这一张榜，
-  // 多一次点击只是多一步。
+  // ★ Fetch on page entry (4.8MB) -- same reasoning as SWE-bench: this page has only this one board,
+  // one more click is just one more step.
   p.status(L('st.loadingBig', { size: '4.8MB' }), 'loading');
   p.body(skeleton(6));
   {
@@ -2208,7 +2208,7 @@ async function loadNewModels() {
     ]);
       const allRows = flattenModelsDev(json);
       if (!allRows.length) throw new Error(L('err.noModels'));
-      // 只显示带发布日期的（"最新发布"这个榜的意义所在）
+      // Only show models with a release date (that's the point of the "latest releases" board)
       const rows = allRows.filter((r) => r.release);
         p.status('', 'ok');
       mountBoard(p, {
@@ -2219,7 +2219,7 @@ async function loadNewModels() {
           { label: L('col.provider'), cls: 'col-2', field: 'provider', cell: (r) => `<span class="tag">${esc(r.provider)}</span>` },
           { label: L('col.release'), field: 'release', cell: (r) => esc(r.release) },
           { label: L('col.context'), num: true, cls: 'col-2', field: 'context', cell: (r) => compact(r.context) ?? '—' },
-          // 价格排序要把"没价格"的排最后：applyBoardState 已经这么做了（空值恒最后）
+          // Price sorting must put "no price" last: applyBoardState already does (empty values always last)
           { label: L('col.priceIn'), num: true, cls: 'col-2', field: 'costIn', cell: (r) => fmtCost(r.costIn) },
           { label: L('col.priceOut'), num: true, cls: 'col-2', field: 'costOut', cell: (r) => fmtCost(r.costOut) },
         ],
@@ -2248,34 +2248,34 @@ async function loadNewModels() {
 }
 
 /* ================================================================== */
-/* 面板 11：SWE-bench（真实代码修复能力）                                */
+/* Board 11: SWE-bench (real code-fixing ability)                                */
 /* ================================================================== */
 
 /**
- * 数据在 `swe-bench.github.io` 仓库的 `data/leaderboards.json`（经 raw.githubusercontent，
- * CORS `*`）。这个文件 **4MB**，而且它把每个提交的**逐题明细**都塞在同一个文件里
- * （`resolved_instances` / `costs_to_complete` 等长数组）—— 我们只用到汇总字段。
- * 所以处理方式与 models.dev 一样：**点击才加载**，并且只取需要的字段。
+ * The data is `data/leaderboards.json` in the `swe-bench.github.io` repo (via raw.githubusercontent,
+ * CORS `*`). The file is **4MB**, and it stuffs each submission's **per-task details** into the same file
+ * (long arrays like `resolved_instances` / `costs_to_complete`) -- we only use the summary fields.
+ * So it's handled like models.dev: **click to load**, taking only the fields we need.
  *
- * ★ 量纲坑（已实测确认）：`resolved` 是**已经在 0–100 的百分数**（Verified 子榜最大 79.2，
- * 若按 0–1 比例解释则不可能超过 1）。所以展示时**直接用，不要再 ×100**。
- * 这个坑有测试盯着：见 trend.test.js 的「SWE-bench 的 resolved 不乘 100」。
+ * ★ Unit trap (confirmed by measurement): `resolved` is **already a percentage on 0–100** (the Verified sub-board maxes at 79.2,
+ * which would be impossible if interpreted as a 0–1 ratio). So on display **use it directly, don't ×100 again**.
+ * Tests watch this trap: see "SWE-bench's resolved is not multiplied by 100" in trend.test.js.
  */
 
 const SWE_BENCH_URL =
   'https://raw.githubusercontent.com/swe-bench/swe-bench.github.io/master/data/leaderboards.json';
 
-/** 想要哪个子榜（4MB 里只有 5 个，取名字最直白的那个） */
+/** Which sub-board to use (there are only 5 in the 4MB; take the one whose name is clearest) */
 export const DEFAULT_SWE_BOARD = 'Verified';
 
 /**
- * 从一个子榜里取出排在前面的一批。
+ * Take the top batch from one sub-board.
  *
- * 去重规则：同一个模型可能**多次提交**（不同日期/不同 agent），榜单站的原始列表是按
- * 提交时间排的，会出现同一个模型占好几行。这里按"模型名"取**最高分**那一次，
- * 因为读者要看的是"这个模型能做到多少"，不是"谁什么时候又交了一次"。
+ * Dedupe rule: the same model may have **multiple submissions** (different dates/agents), and the leaderboard site's raw list is ordered by
+ * submission time, so the same model can occupy several rows. Here we take each **model name**'s **highest score**,
+ * because readers want "how much this model can do", not "who submitted again when".
  */
-/** 数据里实际有哪些子榜（用于界面上的切换项，顺序按数据本身） */
+/** Which sub-boards actually exist in the data (for UI switch items, in data order) */
 export function sweBoardNames(boards) {
   return (boards || []).map((b) => String(b?.name || '')).filter(Boolean);
 }
@@ -2285,21 +2285,21 @@ export function rankSweBench(boards, boardName = DEFAULT_SWE_BOARD) {
   if (!board || !Array.isArray(board.results)) return [];
   const best = new Map();
   for (const r of board.results) {
-    // ★ 必须先挡掉 null/undefined/空串再 Number()：
-    // `Number(null)` 是 0 且 `Number.isFinite(0)` 为真 —— 直接用 Number 判断会把
-    // "没有成绩"的条目当成 **0 分**混进榜里（实测官方数据里确实有 resolved:null 的条目）。
+    // ★ Must guard against null/undefined/empty string before Number():
+    // `Number(null)` is 0 and `Number.isFinite(0)` is true -- using Number directly
+    // would let "no score" entries sneak into the board as **0 points** (measured: the official data really has resolved:null entries).
     const raw = r?.resolved;
     if (raw === null || raw === undefined || raw === '') continue;
     const score = Number(raw);
-    if (!Number.isFinite(score)) continue; // 非数字同样丢，不参与排名
+    if (!Number.isFinite(score)) continue; // Non-numbers are likewise dropped and don't take part in ranking
     const model = String(r.model_display || r.agent || '').trim();
     if (!model) continue;
     const row = {
       model,
-      // resolved 已是百分数（0–100），**不做任何换算**
+      // resolved is already a percentage (0–100), **no conversion**
       score,
       date: String(r.date || '').slice(0, 10),
-      // 同一个坑：Number(null) === 0，所以要先挡 null/空串
+      // The same trap: Number(null) === 0, so guard null/empty string first
       cost: r.cost === null || r.cost === undefined || r.cost === '' ? null : Number(r.cost),
       org: String(r.model_org || r.agent_org || '').trim(),
     };
@@ -2310,14 +2310,14 @@ export function rankSweBench(boards, boardName = DEFAULT_SWE_BOARD) {
 }
 
 async function loadSweBench(boardName = DEFAULT_SWE_BOARD) {
-  // 子榜切换已去掉：固定显示 DEFAULT_SWE_BOARD
+  // Sub-board switching was removed: always shows DEFAULT_SWE_BOARD
   const p = ensurePanel(shellMeta('swebench'));
 
-  // ★ 进页面就拉（4MB）。曾经是"点击才加载"，但那个按钮是**多余的仪式** ——
-  // 这一页只有这一张榜，读者既然点进来了就是要看它，多一次点击只是多一步。
-  // 代价是首屏要等 4MB（约 1–2 秒），所以状态行明说在拉什么、多大。
+  // ★ Fetch on page entry (4MB). It used to be "click to load", but that button was **a redundant ritual** --
+  // this page has only this one board; a reader who clicked in is here to see it, and one more click is just one more step.
+  // The cost is a 4MB wait for the first screen (~1–2 seconds), so the status line says what is being fetched and how big it is.
 
-  // 已加载：给子榜切换（5 个子榜）并渲染
+  // Loaded: offer sub-board switching (5 sub-boards) and render
   const render = (boards, current, updated) => {
     const rows = rankSweBench(boards, current);
     p.status('', 'ok');
@@ -2327,7 +2327,7 @@ async function loadSweBench(boardName = DEFAULT_SWE_BOARD) {
         { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
         { label: L('col.model'), field: 'model', cell: (r) => esc(r.model) },
         { label: L('col.org'), cls: 'col-2', field: 'org', cell: (r) => (r.org ? `<span class="tag">${esc(r.org)}</span>` : '') },
-        // resolved 已是 0–100 的百分数，**不乘 100**
+        // resolved is already a 0–100 percentage, **not multiplied by 100**
         { label: L('col.score'), num: true, field: 'score', cell: (r) => `${bar(r.score, rows[0].score)}${num(r.score, 1)}%` },
         { label: L('col.cost'), num: true, cls: 'col-2', field: 'cost', cell: (r) => (Number.isFinite(r.cost) ? `$${num(r.cost, 0)}` : '—') },
         { label: L('col.submitted'), cls: 'col-2', field: 'date', cell: (r) => esc(r.date || '—') },
@@ -2364,7 +2364,7 @@ async function loadSweBench(boardName = DEFAULT_SWE_BOARD) {
       if (!rankSweBench(boards, which).length) throw new Error(L('err.noBoardRows', { name: which }));
       render(boards, which, updated);
     } catch (e) {
-      // 没有"重试按钮"了：重试的路是页面底部的「刷新数据」（它清缓存后重画）
+      // There's no "retry button" anymore: the retry path is "refresh data" at the page bottom (clears cache then redraws)
       p.status(L('st.failed', { msg: e.message }) + L('st.retryRefresh'), 'err');
       p.body('');
     }
@@ -2374,29 +2374,29 @@ async function loadSweBench(boardName = DEFAULT_SWE_BOARD) {
 }
 
 /* ================================================================== */
-/* 面板：OpenRouter 模型用量榜                                          */
+/* Panel: OpenRouter model usage board                                          */
 /* ================================================================== */
 
 const OPENROUTER_RANKINGS_URL = 'https://openrouter.ai/api/frontend/v1/rankings/models';
 const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models';
 
 /**
- * OpenRouter 的用量榜 —— **数据形状与口径**（2026-09-30 实测，见 docs/trend-sources.md）
+ * OpenRouter's usage board -- **data shape and scope** (measured 2026-09-30, see docs/trend-sources.md)
  *
- * 接口给的是**按天的原始用量**：`{data: [{date, model_permaslug, variant,
- * total_prompt_tokens, total_completion_tokens, count, ...}]}`，
- * 7 天窗口、约 600 行。字段含义（不猜，都是实测确认的）：
+ * The API gives **raw usage by day**: `{data: [{date, model_permaslug, variant,
+ * total_prompt_tokens, total_completion_tokens, count, ...}]}`,
+ * a 7-day window, ~600 rows. Field meanings (not guessed; all confirmed by measurement):
  *
- *   · `model_permaslug` 才是**模型身份**；同一模型的 `standard` / `batch` / `free`
- *     是**三行**，把它们当三个模型排是错的（榜单上会出现 "(batch)" 这种条目）。
- *     所以下面按 model_permaslug 合并 —— 合并后也就自然没有了名字带 "(batch)" 的问题。
- *   · `rankingMetricValue` 恰好等于 `total_prompt_tokens + total_completion_tokens`
- *     （602/602 行相等，实测）。口径就是**按天 token 用量**，不是"请求数"、
- *     也不是 OpenRouter 榜单页那个"share"百分比。
- *   · 接口**不带模型显示名**，名字要另外取（见 openrouterNames）。
+ *   - `model_permaslug` is the **model identity**; `standard` / `batch` / `free` of the same model
+ *     are **three rows**, and ranking them as three models is wrong (entries like "(batch)" would show up on the board).
+ *     So below we merge by model_permaslug -- after merging, there's naturally no "(batch)"-suffixed name problem either.
+ *   - `rankingMetricValue` happens to equal `total_prompt_tokens + total_completion_tokens`
+ *     (602/602 rows equal, measured). The scope is **daily token usage**, not "request count",
+ *     and not OpenRouter's leaderboard-page "share" percentage.
+ *   - The API **carries no model display name**; names are fetched separately (see openrouterNames).
  *
- * 取最新一天的快照：`date` 是日粒度，同一天出现多次才是"一天内的多个样本"，
- * 目前每个模型每天恰好一行，所以"同一天取最大"是安全的。
+ * Take the snapshot of the latest day: `date` is day-granularity; multiple appearances on the same day are "multiple samples within a day",
+ * and today each model has exactly one row per day, so "take the max per day" is safe.
  */
 export function openrouterBoard(rows) {
   const list = Array.isArray(rows) ? rows : [];
@@ -2405,13 +2405,13 @@ export function openrouterBoard(rows) {
   const latest = list.reduce((m, r) => (String(r.date) > m ? String(r.date) : m), '');
   const byModel = new Map();
   for (const r of list) {
-    if (String(r.date) !== latest) continue; // 只要最新一天
+    if (String(r.date) !== latest) continue; // Only the latest day
     const key = String(r.model_permaslug || r.variant_permaslug || '').trim();
-    if (!key) continue; // 实测有 1 行空 slug（不是模型，是"未归属"的合计）
+    if (!key) continue; // Measured: 1 row has an empty slug (not a model, it's the "unattributed" total)
     const tokens = Number(r.rankingMetricValue ?? 0) || 0;
     const reqs = Number(r.count ?? 0) || 0;
     const cur = byModel.get(key) || { key, tokens: 0, requests: 0 };
-    // 同一模型的多个变体（standard/batch/free）在这里相加 —— 合并的正是那三行
+    // Multiple variants of the same model (standard/batch/free) are summed here -- that's merging exactly those three rows
     cur.tokens += tokens;
     cur.requests += reqs;
     byModel.set(key, cur);
@@ -2421,25 +2421,25 @@ export function openrouterBoard(rows) {
   if (!out.length) throw new Error(L('err.noBoard'));
   const sum = out.reduce((a, r) => a + r.tokens, 0) || 1;
   for (const r of out) r.share = (r.tokens / sum) * 100;
-  // 降序：榜的第一屏就该是最高的那些
+  // Descending: the first screen of the board should be the highest ones
   out.sort((a, b) => b.tokens - a.tokens || a.key.localeCompare(b.key));
   return { rows: out, date: latest, total: sum };
 }
 
 /**
- * 用量行的名字 —— 与 `/api/v1/models` 的连接。
+ * Names for usage rows -- joined with `/api/v1/models`.
  *
- * 为什么不直接显示 slug：榜上出现 `typesafe/jev-1.13-20260917` 这种事很常见，
- * 而清单里给的是 `Typesafe: Jev 1.13`。
+ * Why not just show the slug: it's common for the board to show things like `typesafe/jev-1.13-20260917`,
+ * while the catalog gives `Typesafe: Jev 1.13`.
  *
- * 匹配三级（实测覆盖率见 docs/trend-sources.md）：
- *   1. `id` 精确相等；
- *   2. `canonical_slug` 精确相等；
- *   3. 把用量行的日期后缀（`-20260910`）去掉后与 canonical_slug 去后缀相等。
+ * Three match levels (measured coverage in docs/trend-sources.md):
+ *   1. exact `id` match;
+ *   2. exact `canonical_slug` match;
+ *   3. strip the usage row's date suffix (`-20260910`) and compare with the canonical_slug stripped likewise.
  *
- * **返回 null 就是真的没有**，调用方回落到 slug —— 不编一个名字出来。
- * 清单只有 464 个模型（OpenRouter 的对话模型目录），而用量里含音频/视频/
- * embedding 等**不在该目录里**的模型，所以必然有一小部分解析不到。
+ * **null means it really isn't there**; the caller falls back to the slug -- don't invent a name.
+ * The catalog has only 464 models (OpenRouter's chat model directory), while usage includes audio/video/
+ * embedding models **not in that directory**, so a small fraction will inevitably not resolve.
  */
 export function openrouterNames(models) {
   const byId = new Map();
@@ -2456,7 +2456,7 @@ export function openrouterNames(models) {
     const name =
       byId.get(slug)?.name ??
       byCanon.get(slug)?.name ??
-      // 去日期后缀再匹配一次；`(batch)` 那条不优先取，优先要基座名
+      // Strip the date suffix and match once more; prefer the base name over the `(batch)` row
       (() => {
         const want = stripDate(slug);
         let hit = null;
@@ -2474,11 +2474,11 @@ export function openrouterNames(models) {
   };
 }
 
-/** 用量行的显示名：优先清单里的名字，取不到就回落成 slug 的主人/模型两段 */
+/** Display name for a usage row: prefer the catalog name, fall back to the slug's owner/model segments */
 export function openrouterLabel(slug, nameOf) {
   const name = nameOf?.(slug);
   if (name) return name;
-  // 回落：`vendor/model-20260910` → 去掉厂商前缀与日期，剩下的当名字
+  // Fallback: `vendor/model-20260910` → strip vendor prefix and date; what remains is the name
   const tail = String(slug).split('/').slice(1).join('/') || String(slug);
   return tail.replace(/-\d{8}$/, '');
 }
@@ -2487,7 +2487,7 @@ async function loadOpenRouter() {
   const p = ensurePanel(shellMeta('openrouter'));
   p.status(L('st.loadingBig', { size: '420KB + 760KB' }), 'loading');
   try {
-    // 两份数据：用量榜（主数据）+ 模型清单（只为了名字）
+    // Two data sets: the usage board (main data) + the model catalog (only for names)
     const [rankings, models] = await boardData('openrouter', () =>
       Promise.all([
         cachedJson('openrouter-rankings', OPENROUTER_RANKINGS_URL),
@@ -2507,7 +2507,7 @@ async function loadOpenRouter() {
     p.status('', 'ok');
     mountBoard(p, {
       rows: withNames,
-      // 数据是一个日窗口（day），"数据更新于"如实用它
+      // The data is a day window (day); use it honestly for "data updated at"
       note: L('st.updated', { time: fmtStamp(Date.parse(day) || Date.now()) }),
       cols: [
         { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
@@ -2515,7 +2515,7 @@ async function loadOpenRouter() {
           label: L('col.model'),
           field: 'label',
           cell: (r) =>
-            // 点名字去 OpenRouter 上的模型页；取不到名字的那几个用 slug 当链接文字
+            // Clicking a name goes to the model page on OpenRouter; those without a name use the slug as link text
             `<a href="https://openrouter.ai/${encodeURI(r.key)}" target="_blank" rel="noopener noreferrer">${esc(r.label)}</a>`,
         },
         {
@@ -2550,12 +2550,12 @@ async function loadOpenRouter() {
         meta: (r) =>
           `<span class="tag">${compact(r.tokens) ?? '—'} tokens</span>` +
           `<span class="tag">${compact(r.requests) ?? '—'} ${L('col.orRequests')}</span>` +
-          // 取不到清单名字的标一个 slug 标签：既不藏起来，也不假称它有名字
+          // Rows with no catalog name get a slug tag: neither hidden nor falsely claimed to have a name
           (r.named ? '' : `<span class="tag">${L('ui.orSlugOnly')}</span>`),
         link: (r) => `https://openrouter.ai/${encodeURI(r.key)}`,
       },
     });
-    // 总量放在面板状态行里：它是"这是全站的盘"这个事实的一半
+    // The total goes in the panel status line: it's half of the fact that "this is the whole-site picture"
     p.status(L('st.orTotal', { total: compact(total) ?? '—', date: day }), 'ok');
   } catch (e) {
     p.status(L('st.failed', { msg: e.message }), 'err');
@@ -2564,52 +2564,52 @@ async function loadOpenRouter() {
 }
 
 /* ================================================================== */
-/* 面板：OpenRouter 的四张榜（上升 / 机构 / 性能 / 应用）              */
+/* Panel: OpenRouter's four boards (climbing / authors / performance / apps)              */
 /* ================================================================== */
 
 const OR_API = 'https://openrouter.ai/api/frontend/v1';
 
 /**
- * `climbing` / `breakouts` 的 `changePercent` **单位不一样**（实测，必须分开处理）
+ * `changePercent` for `climbing` / `breakouts` has **different units** (measured; must be handled separately)
  *
- * 同一个响应里：`climbing` 给的是**百分数**（359.85 = +359.85%），
- * `breakouts` 给的是**比率**（3.57 = +357%）。看着数值差不多，乘 100 之后就差
- * 两个数量级 —— 混在一起排，突破榜会整条被排到上升榜末尾，而页面上不会报错，
- * 只会看起来"突破榜怎么都这么小"。
+ * In the same response: `climbing` gives a **percentage** (359.85 = +359.85%),
+ * `breakouts` gives a **ratio** (3.57 = +357%). The numbers look similar, but after multiplying by 100 they differ
+ * by two orders of magnitude -- mixed together in ranking, the breakouts board would be pushed to the bottom of the climbing board,
+ * with no page error, just "why are all the breakouts so small?".
  *
- * 所以每个子榜自带单位标记：`kind` 只有 `climbing` 是百分数，其余按比率算。
- * 需要证据时看两榜的分布：climbing 几十~几百、breakouts 0.0x~3.5，量级分得很开。
+ * So each sub-board carries a unit marker: `kind` is a percentage only for `climbing`, the rest are ratios.
+ * For evidence, look at both distributions: climbing is tens to hundreds, breakouts 0.0x~3.5 -- very different magnitudes.
  */
 export function growthPct(v, kind) {
-  // ★ 先挡空值再 Number()：`Number(null)` 与 `Number('')` 都是 **0**（有限数），
-  // 直接转会把"上游没给增幅"变成"增幅 0%"，于是这种行会混进榜里假装有数据。
-  // 合法结果是 0（真的没涨），但那是**上游给了 0**，不是"没给"。
+  // ★ Guard empty values before Number(): `Number(null)` and `Number('')` are both **0** (finite),
+  // direct conversion turns "upstream gave no change" into "change 0%", so those rows sneak into the board pretending to have data.
+  // A legitimate result is 0 (really no change), but that's **upstream giving 0**, not "not given".
   if (v === null || v === undefined || v === '') return null;
   const n = Number(v);
   if (!Number.isFinite(n)) return null;
   return kind === 'climbing' ? n : n * 100;
 }
 
-/** 上升榜的行：climbing / breakouts 共用，唯一的差别就是 changePercent 的单位 */
+/** Climbing board rows: shared by climbing / breakouts; the only difference is changePercent's unit */
 export function rankClimbing(list, kind) {
   const rows = (Array.isArray(list) ? list : [])
     .map((r) => ({
       slug: String(r.variantPermaslug || ''),
       tokens: Number(r.weeklyTokens) || 0,
       prev: Number(r.prevWeeklyTokens) || 0,
-      // 单位换算在这里一次性做掉，下游只管 %（见 growthPct 的说明）
+      // Unit conversion is done once here; downstream only deals with % (see growthPct's note)
       growth: growthPct(r.changePercent, kind),
     }))
     .filter((r) => r.slug && r.growth !== null && r.tokens > 0);
-  // 按增幅降序 —— 上游给的这个数组**不是**按增幅排的（实测 breakouts 是乱的）
+  // Descending by change -- the array upstream gives is **not** sorted by change (measured: breakouts is scrambled)
   rows.sort((a, b) => b.growth - a.growth || b.tokens - a.tokens);
   return rows;
 }
 
 /**
- * 厂商（机构）份额。
- * `share` 上游给的是 0~1 的比例（0.2272 = 22.7%），`changePercent` 是**比率**
- * （0.0289 = +2.9%，注意不是 289%）—— 与 climbing 的单位又不同，实测确认。
+ * Provider (organization) share.
+ * `share` from upstream is a 0–1 ratio (0.2272 = 22.7%), while `changePercent` is a **ratio**
+ * (0.0289 = +2.9%, note not 289%) -- a different unit from climbing again, confirmed by measurement.
  */
 export function rankAuthors(list) {
   return (Array.isArray(list) ? list : [])
@@ -2623,7 +2623,7 @@ export function rankAuthors(list) {
     .sort((a, b) => b.tokens - a.tokens);
 }
 
-/** 性能榜：延迟与吞吐两个视角，各自按"越小/越大越好"降序 */
+/** Performance board: latency and throughput views, each sorted by "smaller/larger is better" */
 export function rankPerformance(list, view) {
   const rows = (Array.isArray(list) ? list : [])
     .map((r) => ({
@@ -2638,13 +2638,13 @@ export function rankPerformance(list, view) {
       providers: Number(r.provider_count) || 0,
     }))
     .filter((r) => r.slug);
-  // 延迟：快在前（升序）；吞吐：快在前（降序）。缺值的行丢给调用方按"空值最后"处理
+  // Latency: fast first (ascending); throughput: fast first (descending). Rows missing values go to the caller's "empty last" handling
   if (view === 'throughput') rows.sort((a, b) => (b.throughput ?? -1) - (a.throughput ?? -1));
   else rows.sort((a, b) => (a.latency ?? Infinity) - (b.latency ?? Infinity));
   return rows;
 }
 
-/** 应用榜：day / week 两个窗口，按 token 用量排序 */
+/** Apps board: day / week windows, sorted by token usage */
 export function rankApps(list) {
   return (Array.isArray(list) ? list : [])
     .map((r) => ({
@@ -2661,15 +2661,15 @@ export function rankApps(list) {
 }
 
 /**
- * 多模态用量榜：图像 / 视频 / 语音三个端点。
+ * Multimodal usage board: image / video / speech endpoints.
  *
- * ★ 形状**不完全一样**（实测确认）：三个都是 `{x, ys}` 的时间序列，
- * 但 `video-output-hours` 与 `stt-transcript-characters` **多套一层** ——
- * 是 `{data:{data:[…]}}` 而不是 `{data:[…]}`。按同一种形状解析的话，
- * 后两个只会得到一行（把 `data` 当成模型映射，取到 `cachedAt` 这种键），
- * 页面上表现为"只有一个模型的榜"，不报错。
+ * ★ The shapes **aren't quite the same** (confirmed by measurement): all three are `{x, ys}` time series,
+ * but `video-output-hours` and `stt-transcript-characters` have **one extra wrapper** --
+ * `{data:{data:[…]}}` instead of `{data:[…]}`. Parsing them with the same shape,
+ * the last two would yield only one row (treating `data` as a model map and picking up keys like `cachedAt`),
+ * looking on the page like "a board with only one model", with no error.
  *
- * 取**最后一个点**作为当前值；`Others` 是上游的合计桶（不是模型），排除。
+ * Take the **last point** as the current value; `Others` is upstream's total bucket (not a model), excluded.
  */
 export function flattenMedia(json, { exclude = ['Others'] } = {}) {
   const series = Array.isArray(json?.data) ? json.data : json?.data?.data;
@@ -2683,19 +2683,19 @@ export function flattenMedia(json, { exclude = ['Others'] } = {}) {
   return rows.sort((a, b) => b.value - a.value);
 }
 
-/** 取名字的小工具：OpenRouter 的四张榜都要显示名，走同一个连接 */
+/** Small name-lookup helper: all four OpenRouter boards need display names, and share one lookup */
 function orNameOf(models) {
   return openrouterNames(models?.data);
 }
 
-/** 面板：OpenRouter 上升榜（climbing / breakouts 两个子榜） */
+/** Panel: OpenRouter climbing board (climbing / breakouts sub-boards) */
 async function loadOrTrends() {
-  const view = 'climbing'; // 子榜切换已去掉
+  const view = 'climbing'; // Sub-board switching was removed
   const p = ensurePanel(shellMeta('orTrends'));
   try {
-    // ★ payload 本身就是数组（live fallback 的 Promise.all 产出的 [disc, models]）
-    //    —— 外层再解构会把 disc/models/time 错位（disc 拿到整个数组）。
-    //    先接住 [payload, updated]，再把 payload 拆成 disc/models。
+    // ★ The payload itself is an array (live fallback's Promise.all produces [disc, models])
+    //    -- destructuring one more level would misalign disc/models/time (disc would get the whole array).
+    //    First take [payload, updated], then split payload into disc/models.
     const [orPayload, updated] = await Promise.all([
       boardData('orTrends', () =>
         Promise.all([
@@ -2749,7 +2749,7 @@ async function loadOrTrends() {
   }
 }
 
-/** 面板：OpenRouter 机构份额 */
+/** Panel: OpenRouter provider share */
 async function loadOrAuthors() {
   const p = ensurePanel(shellMeta('orAuthors'));
   try {
@@ -2794,9 +2794,9 @@ async function loadOrAuthors() {
   }
 }
 
-/** 面板：OpenRouter 性能榜（延迟 / 吞吐两个子榜） */
+/** Panel: OpenRouter performance board (latency / throughput sub-boards) */
 async function loadOrPerformance() {
-  const view = 'latency'; // 子榜切换已去掉
+  const view = 'latency'; // Sub-board switching was removed
   const p = ensurePanel(shellMeta('orPerf'));
   try {
     const [data, updated] = await Promise.all([
@@ -2846,14 +2846,14 @@ async function loadOrPerformance() {
 }
 
 /* ================================================================== */
-/* 面板：OpenRouter 模型库（全量目录：价格 / 上下文 / 模态 / 上线时间）  */
+/* Panel: OpenRouter model catalog (full catalog: price / context / modalities / launch date)  */
 /* ================================================================== */
 
 /**
- * `/api/v1/models`（~762KB、约 460 个模型）→ 面板行。
- * 价格从"每 token 美元"（字符串）换算成"每百万 token 美元"（数字）：
- * `"0.000002"` → 2（fmtCost 显示成 `$2`，0 显示成"免费"）。
- * 缺失字段一律 null —— 空值恒排最后，不冒充 0 分 / 0 价 / 0 上下文。
+ * `/api/v1/models` (~762KB, ~460 models) → panel rows.
+ * Price is converted from "dollars per token" (string) to "dollars per million tokens" (number):
+ * `"0.000002"` → 2 (fmtCost shows `$2`, 0 shows "free").
+ * Missing fields are always null -- empty values always sort last, never masquerading as 0 points / 0 price / 0 context.
  */
 export function flattenOrCatalog(json) {
   const perM = (v) => {
@@ -2875,7 +2875,7 @@ export function flattenOrCatalog(json) {
       slug: String(m.canonical_slug || m.id),
     });
   }
-  // 上线日期降序，没日期的排最后（与 flattenModelsDev 同一约定：不把缺日期当 1970）
+  // Descending by launch date; undated models go last (same convention as flattenModelsDev: don't treat missing dates as 1970)
   return out.sort((a, b) => {
     if (!a.release && !b.release) return a.name.localeCompare(b.name);
     if (!a.release) return 1;
@@ -2884,7 +2884,7 @@ export function flattenOrCatalog(json) {
   });
 }
 
-/** 模型库的挂载：新鲜数据与回退快照共用一份配置，只差那行"快照声明" */
+/** Mounting the model catalog: fresh data and fallback snapshot share one config, differing only in the "snapshot declaration" line */
 function mountOrCatalog(p, rows, note) {
   mountBoard(p, {
     rows,
@@ -2923,27 +2923,27 @@ function mountOrCatalog(p, rows, note) {
 }
 
 /**
- * 面板：OpenRouter 模型库。与"用量榜"互补 —— 那边回答"谁在被用"，
- * 这边回答"有什么可用的、多少钱"。浏览器直连（CORS `*`，实测 2026-09-30），
- * 762KB 与 models.dev（4.8MB）/ SWE-bench（4MB）同属"进页面就拉"的量级。
+ * Panel: OpenRouter model catalog. Complements the "usage board" -- that one answers "who is being used",
+ * this one answers "what is available and how much does it cost". Direct browser fetch (CORS `*`, measured 2026-09-30),
+ * 762KB is the same "fetch on page entry" order of magnitude as models.dev (4.8MB) / SWE-bench (4MB).
  */
 async function loadOrCatalog() {
   const p = ensurePanel(shellMeta('orCatalog'));
   p.status(L('st.loadingBig', { size: '0.76MB' }), 'loading');
   p.body(skeleton(6));
   try {
-    // 与其它 OpenRouter 面板共用同一个缓存键：同一标签页里逛完整组只拉一次
+    // Shares one cache key with the other OpenRouter panels: browsing the whole group in one tab fetches once
     const json = await boardData('orCatalog', () => cachedJson('openrouter-models', OPENROUTER_MODELS_URL));
     const rows = flattenOrCatalog(json);
     if (!rows.length) throw new Error(L('err.noModels'));
     writeSnapshot('or-catalog', rows);
-    // 抓取时刻：缓存条目自带写入时间 t —— 命中缓存时是当初拉取的时刻，
-    // 未命中则是刚才（cachedJson 刚写进去），两种情况下它都是真话
+    // Capture time: the cache entry carries its write time t -- on a cache hit it's the original fetch time,
+    // on a miss it's just now (cachedJson just wrote it); either way it tells the truth
     const entry = readCacheEntry('openrouter-models', CACHE_TTL_MS);
     p.status('', 'ok');
     mountOrCatalog(p, rows, L('st.updated', { time: fmtStamp(entry?.t ?? Date.now()) }));
   } catch (e) {
-    // 上游读不动：回退本浏览器最后一次成功抓取的快照（照实标时刻，不装新数据）
+    // Upstream unreadable: fall back to this browser's last successful fetch snapshot (label the time honestly, don't fake new data)
     const snap = readSnapshot('or-catalog');
     if (snap && Array.isArray(snap.v) && snap.v.length) {
       p.status('', 'warn');
@@ -2955,9 +2955,9 @@ async function loadOrCatalog() {
   }
 }
 
-/** 面板：OpenRouter 应用榜 + 多模态用量（三个子榜） */
+/** Panel: OpenRouter apps board + multimodal usage (three sub-boards) */
 async function loadOrApps() {
-  const view = 'day'; // 子榜切换已去掉
+  const view = 'day'; // Sub-board switching was removed
   const p = ensurePanel(shellMeta('orApps'));
   const views = { day: 'p.orApps.day', week: 'p.orApps.week', image: 'p.orApps.image', video: 'p.orApps.video', audio: 'p.orApps.audio' };
   try {
@@ -2965,14 +2965,14 @@ async function loadOrApps() {
     const url = isMedia
       ? `${OR_API}/rankings/${view === 'image' ? 'image-output' : view === 'video' ? 'video-output-hours' : 'stt-transcript-characters'}`
       : `${OR_API}/rankings/apps`;
-    // ★ 同 orTrends：payload 是数组，先接整体再拆（见那里）。
+    // ★ Same as orTrends: the payload is an array; take the whole first, then split (see there).
     const [appsPayload, updated] = await Promise.all([
       boardData('orApps', () => Promise.all([cachedJson(`or-${view}`, url), cachedJson('openrouter-models', OPENROUTER_MODELS_URL)])),
       snapTime('orApps'),
     ]);
     const [raw, models] = appsPayload;
     const nameOf = orNameOf(models);
-    // 单位三者不同：图像按张、视频按**小时**（上游给的就是小时）、语音按字符
+    // The three units differ: images per image, video per **hour** (upstream gives hours), speech per character
     const mediaUnit = view === 'image' ? L('ui.orImages') : view === 'video' ? L('ui.orHours') : L('ui.orChars');
 
     let rows;
@@ -3031,17 +3031,17 @@ async function loadOrApps() {
 }
 
 /* ================================================================== */
-/* 启动                                                                */
+/* Startup                                                                */
 /* ================================================================== */
 
 /**
- * 面板注册表 —— 键就是 `BOARD_IDS` 里的 id，值是一个启动函数。
+ * Panel registry -- keys are ids from `BOARD_IDS`, values are start functions.
  *
- * 用**映射**而不是数组：面板页靠 id 指名要跑哪一个，数组就只能按下标取，
- * 而"第 5 个"这种说法一旦有人调整顺序就会静默错位（跑出别的面板，页面不报错）。
+ * A **map** rather than an array: panel pages name which to run by id; an array could only be indexed,
+ * and "the 5th one" would silently misalign as soon as someone reorders (running another panel, no page error).
  */
 /* ================================================================== */
-/* 面板：2026-10-28 新增 5 榜                                            */
+/* Panel: 5 boards added 2026-10-28                                            */
 /* ================================================================== */
 
 const LMA_SNAP_URL = new URL('./data/lmarena.json', import.meta.url).href;
@@ -3055,13 +3055,13 @@ const STOCK_BAIDU_CN_SNAP_URL = new URL('./data/stock-baidu-cn.json', import.met
 const STOCK_BAIDU_HK_SNAP_URL = new URL('./data/stock-baidu-hk.json', import.meta.url).href;
 const STOCK_BAIDU_US_SNAP_URL = new URL('./data/stock-baidu-us.json', import.meta.url).href;
 
-/** LMArena 直连地址（datasets-server 带 Origin 时回显，浏览器可直连） */
+/** LMArena direct URL (datasets-server echoes Origin, so the browser can fetch directly) */
 const LMA_API =
   'https://datasets-server.huggingface.co/first-rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=text&split=latest';
 
 /**
- * LMArena 快照 → 面板行（导出给测试：与抓取脚本同一套字段口径）。
- * 上游 `rank` 是文本榜内的名次；缺 rank 时按 rating 降序兜底。
+ * LMArena snapshot → panel rows (exported for tests: same field scope as the fetch script).
+ * Upstream `rank` is the rank within the text board; when rank is missing, fall back to rating descending.
  */
 export function flattenLmarena(snap) {
   const items = Array.isArray(snap?.items) ? snap.items : [];
@@ -3078,7 +3078,7 @@ export function flattenLmarena(snap) {
     .sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || b.rating - a.rating);
 }
 
-/** 维基快照 → 面板行（中英合并，每条带 lang 标签） */
+/** Wiki snapshot → panel rows (zh+en merged, each with a lang tag) */
 export function flattenWikiTop(snap) {
   const out = [];
   for (const src of snap?.sources || []) {
@@ -3096,7 +3096,7 @@ export function flattenWikiTop(snap) {
   return out.sort((a, b) => (b.views ?? -1) - (a.views ?? -1));
 }
 
-/** App Store 快照 → 面板行 */
+/** App Store snapshot → panel rows */
 export function flattenAppStore(snap) {
   const items = Array.isArray(snap?.items) ? snap.items : [];
   return items
@@ -3110,7 +3110,7 @@ export function flattenAppStore(snap) {
     }));
 }
 
-/** Terminal-Bench 快照 → 面板行 */
+/** Terminal-Bench snapshot → panel rows */
 export function flattenTbench(snap) {
   const items = Array.isArray(snap?.items) ? snap.items : [];
   return items
@@ -3127,7 +3127,7 @@ export function flattenTbench(snap) {
     .sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
 }
 
-/** Product Hunt 快照 → 面板行 */
+/** Product Hunt snapshot → panel rows */
 export function flattenProductHunt(snap) {
   const items = Array.isArray(snap?.items) ? snap.items : [];
   return items
@@ -3142,20 +3142,20 @@ export function flattenProductHunt(snap) {
     }));
 }
 
-/* ---------------- 2026-12-21 股票榜（topic 'stock'，四个公开来源六张榜） ---------------- */
+/* ---------------- 2026-12-21 stock boards (topic 'stock', six boards from four public sources) ---------------- */
 
 const STOCK_XQ_SNAP_URL = new URL('./data/stock-xq.json', import.meta.url).href;
 
-/** 涨跌幅卡片值：颜色 + 箭头双通道（.delta.up/.down 在 site.css），空值显示 — */
+/** Change-percent card value: color + arrow dual channel (.delta.up/.down in site.css); empty shows — */
 export function stockDelta(pct) {
   if (!Number.isFinite(pct)) return '<span class="v-num">—</span>';
-  // .stock-delta 走 A 股习惯配色（site.css）：涨红 / 跌绿 / 平盘灰，仅股票榜使用
+  // .stock-delta follows A-share convention colors (site.css): up red / down green / flat gray, stock boards only
   const cls = pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
   const arrow = pct > 0 ? '▲' : pct < 0 ? '▼' : '';
   return `<span class="delta stock-delta ${cls}">${arrow} ${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
 }
 
-/** 同花顺快照 → 面板行 */
+/** Tonghuashun snapshot → panel rows */
 export function flattenStockThs(snap) {
   const items = Array.isArray(snap?.items) ? snap.items : [];
   return items
@@ -3172,7 +3172,7 @@ export function flattenStockThs(snap) {
     }));
 }
 
-/** 东方财富快照 → 面板行 */
+/** Eastmoney snapshot → panel rows */
 export function flattenStockEm(snap) {
   const items = Array.isArray(snap?.items) ? snap.items : [];
   return items
@@ -3188,7 +3188,7 @@ export function flattenStockEm(snap) {
     }));
 }
 
-/** 雪球热股榜快照 → 面板行（A/HK/US 混合，8 条；symbol 已带交易所前缀） */
+/** Xueqiu hot-stocks snapshot → panel rows (A/HK/US mixed, 8 entries; symbol already has an exchange prefix) */
 export function flattenStockXq(snap) {
   const items = Array.isArray(snap?.items) ? snap.items : [];
   return items
@@ -3207,7 +3207,7 @@ export function flattenStockXq(snap) {
     }));
 }
 
-/** 百度股市通快照 → 面板行（ab/hk/us 三个市场同一形状，market 只影响链接前缀） */
+/** Baidu Stock snapshot → panel rows (ab/hk/us markets share one shape; market only affects the link prefix) */
 export function flattenStockBaidu(snap, market) {
   const items = Array.isArray(snap?.items) ? snap.items : [];
   return items
@@ -3223,7 +3223,7 @@ export function flattenStockBaidu(snap, market) {
     }));
 }
 
-/** 股票榜的列定义（排序用）：名称 / 涨跌幅 / 热度或人气；各家后两列的字段名不同 */
+/** Column definitions for stock boards (for sorting): name / change percent / heat or popularity; the last two fields have different names per source */
 function stockCols(hotField, hotLabel) {
   return [
     { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
@@ -3233,7 +3233,7 @@ function stockCols(hotField, hotLabel) {
   ];
 }
 
-/** 百度股市通三张榜共用的卡片（行业板块 + 综合热度当标签，涨跌幅当大数字） */
+/** Shared card for Baidu Stock's three boards (industry sector + overall heat as tags, change percent as the big number) */
 function stockBaiduCard() {
   return {
     title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
@@ -3246,8 +3246,8 @@ function stockBaiduCard() {
 }
 
 /**
- * 面板骨架：这几个榜都是"一个 URL 一份快照"，形状不同但渲染套路一致
- * （列表 + 底部"数据更新于"），用一个小工厂收口，避免复制 5 份。
+ * Panel scaffolding: these boards are all "one URL, one snapshot"; shapes differ but the rendering pattern is the same
+ * (list + "data updated at" at the bottom), closed over by a small factory to avoid 5 copies.
  */
 function mountSnapshotPanel({ id, iconName, key, url, rows, baseNote, card, cols, limit }) {
   return async function load() {
@@ -3276,7 +3276,7 @@ function mountSnapshotPanel({ id, iconName, key, url, rows, baseNote, card, cols
   };
 }
 
-/** LMArena：直连优先（HF datasets-server 回显 Origin），失败回落快照 */
+/** LMArena: direct fetch preferred (HF datasets-server echoes Origin), fall back to snapshot on failure */
 async function loadLmarena() {
   const p = ensurePanel({ id: 'lmarena', iconName: 'trophy', title: L('p.lmarena.title') });
   let rows = [];
@@ -3326,7 +3326,7 @@ async function loadLmarena() {
   void live;
 }
 
-/** 直连回来的 first-rows → 与快照同形的 items（复用抓取脚本的口径） */
+/** first-rows from the direct fetch → items shaped like the snapshot (reuses the fetch script's scope) */
 function normalizeLmarenaLive(json) {
   const rows = Array.isArray(json?.rows) ? json.rows : [];
   return rows
@@ -3346,7 +3346,7 @@ function normalizeLmarenaLive(json) {
     .filter(Boolean);
 }
 
-/** 维基全球热词：直连优先（wikimedia CORS *，浏览器自带 UA），失败回落快照 */
+/** Wiki global top terms: direct fetch preferred (wikimedia CORS *, browser's own UA), fall back to snapshot on failure */
 async function loadWikiTop() {
   const p = ensurePanel({ id: 'wikiTop', iconName: 'file', title: L('p.wikiTop.title') });
   const LANGS = [{ code: 'zh', label: '中文维基' }, { code: 'en', label: '英文维基' }];
@@ -3360,7 +3360,7 @@ async function loadWikiTop() {
       const rows = wikiTopRows(await res.json(), code, label);
       if (rows.length) sources.push({ key: code, name: label, items: rows });
     } catch {
-      /* 单语种直连失败：留给快照兜底 */
+      /* Single-language direct fetch failed: leave it to the snapshot fallback */
     }
   }
   let updated = Date.now();
@@ -3375,9 +3375,9 @@ async function loadWikiTop() {
       return;
     }
   }
-  // ★ 分段：中英各取前 20，段内各自编号（2026-10-28）
-  //   英文维基的浏览量比中文高一个量级，混排会把中文那 20 条全挤到 40 行之外，
-  //   "中英两榜"就只剩一个榜可见 —— 所以按语种分段，段内按浏览量降序。
+  // ★ Segmented: take the top 20 Chinese and top 20 English, numbered separately within each segment (2026-10-28)
+  //   English Wikipedia's view counts are an order of magnitude higher than Chinese; mixing them would push all 20 Chinese entries past row 40,
+  //   leaving only one of the "two boards" visible -- so segment by language, sorted by views descending within each segment.
   const grouped = new Map();
   for (const src of sources) {
     const list = (src.items || [])
@@ -3405,7 +3405,7 @@ async function loadWikiTop() {
       { label: L('col.views'), num: true, field: 'views', cell: (r) => compact(r.views) ?? '—' },
     ],
     limit: 40,
-    // 名次由上面的分段逻辑给定，不再用 withRank 覆盖
+    // Ranks are assigned by the segmentation logic above; withRank no longer overwrites them
     note: Number.isFinite(updated) ? L('st.updated', { time: fmtStamp(updated) }) : '',
     card: {
       title: (r) => esc(r.title),
@@ -3416,14 +3416,14 @@ async function loadWikiTop() {
   });
 }
 
-/** 前一日 UTC（维基当日数据尚未结算），格式 Y/M/D */
+/** Previous day in UTC (Wikipedia's current-day data isn't settled yet), format Y/M/D */
 function wikiTopDay() {
   const d = new Date(Date.now() - 24 * 3600 * 1000);
   const p2 = (n) => String(n).padStart(2, '0');
   return `${d.getUTCFullYear()}/${p2(d.getUTCMonth() + 1)}/${p2(d.getUTCDate())}`;
 }
 
-/** 直连的维基响应 → 条目（与抓取脚本同一套过滤：去掉首页/特殊页） */
+/** Direct wiki response → entries (same filtering as the fetch script: drop main page/special pages) */
 function wikiTopRows(json, code, label, limit = 20) {
   const articles = json?.items?.[0]?.articles;
   if (!Array.isArray(articles)) return [];
@@ -3498,19 +3498,19 @@ const BOARD_LOADERS = {
   orPerf: () => loadOrPerformance(),
   orApps: () => loadOrApps(),
   swebench: () => loadSweBench(),
-  // 2026-10-16 新增三张榜（三张都走构建期快照，理由各不相同，见各自的注释段）
+  // Three boards added 2026-10-16 (all three use build-time snapshots for different reasons; see each comment block)
   hnTop: () => loadHnTop(),
   wikiAttention: () => loadWikiAttention(),
   googleTrends: () => loadGoogleTrends(),
-  // 视频/生活方式热榜：与 13 个中文热榜同一个加载器，读独立镜像快照
+  // Video/lifestyle hot lists: same loader as the 13 Chinese hot lists, reading separate mirror snapshots
   douyin: () => loadHotList('douyin', VIDEO_SNAP_URL, 'video-douyin'),
   xiaohongshu: () => loadHotList('xiaohongshu', VIDEO_SNAP_URL, 'video-xiaohongshu'),
-  // 2026-10-22：uapis 镜像的四家中文榜（同一份 video-boards.json）
+  // 2026-10-22: four Chinese boards from the uapis mirror (same video-boards.json)
   baidu: () => loadHotList('baidu', VIDEO_SNAP_URL, 'video-baidu'),
   v2ex: () => loadHotList('v2ex', VIDEO_SNAP_URL, 'video-v2ex'),
   qqnews: () => loadHotList('qqnews', VIDEO_SNAP_URL, 'video-qqnews'),
   kuaishou: () => loadHotList('kuaishou', VIDEO_SNAP_URL, 'video-kuaishou'),
-  // 2026-10-28 新增 5 榜
+  // 5 boards added 2026-10-28
   lmarena: () => loadLmarena(),
   tbench: mountSnapshotPanel({
     id: 'tbench',
@@ -3574,8 +3574,8 @@ const BOARD_LOADERS = {
       link: (r) => r.url,
     },
   }),
-  // ── 2026-12-21 股票榜（topic 'stock'）：全部走构建期快照（上游无 CORS 或
-  // 要求特殊头，浏览器直连不可行），fetch-stock-boards.mjs 定时抓取 ──
+  // ── 2026-12-21 stock boards (topic 'stock'): all use build-time snapshots (upstream has no CORS or
+  // requires special headers, so direct browser fetch isn't possible); fetch-stock-boards.mjs captures on a schedule ──
   stockXq: mountSnapshotPanel({
     id: 'stockXq',
     iconName: 'database',
@@ -3653,55 +3653,55 @@ const BOARD_LOADERS = {
 };
 
 /**
- * 逐个启动面板（不 await 彼此）：最慢的源不该挡住最快的源。
+ * Start panels one by one (not awaiting each other): the slowest source shouldn't block the fastest.
  *
- * 扁平页把"建骨架"与"拉数据"拆开：所有骨架先同步建好（零网络），
- * **只有默认选中的那一个**才去拉数。左右分栏之后右列一次只显示一个榜
- * （2026-10-20），所以其余面板在被选中之前根本不需要数据 —— 这里不再有
- * "滚到视口才拉"的观察器（那是"一页铺开 39 个面板"时代的产物）：
- * 选中哪个就拉哪个，滚动的永远是同一个面板内部。
+ * The flat page separates "build scaffolding" from "fetch data": all scaffolding is built synchronously first (zero network),
+ * and **only the default selected one** fetches. After the left/right split the right column shows only one board
+ * (2026-10-20), so other panels don't need data until selected -- there is no more
+ * "fetch when scrolled into viewport" observer here (that was a product of the "39 panels spread over one page" era):
+ * selecting one fetches it; scrolling always happens inside the same panel.
  *
- * 今天重型面板仍然值得懒加载（models.dev 4.8MB、SWE-bench 4MB、评测榜 46 页）：
- * 一个访客通常只看一两个榜，选中的那一个才付这份代价。
+ * Heavy panels still deserve lazy loading today (models.dev 4.8MB, SWE-bench 4MB, eval board 46 pages):
+ * a visitor usually views only one or two boards, and only the selected one pays that cost.
  */
 function startAll() {
-  // 页面指名的 panel 不存在 → 明着报，不要渲染一个空白页。
-  // 走到这里只会是页面写错 id 或 id 改过（`SITE_FILES` / 导航 / data-board 三处要一起改）
+  // The panel named by the page doesn't exist → report it plainly, don't render a blank page.
+  // Getting here only means the page wrote a wrong id or an id changed (`SITE_FILES` / nav / data-board must change together)
   if (!wantedIds.length) {
     panelsRoot.innerHTML =
       `<section class="panel"><p class="panel-status err">` +
       `${esc(L('err.unknownBoard', { id: requestedBoard }))}</p></section>`;
     return;
   }
-  // ① 建骨架：同步、无网络。面板的头像与标题因此立刻可见，页面有形状。
+  // 1) Build scaffolding: synchronous, no network. The panel's icon and title are immediately visible, so the page has shape.
   for (const id of wantedIds) ensurePanel(shellMeta(id));
-  // ② 触发加载：单面板页直接全加载（就一个）；扁平页只加载**默认选中的那一个**
-  //    （进页面就只看一个榜），其余面板等索引条点选时由 wireFilters 拉起来。
+  // 2) Trigger loading: the single-panel page loads all (only one); the flat page loads only **the default selected one**
+  //    (on page entry you view only one board), and the rest are started by wireFilters when selected in the index strip.
   if (SINGLE_BOARD) {
     for (const id of wantedIds) startLoader(id);
   } else {
     applyFilter();
-    // 2026-10-19 起默认无选中（每日视图）：不预载任何面板，选中时 wireFilters 拉起。
+    // Since 2026-10-19 default is no selection (daily view): preload no panels; wireFilters starts them when selected.
     if (filter.board !== '*') startLoader(filter.board);
   }
 }
 
-/** 已经跑过 loader 的面板 id（刷新时据此决定"原地重跑"还是"重新交给观察器"） */
+/** Panel ids whose loader has already run (used at refresh time to decide "rerun in place" vs "hand back to the observer") */
 const loaded = new Set();
-/** 正在拉取中的面板 id —— 挡住"观察器 + 深链接"对同一个面板重复发起 */
+/** Panel ids currently being fetched -- prevents "observer + deep link" from starting the same panel twice */
 const inflight = new Set();
 
-/** 跑一个面板的 loader，出错时**画进它自己那块面板**（不静默消失） */
+/** Run one panel's loader; on error **draw into that panel itself** (don't silently vanish) */
 function startLoader(id) {
-  if (inflight.has(id)) return; // 同一次加载不重复发起
+  if (inflight.has(id)) return; // Don't start the same load twice
   inflight.add(id);
   loaded.add(id);
   Promise.resolve()
     .then(() => BOARD_LOADERS[id]())
     .catch((e) => {
-      // 兜底：面板构造本身出错也要看得见。骨架已经在 DOM 里，往它里面写错误即可；
-      // 万一连骨架都没有（不该发生），**经由 attachPanel** 补一块 —— 不直接 appendChild，
-      // 那正是本站修过的"同 id 两个面板"缺陷（见 attachPanel 的注释）。
+      // Fallback: an error in constructing the panel itself must also be visible. The scaffolding is already in the DOM, so write the error into it;
+      // in the unlikely case there's no scaffolding at all, **via attachPanel** add one -- don't appendChild directly,
+      // that's exactly the "two panels with the same id" bug this site fixed (see attachPanel's comment).
       let el = panelsRoot.querySelector(`#panel-${id}`);
       if (!el) {
         el = document.createElement('section');
@@ -3715,32 +3715,32 @@ function startLoader(id) {
 }
 
 /**
- * 扁平页的交互总线：分类栏（索引条）的「只看这一个」。
+ * The flat page's interaction bus: the category bar (index strip)'s "view only this one".
  *
- * 索引条点某个榜 = **只看那一个**；再点一次同一片 = **取消选中**，
- * 落到"每日视图"（一句随机名言 + 历史上的今天图文）。
- * 2026-10-20 按 owner 要求：**进页面默认选中「微博热搜」**（有它就先看它，
- * 名言只在"什么都没选"时才出现）。面板骨架始终留在 DOM 里（切换只切显示，
- * 不销毁重建），右列永远只有一块 —— 这正是左右分栏要的形态。
+ * Clicking a board in the index strip = **view only that one**; clicking the same chip again = **deselect**,
+ * landing on the "daily view" (a random quote + this day in history, with images).
+ * 2026-10-20 per owner request: **on page entry, "Weibo hot searches" is selected by default** (if it exists, view it first;
+ * the quote only appears when "nothing is selected"). Panel scaffolding always stays in the DOM (switching only toggles display,
+ * never destroys/rebuilds), and the right column always has just one block -- exactly the shape the split layout wants.
  */
 export function initialBoard(_ids) {
-  // 优先级（2026-10-21）：URL hash 里点名了就用它（刷新/分享都能回到同一个榜），
-  // 没点名 → 默认选中微博热搜（2026-10-20 语义不变）。
-  // Node 测试环境没有 location —— 恒走默认值，签名保留（测试与调用点不动）。
+  // Priority (2026-10-21): if the URL hash names one, use it (refresh/share both return to the same board),
+  // if not named → default selected is Weibo hot searches (2026-10-20 semantics unchanged).
+  // Node test environments have no location -- always take the default; signature kept (tests and call sites unchanged).
   if (typeof location === 'undefined') return 'weibo';
   const fromHash = boardFromHash(location.hash);
   return fromHash ?? 'weibo';
 }
 
 /**
- * URL hash → 榜单选中态（**纯函数**，导出给测试）。
- *   · `#weibo` / `weibo` → 'weibo'（有效的面板 id，直接选中它）；
- *   · `#daily` → '*'（每日视图：名言 + 历史上的今天）；
- *   · `#panel-weibo` → 'weibo'（旧式深链接前缀，向后兼容）；
- *   · 空 / 不认识的 → null（调用方落回默认榜 —— 不猜、不硬造）。
- * 为什么 hash 用**裸面板 id** 而不是 `#panel-<id>`：DOM 里已有 id="panel-<id>"
- * 的元素，带前缀的 hash 会让浏览器在加载时跳着去对齐它；裸 id 不对应任何
- * 元素，定位完全交给选中逻辑。
+ * URL hash → board selection state (**pure function**, exported for tests).
+ *   - `#weibo` / `weibo` → 'weibo' (a valid panel id, select it directly);
+ *   - `#daily` → '*' (daily view: quote + this day in history);
+ *   - `#panel-weibo` → 'weibo' (old-style deep-link prefix, backward compatible);
+ *   - empty / unrecognized → null (the caller falls back to the default board -- no guessing, no forcing).
+ * Why the hash uses a **bare panel id** rather than `#panel-<id>`: the DOM already has elements with id="panel-<id>",
+ * and a prefixed hash makes the browser jump to align with it at load time; a bare id matches no
+ * element, leaving positioning entirely to the selection logic.
  */
 export function boardFromHash(raw, ids = BOARD_IDS) {
   const h = String(raw ?? '').replace(/^#/, '').trim();
@@ -3750,8 +3750,8 @@ export function boardFromHash(raw, ids = BOARD_IDS) {
   return ids.includes(bare) ? bare : null;
 }
 
-/** 把当前选中态写进 URL hash（replaceState：不滚动、不产生历史记录）。
- *  每日视图写 `#daily`（页面里真有 id="daily"，但 replaceState 不触发滚动）。 */
+/** Write the current selection state into the URL hash (replaceState: no scroll, no history entry).
+ *  The daily view writes `#daily` (there really is id="daily" in the page, but replaceState doesn't trigger scrolling). */
 function syncHash(board) {
   if (typeof history === 'undefined' || typeof location === 'undefined') return;
   const want = board === '*' ? '#daily' : `#${board}`;
@@ -3761,10 +3761,10 @@ function syncHash(board) {
 
 const filter = { board: initialBoard(wantedIds) };
 
-/** 收窄后该不该显示某个榜 —— 抽成纯函数便于测试（不碰 DOM） */
+/** Whether a board should be shown after narrowing -- extracted as a pure function for testing (no DOM) */
 export function boardVisible(id, f) {
   if (!BOARD_TAGS[id]) return false;
-  // 点了某个榜 → 只剩它（`*` / 缺省是全部）
+  // A board was clicked → only it remains (`*` / absent means all)
   if (f.board && f.board !== '*' && f.board !== id) return false;
   return true;
 }
@@ -3774,17 +3774,17 @@ function applyFilter() {
     const id = el.id.replace(/^panel-/, '');
     el.hidden = !boardVisible(id, filter);
   }
-  // 空主题段整段藏起来：只留一个空标题会让人以为"这一段坏了"
+  // Empty topic sections are hidden entirely: leaving an empty heading would make people think "this section is broken"
   for (const sec of document.querySelectorAll('.topic')) {
     const anyShown = [...sec.querySelectorAll('.panel')].some((p) => !p.hidden);
     sec.hidden = !anyShown;
   }
-  // 右列一次只放一个面板：选中态的"收窄"从"瀑布流里只剩一块"变成**常态**。
-  // `site.css` 的 `#panels.is-single` 因此是左右分栏右列的默认形态（定宽、居中）。
+  // The right column holds only one panel at a time: the selection's "narrowing" went from "only one block left in the waterfall" to **the norm**.
+  // `site.css`'s `#panels.is-single` is therefore the default shape of the split layout's right column (fixed width, centered).
   panelsRoot.classList.toggle('is-single', filter.board !== '*');
-  // ★ 每日视图：未选中（'*'）= 隐藏全部面板、显示 #daily（名言 + 历史今天）；
-  //   选中任一榜 = 反过来。进页面默认选中「微博热搜」，所以每日视图是"取消选中"
-  //   才出现的落点。单面板页（SINGLE_BOARD）没有 #daily，跳过。
+  // ★ Daily view: unselected ('*') = hide all panels, show #daily (quote + this day in history);
+  //   selecting any board = the reverse. On page entry Weibo hot searches is selected by default, so the daily view is the landing spot that appears only on "deselect"
+  //   that appears only then. The single-panel page (SINGLE_BOARD) has no #daily, so it skips this.
   const dailyEl = typeof document !== 'undefined' ? document.getElementById('daily') : null;
   if (dailyEl && !SINGLE_BOARD) {
     const showDaily = filter.board === '*';
@@ -3792,15 +3792,15 @@ function applyFilter() {
     panelsRoot.hidden = showDaily;
     if (showDaily) mountDaily();
   }
-  // 索引条的榜片：标出当前选中（不只靠颜色，还用 aria-pressed）。
-  // 默认态是"微博热搜被选中"，所以进页面就有一片是 on 的。
+  // Index-strip chips: mark the current selection (not only by color; also aria-pressed).
+  // The default state is "Weibo hot searches selected", so on page entry one chip is already on.
   for (const b of document.querySelectorAll('[data-jump]')) {
     const on = filter.board === b.getAttribute('data-jump');
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
-  // ★ 折叠态按钮文案：选中的片名；未选中（每日视图）回落到引导文案，不能空串
-  //   （空串会让按钮塌成只剩箭头，桌面/手机上看着像坏了）。
+  // ★ Collapsed-state button copy: the selected chip's name; when unselected (daily view) fall back to guidance copy, never an empty string
+  //   (an empty string would collapse the button to just an arrow, looking broken on desktop/mobile).
   const curName = document.querySelector('.idx-current .cur-name');
   if (curName) {
     const onChip = document.querySelector('.idx-chip.on');
@@ -3810,23 +3810,23 @@ function applyFilter() {
       : isEn ? 'Daily picks · select a board' : '每日精选 · 请选择一个榜单';
   }
 
-  // 选中态写进 URL（2026-10-21）：刷新/分享链接都能回到当前这个榜。
-  // 每日视图 → #daily；某个榜 → #<id>。replaceState 不产生历史记录、不滚动。
+  // Selection state is written into the URL (2026-10-21): refreshing/sharing the link returns to the current board.
+  // Daily view → #daily; a board → #<id>. replaceState creates no history entry and doesn't scroll.
   syncHash(filter.board);
 }
 
 /* ================================================================== */
-/* 每日视图（2026-10-19）：未选中任何榜时的默认落点                     */
-/*  · 名人名言 —— 静态 quotes.json（zh/en 各一组，进页面随机挑一句，   */
-/*    「换一句」原地重抽，不重拉文件）                                  */
-/*  · 历史上的今天 —— onthisday(-en).json 构建期快照（维基 REST 抓的，  */
-/*    浏览器 fetch 设不了 wikimedia 要求的 UA，只能走快照这条路）       */
+/* Daily view (2026-10-19): the default landing spot when no board is selected                     */
+/*  · Quote -- static quotes.json (one group for zh/en; pick one at random on page entry;   */
+/*   "another quote" redraws in place without refetching the file)                                  */
+/*  · This day in history -- onthisday(-en).json build-time snapshot (captured via Wikipedia REST,  */
+/*   since browser fetch can't set the UA wikimedia requires; only the snapshot path works)       */
 /* ================================================================== */
 
 let dailyMounted = false;
 
 function fmtDateStr(iso) {
-  // "2026-10-20" → "10 月 20 日"（en 页保持 ISO 原样即可，简单不引依赖）
+  // "2026-10-20" → "October 20" (the en page can keep ISO as-is; simple, no dependency)
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
   if (!m) return iso || '';
   return document.documentElement.lang === 'en' ? `${m[2]}/${m[3]}` : `${Number(m[2])} 月 ${Number(m[3])} 日`;
@@ -3837,19 +3837,19 @@ async function mountDaily() {
   if (!root) return;
   const q = (sel) => root.querySelector(sel);
 
-  // ---- 名言 ----
+  // ---- Quotes ----
   q('[data-daily-quote-title]').textContent = L('daily.quoteTitle');
   q('[data-daily-next]').textContent = L('daily.next');
   const nextBtn = q('[data-daily-next]');
   const renderQuote = () => {
     try {
-      // quotes.json 形如 {zh: [[text, author], ...], en: [[text, author], ...]}
+      // quotes.json looks like {zh: [[text, author], ...], en: [[text, author], ...]}
       const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
       const pick = (QUOTES[lang] || QUOTES.zh);
       const [text, author] = pick[Math.floor(Math.random() * pick.length)] || ['', ''];
       q('[data-daily-quote]').textContent = text;
       q('[data-daily-author]').textContent = author ? `—— ${author}` : '';
-    } catch { /* 名言缺了不影响历史卡 */ }
+    } catch { /* A missing quote doesn't affect the history card */ }
   };
   renderQuote();
   if (!nextBtn.dataset.wired) {
@@ -3857,10 +3857,10 @@ async function mountDaily() {
     nextBtn.addEventListener('click', renderQuote);
   }
 
-  // ---- 历史上的今天 ----
+  // ---- This day in history ----
   q('[data-daily-history-title]').textContent = L('daily.historyTitle');
   const grid = q('[data-daily-grid]');
-  if (dailyMounted) return; // 历史卡一次性渲染即可（快照内容不会变）
+  if (dailyMounted) return; // The history card only needs to render once (snapshot content never changes)
   dailyMounted = true;
   try {
     const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
@@ -3889,25 +3889,25 @@ function wireMobileIndex() {
   btn.type = 'button';
   btn.className = 'idx-current';
   btn.setAttribute('aria-expanded', 'false');
-  // 文案随 applyFilter() 同步；这里只给骨架（当前名 + 箭头）。
+  // Copy syncs with applyFilter(); here we only provide the skeleton (current name + arrow).
   btn.innerHTML =
     '<span class="cur-label"><span class="cur-name"></span></span>' +
     '<svg class="cur-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" ' +
     'stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
     'stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>';
-  // 兜底文案（applyFilter 首轮会覆盖成实际选中片；默认选中「微博热搜」，
-  // 所以正常情况下这个兜底只在极短的启动窗口里可见）
+  // Fallback copy (applyFilter's first pass overwrites it with the actually selected chip; default selected is "Weibo hot searches",
+  // so under normal conditions this fallback is visible only in the very brief startup window)
   btn.querySelector('.cur-name').textContent = isEn ? 'Daily picks · select a board' : '每日精选 · 请选择一个榜单';
   idx.prepend(btn);
-  // ★ 注入发生在 applyFilter 首轮之后（wireFilters 在 startAll 后才跑），
-  //   这里立即补一次同步，否则按钮停留在兜底文案直到下一次切换。
+  // ★ The injection happens after applyFilter's first pass (wireFilters runs only after startAll),
+  //   so sync once immediately here; otherwise the button stays on the fallback copy until the next switch.
   const onChip = idx.querySelector('.idx-chip.on');
   if (onChip) btn.querySelector('.cur-name').textContent = onChip.textContent.trim();
   btn.addEventListener('click', () => {
     const open = idx.classList.toggle('idx-open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
-  // 点面板外任意处收起（面板是 sticky 的，覆盖在内容上，给一个明确的退出）
+  // Click anywhere outside the panel to collapse it (the panel is sticky and overlays content; give an explicit way out)
   document.addEventListener('click', (e) => {
     if (!idx.classList.contains('idx-open')) return;
     if (e.target.closest('#board-index')) return;
@@ -3917,9 +3917,9 @@ function wireMobileIndex() {
 }
 
 /**
- * 一级分类的折叠状态（2026-10-22）：localStorage 里一组 topic slug。
- * 折叠是读者自己的偏好，刷新后应当保持 —— 存 localStorage
- * （sessionStorage 关掉浏览器就丢，"我明明折起来了"会反复失效）。
+ * Collapse state of top-level categories (2026-10-22): a set of topic slugs in localStorage.
+ * Collapsing is the reader's own preference and should persist across refreshes -- stored in localStorage
+ * (sessionStorage is lost when the browser closes, so "I collapsed it!" would keep failing).
  */
 const IDX_COLLAPSE_KEY = 'trend-idx-collapsed';
 
@@ -3936,11 +3936,11 @@ function writeCollapsedTopics(set) {
   try {
     localStorage.setItem(IDX_COLLAPSE_KEY, JSON.stringify([...set]));
   } catch {
-    /* 存不进就算了：本次点开仍然生效，只是刷新后不保持 */
+    /* If it can't be stored, so be it: this click still takes effect, it just won't persist across refreshes */
   }
 }
 
-/** 把折叠状态落到 DOM（class 控制显隐，aria-expanded 供读屏器） */
+/** Apply collapse state to the DOM (class controls show/hide, aria-expanded for screen readers) */
 function applyCollapse() {
   const set = readCollapsedTopics();
   for (const g of document.querySelectorAll('.idx-group[data-topic]')) {
@@ -3952,12 +3952,12 @@ function applyCollapse() {
 }
 
 function wireFilters() {
-  // ★ 手机折叠索引（≤560px，见 site.css 同名块）：39 个榜片横滚一屏只见 2 个，
-  // 改为「当前榜按钮 + 展开面板」。按钮与交互在这里注入；CSS 在桌面端把它整个
-  // display:none，所以宽屏行为完全不变。
+  // ★ Mobile collapsed index (≤560px, same-named block in site.css): with 39 chips, one screen of horizontal scrolling shows only 2,
+  // so it becomes "current-board button + expand panel". The button and interaction are injected here; CSS hides it entirely on desktop
+  // via display:none, so wide-screen behavior is completely unchanged.
   wireMobileIndex();
 
-  // 一级分类折叠：先落一次状态（刷新后保持），再绑定组头点击
+  // Top-level category collapse: apply state once (to persist across refresh), then bind group-header clicks
   applyCollapse();
   document.addEventListener('click', (e) => {
     const head = e.target.closest?.('[data-idx-toggle]');
@@ -3971,40 +3971,40 @@ function wireFilters() {
     applyCollapse();
   });
 
-  // ★ 绑在 `document` 而不是 `panelsRoot`：**索引条是 `#panels` 的兄弟**（构建期落在
-  //   它前面），不是它的子节点 —— 绑在 `panelsRoot` 上时，索引条里的榜片点下去
-  //   根本冒泡不到那里。这个缺陷页面上不报错，只表现为"点了没反应"。
+  // ★ Bound on `document`, not `panelsRoot`: **the index strip is a sibling of `#panels`** (placed before it at build time),
+  //   not a child of it -- bound on `panelsRoot`, clicking chips in the index strip
+  //   would never bubble there. This defect produces no page error, only "clicking does nothing".
   document.addEventListener('click', (e) => {
     const chip = e.target.closest?.('[data-jump]');
     if (!chip) return;
 
-    // 索引条：点某个榜 = 只看那一个；再点一次**取消选中**（落在每日视图）。
+    // Index strip: click a board = view only that one; click again = **deselect** (lands on the daily view).
     const id = chip.getAttribute('data-jump');
     filter.board = filter.board === id ? '*' : id;
     applyFilter();
-    // ★ 手机/平板：选完即收起索引面板（展开面板只是路过的中间态）。
+    // ★ Mobile/tablet: after choosing, collapse the index panel (the expanded panel is only a transient state).
     document.getElementById('board-index')?.classList.remove('idx-open');
     document.querySelector('.idx-current')?.setAttribute('aria-expanded', 'false');
-    // 右列换了一个榜：把它的数据拉起来。**不滚动页面** —— 宽屏下分类栏是
-    // 固定的左列、右列就在旁边，切榜时页面本来就停在顶部；滚动反而会让人
-    // 以为"跳页了"。面板的加载状态自己会说明（骨架 → 数据）。
+    // The right column switched to another board: fetch its data. **Don't scroll the page** -- on wide screens the category bar is
+    // a fixed left column with the right column beside it; switching boards the page is already at the top, and scrolling would make people
+    // think they "jumped pages". The panel's own loading state explains itself (scaffolding → data).
     if (filter.board !== '*') {
-      // 分类栏自己会在 39 个榜不够高时栏内滚动：把选中的那一片滚进可见区。
-      // ★ 手算 `scrollTop` 而不用 `scrollIntoView` —— 后者会连带滚动**页面**
-      //   本身（实测宽屏下点一下页面会往下挪 52px，看着像"跳页了"）。
-      //   这里只动那一栏的滚动位置，页面纹丝不动。
-      //   ★ 滚动目标（2026-10-20 晚）：PC 分类栏改成通高等高后，栏内滚动从
-      //   `.board-index` 挪到了 `.idx-groups` —— 谁真的纵向溢出就滚谁
-      //   （≤560 展开面板滚 .idx-groups、PC 也滚 .idx-groups、横滑条没有
-      //   纵向滚动时落到 .board-index 上，对它调 scrollTop 是无害 no-op）。
+      // The category bar scrolls internally when 39 boards don't fit: scroll the selected chip into view.
+      // ★ Compute `scrollTop` by hand instead of using `scrollIntoView` -- the latter also scrolls the **page**
+      //   itself (measured: on wide screens one click shifts the page down 52px, looking like a "page jump").
+      //   Here only that bar's scroll position changes; the page doesn't budge.
+      //   ★ Scroll target (2026-10-20 evening): after the PC category bar became equal-height, internal scrolling moved from
+      //   `.board-index` to `.idx-groups` -- scroll whatever actually overflows vertically
+      //   (≤560 the expanded panel scrolls .idx-groups, PC also scrolls .idx-groups, and the horizontal strip, having no
+      //   vertical scroll, lands on .board-index, where calling scrollTop is a harmless no-op).
       revealSelectedChip();
       if (!loaded.has(filter.board)) startLoader(filter.board);
     }
   });
 
-  // ── hash 变化 → 跟着切榜（2026-10-21）──
-  // 自己写的都是 replaceState（不触发 hashchange），所以这里只会由"手动改 URL /
-  // 前进后退"进来。无效 hash 不动作（保持当前），与当前相同也不动作（防重入）。
+  // ── hash change → switch board accordingly (2026-10-21) ──
+  // Everything we write is replaceState (doesn't fire hashchange), so this only happens from "manually editing the URL /
+  // back-forward". An invalid hash does nothing (keeps current); the same as current also does nothing (prevents re-entry).
   window.addEventListener('hashchange', () => {
     const b = boardFromHash(location.hash);
     if (b === null || b === filter.board) return;
@@ -4014,13 +4014,13 @@ function wireFilters() {
   });
 }
 
-/** 把当前选中的榜片滚进分类栏可见区（PC 栏内滚动；手机面板收起时无需）。 */
+/** Scroll the currently selected chip into the category bar's visible area (PC: internal bar scroll; mobile: not needed when the panel is collapsed). */
 function revealSelectedChip() {
   const chip = document.querySelector('.idx-chip.on');
   const idxEl = document.getElementById('board-index');
   if (!chip || !idxEl) return;
   const groupsEl = idxEl.querySelector('.idx-groups');
-  // 谁真的在纵向溢出就滚谁（PC 是 .idx-groups；横滑条没有纵向滚动则 no-op）
+  // Scroll whatever actually overflows vertically (PC: .idx-groups; the horizontal strip, having no vertical scroll, is a no-op)
   const scEl = groupsEl && groupsEl.scrollHeight > groupsEl.clientHeight + 1 ? groupsEl : idxEl;
   const cr = chip.getBoundingClientRect();
   const ir = scEl.getBoundingClientRect();
@@ -4029,8 +4029,8 @@ function revealSelectedChip() {
 }
 
 /**
- * 每个主题标题右侧的「刷新」已按 owner 要求移除（2026-10-20）：快照由定时任务
- * 每 2 小时刷新，页面不再提供"重新拉取"入口 —— 这里不再绑任何点击。
+ * The "refresh" on each topic heading's right was removed per owner request (2026-10-20): snapshots are refreshed by a scheduled job
+ * every 2 hours, and the page no longer offers a "refetch" entry -- nothing is bound to clicks here anymore.
  */
 
 if (panelsRoot) {

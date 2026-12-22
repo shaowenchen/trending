@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * 2026-12-21 股票榜（topic 'stock'，5 快照 3 来源）的解析器测试。
+ * Parser tests for the 2026-12-21 stock boards (topic 'stock', 5 snapshots, 3 sources).
  *
- * fixture 全部取自当日真实响应（只裁条数，字段逐字保留）。盯的是最容易
- * 静默坏掉的地方：
- *   · 同花顺：rise_and_fall 百分数 → changePct；rate 字符串人气值；
- *   · 东方财富：sc（SZ002467）→ secid 前缀（SH→1 其余→0）；行情缺失时留空不冒充；
- *   · 百度：pxChangeRate 文本 "+10.20%" → 数字；空名/空代码剔除；
- *   · 前端 flatten：链接拼装（同花顺 stockpage / 东财 quote / 百度 gushitong）。
+ * Fixtures are all from real responses that day (only item count trimmed; fields
+ * kept verbatim). It targets the spots most likely to fail silently:
+ *   - Tonghuashun: rise_and_fall percent -> changePct; rate string popularity value;
+ *   - Eastmoney: sc (SZ002467) -> secid prefix (SH->1, others->0); leave blank when quote missing, never fake;
+ *   - Baidu: pxChangeRate text "+10.20%" -> number; drop empty name/code;
+ *   - Frontend flatten: link assembly (Tonghuashun stockpage / Eastmoney quote / Baidu gushitong).
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -23,7 +23,7 @@ const t = (name, fn) => {
 
 console.log('\n股票榜解析器测试（2026-12-21）');
 
-/* ---------------- 同花顺 ---------------- */
+/* ---------------- Tonghuashun ---------------- */
 
 t('★ normalizeThs：真实响应 → 条目（rise_and_fall 百分数 / rate 字符串人气）', () => {
   const json = {
@@ -32,7 +32,7 @@ t('★ normalizeThs：真实响应 → 条目（rise_and_fall 百分数 / rate �
       stock_list: [
         { market: 33, code: '002268', rate: '681644.0', rise_and_fall: 7.5444, name: '电科网安', hot_rank_chg: 0, tag: { concept_tag: ['数字货币', '跨境支付(CIPS)'] }, order: 1 },
         { market: 33, code: '002086', rate: '611235.0', rise_and_fall: -6.9355, name: '东方海洋', hot_rank_chg: 3, tag: { concept_tag: ['预制菜'] }, order: 2 },
-        { code: '', name: '坏行' }, // 无代码 → 丢
+        { code: '', name: '坏行' }, // missing code -> drop
       ],
     },
   };
@@ -52,13 +52,13 @@ t('normalizeThs：空输入不炸、上限 50 条', () => {
   assert.equal(normalizeThs(many).length, 50);
 });
 
-/* ---------------- 东方财富 ---------------- */
+/* ---------------- Eastmoney ---------------- */
 
 t('★ normalizeEm：人气榜 + push2 行情 → 条目（sc 前缀 / 名字连接）', () => {
   const rankJson = { data: [
     { sc: 'SH601360', rk: 1 },
     { sc: 'SZ002467', rk: 2 },
-    { sc: 'BADCODE', rk: 3 }, // 非法 sc → 丢
+    { sc: 'BADCODE', rk: 3 }, // invalid sc -> drop
   ] };
   const quoteJson = { data: { diff: [
     { f2: 8.76, f3: 10.05, f12: '601360', f14: '三六零' },
@@ -79,13 +79,13 @@ t('★ normalizeEm：行情接口失败时名字留空、涨跌幅 null（不冒
   assert.equal(items[0].price, null);
 });
 
-/* ---------------- 百度股市通 ---------------- */
+/* ---------------- Baidu Stock ---------------- */
 
 t('★ normalizeBaidu：真实响应 → 条目（"+10.20%" 文本 → 数字，rank 自排）', () => {
   const json = { ResultCode: '0', Result: { list: { headers: [], body: [
     { name: '江淮汽车', pxChangeRate: '-0.72%', heat: '1938000', blockName: '商用车', code: '600418', exchange: 'SH' },
     { name: '协鑫集成', pxChangeRate: '+10.20%', heat: '1269000', blockName: '光伏设备', code: '002506', exchange: 'SZ' },
-    { name: '', code: '000001' }, // 空名 → 丢
+    { name: '', code: '000001' }, // empty name -> drop
   ] } } };
   const items = normalizeBaidu(json);
   assert.equal(items.length, 2);
@@ -101,7 +101,7 @@ t('normalizeBaidu：空输入不炸', () => {
   assert.deepEqual(normalizeBaidu({ Result: {} }), []);
 });
 
-/* ---------------- 前端 flatten：链接与形状 ---------------- */
+/* ---------------- Frontend flatten: links and shape ---------------- */
 
 const snap = (items) => ({ key: 'k', name: 'k', fetchedAt: '2026-12-21T00:00:00.000Z', items });
 
@@ -112,7 +112,7 @@ t('flattenStockThs：拼同花顺行情页链接', () => {
   assert.deepEqual(rows[0].concepts, ['数字货币']);
 });
 
-/* ---------------- 雪球（2026-12-21，公开 SSR 页） ---------------- */
+/* ---------------- Xueqiu (2026-12-21, public SSR page) ---------------- */
 
 t('★ normalizeXq：真实 SSR 页（含 :undefined）→ 8 条（HK 补前缀 / A 股保留 / 美股原样）', () => {
   const html =
@@ -173,7 +173,7 @@ t('★ stockDelta：涨跌用颜色 + 箭头双通道，空值不冒充', () => 
   assert.ok(stockDelta(null).includes('—'));
 });
 
-/* ---------------- 面板清单对齐 ---------------- */
+/* ---------------- Panel list alignment ---------------- */
 
 t('★ 六张股票榜都有：id / topic=stock / 来源 / 图标 / 快照 key', () => {
   const stockIds = BOARD_IDS.filter((id) => BOARD_TAGS[id]?.topic === 'stock');

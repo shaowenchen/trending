@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- ★ 2026-10-19 移动端标签页适配：favicon 全套（SVG 矢量 + PNG 回退 + iOS 主屏图标）
-     + PWA manifest + 双主题 theme-color（手机浏览器 UI 条跟站主题走，暗色为默认态）。
-     路径全相对（站点可能挂在子路径下），en/ 页用 ../ 前缀（构建不改写，双份各写各的）。 -->
+<!-- ★ 2026-10-19 mobile tab adaptation: full favicon set (SVG vector + PNG fallback + iOS home-screen icon)
+     + PWA manifest + dual theme-color (the mobile browser's UI bar follows the site theme, dark is the default).
+     All paths are relative (the site may be mounted under a subpath); the en/ page uses the ../ prefix (the build doesn't rewrite them; each copy writes its own). -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
@@ -13,45 +13,45 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#18191e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<!-- ★ 标题标签就是品牌词（2026-10-22 按 owner 要求去掉长描述）。 -->
+<!-- ★ The title tag is the brand word (long descriptions removed on 2026-10-22 at owner's request). -->
 <title>趋势大盘</title>
 <meta name="description" content="趋势大盘：把各家平台的模型榜单、开源生态与 AI 资讯收进一个页面。">
 <!--
-  单页站：39 个榜单全部在这一页上铺开（按主题六类分段），没有二级页面。
+  Single-page site: all 39 boards are laid out on this one page (split into six topic sections); there are no second-level pages.
 
-  页面里刻意**没有** canonical / og:url / 站长验证这类标记：它们的地址必须是
-  **绝对 URL**，而本站不写死域名（路径全用相对，见下）。GTM 与它们不同 ——
-  容器 ID 与部署地址无关，所以它**有**，由构建期落下（见 `src/site/gtm.js`）。
+  The page deliberately has **no** canonical / og:url / site verification tags: their addresses must be
+  **absolute URLs**, and this site doesn't hard-code a domain (all paths are relative, see below). GTM is different —
+  the container ID is independent of the deployment address, so it **does** have one, resolved at build time (see `src/site/gtm.js`).
 
-  路径全部是**相对路径**（`site.css` 而不是 `/site.css`）：站点既可能挂在
-  `https://<用户名>.github.io/<仓库>/` 下，也可能挂在自定义域名的根下，
-  相对路径两种都能用，不需要任何 BASE_PATH 配置，也就不存在"换个域名整站白屏"。
-  下面这行 base 标签把这些相对路径钉在**本文件所在目录**上，与访问地址怎么写无关
-  （少了它，`/index.html` 与 `/index.html/` 这类地址会解析到不同的目录）。
+  All paths are **relative** (`site.css` rather than `/site.css`): the site may be mounted under
+  `https://<username>.github.io/<repo>/` or at the root of a custom domain;
+  relative paths work for both, so no BASE_PATH config is needed, and there is no "change the domain and the whole site goes blank".
+  The base tag below pins these relative paths to **this file's directory**, regardless of how the address is written
+  (without it, addresses like `/index.html` and `/index.html/` resolve to different directories).
 
-  两个占位符由构建期落值（`src/site/nav.js`）：
-    · 索引条占位（按主题分组的 39 个榜）
-    · 主题分段占位（六个主题段的骨架，面板由 trend.js 挂进去）
-  两者的真值都只在 `assets/boards.js`（面板/主题清单）与 `assets/i18n.js`（文案）。
-  （这里刻意不写出占位符的字面量：注入是朴素的字符串替换，写在注释里也会被撑开。）
+  Two placeholders are resolved at build time (`src/site/nav.js`):
+    · the index bar placeholder (39 boards grouped by topic)
+    · the topic section placeholder (the skeleton of six topic sections; panels are mounted by trend.js)
+  Both sources of truth live only in `assets/boards.js` (panel/topic lists) and `assets/i18n.js` (copy).
+  (The placeholder literals are deliberately not written here: injection is naive string replacement, so even in a comment they would be expanded.)
 -->
 <base href="./">
-<!-- ★ 主题引导：必须在**样式表之前**、且是同步内联脚本（不是 module）。
-     摆在样式表之后就会先按默认暗色画一帧再翻成亮色 ——"先白后黑"就是这么来的。
-     正文由构建期落值（src/site/theme-boot.js → assets/theme.js 的 bootSnippet()），
-     所以 localStorage 的键与"什么算合法值"只有一处真值。 -->
+<!-- ★ Theme bootstrap: must come **before the stylesheet**, and be a synchronous inline script (not a module).
+     Placed after the stylesheet it would first paint one frame in the default dark theme then flip to light — that is where the "white then black" flash comes from.
+     The body is resolved at build time (src/site/theme-boot.js → bootSnippet() in assets/theme.js),
+     so the localStorage key and the "what counts as a valid value" rules have one source of truth. -->
 {{THEME_BOOT}}
 <link rel="stylesheet" href="site.css">
-<!-- 数据版本号（build-site 落值为最新快照 fetchedAt 的毫秒时间戳）：
-     trend.js 给 assets/data/*.json 的站内引用拼 ?v= 穿透浏览器/CDN 缓存，
-     数据不动版本不变，数据一更新 URL 必变。 -->
+<!-- Data version (resolved by build-site to the millisecond timestamp of the newest snapshot fetchedAt):
+     trend.js appends ?v= to in-site assets/data/*.json references to bust browser/CDN caches;
+     data unchanged = version unchanged; data updated = URL necessarily changes. -->
 <script>window.__TREND_DATA_V__="{{DATA_V}}";</script>
-<!-- Google Tag Manager：容器 ID 的唯一来源是 src/site/gtm.js，构建期落成真值。
-     放在 head 靠前的位置（早于页面绘制开始上报），与 Google 的建议一致。 -->
+<!-- Google Tag Manager: the container ID's sole source is src/site/gtm.js, resolved at build time.
+     Placed early in head (reporting starts before page paint), matching Google's recommendation. -->
 {{GTM}}
 </head>
 <body>
-<!-- GTM 的 noscript 回退，位置由 Google 规定：紧跟 <body> 开标签 -->
+<!-- GTM's noscript fallback, position required by Google: right after the opening <body> tag -->
 {{GTM_NOSCRIPT}}
 
 <header class="site-header">
@@ -61,22 +61,22 @@
 </header>
 
 <main class="wrap">
-  <!-- 页头左侧的 h1（nav.js 落）就是站点名；正文直接从分栏开始
-       （2026-10-22 按 owner 要求删掉了标题下的描述行）。
-       层次仍是三级：h1 站点名（在页头）/ h2 主题段 / h3 面板（trend.js 渲染）。 -->
+  <!-- The h1 at the header's left (emitted by nav.js) is the site name; the body starts straight at the columns
+       (the description line under the heading was removed on 2026-10-22 at owner's request).
+       The hierarchy is still three levels: h1 site name (in the header) / h2 topic section / h3 panel (rendered by trend.js). -->
 
-  <!-- 左右分栏（2026-10-20）：左列是**固定的分类栏**（39 个榜按主题分组，
-       点一个只看那一个；不做折叠、不跟随页面滚动），右列是正文（选中的榜 /
-       未选中时的每日视图）。窄屏（<1024px）退回上下布局：分类栏回到页头下方
-       那条可折叠的索引条（见 site.css 的断点）。 -->
+  <!-- Two-column layout (2026-10-20): the left column is a **fixed category bar** (39 boards grouped by topic;
+       click one to see only it; not collapsible, not scrolling with the page), and the right column is the main content (the selected board /
+       the daily view when nothing is selected). Narrow screens (<1024px) fall back to a stacked layout: the category bar becomes
+       the collapsible index bar below the header (see the breakpoints in site.css). -->
   <div class="home-layout">
   {{BOARD_INDEX}}
 
   <div class="home-main">
-  <!-- 每日视图（2026-10-19）：**未选中任何榜时的落点** —— 一句随机名言 +
-       历史上的今天图文卡。默认选中「微博热搜」，所以它平时是隐藏的；
-       把选中的那一片再点一次（取消选中）才会出现。
-       内容由 trend.js 的 mountDaily() 填充，骨架在这里只为 SSR 形状与无 JS 兜底。 -->
+  <!-- Daily view (2026-10-19): **where you land when no board is selected** — a random quote +
+       an on-this-day text-and-image card. "Weibo hot search" is selected by default, so it is normally hidden;
+       click the selected chip again (deselect) to reveal it.
+       Content is filled by trend.js's mountDaily(); the skeleton here exists only for SSR shape and no-JS fallback. -->
   <section id="daily" class="daily" hidden>
     <div class="daily-quote">
       <h2 class="daily-h2" data-daily-quote-title></h2>
@@ -91,9 +91,9 @@
     </div>
   </section>
 
-  <!-- 六个主题分段（模型榜 / 评测榜 / 社区生态 / 平台洞察 / 资讯 / 中文热榜）。
-       每段里的面板由 trend.js 运行时建骨架并懒加载：滚到视口附近才去上游取数，
-       否则进页面会同时开拉十几个源（其中三个是 4MB+ 的大体积榜）。 -->
+  <!-- Six topic sections (model boards / eval boards / community ecosystem / platform insights / news / Chinese hot boards).
+       The panels in each section are built at runtime by trend.js and lazy-loaded: upstream data is fetched only as you scroll near the viewport,
+       otherwise entering the page would open a dozen sources at once (three of them 4MB+ heavy boards). -->
   <div id="panels">
   {{BOARD_TOPICS}}
   </div>
