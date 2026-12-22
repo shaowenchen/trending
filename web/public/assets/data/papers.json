@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-21T22:23:10.030Z",
+ "fetchedAt": "2026-12-22T00:31:27.662Z",
  "payload": [
   {
    "paper": {
@@ -195,7 +195,7 @@
      "name": "carlosh93"
     },
     "summary": "Recent advances in vision-language models (VLMs) enable smart home systems to understand human activities. Collaborative inference keeps raw video local by sending an embedding from the device to the cloud. However, this embedding can still reveal identity, location, and links across recordings. We propose a privacy-preserving framework in which a small on-device VLM encoder learns to produce privacy-protected video embeddings for a frozen cloud VLM decoder that answers approved action and object questions. We introduce a Linkability Suppression Loss (LSL) that combines action conditioning and an explicit stopping rule to discourage same-recording matching, while action supervision and decoder consistency retain task information. Experiments on Charades and Toyota Smarthome show reduced identification and recording linkage for people excluded from encoder training and model selection. On Toyota, clip re-identification falls from 0.840 to 0.310, while action accuracy remains close to the baseline (0.626 versus 0.636). These privacy gains persist when attackers combine multiple clips or adapt the cloud decoder to recover private information. On Charades, the cloud decoder also answers approved questions not used during training.",
-    "upvotes": 7,
+    "upvotes": 8,
     "discussionId": "6b293f662adec445a3085b4f",
     "projectPage": "https://carloshinojosa.me/project/ppvlm/",
     "githubRepo": "https://github.com/carlosh93/ppvlm",
@@ -2385,7 +2385,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6196503cc256c81128c1d995/YaI5mFipIKLIniVWwkxza.png"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.30884.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6196503cc256c81128c1d995",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/1637735895678-6196503cc256c81128c1d995.jpeg",
@@ -2842,7 +2842,7 @@
      "name": "Icey444"
     },
     "summary": "Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks. Despite its effectiveness, the mechanism behind these improvements is poorly understood. In this work, we demystify TWI by systematically ablating each of its components at test time, during SFT and during RL across three representative frameworks (Thyme SFT, DeepEyes and Chain-of-Focus), on thirteen benchmarks and on a set of images evaluated at controlled resolutions, and further examine the reduced-input RL recipe of HART. Our findings narrow the scope of this paradigm. (i) On general benchmarks a trained model is on average at least as accurate without TWI, and on high-resolution images it retains most of the gain from grounding alone, without depending on the content of focus. (ii) Given a minimum input resolution to locate grounding, the performance gain of TWI grows with the resolution gap between the input image and the maximum pixels the focus step can provide. (iii) Proper crop feedback after grounding during training is required to improve grounding ability and retain the comparative advantage of TWI on high-resolution benchmarks. (iv) Current models use grounding regardless of need, with most grounding done on questions that they already answer correctly. Finally, controlled changes to training, made one level at a time in Thyme SFT and in RL with a reduced input, show that training the model to use grounding only where the input lacks detail reduces grounding with little or no loss of accuracy. Together, these findings recast TWI as a learned resolution gap-filling strategy rather than a general reasoning scaffold.",
-    "upvotes": 133,
+    "upvotes": 136,
     "discussionId": "6b28b204268fff30d90dc18e",
     "projectPage": "https://irisicy4.github.io/DemystifyingTWI/",
     "githubRepo": "https://github.com/Irisicy4/DemystifyingTWI",
@@ -3702,7 +3702,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/68de2b7e475f15d24760fbbb/IlZ_iyfOBpcndOmC3CCNM.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.20556.png",
-   "numComments": 4,
+   "numComments": 5,
    "submittedBy": {
     "_id": "68de2b7e475f15d24760fbbb",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/MmeRQA816X1TEvACZWUxC.png",
@@ -4361,7 +4361,7 @@
      "3D Gaussian Splatting reconstructions"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 116,
+    "githubStars": 124,
     "organization": {
      "_id": "5e63d8713071d5be688861b8",
      "name": "facebook",
@@ -4549,7 +4549,7 @@
      "multi-agent configuration"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 113,
+    "githubStars": 142,
     "organization": {
      "_id": "5e6aca39878b8b2bf9806447",
      "name": "google",
@@ -5276,7 +5276,7 @@
      "name": "renxiong"
     },
     "summary": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked. To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely. We built FEAL's virtual experiments from recorded measurements and instrument setups contributed by laboratories. Agents choose and perform measurements within a fixed budget, interpret the readings, and decide whether to report a result, investigate further, or stop and seek help. Scientists who have run the experiments review how the instruments behave and what counts as a successful run. We tested 12 models on 90 experiment families across 9 fields, with 2317 instances per model covering different specimens or operating conditions. GPT-6 Astra passed every instance in only 15/90 tasks, the highest task pass rate. Across all 90 experiments, 50.1% of classified model failures involved misreading measurements, mistaking artefacts for signal or drawing conclusions from too little evidence. In a separate audit of 2,800 runs across 14 experiments, 6.4% of runs showed safety violations by the agents. We release FEAL with 90 experiments and will work with more laboratories to extend the benchmark to the instruments they use and the failures they encounter.",
-    "upvotes": 54,
+    "upvotes": 55,
     "discussionId": "6b234e0f775ca18a581a42ee",
     "projectPage": "https://labs.scale.com/lab-first-exam",
     "organization": {
