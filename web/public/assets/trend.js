@@ -3054,6 +3054,9 @@ const STOCK_EM_SNAP_URL = new URL('./data/stock-em.json', import.meta.url).href;
 const STOCK_BAIDU_CN_SNAP_URL = new URL('./data/stock-baidu-cn.json', import.meta.url).href;
 const STOCK_BAIDU_HK_SNAP_URL = new URL('./data/stock-baidu-hk.json', import.meta.url).href;
 const STOCK_BAIDU_US_SNAP_URL = new URL('./data/stock-baidu-us.json', import.meta.url).href;
+const STOCK_LHB_SNAP_URL = new URL('./data/stock-lhb.json', import.meta.url).href;
+const STOCK_ZT_SNAP_URL = new URL('./data/stock-zt.json', import.meta.url).href;
+const FINANCE_FLASH_SNAP_URL = new URL('./data/finance-flash.json', import.meta.url).href;
 
 /** LMArena direct URL (datasets-server echoes Origin, so the browser can fetch directly) */
 const LMA_API =
@@ -3221,6 +3224,73 @@ export function flattenStockBaidu(snap, market) {
       blockName: String(x.blockName || ''),
       url: `https://gushitong.baidu.com/stock/${market}-${x.code}`,
     }));
+}
+
+/** Eastmoney LHB snapshot → panel rows (net buy / buy / sell are raw CNY amounts) */
+export function flattenStockLhb(snap) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  const numOrNull = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
+  return items
+    .filter((x) => x?.name && x?.code)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      name: String(x.name),
+      code: String(x.code),
+      sc: String(x.sc || ''),
+      changePct: numOrNull(x.changePct),
+      price: numOrNull(x.price),
+      netBuy: numOrNull(x.netBuy),
+      buy: numOrNull(x.buy),
+      sell: numOrNull(x.sell),
+      reason: String(x.reason || ''),
+      explain: String(x.explain || ''),
+      url: x.sc ? `https://quote.eastmoney.com/${String(x.sc).toLowerCase()}.html` : '',
+    }));
+}
+
+/** Eastmoney limit-up pool snapshot → panel rows */
+export function flattenStockZt(snap) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  const numOrNull = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
+  return items
+    .filter((x) => x?.name && x?.code)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      name: String(x.name),
+      code: String(x.code),
+      sc: String(x.sc || ''),
+      changePct: numOrNull(x.changePct),
+      limitUp: numOrNull(x.limitUp),
+      industry: String(x.industry || ''),
+      sealTime: String(x.sealTime || ''),
+      url: x.sc ? `https://quote.eastmoney.com/${String(x.sc).toLowerCase()}.html` : '',
+    }));
+}
+
+/** Eastmoney 7x24 finance flash snapshot → panel rows (newest first as returned by the API) */
+export function flattenFinanceFlash(snap) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  return items
+    .filter((x) => x?.title && x?.url)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      title: String(x.title),
+      time: String(x.time || ''),
+      source: String(x.source || ''),
+      url: String(x.url),
+      summary: String(x.summary || ''),
+    }));
+}
+
+/** Format a CNY amount compactly for stock cards: 2.5e8 -> "2.50亿", 1.2e4 -> "1万" */
+export function fmtCny(v) {
+  if (v === null || v === undefined || v === '') return '—';
+  const n = Number(v);
+  if (!Number.isFinite(n)) return '—';
+  const abs = Math.abs(n);
+  if (abs >= 1e8) return `${(n / 1e8).toFixed(2)}亿`;
+  if (abs >= 1e4) return `${(n / 1e4).toFixed(0)}万`;
+  return num(n, 0) ?? '—';
 }
 
 /** Column definitions for stock boards (for sorting): name / change percent / heat or popularity; the last two fields have different names per source */
@@ -3649,6 +3719,81 @@ const BOARD_LOADERS = {
     rows: (snap) => flattenStockBaidu(snap, 'us'),
     cols: stockCols('heat', L('col.hot')),
     card: stockBaiduCard(),
+  }),
+  // ── 2026-12-23: LHB / limit-up pool / finance flash; all build-time snapshots (same pipeline) ──
+  stockLhb: mountSnapshotPanel({
+    id: 'stockLhb',
+    iconName: 'trophy',
+    key: 'stock-lhb',
+    url: STOCK_LHB_SNAP_URL,
+    rows: flattenStockLhb,
+    limit: 50,
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.title'), field: 'name', cell: (r) => (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} <span class="tag">${esc(r.code)}</span></a>` : esc(r.name)) },
+      { label: L('col.change'), num: true, field: 'changePct', cell: (r) => stockDelta(r.changePct) },
+      { label: L('col.netBuy'), num: true, field: 'netBuy', cell: (r) => fmtCny(r.netBuy) },
+      { label: L('col.buy'), num: true, cls: 'col-2', field: 'buy', cell: (r) => fmtCny(r.buy) },
+      { label: L('col.sell'), num: true, cls: 'col-2', field: 'sell', cell: (r) => fmtCny(r.sell) },
+      { label: L('col.reason'), cls: 'col-2', field: 'reason', cell: (r) => esc(r.reason || '—') },
+    ],
+    card: {
+      title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
+      value: (r) => stockDelta(r.changePct),
+      meta: (r) =>
+        (r.netBuy !== null ? `<span class="tag">${L('col.netBuy')} ${esc(fmtCny(r.netBuy))}</span>` : '') +
+        (r.buy !== null ? `<span class="tag">${L('col.buy')} ${esc(fmtCny(r.buy))}</span>` : '') +
+        (r.sell !== null ? `<span class="tag">${L('col.sell')} ${esc(fmtCny(r.sell))}</span>` : '') +
+        (r.reason ? `<span class="tag">${esc(r.reason)}</span>` : ''),
+      link: (r) => r.url,
+    },
+  }),
+  stockZt: mountSnapshotPanel({
+    id: 'stockZt',
+    iconName: 'trending',
+    key: 'stock-zt',
+    url: STOCK_ZT_SNAP_URL,
+    rows: flattenStockZt,
+    limit: 50,
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.title'), field: 'name', cell: (r) => (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} <span class="tag">${esc(r.code)}</span></a>` : esc(r.name)) },
+      { label: L('col.change'), num: true, field: 'changePct', cell: (r) => stockDelta(r.changePct) },
+      { label: L('col.limitUp'), num: true, field: 'limitUp', cell: (r) => (r.limitUp !== null ? String(r.limitUp) : '—') },
+      { label: L('col.industry'), cls: 'col-2', field: 'industry', cell: (r) => esc(r.industry || '—') },
+      { label: L('col.sealTime'), cls: 'col-2', field: 'sealTime', cell: (r) => esc(r.sealTime || '—') },
+    ],
+    card: {
+      title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
+      value: (r) => stockDelta(r.changePct),
+      meta: (r) =>
+        (r.limitUp !== null ? `<span class="tag">${esc(String(r.limitUp))} ${L('col.limitUp')}</span>` : '') +
+        (r.industry ? `<span class="tag">${esc(r.industry)}</span>` : '') +
+        (r.sealTime ? `<span class="tag">${L('col.sealTime')} ${esc(r.sealTime)}</span>` : ''),
+      link: (r) => r.url,
+    },
+  }),
+  financeFlash: mountSnapshotPanel({
+    id: 'financeFlash',
+    iconName: 'bolt',
+    key: 'finance-flash',
+    url: FINANCE_FLASH_SNAP_URL,
+    rows: flattenFinanceFlash,
+    limit: 50,
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.title'), field: 'title', cell: (r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>` },
+      { label: L('col.source'), cls: 'col-2', field: 'source', cell: (r) => `<span class="tag">${esc(r.source)}</span>` },
+      { label: L('col.time'), cls: 'col-2', field: 'time', cell: (r) => (Number.isFinite(Date.parse(r.time)) ? fmtStamp(Date.parse(r.time)) : esc(r.time || '—')) },
+    ],
+    card: {
+      title: (r) => esc(r.title),
+      value: (r) => `<span class="v-num">${Number.isFinite(Date.parse(r.time)) ? fmtStamp(Date.parse(r.time)) : '—'}</span>`,
+      meta: (r) =>
+        (r.source ? `<span class="tag">${esc(r.source)}</span>` : '') +
+        (r.summary ? `<span class="tag">${esc(r.summary)}</span>` : ''),
+      link: (r) => r.url,
+    },
   }),
 };
 

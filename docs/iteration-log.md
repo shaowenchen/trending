@@ -1313,3 +1313,12 @@ vvhan / tenapi / oioweb / cenguigui / xingzhige / 52vmy / pearktrue 等第三方
       都还未推送上线；线上仍是 34 面板的旧版。
 - [ ] 快照每日 cron 仍未解决（PAT 缺 workflow 权限，见上一轮）——
       现在 `snap:all` 是**九**份快照，全都会停在入库时刻。
+
+## 2026-12-23 · 金融榜接入：7×24 快讯 / 龙虎榜 / 涨停连板池
+
+owner 令："把你推荐的金融数据源加吧"（先做 3 个）。
+
+- 新增 `financeFlash`（东财 7×24 快讯，新 `finance` 主题）：`scripts/fetch-finance-flash.mjs` 独立抓取，写入 `finance-flash.json`；进入 fast 高频组（`run-snapshots.mjs` / `snapshot-age.mjs`），不进 slow；摘要去掉重复标题前缀后截断 100 字，时间归一 +08:00 ISO，带来源与原文外链。
+- 新增 `stockLhb`（东财龙虎榜）与 `stockZt`（东财涨停连板池）：并入 `scripts/fetch-stock-boards.mjs`（8 榜）。LHB 先查最近交易日再按日期过滤 + `BILLBOARD_NET_AMT` 排序，带 UA/Referer；ZT 按北京时间交易日传 `date`，非交易日无数据即保留旧快照。
+- `boards.js` / `i18n.js` / `trend.js`：新增 `finance` 主题与 3 个面板、字段与列文案、`fmtCny` 金额格式化；复用快照面板与红涨绿跌 `stockDelta`。
+- `build-site.mjs` 白名单、`docs/trend-sources.md` §17、README 更新；新增 `financeboards.test.js`，更新 `stockboards.test.js` / `new5boards.test.js`。

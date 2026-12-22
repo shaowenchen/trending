@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Stock hot-board snapshots — 5 files `web/public/assets/data/stock-*.json` (2026-12-21).
+ * Stock snapshots — 8 files `web/public/assets/data/stock-*.json`.
  *
  * ## Background
  * Owner: split the stock boards by source into several boards, giving them their own category (topic `stock`),
@@ -8,11 +8,13 @@
  * 400016) isn't publicly accessible, but the public `ai.xueqiu.com/hot/stock` page SSRs the complete
  * hot-stock board (`initStore.rankList`, no login) → connected since 2026-12-21. Futu
  * (webapi `hot-list` code -12006 needs auth) measured inaccessible publicly → not connected.
- * The four connected sources (all keyless):
+ * The connected sources (all keyless):
  *   · Tonghuashun hot board (A-shares) — dq.10jqka.com.cn/fuyao/hot_list_data (hourly popularity board)
  *   · Eastmoney popularity board (A-shares) — emappdata getAllCurrentList + push2 for quotes
  *   · Baidu Gushitong hot search (A-shares ab / HK hk / US us, one board each)
  *   · Xueqiu hot stocks (mixed A/HK/US, 8 items) — ai.xueqiu.com/hot/stock SSR page
+ *   · Eastmoney Dragon-Tiger list (LHB, latest trading day, sorted by net buy) — datacenter-web report
+ *   · Eastmoney limit-up pool (ZT, current trading day, streak/industry/seal time) — push2ex API
  *
  * ## Snapshot shape
  * Same as lmarena / appstore: `{ key, name, fetchedAt, items }`,
@@ -255,6 +257,151 @@ async function fetchBaidu(market) {
   return normalizeBaidu(await res.json());
 }
 
+/* ---------------- Eastmoney Dragon-Tiger list (LHB) ---------------- */
+
+const EM_DATACENTER_URL = 'https://datacenter-web.eastmoney.com/api/data/v1/get';
+const LHB_LIMIT = 50;
+
+/** Dragon-Tiger rows -> entries sorted by net buy descending (exported for tests) */
+export function normalizeLhb(json) {
+  const rows = Array.isArray(json?.result?.data) ? json.result.data : [];
+  const num = (v) => (v === null || v === undefined || v === '' ? null : Number.isFinite(Number(v)) ? Number(v) : null);
+  const out = [];
+  for (const r of rows) {
+    const code = String(r?.SECURITY_CODE ?? '').trim();
+    const name = String(r?.SECURITY_NAME_ABBR ?? '').trim();
+    if (!code || !name) continue;
+    const market = String(r?.MARKET ?? '').trim();
+    const changePct = num(r?.CHANGE_RATE);
+    out.push({
+      code,
+      name,
+      sc: market ? `${market}${code}` : '',
+      changePct: changePct === null ? null : Math.round(changePct * 100) / 100,
+      price: num(r?.CLOSE_PRICE),
+      netBuy: num(r?.BILLBOARD_NET_AMT),
+      buy: num(r?.BILLBOARD_BUY_AMT),
+      sell: num(r?.BILLBOARD_SELL_AMT),
+      reason: String(r?.EXPLANATION ?? '').trim(),
+      explain: String(r?.EXPLAIN ?? '').trim(),
+    });
+  }
+  out.sort((a, b) => (b.netBuy ?? -Infinity) - (a.netBuy ?? -Infinity));
+  return out.slice(0, LHB_LIMIT).map((x, i) => ({ ...x, rank: i + 1 }));
+}
+
+async function fetchEmDatacenter(params) {
+  const url = new URL(EM_DATACENTER_URL);
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, String(v));
+  const res = await fetch(url, {
+    headers: {
+      accept: 'application/json',
+      'user-agent': UA,
+      referer: 'https://data.eastmoney.com/',
+    },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`龙虎榜 HTTP ${res.status}`);
+  return res.json();
+}
+
+async function fetchLhb() {
+  // The API returns old history unless filtered by trade date; resolve the latest trading day first.
+  const latest = await fetchEmDatacenter({
+    reportName: 'RPT_DAILYBILLBOARD_DETAILSNEW',
+    columns: 'TRADE_DATE',
+    pageNumber: 1,
+    pageSize: 1,
+    source: 'WEB',
+    client: 'WEB',
+    sortColumns: 'TRADE_DATE',
+    sortTypes: -1,
+  });
+  const rawDate = latest?.result?.data?.[0]?.TRADE_DATE;
+  const tradeDate = String(rawDate || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tradeDate)) throw new Error('龙虎榜 最新交易日为空');
+  const json = await fetchEmDatacenter({
+    reportName: 'RPT_DAILYBILLBOARD_DETAILSNEW',
+    columns: 'ALL',
+    pageNumber: 1,
+    pageSize: LHB_LIMIT,
+    source: 'WEB',
+    client: 'WEB',
+    sortColumns: 'BILLBOARD_NET_AMT',
+    sortTypes: -1,
+    filter: `(TRADE_DATE='${tradeDate}')`,
+  });
+  if (!json?.success || !Array.isArray(json?.result?.data) || !json.result.data.length) {
+    throw new Error(`龙虎榜 ${tradeDate} 无数据`);
+  }
+  return normalizeLhb(json);
+}
+
+/* ---------------- Eastmoney limit-up / consecutive-board pool (ZT) ---------------- */
+
+const ZT_URL = 'https://push2ex.eastmoney.com/getTopicZTPool';
+const ZT_PAGE_SIZE = 100;
+
+/** 92500 -> "09:25:00"; 0/empty -> "" (exported for tests) */
+export function formatSealTime(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  return String(Math.trunc(n)).padStart(6, '0').replace(/^(\d{2})(\d{2})(\d{2})$/, '$1:$2:$3');
+}
+
+/** Limit-up pool response -> entries in upstream order (seal time ascending) (exported for tests) */
+export function normalizeZt(json) {
+  const pool = Array.isArray(json?.data?.pool) ? json.data.pool : [];
+  const out = [];
+  for (const x of pool) {
+    const code = String(x?.c ?? '').trim();
+    const name = String(x?.n ?? '').trim();
+    if (!code || !name) continue;
+    const m = Number(x?.m);
+    const changePct = Number(x?.zdp);
+    out.push({
+      rank: out.length + 1,
+      code,
+      name,
+      sc: code && Number.isFinite(m) ? `${m === 1 ? 'SH' : 'SZ'}${code}` : '',
+      changePct: Number.isFinite(changePct) ? Math.round(changePct * 100) / 100 : null,
+      limitUp: Number.isFinite(Number(x?.lbc)) ? Number(x.lbc) : null,
+      industry: String(x?.hybk ?? '').trim(),
+      sealTime: formatSealTime(x?.fbt),
+    });
+  }
+  return out;
+}
+
+/** Beijing date as YYYYMMDD (the API expects the trading day in GMT+8, independent of host timezone) */
+function cstDateCompact(d = new Date()) {
+  return new Date(d.getTime() + 8 * 3600_000).toISOString().slice(0, 10).replace(/-/g, '');
+}
+
+async function fetchZt() {
+  const date = cstDateCompact();
+  const url = new URL(ZT_URL);
+  url.searchParams.set('ut', '7eea3edcaed734bea9cbfc24409ed989');
+  url.searchParams.set('dpt', 'wz.ztzt');
+  url.searchParams.set('Pageindex', '0');
+  url.searchParams.set('pagesize', String(ZT_PAGE_SIZE));
+  url.searchParams.set('sort', 'fbt:asc');
+  url.searchParams.set('date', date);
+  const res = await fetch(url, {
+    headers: {
+      accept: 'application/json',
+      'user-agent': UA,
+      referer: 'https://quote.eastmoney.com/',
+    },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`涨停池 HTTP ${res.status}`);
+  const json = await res.json();
+  const pool = Array.isArray(json?.data?.pool) ? json.data.pool : [];
+  if (!pool.length) throw new Error(`涨停池 ${date} 无数据（非交易日或尚未开盘，保留旧快照）`);
+  return normalizeZt(json);
+}
+
 /* ---------------- Board list: key → fetch function ---------------- */
 
 export const STOCK_BOARDS = [
@@ -264,6 +411,8 @@ export const STOCK_BOARDS = [
   { key: 'stock-baidu-cn', name: 'baidu-cn', fetch: () => fetchBaidu('ab') },
   { key: 'stock-baidu-hk', name: 'baidu-hk', fetch: () => fetchBaidu('hk') },
   { key: 'stock-baidu-us', name: 'baidu-us', fetch: () => fetchBaidu('us') },
+  { key: 'stock-lhb', name: 'lhb', fetch: fetchLhb },
+  { key: 'stock-zt', name: 'zt', fetch: fetchZt },
 ];
 
 async function getJson(url) {

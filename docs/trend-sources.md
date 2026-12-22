@@ -522,3 +522,21 @@ top.json 拦截、VentureBeat 稳定 429、smol.ai /rss 404。
 雪球的**接口**（`stock.xueqiu.com/v5/stock/hot_stock/list.json`，400016 需登录）也不可用，
 但 `ai.xueqiu.com/hot/stock` 公开 SSR 页免登录给出完整热股榜 → 2026-12-21 起接入。
 失败语义：单榜失败保留旧快照、日志列明；全部失败才非零退出（与 fetch-live-boards 一致）。
+
+## 17. 2026-12-23 金融扩展：7×24 财经快讯、龙虎榜、涨停连板池
+
+新增 3 个榜：`financeFlash`（topic `finance`，来源 eastmoney）、`stockLhb` / `stockZt`（topic `stock`，来源 eastmoney）。
+均为**构建期快照**、免 key；前端复用现有快照面板与涨红跌绿配色（`stockDelta`）。
+
+| 榜 | 端点 | 实测 | 口径与坑 |
+|---|---|---|---|
+| 东方财富 7×24 财经快讯（`financeFlash`） | `newsapi.eastmoney.com/kuaixun/v1/getlist_102_ajaxResult_50_1_.html` | 200，`LivesList` 50 条；2026-12-23 03:39 抓取，最新 03:31:38。字段：`title` / `digest` / `showtime` / `url_w` | 返回是 `var ajaxResult={...}`，解析前剥前缀；快照字段归一为 `rank/title/time/source/url/summary`；`source` 固定 `东方财富`；`showtime` 北京无时区时间补 `+08:00` 存 ISO；`digest` 去掉重复的 `【标题】` 前缀后截断到 100 字（加 `…`）。失败或 <5 条保留旧快照。**刷新放 fast 组**（`snapshot-age` FAST_FILES 含 `finance-flash.json`，`run-snapshots.mjs` fast 含 `snap:finance-flash`），不放 120 分钟 slow 组 |
+| 东方财富龙虎榜（`stockLhb`） | `datacenter-web.eastmoney.com/api/data/v1/get`，reportName=`RPT_DAILYBILLBOARD_DETAILSNEW`；先 `sortColumns=TRADE_DATE&sortTypes=-1&pageSize=1` 取最近交易日，再 `filter=(TRADE_DATE='YYYY-MM-DD')&sortColumns=BILLBOARD_NET_AMT&sortTypes=-1&pageSize=50` | 200，2026-12-22 共 77 条，取净买额前 50；榜首 襄阳轴承 +2.50 亿 | 必须带 `UA` + `Referer: https://data.eastmoney.com/`；不传日期会返回历史数据（且 `NET_BUY_AMT` 不存在，排序列是 `BILLBOARD_NET_AMT`）；`filter` 日期需从最近交易日查询动态取得（12-23 凌晨过滤 12-23 返回 9201 空）；字段归一 `code/name/sc/changePct/price/netBuy/buy/sell/reason/explain/rank` |
+| 东方财富涨停/连板池（`stockZt`） | `push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=100&sort=fbt:asc&date=YYYYMMDD` | 200，2026-12-23 03:39 传 `date=20261223` 返回 `qdate=20261222`、`tc=32`（32 只涨停股） | `date` 按北京时间当前日期生成 `YYYYMMDD`；上游对交易日会映射到最近交易日，非交易日返回 `tc=0`/空 pool → 抛错保留旧快照；`m=1` 沪市 / `m=0` 深市拼 `sc`；`lbc` 连板数、`hybk` 行业、`fbt` 整数 `HHMMSS`（`92500`→`09:25:00`，`0`→空）；`zdp` 为百分数，四舍五入 2 位；字段归一 `rank/code/name/sc/changePct/limitUp/industry/sealTime` |
+
+流水线与配置：
+- `scripts/fetch-stock-boards.mjs`：`STOCK_BOARDS` 增 `stock-lhb` / `stock-zt`（单榜失败保留旧快照，全部失败才非零）；
+- `scripts/fetch-finance-flash.mjs`：独立快讯抓取（`npm run snap:finance-flash`），写 `web/public/assets/data/finance-flash.json`；
+- `scripts/build-site.mjs` 发布白名单增 3 个快照；`scripts/snapshot-age.mjs` fast 组增 `finance-flash.json`（fast 阈值 10 分钟，配合 15 分钟兜底 dispatch ≈15 分钟刷新）；`scripts/run-snapshots.mjs` fast/all 增 `snap:finance-flash`，slow 不含；
+- 新主题 `finance`（zh 财经 / en Finance）；`stockLhb`/`stockZt` 挂 `stock` 主题；前端 `flattenStockLhb`/`flattenStockZt`/`flattenFinanceFlash` + `fmtCny` 格式化金额。
+

@@ -175,16 +175,16 @@ t('★ stockDelta：涨跌用颜色 + 箭头双通道，空值不冒充', () => 
 
 /* ---------------- Panel list alignment ---------------- */
 
-t('★ 六张股票榜都有：id / topic=stock / 来源 / 图标 / 快照 key', () => {
+t('★ 八张股票榜都有：id / topic=stock / 来源 / 图标 / 快照 key', () => {
   const stockIds = BOARD_IDS.filter((id) => BOARD_TAGS[id]?.topic === 'stock');
-  assert.deepEqual(stockIds, ['stockXq', 'stockThs', 'stockEm', 'stockBaiduCn', 'stockBaiduHk', 'stockBaiduUs']);
+  assert.deepEqual(stockIds, ['stockXq', 'stockThs', 'stockEm', 'stockBaiduCn', 'stockBaiduHk', 'stockBaiduUs', 'stockLhb', 'stockZt']);
   assert.ok(TOPIC_SLUGS.includes('stock'), "TOPIC_SLUGS 缺 'stock'");
   for (const s of ['ths', 'eastmoney', 'baidugushitong', 'xueqiu']) {
     assert.ok(SOURCE_SLUGS.includes(s), `SOURCE_SLUGS 缺 '${s}'`);
   }
   assert.ok(!SOURCE_SLUGS.includes('baidu') || SOURCE_SLUGS.indexOf('baidugushitong') !== SOURCE_SLUGS.indexOf('baidu'), 'baidugushitong 与 baidu 是两个 slug');
   for (const id of stockIds) assert.ok(BOARD_ICONS[id], `${id} 缺图标`);
-  assert.deepEqual(STOCK_BOARDS.map((b) => b.key), ['stock-xq', 'stock-ths', 'stock-em', 'stock-baidu-cn', 'stock-baidu-hk', 'stock-baidu-us']);
+  assert.deepEqual(STOCK_BOARDS.map((b) => b.key), ['stock-xq', 'stock-ths', 'stock-em', 'stock-baidu-cn', 'stock-baidu-hk', 'stock-baidu-us', 'stock-lhb', 'stock-zt']);
 });
 
 t('aaBench 已全部移除（id / 标签 / 图标 / i18n）', () => {

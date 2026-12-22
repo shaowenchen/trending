@@ -24,7 +24,7 @@
  * Different boards' "how fresh should it be" differs by orders of magnitude: minute-level boards like Weibo/Douyin are "slow" at 2 hours;
  * while eval (46 rate-limited pages) / swebench (4MB) / full HF hitting upstream every 15 minutes is harassment.
  * So `--group fast|slow` is supported:
- *   · fast — only cn-hot.json + video-boards.json (momoyu's 15 boards + Douyin/Xiaohongshu),
+ *   · fast — cn-hot.json + video-boards.json + finance-flash.json (momoyu's 15 boards + Douyin/Xiaohongshu + 7x24 finance flash),
  *     threshold 20 minutes;
  *   · slow — all other snapshots, threshold 120 minutes;
  *   · no argument — all snapshots, 90 minutes (the manual `npm run snap:age` measure, unchanged).
@@ -59,6 +59,7 @@ const MAX_AGE_MIN = Number(process.env.SNAP_MAX_AGE_MINUTES || 90);
 const FAST_FILES = [
   'cn-hot.json',                                              // fetch-momoyu-hot (aggregate)
   'video-boards.json',                                  // fetch-video-boards (aggregate)
+  'finance-flash.json',                                  // fetch-finance-flash (7x24 flash, 10-15 min cadence)
   ...HOT_LIST_KEYS.map((k) => `${k}.json`),                // momoyu 13 boards split
   ...VIDEO_BOARDS.map((b) => `${b.key}.json`),          // Douyin/Xiaohongshu split
 ];

@@ -89,8 +89,8 @@ t('★ runGroup：单榜失败不中断同组其余榜，并在摘要里点名�
   });
   assert.deepEqual(calls, SNAPSHOT_GROUPS.fast, 'must continue after a failed step');
   assert.deepEqual(res.failed, ['snap:video']);
-  assert.equal(res.ok, 1);
-  assert.ok(logs.some((l) => l.includes('1/2 succeeded')), 'summary includes success count');
+  assert.equal(res.ok, SNAPSHOT_GROUPS.fast.length - 1);
+  assert.ok(logs.some((l) => l.includes(`${SNAPSHOT_GROUPS.fast.length - 1}/${SNAPSHOT_GROUPS.fast.length} succeeded`)), 'summary includes success count');
   assert.ok(warns.some((w) => w.includes('snap:video') && w.includes('::warning::')), 'warning names failed board');
 });
 

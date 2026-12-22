@@ -148,6 +148,10 @@ export const SITE_FILES = [
   'assets/data/stock-baidu-cn.json',
   'assets/data/stock-baidu-hk.json',
   'assets/data/stock-baidu-us.json',
+    // 2026-12-23: finance board snapshots (7x24 finance flash + LHB + limit-up pool)
+  'assets/data/finance-flash.json',
+  'assets/data/stock-lhb.json',
+  'assets/data/stock-zt.json',
 ];
 
 /* ================================================================== */

@@ -96,6 +96,10 @@ export const BOARD_IDS = [
   'stockBaiduCn', // Baidu Stock A-share hot searches
   'stockBaiduHk', // Baidu Stock HK hot searches
   'stockBaiduUs', // Baidu Stock US hot searches
+  // -- 2026-12-23: finance boards (topic `finance` + two more stock boards) --
+  'stockLhb',     // Eastmoney Dragon-Tiger list (LHB) ranked by net buy
+  'stockZt',      // Eastmoney limit-up / consecutive-board pool
+  'financeFlash', // Eastmoney 7x24 finance flash (fast refresh group)
 ];
 
 /**
@@ -201,6 +205,10 @@ export const BOARD_TAGS = {
   stockBaiduCn: { topic: 'stock', source: 'baidugushitong' },
   stockBaiduHk: { topic: 'stock', source: 'baidugushitong' },
   stockBaiduUs: { topic: 'stock', source: 'baidugushitong' },
+  stockLhb: { topic: 'stock', source: 'eastmoney' },
+  stockZt: { topic: 'stock', source: 'eastmoney' },
+  // 2026-12-23: financial news flash (Eastmoney 7x24); new `finance` topic
+  financeFlash: { topic: 'finance', source: 'eastmoney' },
 };
 
 /**
@@ -209,7 +217,7 @@ export const BOARD_TAGS = {
  * board lands in exactly one: the first four are AI-related, the last two are
  * news and Chinese hot lists.
  */
-export const TOPIC_SLUGS = ['models', 'benchmarks', 'ecosystem', 'platform', 'news', 'cn-hot', 'stock'];
+export const TOPIC_SLUGS = ['models', 'benchmarks', 'ecosystem', 'platform', 'news', 'cn-hot', 'stock', 'finance'];
 
 /**
  * Data sources -- order is display order: first the AI board sources, then the
@@ -394,6 +402,10 @@ export const BOARD_ICONS = {
   stockBaiduCn: 'monitor',
   stockBaiduHk: 'layers',
   stockBaiduUs: 'star',
+  // 2026-12-23: LHB (ranking), limit-up ladder (trending), finance flash (bolt/realtime)
+  stockLhb: 'trophy',
+  stockZt: 'trending',
+  financeFlash: 'bolt',
 };
 
 /**
