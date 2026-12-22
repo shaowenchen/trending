@@ -12,7 +12,9 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeLmarena } from '../../../scripts/fetch-lmarena.mjs';
+import { normalizeLmarena, normalizeLmarenaParquet, RETRY_DELAYS as LMA_RETRY_DELAYS } from '../../../scripts/fetch-lmarena.mjs';
+import { runGroup, SNAPSHOT_GROUPS } from '../../../scripts/run-snapshots.mjs';
+import { readParquet } from '../../../scripts/lib/parquet-lite.mjs';
 import { isArticleTitle, normalizeWikiTop } from '../../../scripts/fetch-wiki-top.mjs';
 import { normalizeAppStore, RETRY_DELAYS } from '../../../scripts/fetch-appstore.mjs';
 import { parseTbenchHtml } from '../../../scripts/fetch-tbench.mjs';
@@ -26,6 +28,11 @@ const t = (name, fn) => {
 };
 
 console.log('\n新增 5 榜的解析器测试（2026-10-28）');
+
+const LMA_PARQUET_FIXTURE = Buffer.from(
+  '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QUtBQXdBQmdBRkFBZ0FDZ0FBQUFBQkJBQU1BQUFBQ0FBSUFBQUFCQUFJQUFBQUJBQUFBQXNBQUFBa0FnQUE0QUVBQUxRQkFBQjhBUUFBUkFFQUFBd0JBQURZQUFBQXBBQUFBSFFBQUFCRUFBQUFCQUFBQUJqKy8vOEFBQUVGRUFBQUFDd0FBQUFFQUFBQUFBQUFBQmdBQUFCc1pXRmtaWEppYjJGeVpGOXdkV0pzYVhOb1gyUmhkR1VBQUFBQUdQNy8vMVQrLy84QUFBRUZFQUFBQUJ3QUFBQUVBQUFBQUFBQUFBZ0FBQUJqWVhSbFoyOXllUUFBQUFCRS92Ly9nUDcvL3dBQUFRTVFBQUFBR0FBQUFBUUFBQUFBQUFBQUJBQUFBSEpoYm1zQUFBQUFDdi8vL3dBQUFnQ3Mvdi8vQUFBQkF4QUFBQUFjQUFBQUJBQUFBQUFBQUFBS0FBQUFkbTkwWlY5amIzVnVkQUFBT3YvLy93QUFBZ0RjL3YvL0FBQUJBeEFBQUFBY0FBQUFCQUFBQUFBQUFBQUlBQUFBZG1GeWFXRnVZMlVBQUFBQWF2Ly8vd0FBQWdBTS8vLy9BQUFCQXhBQUFBQWdBQUFBQkFBQUFBQUFBQUFNQUFBQWNtRjBhVzVuWDNWd2NHVnlBQUFBQUo3Ly8vOEFBQUlBUVAvLy93QUFBUU1RQUFBQUlBQUFBQVFBQUFBQUFBQUFEQUFBQUhKaGRHbHVaMTlzYjNkbGNnQUFBQURTLy8vL0FBQUNBSFQvLy84QUFBRURFQUFBQUNBQUFBQUVBQUFBQUFBQUFBWUFBQUJ5WVhScGJtY0FBQUFBQmdBSUFBWUFCZ0FBQUFBQUFnQ28vLy8vQUFBQkJSQUFBQUFZQUFBQUJBQUFBQUFBQUFBSEFBQUFiR2xqWlc1elpRQ1UvLy8vMFAvLy93QUFBUVVRQUFBQUlBQUFBQVFBQUFBQUFBQUFEQUFBQUc5eVoyRnVhWHBoZEdsdmJnQUFBQURFLy8vL0VBQVVBQWdBQmdBSEFBd0FBQUFRQUJBQUFBQUFBQUVGRUFBQUFDQUFBQUFFQUFBQUFBQUFBQW9BQUFCdGIyUmxiRjl1WVcxbEFBQUVBQVFBQkFBQUFBQUFBQUE9ABggcGFycXVldC1jcHAtYXJyb3cgdmVyc2lvbiAyNy4wLjAZvBwAABwAABwAABwAABwAABwAABwAABwAABwAABwAABwAAAAvCQAAUEFSMQ==',
+  'base64'
+);
 
 /* ---------------- LMArena ---------------- */
 
@@ -48,6 +55,49 @@ t('normalizeLmarena：缺 rank 时按 rating 降序；缺 model/rating 的剔除
   ] });
   assert.deepEqual(rows.map((r) => r.model), ['B', 'A'], '按 rating 降序，坏条目剔除');
   assert.equal(rows[0].rank, null, '没有 rank 就是 null，不编造');
+});
+
+t('★ normalizeLmarenaParquet：HF 原始 parquet（text/latest）能解析出 overall 主榜', () => {
+  const rows = readParquet(LMA_PARQUET_FIXTURE);
+  assert.equal(rows.length, 7, 'small fixture has 7 encoded rows');
+  const items = normalizeLmarenaParquet(LMA_PARQUET_FIXTURE);
+  assert.deepEqual(items.map((r) => r.model), ['Model A', 'Model B', 'Model C', 'Model D', 'Model E'], '只保留 category=overall，并按 rank 排序');
+  assert.equal(items[0].rank, 1);
+  assert.equal(items[0].rating, 1500.1, 'rating rounded to 1 decimal');
+  assert.equal(items[0].votes, 100);
+  assert.equal(items[0].org, 'org-a');
+  assert.ok(items.every((r) => r.category === 'overall'));
+});
+
+t('readParquet：非 parquet 输入直接抛错（不会静默出空榜）', () => {
+  assert.throws(() => readParquet(Buffer.from('not a parquet file')), /PAR1/);
+});
+
+t('★ LMArena RETRY_DELAYS：上游 503 瞬断/限流必须有 ≥3 次退避重试', () => {
+  assert.ok(LMA_RETRY_DELAYS.length >= 3, `retry count ${LMA_RETRY_DELAYS.length} < 3`);
+  assert.ok(LMA_RETRY_DELAYS.every((d) => d > 0), 'backoff must be positive');
+});
+
+t('★ runGroup：单榜失败不中断同组其余榜，并在摘要里点名失败项', () => {
+  const calls = [];
+  const logs = [];
+  const warns = [];
+  const res = runGroup('fast', {
+    run: (script) => { calls.push(script); return script !== 'snap:video'; },
+    log: (m) => logs.push(m),
+    warn: (m) => warns.push(m),
+  });
+  assert.deepEqual(calls, SNAPSHOT_GROUPS.fast, 'must continue after a failed step');
+  assert.deepEqual(res.failed, ['snap:video']);
+  assert.equal(res.ok, 1);
+  assert.ok(logs.some((l) => l.includes('1/2 succeeded')), 'summary includes success count');
+  assert.ok(warns.some((w) => w.includes('snap:video') && w.includes('::warning::')), 'warning names failed board');
+});
+
+t('★ runGroup：整组全失败才非零（partial success 允许 CI 提交其余快照）', () => {
+  const res = runGroup('fast', { run: () => false, log: () => {}, warn: () => {} });
+  assert.equal(res.ok, 0);
+  assert.equal(res.failed.length, SNAPSHOT_GROUPS.fast.length);
 });
 
 t('flattenLmarena（trend.js 侧）：与抓取脚本同一套字段口径', () => {
@@ -181,6 +231,13 @@ t('flattenProductHunt：忠实转述，不编造热度数字', () => {
 });
 
 /* ---------------- Gates ---------------- */
+
+t('★ snap:fast/slow/all 走容错 runner（失败不再用 && 中断后续榜单）', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'));
+  assert.match(pkg.scripts['snap:fast'], /run-snapshots\.mjs fast/);
+  assert.match(pkg.scripts['snap:slow'], /run-snapshots\.mjs slow/);
+  assert.match(pkg.scripts['snap:all'], /run-snapshots\.mjs all/);
+});
 
 t('★ 五个新抓取脚本都有直跑守卫（import 不产生网络副作用）', () => {
   for (const f of ['fetch-lmarena.mjs', 'fetch-wiki-top.mjs', 'fetch-appstore.mjs', 'fetch-tbench.mjs', 'fetch-producthunt.mjs']) {
