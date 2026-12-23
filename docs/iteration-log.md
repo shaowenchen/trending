@@ -1348,3 +1348,10 @@ owner 令："你在研究下各种股票金融数据和热点，让这个版本�
 - `stockThs` / `stockBaiduCn` 为热度榜，开盘前快照的涨跌幅恒为 0.00%（缺失）；按 owner 反馈去掉这两榜的 `changePct` 字段：
   `fetch-stock-boards.mjs` 的 `normalizeThs` / `normalizeBaidu` 不再输出 `changePct`；`trend.js` 对应 flatten/面板主值改用
   `hot`（人气）/ `heat`（热度），`stockBaiduCard` 以热度为主值 + 行业标签；更新快照与测试。
+
+## 2026-12-23（续）· 股票财经分类按来源聚合
+
+owner 令："另外，需要根据来源分一下类，同一个来源的放在一起"。
+`boards.js` 的 `BOARD_IDS` 重排为同来源连续：同花顺（`stockThs`/`stockIndustryFlow`/`stockConceptFlow`）→
+东方财富（`stockEm`/`stockLhb`/`stockZt`/`financeFlash`/`globalIndices`/`commoditiesFx`/`fundEtf`/`financeNews`）→
+百度股市通（`stockBaiduCn`）→ 中国货币网（`rates`）；索引条与面板区随之按来源相邻。`stockboards.test.js` 增门禁。
