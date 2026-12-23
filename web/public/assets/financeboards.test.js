@@ -10,11 +10,11 @@ import { readFileSync } from 'node:fs';
 import { normalizeLhb, normalizeZt, formatSealTime, STOCK_BOARDS } from '../../../scripts/fetch-stock-boards.mjs';
 import { SUMMARY_MAX, normalizeFinanceFlash } from '../../../scripts/fetch-finance-flash.mjs';
 import {
-  normalizeThsFundFlow, normalizeEastmoneyQuotes, normalizeFundEtfRank, normalizeFinanceNews, normalizeShibor, FINANCE_BOARDS,
+  normalizeThsFundFlow, normalizeEastmoneyQuotes, normalizeFundEtfRank, normalizeFinanceNews, FINANCE_BOARDS,
 } from '../../../scripts/fetch-finance-boards.mjs';
 import {
   flattenStockLhb, flattenStockZt, flattenFinanceFlash, flattenThsFundFlow, flattenMarketQuotes,
-  flattenFundEtf, flattenFinanceNews, flattenRates, fmtCny, fmtYi, rateDelta, stockDelta,
+  flattenFundEtf, flattenFinanceNews, fmtCny, fmtYi, stockDelta,
 } from './trend.js';
 import { BOARD_IDS, BOARD_TAGS, TOPIC_SLUGS, SOURCE_SLUGS, BOARD_ICONS } from './boards.js';
 
@@ -235,29 +235,10 @@ t('★ normalizeFinanceNews：东财要闻 → 标题/时间/来源/摘要截断
   assert.equal(flat[0].title, '特朗普对芯片出口管制法案持怀疑态度');
 });
 
-t('★ normalizeShibor：取最新交易日 8 个期限，并计算较前日 bp 变动', () => {
-  const json = { records: [
-    { ON: '1.2530', '1W': '1.2690', '2W': '1.3550', '1M': '1.3600', '3M': '1.3800', '6M': '1.3952', '9M': '1.4000', '1Y': '1.4090', showDateCN: '2026-12-23' },
-    { ON: '1.2650', '1W': '1.2960', '2W': '1.3680', '1M': '1.3600', '3M': '1.3800', '6M': '1.3965', '9M': '1.4000', '1Y': '1.4100', showDateCN: '2026-12-22' },
-  ] };
-  const rows = normalizeShibor(json);
-  assert.equal(rows.length, 8);
-  assert.equal(rows[0].term, 'ON');
-  assert.equal(rows[0].date, '2026-12-23');
-  assert.equal(rows[0].rate, 1.253);
-  assert.equal(rows[0].changeBp, -1.2);
-  assert.equal(rows[3].changeBp, 0);
-  assert.deepEqual(normalizeShibor({}), []);
-  assert.equal(flattenRates({ items: rows })[7].term, '1Y');
-});
-
-t('fmtYi / rateDelta：金额与 bp 展示', () => {
+t('fmtYi：金额展示', () => {
   assert.equal(fmtYi(11.19), '+11.19亿');
   assert.equal(fmtYi(-1.6), '-1.60亿');
   assert.equal(fmtYi(null), '—');
-  assert.ok(rateDelta(1.2).includes('stock-delta up') && rateDelta(1.2).includes('+1.20 bp'));
-  assert.ok(rateDelta(-1.2).includes('stock-delta down'));
-  assert.ok(rateDelta(null).includes('—'));
 });
 
 /* ---------------- Wiring ---------------- */
@@ -271,14 +252,14 @@ t('★ 新榜注册：三个新榜统一挂 stock 分类（股票财经），图
   assert.equal(BOARD_TAGS.stockZt.topic, 'stock');
   assert.equal(BOARD_TAGS.financeFlash.topic, 'stock');
   assert.equal(BOARD_TAGS.financeFlash.source, 'eastmoney');
-  for (const id of ['stockLhb', 'stockZt', 'financeFlash', 'stockIndustryFlow', 'stockConceptFlow', 'globalIndices', 'commoditiesFx', 'fundEtf', 'financeNews', 'rates']) {
+  for (const id of ['stockLhb', 'stockZt', 'financeFlash', 'stockIndustryFlow', 'stockConceptFlow', 'globalIndices', 'commoditiesFx', 'fundEtf', 'financeNews']) {
     assert.ok(BOARD_IDS.includes(id), `${id} 未登记`);
     assert.ok(BOARD_ICONS[id], `${id} 缺图标`);
     assert.equal(BOARD_TAGS[id].topic, 'stock', `${id} 应统一挂 stock 分类`);
   }
-  assert.ok(SOURCE_SLUGS.includes('chinamoney'));
+  assert.ok(!SOURCE_SLUGS.includes('chinamoney'), 'chinamoney 来源应已随 Shibor 移除');
   assert.deepEqual(STOCK_BOARDS.map((b) => b.key).slice(-2), ['stock-lhb', 'stock-zt']);
-  assert.deepEqual(FINANCE_BOARDS.map((b) => b.key), ['stock-industry-flow', 'stock-concept-flow', 'global-indices', 'commodities-fx', 'fund-etf', 'finance-news', 'rates']);
+  assert.deepEqual(FINANCE_BOARDS.map((b) => b.key), ['stock-industry-flow', 'stock-concept-flow', 'global-indices', 'commodities-fx', 'fund-etf', 'finance-news']);
 });
 
 t('★ 快照流水线：financeFlash 在 fast 高频组（不在 slow），新快照在发布白名单', () => {
@@ -292,7 +273,7 @@ t('★ 快照流水线：financeFlash 在 fast 高频组（不在 slow），新�
   assert.ok(!slowBlock.includes('snap:finance-flash'), 'finance-flash 不能进 slow 组');
   assert.ok(slowBlock.includes('snap:finance-boards'), 'slow 组缺 finance-boards');
   assert.ok(age.includes("'finance-flash.json'"), 'snapshot-age 的 FAST_FILES 缺 finance-flash');
-  for (const f of ['finance-flash.json', 'stock-lhb.json', 'stock-zt.json', 'stock-industry-flow.json', 'stock-concept-flow.json', 'global-indices.json', 'commodities-fx.json', 'fund-etf.json', 'finance-news.json', 'rates.json']) {
+  for (const f of ['finance-flash.json', 'stock-lhb.json', 'stock-zt.json', 'stock-industry-flow.json', 'stock-concept-flow.json', 'global-indices.json', 'commodities-fx.json', 'fund-etf.json', 'finance-news.json']) {
     assert.ok(build.includes(`assets/data/${f}`), `发布白名单缺 ${f}`);
   }
   assert.match(pkg.scripts['snap:finance-flash'], /fetch-finance-flash\.mjs/);

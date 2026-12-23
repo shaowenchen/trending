@@ -89,7 +89,7 @@ export const BOARD_IDS = [
   'productHunt',  // Ecosystem: daily new products
   // -- 2026-12-21/23: stock + finance boards (topic `stock` 股票财经) --
   // Ordered by **source** so boards from the same source stay together in the
-  // index bar and panel section: Tonghuashun → Eastmoney → Baidu Gushitong → ChinaMoney.
+  // index bar and panel section: Tonghuashun → Eastmoney → Baidu Gushitong.
   // Tonghuashun (ths)
   'stockThs',          // Tonghuashun A-share hot list (hourly popularity)
   'stockIndustryFlow', // THS industry fund flow (50 rows)
@@ -106,7 +106,6 @@ export const BOARD_IDS = [
   // Baidu Gushitong
   'stockBaiduCn',      // Baidu Stock A-share hot searches
   // ChinaMoney
-  'rates',             // ChinaMoney Shibor rates (8 tenors + daily change)
 ];
 
 /**
@@ -219,7 +218,6 @@ export const BOARD_TAGS = {
   commoditiesFx: { topic: 'stock', source: 'eastmoney' },
   fundEtf: { topic: 'stock', source: 'eastmoney' },
   financeNews: { topic: 'stock', source: 'eastmoney' },
-  rates: { topic: 'stock', source: 'chinamoney' },
 };
 
 /**
@@ -281,7 +279,6 @@ export const SOURCE_SLUGS = [
   // taken by Baidu Hot Searches, so Baidu Stock uses 'baidugushitong') --
   'ths',            // Tonghuashun
   'eastmoney',      // Eastmoney
-  'chinamoney',     // ChinaMoney (Shibor)
   'baidugushitong', // Baidu Stock
 ];
 
@@ -420,7 +417,6 @@ export const BOARD_ICONS = {
   commoditiesFx: 'box',
   fundEtf: 'star',
   financeNews: 'file',
-  rates: 'monitor',
 };
 
 /**

@@ -3061,7 +3061,6 @@ const GLOBAL_INDICES_SNAP_URL = new URL('./data/global-indices.json', import.met
 const COMMODITIES_FX_SNAP_URL = new URL('./data/commodities-fx.json', import.meta.url).href;
 const FUND_ETF_SNAP_URL = new URL('./data/fund-etf.json', import.meta.url).href;
 const FINANCE_NEWS_SNAP_URL = new URL('./data/finance-news.json', import.meta.url).href;
-const RATES_SNAP_URL = new URL('./data/rates.json', import.meta.url).href;
 
 /** LMArena direct URL (datasets-server echoes Origin, so the browser can fetch directly) */
 const LMA_API =
@@ -3338,34 +3337,12 @@ export function flattenFinanceNews(snap) {
     }));
 }
 
-/** Shibor rates snapshot → panel rows */
-export function flattenRates(snap) {
-  const items = Array.isArray(snap?.items) ? snap.items : [];
-  return items
-    .filter((x) => x?.term)
-    .map((x, i) => ({
-      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
-      term: String(x.term),
-      date: String(x.date || ''),
-      rate: Number.isFinite(Number(x.rate)) ? Number(x.rate) : null,
-      changeBp: Number.isFinite(Number(x.changeBp)) ? Number(x.changeBp) : null,
-    }));
-}
-
 /** Signed 100M-unit amount: +10.96亿 / -0.87亿 */
 export function fmtYi(v) {
   if (v === null || v === undefined || v === '') return '—';
   const n = Number(v);
   if (!Number.isFinite(n)) return '—';
   return `${n > 0 ? '+' : ''}${n.toFixed(2)}亿`;
-}
-
-/** Basis-point change with stock up/down colors (A-share convention: up red, down green) */
-export function rateDelta(bp) {
-  if (!Number.isFinite(bp)) return '<span class="v-num">—</span>';
-  const cls = bp > 0 ? 'up' : bp < 0 ? 'down' : 'flat';
-  const arrow = bp > 0 ? '▲' : bp < 0 ? '▼' : '';
-  return `<span class="delta stock-delta ${cls}">${arrow} ${bp > 0 ? '+' : ''}${bp.toFixed(2)} bp</span>`;
 }
 
 /** Format a CNY amount compactly for stock cards: 2.5e8 -> "2.50亿", 1.2e4 -> "1万" */
@@ -3851,7 +3828,7 @@ const BOARD_LOADERS = {
       link: (r) => r.url,
     },
   }),
-  // ── 2026-12-23 extended finance boards: fund flows / global indices / commodities+FX / funds / news / rates ──
+  // ── 2026-12-23 extended finance boards: fund flows / global indices / commodities+FX / funds / news ──
   stockIndustryFlow: mountSnapshotPanel({
     id: 'stockIndustryFlow',
     iconName: 'database',
@@ -3991,28 +3968,6 @@ const BOARD_LOADERS = {
         (r.source ? `<span class="tag">${esc(r.source)}</span>` : '') +
         (r.summary ? `<span class="tag">${esc(r.summary)}</span>` : ''),
       link: (r) => r.url,
-    },
-  }),
-  rates: mountSnapshotPanel({
-    id: 'rates',
-    iconName: 'monitor',
-    key: 'rates',
-    url: RATES_SNAP_URL,
-    rows: flattenRates,
-    limit: 20,
-    cols: [
-      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
-      { label: L('col.term'), field: 'term', cell: (r) => esc(r.term) },
-      { label: L('col.ratePct'), num: true, field: 'rate', cell: (r) => `${num(r.rate, 4) ?? '—'}%` },
-      { label: L('col.changeBp'), num: true, cls: 'col-2', field: 'changeBp', cell: (r) => rateDelta(r.changeBp) },
-      { label: L('col.date'), cls: 'col-2', field: 'date', cell: (r) => esc(r.date || '—') },
-    ],
-    card: {
-      title: (r) => `${esc(r.term)} <span class="tag">${L('col.term')}</span>`,
-      value: (r) => `<span class="v-num">${num(r.rate, 4) ?? '—'}%</span>`,
-      meta: (r) =>
-        (r.date ? `<span class="tag">${esc(r.date)}</span>` : '') +
-        (r.changeBp !== null ? rateDelta(r.changeBp) : ''),
     },
   }),
 };

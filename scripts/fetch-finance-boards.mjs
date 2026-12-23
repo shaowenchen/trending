@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 /**
- * Extended finance snapshots (topic `stock`, 股票财经) — 7 files:
+ * Extended finance snapshots (topic `stock`, 股票财经) — 6 files:
  *   stock-industry-flow.json / stock-concept-flow.json  (THS fund flow, 50 rows each)
  *   global-indices.json                                  (Eastmoney major indices, 13 rows)
  *   commodities-fx.json                                  (Eastmoney commodities + USDCNH + dollar index, 7 rows)
  *   fund-etf.json                                        (Eastmoney/TTJJ index fund ranking, 50 rows)
  *   finance-news.json                                    (Eastmoney finance headlines, 30 rows)
- *   rates.json                                           (ChinaMoney Shibor, 8 tenors + daily change)
  *
  * All sources are public/keyless and fetched as build-time snapshots. One board failing keeps its
  * old snapshot and does not abort the others; only when every board fails does the script exit non-zero.
@@ -218,42 +217,6 @@ async function fetchFinanceNews() {
   return normalizeFinanceNews(await fetchJson(url, 'https://finance.eastmoney.com/'));
 }
 
-/* ---------------- ChinaMoney Shibor ---------------- */
-
-const SHIBOR_TERMS = ['ON', '1W', '2W', '1M', '3M', '6M', '9M', '1Y'];
-
-export function normalizeShibor(json) {
-  const records = Array.isArray(json?.records) ? json.records : [];
-  if (!records.length) return [];
-  const latest = records[0] || {};
-  const prev = records[1] || null;
-  const date = String(latest.showDateCN ?? '').trim();
-  const out = [];
-  for (const term of SHIBOR_TERMS) {
-    const rate = Number(latest[term]);
-    if (!Number.isFinite(rate)) continue;
-    const prevRate = prev ? Number(prev[term]) : NaN;
-    const changeBp = Number.isFinite(prevRate)
-      ? Math.round((rate - prevRate) * 100 * 100) / 100
-      : null;
-    out.push({
-      rank: out.length + 1,
-      term,
-      date,
-      rate: Math.round(rate * 10000) / 10000,
-      changeBp,
-    });
-  }
-  return out;
-}
-
-async function fetchRates() {
-  const url =
-    'https://www.chinamoney.com.cn/ags/ms/cm-u-bk-shibor/ShiborHis?lang=CN' +
-    `&startDate=${cstDate(10)}&endDate=${cstDate(0)}`;
-  return normalizeShibor(await fetchJson(url, 'https://www.chinamoney.com.cn/'));
-}
-
 /* ---------------- Board list ---------------- */
 
 export const FINANCE_BOARDS = [
@@ -263,7 +226,6 @@ export const FINANCE_BOARDS = [
   { key: 'commodities-fx', name: 'eastmoney-commodities-fx', fetch: () => fetchQuotes(COMMODITY_FX_SECIDS) },
   { key: 'fund-etf', name: 'ttjj-fund-rank', fetch: fetchFundEtf },
   { key: 'finance-news', name: 'eastmoney-news', fetch: fetchFinanceNews },
-  { key: 'rates', name: 'chinamoney-shibor', fetch: fetchRates },
 ];
 
 async function main() {

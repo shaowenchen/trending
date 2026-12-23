@@ -1355,3 +1355,8 @@ owner 令："另外，需要根据来源分一下类，同一个来源的放在�
 `boards.js` 的 `BOARD_IDS` 重排为同来源连续：同花顺（`stockThs`/`stockIndustryFlow`/`stockConceptFlow`）→
 东方财富（`stockEm`/`stockLhb`/`stockZt`/`financeFlash`/`globalIndices`/`commoditiesFx`/`fundEtf`/`financeNews`）→
 百度股市通（`stockBaiduCn`）→ 中国货币网（`rates`）；索引条与面板区随之按来源相邻。`stockboards.test.js` 增门禁。
+
+## 2026-12-23（续）· 移除 Shibor 利率榜
+
+owner 令："Shibor 利率 移除"。删除 `rates` 面板、`chinamoney` 来源/图标/i18n、`trend.js` 的 `flattenRates`/`rateDelta`、
+`fetch-finance-boards.mjs` 的 Shibor 抓取与 `rates.json` 快照，并同步 `build-site.mjs` 白名单、测试与文档；股票财经分类剩 12 榜。
