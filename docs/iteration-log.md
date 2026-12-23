@@ -1330,3 +1330,15 @@ owner 令："把你推荐的金融数据源加吧"（先做 3 个）。
   `fetch-stock-boards.mjs` 去雪球抓取及百度 hk/us 条目；`live-check.mjs` 同步；删除 3 个快照文件并从 `build-site.mjs` 白名单移除。
 - `stock` 分类保留 6 榜：`stockThs` / `stockEm` / `stockBaiduCn` / `stockLhb` / `stockZt` / `financeFlash`。
 - `npm test` 全绿、`npm run build` 通过；已 push dev 并等待 Actions 自动发布。
+
+## 2026-12-23（续）· 金融数据扩展 7 榜
+
+owner 令："你在研究下各种股票金融数据和热点，让这个版本数据丰满一点"。
+
+- 新增 `scripts/fetch-finance-boards.mjs`（`npm run snap:finance-boards`，slow 组），一次产出 7 个快照并接入前端：
+  `stockIndustryFlow`/`stockConceptFlow`（同花顺行业/概念资金流 HTML，GBK 解析 50 行）、
+  `globalIndices`（东财 13 个全球主要指数）、`commoditiesFx`（黄金/白银/铜/原油/天然气/USDCNH/美元指数）、
+  `fundEtf`（天天基金指数基金排行 50）、`financeNews`（东财财经要闻 30）、`rates`（中国货币网 Shibor 8 期限 + bp 变动）。
+- `boards.js` 全部挂 `stock`（股票财经）分类；新增来源 `chinamoney`；`i18n.js` 补榜名/列名/来源文案；
+  `trend.js` 新增 flatten + `fmtYi` / `rateDelta`，复用快照面板与红涨绿跌配色。
+- `build-site.mjs` 发布白名单、`run-snapshots.mjs` slow/all 接入；`docs/trend-sources.md` §18、测试 `financeboards.test.js` / `stockboards.test.js` 更新。

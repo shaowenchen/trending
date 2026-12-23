@@ -546,3 +546,17 @@ top.json 拦截、VentureBeat 稳定 429、smol.ai /rss 404。
 面板 id / BOARD_TAGS / 图标 / i18n 文案 / 快照文件（`stock-xq.json`、`stock-baidu-hk.json`、`stock-baidu-us.json`）/
 `fetch-stock-boards.mjs` 与 `live-check.mjs` 中对应抓取全部清理；`xueqiu` 来源标签移除，`baidugushitong` 仅保留 A 股。
 `stock` 主题现保留 6 榜：`stockThs`、`stockEm`、`stockBaiduCn`、`stockLhb`、`stockZt`、`financeFlash`。
+
+## 18. 2026-12-23 金融数据扩展（资金流 / 全球指数 / 商品汇率 / 基金 / 要闻 / 利率）
+
+在 `stock`（股票财经）分类下新增 7 个构建期快照榜，脚本 `scripts/fetch-finance-boards.mjs`（`npm run snap:finance-boards`，slow 组；单榜失败保留旧快照、全部失败才非零）：
+
+| 榜 | 端点 | 实测 | 口径与坑 |
+|---|---|---|---|
+| 同花顺行业资金流（`stockIndustryFlow`） | `data.10jqka.com.cn/funds/hyzjl/` | 200 HTML（GBK，~57KB），50 行：电子化学品/银行/贵金属…；字段：板块名、行业指数、涨跌幅、流入(亿)、流出(亿)、净额(亿)、公司家数、领涨股、领涨股涨幅/价 | 页面是 GBK HTML 表格（用 TextDecoder('gbk') 解码后解析 `<tr>/<td>`）；`/ajax/1/` 接口有 401 反爬，base 页可抓；字段单位已是亿元；解析失败/条数不足保留旧快照 |
+| 同花顺概念资金流（`stockConceptFlow`） | `data.10jqka.com.cn/funds/gnzjl/` | 200 HTML（GBK，~58KB），50 行：光刻机/中报预增… | 同上，同一解析器，仅 URL 不同 |
+| 全球主要指数（`globalIndices`） | `push2.eastmoney.com/api/qt/ulist.np/get?...&secids=1.000001,0.399001,0.399006,1.000300,100.HSI,100.DJIA,100.NDX,100.SPX,100.N225,100.KS11,100.FTSE,100.GDAXI,100.FCHI` | 200，13 条：上证/深证/创业板/沪深300 + 恒生/道指/纳指/标普/日经/KOSPI/富时/DAX/CAC40；字段 code/name/price/changePct/change | 固定 secid 白名单；`ulist.np/get` 免 key 稳定（`clist/get` 本机空响应）；无交易时段字段，快照时间用 fetchedAt |
+| 大宗商品与汇率（`commoditiesFx`） | 同上 `secids=101.GC00Y,102.CL00Y,101.SI00Y,101.HG00Y,102.NG00Y,133.USDCNH,100.UDI` | 200，7 条：COMEX 黄金/白银/铜、NYMEX 原油、天然气、美元兑离岸人民币、美元指数 | 同上；所有价格/涨跌幅随上游，外汇仅拿到 USDCNH 与美元指数（其他货币对需另找源） |
+| 指数基金排行（`fundEtf`） | `fund.eastmoney.com/data/rankhandler.aspx?op=ph&dt=kf&ft=zs&rs=&gs=0&sc=1nzf&st=desc&sd=YYYY-MM-DD&ed=YYYY-MM-DD&...&pi=1&pn=50&dx=1` | 200，`allRecords=4742`，取 50；字段 code/name/date/nav/dailyPct/return1m/return1y；2026-12-22 榜首 024417（日 -4.99%，近 1 年 44.71%） | `ft=zs` 是指数基金（含大量 ETF 联接），不是纯场内 ETF 实时行情；`ft=etf` 无数据；`rankData` 是未加引号 key 的 JS 变量，按 `datas:[...]` 提取字符串再解析；需 Referer；日更 |
+| 东方财富财经要闻（`financeNews`） | `np-listapi.eastmoney.com/comm/web/getNewsByColumns?client=web&biz=web_news_col&column=345&order=1&needInteractData=0&page_index=1&page_size=30&req_trace=1` | 200，30 条，最新 2026-12-23 06:59:42；字段 title/time/source(mediaName)/url/summary | 与 `financeFlash` 同形（标题+时间+来源+外链+摘要截断 120 字）；时间归一 +08:00 ISO；摘要去重复标题前缀；需要 UA + Referer |
+| Shibor 利率（`rates`） | `www.chinamoney.com.cn/ags/ms/cm-u-bk-shibor/ShiborHis?lang=CN&startDate=YYYY-MM-DD&endDate=YYYY-MM-DD` | 200 JSON，`records` 6 个交易日；最新 2026-12-23：ON 1.2530、1W 1.2690、2W 1.3550、1M 1.3600、3M 1.3800、6M 1.3952、9M 1.4000、1Y 1.4090；含较前日 bp 变动 | 官方中国货币网 JSON，免 key；取最新记录 + 前一条计算 bp（利率差×100）；8 个期限代码 ON/1W/2W/1M/3M/6M/9M/1Y；每交易日约 11:00 更新 |

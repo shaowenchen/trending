@@ -131,11 +131,11 @@ t('★ stockDelta：涨跌用颜色 + 箭头双通道，空值不冒充', () => 
 
 /* ---------------- Panel list alignment ---------------- */
 
-t('★ 六张股票财经榜都有：id / topic=stock / 来源 / 图标 / 快照 key', () => {
+t('★ 十三张股票财经榜都有：id / topic=stock / 来源 / 图标 / 快照 key', () => {
   const stockIds = BOARD_IDS.filter((id) => BOARD_TAGS[id]?.topic === 'stock');
-  assert.deepEqual(stockIds, ['stockThs', 'stockEm', 'stockBaiduCn', 'stockLhb', 'stockZt', 'financeFlash']);
+  assert.deepEqual(stockIds, ['stockThs', 'stockEm', 'stockBaiduCn', 'stockLhb', 'stockZt', 'financeFlash', 'stockIndustryFlow', 'stockConceptFlow', 'globalIndices', 'commoditiesFx', 'fundEtf', 'financeNews', 'rates']);
   assert.ok(TOPIC_SLUGS.includes('stock'), "TOPIC_SLUGS 缺 'stock'");
-  for (const s of ['ths', 'eastmoney', 'baidugushitong']) {
+  for (const s of ['ths', 'eastmoney', 'chinamoney', 'baidugushitong']) {
     assert.ok(SOURCE_SLUGS.includes(s), `SOURCE_SLUGS 缺 '${s}'`);
   }
   assert.ok(!SOURCE_SLUGS.includes('baidu') || SOURCE_SLUGS.indexOf('baidugushitong') !== SOURCE_SLUGS.indexOf('baidu'), 'baidugushitong 与 baidu 是两个 slug');

@@ -26,12 +26,13 @@ export const SNAPSHOT_GROUPS = {
     'snap:gh-trending', 'snap:ai-news', 'snap:ai-press', 'snap:hn', 'snap:wiki',
     'snap:trends', 'snap:onthisday', 'snap:live', 'snap:lma', 'snap:wiki-top',
     'snap:appstore', 'snap:tbench', 'snap:producthunt', 'snap:stock',
+    'snap:finance-boards',
   ],
   all: [
     'snap:gh-trending', 'snap:ai-news', 'snap:ai-press', 'snap:momoyu', 'snap:hn',
     'snap:wiki', 'snap:trends', 'snap:video', 'snap:onthisday', 'snap:live',
     'snap:lma', 'snap:wiki-top', 'snap:appstore', 'snap:tbench', 'snap:producthunt',
-    'snap:stock', 'snap:finance-flash',
+    'snap:stock', 'snap:finance-boards', 'snap:finance-flash',
   ],
 };
 

@@ -9,7 +9,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalizeLhb, normalizeZt, formatSealTime, STOCK_BOARDS } from '../../../scripts/fetch-stock-boards.mjs';
 import { SUMMARY_MAX, normalizeFinanceFlash } from '../../../scripts/fetch-finance-flash.mjs';
-import { flattenStockLhb, flattenStockZt, flattenFinanceFlash, fmtCny, stockDelta } from './trend.js';
+import {
+  normalizeThsFundFlow, normalizeEastmoneyQuotes, normalizeFundEtfRank, normalizeFinanceNews, normalizeShibor, FINANCE_BOARDS,
+} from '../../../scripts/fetch-finance-boards.mjs';
+import {
+  flattenStockLhb, flattenStockZt, flattenFinanceFlash, flattenThsFundFlow, flattenMarketQuotes,
+  flattenFundEtf, flattenFinanceNews, flattenRates, fmtCny, fmtYi, rateDelta, stockDelta,
+} from './trend.js';
 import { BOARD_IDS, BOARD_TAGS, TOPIC_SLUGS, SOURCE_SLUGS, BOARD_ICONS } from './boards.js';
 
 let pass = 0;
@@ -157,6 +163,103 @@ t('flattenStockZt：拼东方财富行情链接', () => {
   assert.equal(rows[0].sealTime, '09:25:00');
 });
 
+/* ---------------- Extended finance boards (2026-12-23) ---------------- */
+
+const FLOW_HTML = `<table><tr><th>序号</th><th>行业</th><th>行业指数</th><th>涨跌幅</th><th>流入资金(亿)</th><th>流出资金(亿)</th><th>净额(亿)</th><th>公司家数</th><th>领涨股</th><th>涨跌幅</th><th>当前价(元)</th></tr>
+<tr><td>1</td><td>电子化学品</td><td>61462.1</td><td>1.38%</td><td>36.74</td><td>25.55</td><td>11.19</td><td>46</td><td>优邦科技</td><td>226.43%</td><td>91.66</td></tr>
+<tr><td>2</td><td>钢铁</td><td>1254.4</td><td>-0.71%</td><td>8.09</td><td>9.68</td><td>-1.60</td><td>44</td><td>鄂尔多斯</td><td>2.20%</td><td>15.33</td></tr></table>`;
+
+t('★ normalizeThsFundFlow：THS HTML 表格 → 行业资金流字段', () => {
+  const rows = normalizeThsFundFlow(FLOW_HTML);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].name, '电子化学品');
+  assert.equal(rows[0].changePct, 1.38);
+  assert.equal(rows[0].inflow, 36.74);
+  assert.equal(rows[0].outflow, 25.55);
+  assert.equal(rows[0].net, 11.19);
+  assert.equal(rows[0].companies, 46);
+  assert.equal(rows[0].leader, '优邦科技');
+  assert.equal(rows[0].leaderChangePct, 226.43);
+  assert.equal(rows[1].net, -1.6);
+  assert.deepEqual(normalizeThsFundFlow('<html></html>'), []);
+  const flat = flattenThsFundFlow({ items: rows });
+  assert.equal(flat[0].name, '电子化学品');
+});
+
+t('★ normalizeEastmoneyQuotes：全球指数 / 商品汇率 → 价格+涨跌幅', () => {
+  const rows = normalizeEastmoneyQuotes({ data: { diff: [
+    { f12: '000001', f14: '上证指数', f2: 3600.34, f3: -0.08, f4: -2.72 },
+    { f12: 'GC00Y', f14: 'COMEX黄金', f2: 3620.3, f3: 0.36, f4: 13 },
+    { f12: '', f14: '坏行', f2: 1 },
+  ] } });
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].code, '000001');
+  assert.equal(rows[0].price, 3600.34);
+  assert.equal(rows[0].changePct, -0.08);
+  assert.equal(rows[1].name, 'COMEX黄金');
+  assert.deepEqual(normalizeEastmoneyQuotes(null), []);
+  assert.equal(flattenMarketQuotes({ items: rows })[1].price, 3620.3);
+});
+
+t('★ normalizeFundEtfRank：天天基金 rankData JS 变量 → 指数基金排行', () => {
+  const row1 = '024417,华夏上证科创板半导体材料设备主题ETF发起式联接A,HXSZ,2026-12-22,1.8305,1.8305,-4.99,-7.02,9.54,-23.42,-28.83,44.71,,,,,';
+  const row2 = '028822,富国国证机器人产业ETF发起式联接A,FGGZ,2026-12-22,1.0554,1.0554,0.16,4.56,24.18,5.09,,,,,,';
+  const text = `var rankData = {datas:${JSON.stringify([row1, row2])},allRecords:4742,allNum:20905};`;
+  const rows = normalizeFundEtfRank(text);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].code, '024417');
+  assert.equal(rows[0].date, '2026-12-22');
+  assert.equal(rows[0].nav, 1.8305);
+  assert.equal(rows[0].dailyPct, -4.99);
+  assert.equal(rows[0].return1y, 44.71);
+  assert.equal(rows[0].return1m, 9.54);
+  assert.equal(rows[1].return1y, null, '空字符串不冒充 0');
+  assert.deepEqual(normalizeFundEtfRank('bad'), []);
+  const flat = flattenFundEtf({ items: rows });
+  assert.equal(flat[0].url, 'https://fund.eastmoney.com/024417.html');
+});
+
+t('★ normalizeFinanceNews：东财要闻 → 标题/时间/来源/摘要截断/外链', () => {
+  const json = { data: { list: [
+    { title: '特朗普对芯片出口管制法案持怀疑态度', summary: '美国总统特朗普对芯片出口管制法案持怀疑态度。', showTime: '2026-12-23 06:59:42', mediaName: '新浪财经', uniqueUrl: 'https://finance.eastmoney.com/a/1.html' },
+    { title: '', summary: 'x', showTime: '2026-12-23 06:00:00', uniqueUrl: 'https://x' },
+    { title: '很长的摘要', summary: '一'.repeat(150), showTime: '2026-12-23 05:00:00', mediaName: '', uniqueUrl: 'https://y' },
+  ] } };
+  const rows = normalizeFinanceNews(json);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].time, '2026-12-23T06:59:42+08:00');
+  assert.equal(rows[0].source, '新浪财经');
+  assert.equal(rows[1].source, '东方财富', '缺 mediaName 回落东方财富');
+  assert.equal([...rows[1].summary].length, 121, '摘要截断到 120 字 + 省略号');
+  const flat = flattenFinanceNews({ items: rows });
+  assert.equal(flat[0].title, '特朗普对芯片出口管制法案持怀疑态度');
+});
+
+t('★ normalizeShibor：取最新交易日 8 个期限，并计算较前日 bp 变动', () => {
+  const json = { records: [
+    { ON: '1.2530', '1W': '1.2690', '2W': '1.3550', '1M': '1.3600', '3M': '1.3800', '6M': '1.3952', '9M': '1.4000', '1Y': '1.4090', showDateCN: '2026-12-23' },
+    { ON: '1.2650', '1W': '1.2960', '2W': '1.3680', '1M': '1.3600', '3M': '1.3800', '6M': '1.3965', '9M': '1.4000', '1Y': '1.4100', showDateCN: '2026-12-22' },
+  ] };
+  const rows = normalizeShibor(json);
+  assert.equal(rows.length, 8);
+  assert.equal(rows[0].term, 'ON');
+  assert.equal(rows[0].date, '2026-12-23');
+  assert.equal(rows[0].rate, 1.253);
+  assert.equal(rows[0].changeBp, -1.2);
+  assert.equal(rows[3].changeBp, 0);
+  assert.deepEqual(normalizeShibor({}), []);
+  assert.equal(flattenRates({ items: rows })[7].term, '1Y');
+});
+
+t('fmtYi / rateDelta：金额与 bp 展示', () => {
+  assert.equal(fmtYi(11.19), '+11.19亿');
+  assert.equal(fmtYi(-1.6), '-1.60亿');
+  assert.equal(fmtYi(null), '—');
+  assert.ok(rateDelta(1.2).includes('stock-delta up') && rateDelta(1.2).includes('+1.20 bp'));
+  assert.ok(rateDelta(-1.2).includes('stock-delta down'));
+  assert.ok(rateDelta(null).includes('—'));
+});
+
 /* ---------------- Wiring ---------------- */
 
 t('★ 新榜注册：三个新榜统一挂 stock 分类（股票财经），图标/标签齐全', () => {
@@ -168,11 +271,14 @@ t('★ 新榜注册：三个新榜统一挂 stock 分类（股票财经），图
   assert.equal(BOARD_TAGS.stockZt.topic, 'stock');
   assert.equal(BOARD_TAGS.financeFlash.topic, 'stock');
   assert.equal(BOARD_TAGS.financeFlash.source, 'eastmoney');
-  for (const id of ['stockLhb', 'stockZt', 'financeFlash']) {
+  for (const id of ['stockLhb', 'stockZt', 'financeFlash', 'stockIndustryFlow', 'stockConceptFlow', 'globalIndices', 'commoditiesFx', 'fundEtf', 'financeNews', 'rates']) {
     assert.ok(BOARD_IDS.includes(id), `${id} 未登记`);
     assert.ok(BOARD_ICONS[id], `${id} 缺图标`);
+    assert.equal(BOARD_TAGS[id].topic, 'stock', `${id} 应统一挂 stock 分类`);
   }
+  assert.ok(SOURCE_SLUGS.includes('chinamoney'));
   assert.deepEqual(STOCK_BOARDS.map((b) => b.key).slice(-2), ['stock-lhb', 'stock-zt']);
+  assert.deepEqual(FINANCE_BOARDS.map((b) => b.key), ['stock-industry-flow', 'stock-concept-flow', 'global-indices', 'commodities-fx', 'fund-etf', 'finance-news', 'rates']);
 });
 
 t('★ 快照流水线：financeFlash 在 fast 高频组（不在 slow），新快照在发布白名单', () => {
@@ -184,12 +290,15 @@ t('★ 快照流水线：financeFlash 在 fast 高频组（不在 slow），新�
   assert.ok(fastLine.includes('snap:finance-flash'), 'fast 组缺 finance-flash');
   const slowBlock = runner.slice(runner.indexOf('slow:'), runner.indexOf('all:'));
   assert.ok(!slowBlock.includes('snap:finance-flash'), 'finance-flash 不能进 slow 组');
+  assert.ok(slowBlock.includes('snap:finance-boards'), 'slow 组缺 finance-boards');
   assert.ok(age.includes("'finance-flash.json'"), 'snapshot-age 的 FAST_FILES 缺 finance-flash');
-  for (const f of ['finance-flash.json', 'stock-lhb.json', 'stock-zt.json']) {
+  for (const f of ['finance-flash.json', 'stock-lhb.json', 'stock-zt.json', 'stock-industry-flow.json', 'stock-concept-flow.json', 'global-indices.json', 'commodities-fx.json', 'fund-etf.json', 'finance-news.json', 'rates.json']) {
     assert.ok(build.includes(`assets/data/${f}`), `发布白名单缺 ${f}`);
-    assert.ok(pkg.scripts['snap:finance-flash'] || f !== 'finance-flash.json');
   }
   assert.match(pkg.scripts['snap:finance-flash'], /fetch-finance-flash\.mjs/);
+  assert.match(pkg.scripts['snap:finance-boards'], /fetch-finance-boards\.mjs/);
+  const allLine = runner.slice(runner.indexOf('all:'), runner.indexOf('};'));
+  assert.ok(allLine.includes('snap:finance-boards'), 'all 组缺 finance-boards');
 });
 
 console.log(`\n  通过 ${pass} 失败 ${process.exitCode ? 1 : 0}\n`);

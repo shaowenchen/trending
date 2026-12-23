@@ -97,6 +97,14 @@ export const BOARD_IDS = [
   'stockLhb',     // Eastmoney Dragon-Tiger list (LHB) ranked by net buy
   'stockZt',      // Eastmoney limit-up / consecutive-board pool
   'financeFlash', // Eastmoney 7x24 finance flash (fast refresh group)
+  // -- 2026-12-23 (evening): extended finance data in the same stock/finance category --
+  'stockIndustryFlow', // THS industry fund flow (50 rows)
+  'stockConceptFlow',  // THS concept fund flow (50 rows)
+  'globalIndices',     // Eastmoney major global indices (13 rows)
+  'commoditiesFx',     // Eastmoney commodities + USDCNH + dollar index (7 rows)
+  'fundEtf',           // TTJJ index fund ranking (50 rows)
+  'financeNews',       // Eastmoney finance headlines (30 rows)
+  'rates',             // ChinaMoney Shibor rates (8 tenors + daily change)
 ];
 
 /**
@@ -203,6 +211,13 @@ export const BOARD_TAGS = {
   stockZt: { topic: 'stock', source: 'eastmoney' },
   // 2026-12-23: financial news flash (Eastmoney 7x24) lives in the same `stock` topic as the stock boards
   financeFlash: { topic: 'stock', source: 'eastmoney' },
+  stockIndustryFlow: { topic: 'stock', source: 'ths' },
+  stockConceptFlow: { topic: 'stock', source: 'ths' },
+  globalIndices: { topic: 'stock', source: 'eastmoney' },
+  commoditiesFx: { topic: 'stock', source: 'eastmoney' },
+  fundEtf: { topic: 'stock', source: 'eastmoney' },
+  financeNews: { topic: 'stock', source: 'eastmoney' },
+  rates: { topic: 'stock', source: 'chinamoney' },
 };
 
 /**
@@ -264,6 +279,7 @@ export const SOURCE_SLUGS = [
   // taken by Baidu Hot Searches, so Baidu Stock uses 'baidugushitong') --
   'ths',            // Tonghuashun
   'eastmoney',      // Eastmoney
+  'chinamoney',     // ChinaMoney (Shibor)
   'baidugushitong', // Baidu Stock
 ];
 
@@ -395,6 +411,14 @@ export const BOARD_ICONS = {
   stockLhb: 'trophy',
   stockZt: 'trending',
   financeFlash: 'bolt',
+  // 2026-12-23 extended finance boards
+  stockIndustryFlow: 'database',
+  stockConceptFlow: 'layers',
+  globalIndices: 'trending',
+  commoditiesFx: 'box',
+  fundEtf: 'star',
+  financeNews: 'file',
+  rates: 'monitor',
 };
 
 /**

@@ -3055,6 +3055,13 @@ const STOCK_BAIDU_CN_SNAP_URL = new URL('./data/stock-baidu-cn.json', import.met
 const STOCK_LHB_SNAP_URL = new URL('./data/stock-lhb.json', import.meta.url).href;
 const STOCK_ZT_SNAP_URL = new URL('./data/stock-zt.json', import.meta.url).href;
 const FINANCE_FLASH_SNAP_URL = new URL('./data/finance-flash.json', import.meta.url).href;
+const STOCK_INDUSTRY_FLOW_SNAP_URL = new URL('./data/stock-industry-flow.json', import.meta.url).href;
+const STOCK_CONCEPT_FLOW_SNAP_URL = new URL('./data/stock-concept-flow.json', import.meta.url).href;
+const GLOBAL_INDICES_SNAP_URL = new URL('./data/global-indices.json', import.meta.url).href;
+const COMMODITIES_FX_SNAP_URL = new URL('./data/commodities-fx.json', import.meta.url).href;
+const FUND_ETF_SNAP_URL = new URL('./data/fund-etf.json', import.meta.url).href;
+const FINANCE_NEWS_SNAP_URL = new URL('./data/finance-news.json', import.meta.url).href;
+const RATES_SNAP_URL = new URL('./data/rates.json', import.meta.url).href;
 
 /** LMArena direct URL (datasets-server echoes Origin, so the browser can fetch directly) */
 const LMA_API =
@@ -3258,6 +3265,109 @@ export function flattenFinanceFlash(snap) {
       url: String(x.url),
       summary: String(x.summary || ''),
     }));
+}
+
+/** THS industry/concept fund flow snapshot → panel rows (amounts already in 100M CNY) */
+export function flattenThsFundFlow(snap) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  const numOrNull = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
+  return items
+    .filter((x) => x?.name)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      name: String(x.name),
+      index: numOrNull(x.index),
+      changePct: numOrNull(x.changePct),
+      inflow: numOrNull(x.inflow),
+      outflow: numOrNull(x.outflow),
+      net: numOrNull(x.net),
+      companies: numOrNull(x.companies),
+      leader: String(x.leader || ''),
+      leaderChangePct: numOrNull(x.leaderChangePct),
+      leaderPrice: numOrNull(x.leaderPrice),
+      url: '',
+    }));
+}
+
+/** Eastmoney global index / commodity / FX quote snapshot → panel rows */
+export function flattenMarketQuotes(snap) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  const numOrNull = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
+  return items
+    .filter((x) => x?.name && x?.code)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      code: String(x.code),
+      name: String(x.name),
+      price: numOrNull(x.price),
+      changePct: numOrNull(x.changePct),
+      change: numOrNull(x.change),
+      url: '',
+    }));
+}
+
+/** TTJJ index fund ranking snapshot → panel rows */
+export function flattenFundEtf(snap) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  const numOrNull = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
+  return items
+    .filter((x) => x?.name && x?.code)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      code: String(x.code),
+      name: String(x.name),
+      date: String(x.date || ''),
+      nav: numOrNull(x.nav),
+      dailyPct: numOrNull(x.dailyPct),
+      return1m: numOrNull(x.return1m),
+      return1y: numOrNull(x.return1y),
+      url: `https://fund.eastmoney.com/${x.code}.html`,
+    }));
+}
+
+/** Eastmoney finance headlines snapshot → panel rows */
+export function flattenFinanceNews(snap) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  return items
+    .filter((x) => x?.title && x?.url)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      title: String(x.title),
+      time: String(x.time || ''),
+      source: String(x.source || ''),
+      url: String(x.url),
+      summary: String(x.summary || ''),
+    }));
+}
+
+/** Shibor rates snapshot → panel rows */
+export function flattenRates(snap) {
+  const items = Array.isArray(snap?.items) ? snap.items : [];
+  return items
+    .filter((x) => x?.term)
+    .map((x, i) => ({
+      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
+      term: String(x.term),
+      date: String(x.date || ''),
+      rate: Number.isFinite(Number(x.rate)) ? Number(x.rate) : null,
+      changeBp: Number.isFinite(Number(x.changeBp)) ? Number(x.changeBp) : null,
+    }));
+}
+
+/** Signed 100M-unit amount: +10.96亿 / -0.87亿 */
+export function fmtYi(v) {
+  if (v === null || v === undefined || v === '') return '—';
+  const n = Number(v);
+  if (!Number.isFinite(n)) return '—';
+  return `${n > 0 ? '+' : ''}${n.toFixed(2)}亿`;
+}
+
+/** Basis-point change with stock up/down colors (A-share convention: up red, down green) */
+export function rateDelta(bp) {
+  if (!Number.isFinite(bp)) return '<span class="v-num">—</span>';
+  const cls = bp > 0 ? 'up' : bp < 0 ? 'down' : 'flat';
+  const arrow = bp > 0 ? '▲' : bp < 0 ? '▼' : '';
+  return `<span class="delta stock-delta ${cls}">${arrow} ${bp > 0 ? '+' : ''}${bp.toFixed(2)} bp</span>`;
 }
 
 /** Format a CNY amount compactly for stock cards: 2.5e8 -> "2.50亿", 1.2e4 -> "1万" */
@@ -3736,6 +3846,170 @@ const BOARD_LOADERS = {
         (r.source ? `<span class="tag">${esc(r.source)}</span>` : '') +
         (r.summary ? `<span class="tag">${esc(r.summary)}</span>` : ''),
       link: (r) => r.url,
+    },
+  }),
+  // ── 2026-12-23 extended finance boards: fund flows / global indices / commodities+FX / funds / news / rates ──
+  stockIndustryFlow: mountSnapshotPanel({
+    id: 'stockIndustryFlow',
+    iconName: 'database',
+    key: 'stock-industry-flow',
+    url: STOCK_INDUSTRY_FLOW_SNAP_URL,
+    rows: flattenThsFundFlow,
+    limit: 50,
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.title'), field: 'name', cell: (r) => esc(r.name) },
+      { label: L('col.change'), num: true, field: 'changePct', cell: (r) => stockDelta(r.changePct) },
+      { label: L('col.index'), num: true, cls: 'col-2', field: 'index', cell: (r) => num(r.index, 2) ?? '—' },
+      { label: L('col.inflow'), num: true, cls: 'col-2', field: 'inflow', cell: (r) => (r.inflow !== null ? `${num(r.inflow, 2)}亿` : '—') },
+      { label: L('col.outflow'), num: true, cls: 'col-2', field: 'outflow', cell: (r) => (r.outflow !== null ? `${num(r.outflow, 2)}亿` : '—') },
+      { label: L('col.netAmount'), num: true, field: 'net', cell: (r) => fmtYi(r.net) },
+      { label: L('col.companies'), num: true, cls: 'col-2', field: 'companies', cell: (r) => (r.companies !== null ? String(r.companies) : '—') },
+      { label: L('col.leader'), cls: 'col-2', field: 'leader', cell: (r) => esc(r.leader || '—') },
+      { label: L('col.leaderChange'), num: true, cls: 'col-2', field: 'leaderChangePct', cell: (r) => stockDelta(r.leaderChangePct) },
+    ],
+    card: {
+      title: (r) => esc(r.name),
+      value: (r) => stockDelta(r.changePct),
+      meta: (r) =>
+        (r.net !== null ? `<span class="tag">${L('col.netAmount')} ${esc(fmtYi(r.net))}</span>` : '') +
+        (r.inflow !== null ? `<span class="tag">${L('col.inflow')} ${esc(num(r.inflow, 2))}亿</span>` : '') +
+        (r.outflow !== null ? `<span class="tag">${L('col.outflow')} ${esc(num(r.outflow, 2))}亿</span>` : '') +
+        (r.leader ? `<span class="tag">${L('col.leader')} ${esc(r.leader)}${r.leaderChangePct !== null ? ` ${esc((r.leaderChangePct > 0 ? '+' : '') + num(r.leaderChangePct, 2))}%` : ''}</span>` : ''),
+    },
+  }),
+  stockConceptFlow: mountSnapshotPanel({
+    id: 'stockConceptFlow',
+    iconName: 'layers',
+    key: 'stock-concept-flow',
+    url: STOCK_CONCEPT_FLOW_SNAP_URL,
+    rows: flattenThsFundFlow,
+    limit: 50,
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.title'), field: 'name', cell: (r) => esc(r.name) },
+      { label: L('col.change'), num: true, field: 'changePct', cell: (r) => stockDelta(r.changePct) },
+      { label: L('col.index'), num: true, cls: 'col-2', field: 'index', cell: (r) => num(r.index, 2) ?? '—' },
+      { label: L('col.inflow'), num: true, cls: 'col-2', field: 'inflow', cell: (r) => (r.inflow !== null ? `${num(r.inflow, 2)}亿` : '—') },
+      { label: L('col.outflow'), num: true, cls: 'col-2', field: 'outflow', cell: (r) => (r.outflow !== null ? `${num(r.outflow, 2)}亿` : '—') },
+      { label: L('col.netAmount'), num: true, field: 'net', cell: (r) => fmtYi(r.net) },
+      { label: L('col.companies'), num: true, cls: 'col-2', field: 'companies', cell: (r) => (r.companies !== null ? String(r.companies) : '—') },
+      { label: L('col.leader'), cls: 'col-2', field: 'leader', cell: (r) => esc(r.leader || '—') },
+      { label: L('col.leaderChange'), num: true, cls: 'col-2', field: 'leaderChangePct', cell: (r) => stockDelta(r.leaderChangePct) },
+    ],
+    card: {
+      title: (r) => esc(r.name),
+      value: (r) => stockDelta(r.changePct),
+      meta: (r) =>
+        (r.net !== null ? `<span class="tag">${L('col.netAmount')} ${esc(fmtYi(r.net))}</span>` : '') +
+        (r.inflow !== null ? `<span class="tag">${L('col.inflow')} ${esc(num(r.inflow, 2))}亿</span>` : '') +
+        (r.outflow !== null ? `<span class="tag">${L('col.outflow')} ${esc(num(r.outflow, 2))}亿</span>` : '') +
+        (r.leader ? `<span class="tag">${L('col.leader')} ${esc(r.leader)}${r.leaderChangePct !== null ? ` ${esc((r.leaderChangePct > 0 ? '+' : '') + num(r.leaderChangePct, 2))}%` : ''}</span>` : ''),
+    },
+  }),
+  globalIndices: mountSnapshotPanel({
+    id: 'globalIndices',
+    iconName: 'trending',
+    key: 'global-indices',
+    url: GLOBAL_INDICES_SNAP_URL,
+    rows: flattenMarketQuotes,
+    limit: 30,
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.title'), field: 'name', cell: (r) => esc(r.name) },
+      { label: L('col.change'), num: true, field: 'changePct', cell: (r) => stockDelta(r.changePct) },
+      { label: L('col.last'), num: true, cls: 'col-2', field: 'price', cell: (r) => num(r.price, r.price !== null && Math.abs(r.price) < 10 ? 3 : 2) ?? '—' },
+    ],
+    card: {
+      title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
+      value: (r) => stockDelta(r.changePct),
+      meta: (r) => (r.price !== null ? `<span class="tag">${L('col.last')} ${num(r.price, Math.abs(r.price) < 10 ? 3 : 2)}</span>` : ''),
+    },
+  }),
+  commoditiesFx: mountSnapshotPanel({
+    id: 'commoditiesFx',
+    iconName: 'box',
+    key: 'commodities-fx',
+    url: COMMODITIES_FX_SNAP_URL,
+    rows: flattenMarketQuotes,
+    limit: 30,
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.title'), field: 'name', cell: (r) => esc(r.name) },
+      { label: L('col.change'), num: true, field: 'changePct', cell: (r) => stockDelta(r.changePct) },
+      { label: L('col.last'), num: true, cls: 'col-2', field: 'price', cell: (r) => num(r.price, r.price !== null && Math.abs(r.price) < 10 ? 3 : 2) ?? '—' },
+    ],
+    card: {
+      title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
+      value: (r) => stockDelta(r.changePct),
+      meta: (r) => (r.price !== null ? `<span class="tag">${L('col.last')} ${num(r.price, Math.abs(r.price) < 10 ? 3 : 2)}</span>` : ''),
+    },
+  }),
+  fundEtf: mountSnapshotPanel({
+    id: 'fundEtf',
+    iconName: 'star',
+    key: 'fund-etf',
+    url: FUND_ETF_SNAP_URL,
+    rows: flattenFundEtf,
+    limit: 50,
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.title'), field: 'name', cell: (r) => esc(r.name) },
+      { label: L('col.nav'), num: true, field: 'nav', cell: (r) => num(r.nav, 4) ?? '—' },
+      { label: L('col.change'), num: true, field: 'dailyPct', cell: (r) => stockDelta(r.dailyPct) },
+      { label: L('col.return1y'), num: true, cls: 'col-2', field: 'return1y', cell: (r) => (r.return1y !== null ? `${r.return1y > 0 ? '+' : ''}${num(r.return1y, 2)}%` : '—') },
+    ],
+    card: {
+      title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
+      value: (r) => stockDelta(r.dailyPct),
+      meta: (r) =>
+        (r.nav !== null ? `<span class="tag">${L('col.nav')} ${num(r.nav, 4)}</span>` : '') +
+        (r.return1y !== null ? `<span class="tag">${L('col.return1y')} ${r.return1y > 0 ? '+' : ''}${num(r.return1y, 2)}%</span>` : ''),
+      link: (r) => r.url,
+    },
+  }),
+  financeNews: mountSnapshotPanel({
+    id: 'financeNews',
+    iconName: 'file',
+    key: 'finance-news',
+    url: FINANCE_NEWS_SNAP_URL,
+    rows: flattenFinanceNews,
+    limit: 30,
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.title'), field: 'title', cell: (r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>` },
+      { label: L('col.source'), cls: 'col-2', field: 'source', cell: (r) => `<span class="tag">${esc(r.source)}</span>` },
+      { label: L('col.time'), cls: 'col-2', field: 'time', cell: (r) => (Number.isFinite(Date.parse(r.time)) ? fmtStamp(Date.parse(r.time)) : esc(r.time || '—')) },
+    ],
+    card: {
+      title: (r) => esc(r.title),
+      value: (r) => `<span class="v-num">${Number.isFinite(Date.parse(r.time)) ? fmtStamp(Date.parse(r.time)) : '—'}</span>`,
+      meta: (r) =>
+        (r.source ? `<span class="tag">${esc(r.source)}</span>` : '') +
+        (r.summary ? `<span class="tag">${esc(r.summary)}</span>` : ''),
+      link: (r) => r.url,
+    },
+  }),
+  rates: mountSnapshotPanel({
+    id: 'rates',
+    iconName: 'monitor',
+    key: 'rates',
+    url: RATES_SNAP_URL,
+    rows: flattenRates,
+    limit: 20,
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.term'), field: 'term', cell: (r) => esc(r.term) },
+      { label: L('col.ratePct'), num: true, field: 'rate', cell: (r) => `${num(r.rate, 4) ?? '—'}%` },
+      { label: L('col.changeBp'), num: true, cls: 'col-2', field: 'changeBp', cell: (r) => rateDelta(r.changeBp) },
+      { label: L('col.date'), cls: 'col-2', field: 'date', cell: (r) => esc(r.date || '—') },
+    ],
+    card: {
+      title: (r) => `${esc(r.term)} <span class="tag">${L('col.term')}</span>`,
+      value: (r) => `<span class="v-num">${num(r.rate, 4) ?? '—'}%</span>`,
+      meta: (r) =>
+        (r.date ? `<span class="tag">${esc(r.date)}</span>` : '') +
+        (r.changeBp !== null ? rateDelta(r.changeBp) : ''),
     },
   }),
 };
