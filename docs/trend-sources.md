@@ -540,3 +540,9 @@ top.json 拦截、VentureBeat 稳定 429、smol.ai /rss 404。
 - `scripts/build-site.mjs` 发布白名单增 3 个快照；`scripts/snapshot-age.mjs` fast 组增 `finance-flash.json`（fast 阈值 10 分钟，配合 15 分钟兜底 dispatch ≈15 分钟刷新）；`scripts/run-snapshots.mjs` fast/all 增 `snap:finance-flash`，slow 不含；
 - 股票与财经数据统一放 `stock` 分类（zh「股票财经」/ en「Stocks and Finance」），不单独建 `finance` 主题；`financeFlash`、`stockLhb`、`stockZt` 均挂 `stock`；前端 `flattenStockLhb`/`flattenStockZt`/`flattenFinanceFlash` + `fmtCny` 格式化金额。
 
+### 2026-12-23 移除：雪球热股榜、百度股市通港股/美股热搜
+
+按 owner 令移除 `stockXq`（雪球热股榜）、`stockBaiduHk`（百度港股热搜）、`stockBaiduUs`（百度美股热搜）：
+面板 id / BOARD_TAGS / 图标 / i18n 文案 / 快照文件（`stock-xq.json`、`stock-baidu-hk.json`、`stock-baidu-us.json`）/
+`fetch-stock-boards.mjs` 与 `live-check.mjs` 中对应抓取全部清理；`xueqiu` 来源标签移除，`baidugushitong` 仅保留 A 股。
+`stock` 主题现保留 6 榜：`stockThs`、`stockEm`、`stockBaiduCn`、`stockLhb`、`stockZt`、`financeFlash`。

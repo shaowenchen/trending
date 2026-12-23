@@ -29,7 +29,7 @@ import {
   rankClimbing, rankAuthors, rankPerformance, rankApps, flattenMedia,
   EVAL_FETCH,
 } from '../web/public/assets/trend.js';
-import { STOCK_BOARDS, normalizeThs, normalizeEm, normalizeBaidu, normalizeXq, XQ_URL } from './fetch-stock-boards.mjs';
+import { STOCK_BOARDS, normalizeThs, normalizeEm, normalizeBaidu } from './fetch-stock-boards.mjs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -264,19 +264,6 @@ for (const src of EXTRA) {
       console.log(`  ❌ ${name.padEnd(16)} ${e.message}`);
     }
   }
-    // Xueqiu hot stocks: public SSR page (HTML not JSON), parsed with the same normalizer
-  try {
-    const res = await fetch(XQ_URL, {
-      headers: { accept: 'text/html', 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36' },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const items = normalizeXq(await res.text());
-    if (!items.length) throw new Error('0 条');
-    console.log(`  ✅ 雪球热股榜     ${items.length} 条；榜首 ${items[0]?.name}（热度 ${items[0]?.heat ?? '?'}）`);
-  } catch (e) {
-    bad += 1;
-    console.log(`  ❌ 雪球热股榜     ${e.message}`);
-  }
     // Eastmoney: popularity board (POST) + push2 quotes; both hops must work
   try {
     const r1 = await fetch('https://emappdata.eastmoney.com/stockrank/getAllCurrentList', {
@@ -300,7 +287,7 @@ for (const src of EXTRA) {
   const baiduNow = new Date(Date.now() + 8 * 3600_000);
   const day = baiduNow.toISOString().slice(0, 10).replace(/-/g, '');
   const hour = baiduNow.toISOString().slice(11, 13);
-  for (const [label, market] of [['百度股市通 A股', 'ab'], ['百度股市通 港股', 'hk'], ['百度股市通 美股', 'us']]) {
+  for (const [label, market] of [['百度股市通 A股', 'ab']]) {
     try {
       const url =
         'https://finance.pae.baidu.com/selfselect/listsugrecomm?bizType=wisexmlnew&dsp=iphone&product=search&style=tablelist' +

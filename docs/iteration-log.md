@@ -1322,3 +1322,11 @@ owner 令："把你推荐的金融数据源加吧"（先做 3 个）。
 - 新增 `stockLhb`（东财龙虎榜）与 `stockZt`（东财涨停连板池）：并入 `scripts/fetch-stock-boards.mjs`（8 榜）。LHB 先查最近交易日再按日期过滤 + `BILLBOARD_NET_AMT` 排序，带 UA/Referer；ZT 按北京时间交易日传 `date`，非交易日无数据即保留旧快照。
 - `boards.js` / `i18n.js` / `trend.js`：3 个面板统一挂 `stock` 分类（展示名「股票财经」/「Stocks and Finance」），后续按用户令把股票与财经数据放同一分类，不单独建 `finance` 主题；复用快照面板与红涨绿跌 `stockDelta`。
 - `build-site.mjs` 白名单、`docs/trend-sources.md` §17、README 更新；新增 `financeboards.test.js`，更新 `stockboards.test.js` / `new5boards.test.js`。
+
+## 2026-12-23（续）· 移除雪球、百度港股/美股榜
+
+- 按 owner 令（「移除雪球、百度港股，美股的吧」）移除 `stockXq` / `stockBaiduHk` / `stockBaiduUs`：
+  `boards.js` 去 id/标签/图标/`xueqiu` 来源；`i18n.js` 去榜名与 `tag.xueqiu`；`trend.js` 去对应快照 URL / flatten / 面板；
+  `fetch-stock-boards.mjs` 去雪球抓取及百度 hk/us 条目；`live-check.mjs` 同步；删除 3 个快照文件并从 `build-site.mjs` 白名单移除。
+- `stock` 分类保留 6 榜：`stockThs` / `stockEm` / `stockBaiduCn` / `stockLhb` / `stockZt` / `financeFlash`。
+- `npm test` 全绿、`npm run build` 通过；已 push dev 并等待 Actions 自动发布。

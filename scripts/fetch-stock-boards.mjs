@@ -1,20 +1,18 @@
 #!/usr/bin/env node
 /**
- * Stock snapshots — 8 files `web/public/assets/data/stock-*.json`.
+ * Stock snapshots — 5 files `web/public/assets/data/stock-*.json`.
  *
  * ## Background
  * Owner: split the stock boards by source into several boards, giving them their own category (topic `stock`),
- * using **public sources only**. Xueqiu's **hot-stock API** (`stock.xueqiu.com` needs a login token,
- * 400016) isn't publicly accessible, but the public `ai.xueqiu.com/hot/stock` page SSRs the complete
- * hot-stock board (`initStore.rankList`, no login) → connected since 2026-12-21. Futu
- * (webapi `hot-list` code -12006 needs auth) measured inaccessible publicly → not connected.
- * The connected sources (all keyless):
+ * using **public sources only**. The connected sources (all keyless):
  *   · Tonghuashun hot board (A-shares) — dq.10jqka.com.cn/fuyao/hot_list_data (hourly popularity board)
  *   · Eastmoney popularity board (A-shares) — emappdata getAllCurrentList + push2 for quotes
- *   · Baidu Gushitong hot search (A-shares ab / HK hk / US us, one board each)
- *   · Xueqiu hot stocks (mixed A/HK/US, 8 items) — ai.xueqiu.com/hot/stock SSR page
+ *   · Baidu Gushitong A-share hot search — finance.pae.baidu.com selfselect listsugrecomm
  *   · Eastmoney Dragon-Tiger list (LHB, latest trading day, sorted by net buy) — datacenter-web report
  *   · Eastmoney limit-up pool (ZT, current trading day, streak/industry/seal time) — push2ex API
+ *
+ * Removed on 2026-12-23 per owner request: Xueqiu hot stocks (stockXq) and Baidu Gushitong HK/US
+ * hot-search boards (stockBaiduHk / stockBaiduUs).
  *
  * ## Snapshot shape
  * Same as lmarena / appstore: `{ key, name, fetchedAt, items }`,
@@ -43,68 +41,6 @@ const UA =
 const THS_LIMIT = 50;
 const EM_PAGE_SIZE = 50;
 const BAIDU_LIMIT = 50;
-
-/* ---------------- Xueqiu hot stocks (ai.xueqiu.com/hot/stock public SSR page) ---------------- */
-
-const XQ_URL = 'https://ai.xueqiu.com/hot/stock';
-
-/**
- * `00100` (HK) → `HK00100`; `SH603360` / `SZ300308` already carry prefixes and are kept as-is;
- * US tickers (e.g. `NVDA`) are kept as-is — this is the address format of Xueqiu's quote page `/S/<symbol>`.
- */
-export function xqPrefixedSymbol(symbol, exchange) {
-  const s = String(symbol || '').trim().toUpperCase();
-  if (/^\d{5}$/.test(s)) return `HK${s}`;
-  if (/^(SH|SZ|BJ)\d{6}$/.test(s)) return s;
-  return s || String(exchange || '').toUpperCase();
-}
-
-/** SSR page HTML → entries (exported for tests; `initStore.rankList[]` currently has 8 items) */
-export function normalizeXq(html) {
-  const m = String(html || '').match(/<script id="initStore">([\s\S]*?)<\/script>/);
-  if (!m) return [];
-  let raw = m[1].replace(/window\.__INITIAL_STORE__\s*=\s*/, '').trim().replace(/;$/, '');
-    // Its JSON contains JS `undefined` (":undefined"); replace with null before parsing
-  raw = raw.replace(/:undefined/g, ':null');
-  let store;
-  try {
-    store = JSON.parse(raw).initStore;
-  } catch {
-    return [];
-  }
-  const list = Array.isArray(store?.rankList) ? store.rankList : [];
-  const out = [];
-  for (const s of list) {
-    const name = String(s?.name ?? '').trim();
-    const code = String(s?.symbol ?? '').trim();
-    if (!name || !code) continue;
-    const symbol = xqPrefixedSymbol(code, s?.exchange);
-    out.push({
-      rank: out.length + 1,
-      name,
-      code,
-      symbol,
-      exchange: String(s?.exchange ?? '').trim(),
-      stockType: Number.isFinite(Number(s?.stock_type)) ? Number(s.stock_type) : null,
-      changePct: Number.isFinite(Number(s?.percent)) ? Number(s.percent) : null,
-      price: Number.isFinite(Number(s?.current)) ? Number(s.current) : null,
-      chg: Number.isFinite(Number(s?.chg)) ? Number(s.chg) : null,
-      heat: Number.isFinite(Number(s?.value)) ? Number(s.value) : null,
-      heatChange: Number.isFinite(Number(s?.increment)) ? Number(s.increment) : null,
-      rankChg: Number.isFinite(Number(s?.rank_change)) ? Number(s.rank_change) : null,
-    });
-  }
-  return out;  // The page itself has only 8 items; no truncation and no inventing
-}
-
-async function fetchXq() {
-  const res = await fetch(XQ_URL, {
-    headers: { accept: 'text/html', 'user-agent': UA },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return normalizeXq(await res.text());
-}
 
 /* ---------------- Tonghuashun hot board (A-shares) ---------------- */
 
@@ -405,12 +341,9 @@ async function fetchZt() {
 /* ---------------- Board list: key → fetch function ---------------- */
 
 export const STOCK_BOARDS = [
-  { key: 'stock-xq', name: 'xueqiu', fetch: fetchXq },
   { key: 'stock-ths', name: 'ths', fetch: async () => normalizeThs(await getJson(THS_URL)) },
   { key: 'stock-em', name: 'eastmoney', fetch: fetchEm },
   { key: 'stock-baidu-cn', name: 'baidu-cn', fetch: () => fetchBaidu('ab') },
-  { key: 'stock-baidu-hk', name: 'baidu-hk', fetch: () => fetchBaidu('hk') },
-  { key: 'stock-baidu-us', name: 'baidu-us', fetch: () => fetchBaidu('us') },
   { key: 'stock-lhb', name: 'lhb', fetch: fetchLhb },
   { key: 'stock-zt', name: 'zt', fetch: fetchZt },
 ];

@@ -3052,8 +3052,6 @@ const PHUNT_SNAP_URL = new URL('./data/producthunt.json', import.meta.url).href;
 const STOCK_THS_SNAP_URL = new URL('./data/stock-ths.json', import.meta.url).href;
 const STOCK_EM_SNAP_URL = new URL('./data/stock-em.json', import.meta.url).href;
 const STOCK_BAIDU_CN_SNAP_URL = new URL('./data/stock-baidu-cn.json', import.meta.url).href;
-const STOCK_BAIDU_HK_SNAP_URL = new URL('./data/stock-baidu-hk.json', import.meta.url).href;
-const STOCK_BAIDU_US_SNAP_URL = new URL('./data/stock-baidu-us.json', import.meta.url).href;
 const STOCK_LHB_SNAP_URL = new URL('./data/stock-lhb.json', import.meta.url).href;
 const STOCK_ZT_SNAP_URL = new URL('./data/stock-zt.json', import.meta.url).href;
 const FINANCE_FLASH_SNAP_URL = new URL('./data/finance-flash.json', import.meta.url).href;
@@ -3147,7 +3145,6 @@ export function flattenProductHunt(snap) {
 
 /* ---------------- 2026-12-21 stock boards (topic 'stock', six boards from four public sources) ---------------- */
 
-const STOCK_XQ_SNAP_URL = new URL('./data/stock-xq.json', import.meta.url).href;
 
 /** Change-percent card value: color + arrow dual channel (.delta.up/.down in site.css); empty shows — */
 export function stockDelta(pct) {
@@ -3188,25 +3185,6 @@ export function flattenStockEm(snap) {
       changePct: Number.isFinite(Number(x.changePct)) ? Number(x.changePct) : null,
       price: Number.isFinite(Number(x.price)) ? Number(x.price) : null,
       url: x.sc ? `https://quote.eastmoney.com/${String(x.sc).toLowerCase()}.html` : '',
-    }));
-}
-
-/** Xueqiu hot-stocks snapshot → panel rows (A/HK/US mixed, 8 entries; symbol already has an exchange prefix) */
-export function flattenStockXq(snap) {
-  const items = Array.isArray(snap?.items) ? snap.items : [];
-  return items
-    .filter((x) => x?.name && x?.symbol)
-    .map((x, i) => ({
-      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
-      name: String(x.name),
-      symbol: String(x.symbol),
-      exchange: String(x.exchange || ''),
-      changePct: Number.isFinite(Number(x.changePct)) ? Number(x.changePct) : null,
-      price: Number.isFinite(Number(x.price)) ? Number(x.price) : null,
-      heat: Number.isFinite(Number(x.heat)) ? Number(x.heat) : null,
-      heatChange: Number.isFinite(Number(x.heatChange)) ? Number(x.heatChange) : null,
-      rankChg: Number.isFinite(Number(x.rankChg)) ? Number(x.rankChg) : null,
-      url: `https://xueqiu.com/S/${x.symbol}`,
     }));
 }
 
@@ -3646,23 +3624,6 @@ const BOARD_LOADERS = {
   }),
   // ── 2026-12-21 stock boards (topic 'stock'): all use build-time snapshots (upstream has no CORS or
   // requires special headers, so direct browser fetch isn't possible); fetch-stock-boards.mjs captures on a schedule ──
-  stockXq: mountSnapshotPanel({
-    id: 'stockXq',
-    iconName: 'database',
-    key: 'stock-xq',
-    url: STOCK_XQ_SNAP_URL,
-    rows: flattenStockXq,
-    cols: stockCols('heat', L('col.hot')),
-    limit: 8,
-    card: {
-      title: (r) => `${esc(r.name)} <span class="tag">${esc(r.symbol)}</span>`,
-      value: (r) => stockDelta(r.changePct),
-      meta: (r) =>
-        (r.price !== null ? `<span class="tag">${num(r.price, 2)}</span>` : '') +
-        (r.heat !== null ? `<span class="tag">${compact(r.heat)} ${L('col.hot')}</span>` : ''),
-      link: (r) => r.url,
-    },
-  }),
   stockThs: mountSnapshotPanel({
     id: 'stockThs',
     iconName: 'trending',
@@ -3699,24 +3660,6 @@ const BOARD_LOADERS = {
     key: 'stock-baidu-cn',
     url: STOCK_BAIDU_CN_SNAP_URL,
     rows: (snap) => flattenStockBaidu(snap, 'ab'),
-    cols: stockCols('heat', L('col.hot')),
-    card: stockBaiduCard(),
-  }),
-  stockBaiduHk: mountSnapshotPanel({
-    id: 'stockBaiduHk',
-    iconName: 'layers',
-    key: 'stock-baidu-hk',
-    url: STOCK_BAIDU_HK_SNAP_URL,
-    rows: (snap) => flattenStockBaidu(snap, 'hk'),
-    cols: stockCols('heat', L('col.hot')),
-    card: stockBaiduCard(),
-  }),
-  stockBaiduUs: mountSnapshotPanel({
-    id: 'stockBaiduUs',
-    iconName: 'star',
-    key: 'stock-baidu-us',
-    url: STOCK_BAIDU_US_SNAP_URL,
-    rows: (snap) => flattenStockBaidu(snap, 'us'),
     cols: stockCols('heat', L('col.hot')),
     card: stockBaiduCard(),
   }),

@@ -11,8 +11,8 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { STOCK_BOARDS, normalizeThs, normalizeEm, normalizeBaidu, normalizeXq, xqPrefixedSymbol } from '../../../scripts/fetch-stock-boards.mjs';
-import { flattenStockThs, flattenStockEm, flattenStockBaidu, flattenStockXq, stockDelta } from './trend.js';
+import { STOCK_BOARDS, normalizeThs, normalizeEm, normalizeBaidu } from '../../../scripts/fetch-stock-boards.mjs';
+import { flattenStockThs, flattenStockEm, flattenStockBaidu, stockDelta } from './trend.js';
 import { BOARD_IDS, BOARD_TAGS, TOPIC_SLUGS, SOURCE_SLUGS, BOARD_ICONS } from './boards.js';
 
 let pass = 0;
@@ -112,58 +112,14 @@ t('flattenStockThs：拼同花顺行情页链接', () => {
   assert.deepEqual(rows[0].concepts, ['数字货币']);
 });
 
-/* ---------------- Xueqiu (2026-12-21, public SSR page) ---------------- */
-
-t('★ normalizeXq：真实 SSR 页（含 :undefined）→ 8 条（HK 补前缀 / A 股保留 / 美股原样）', () => {
-  const html =
-    '<script id="initStore">window.__INITIAL_STORE__ = {"initStore":{"rankList":[' +
-    '{"type":10,"code":"NVDA","name":"英伟达","value":6406,"increment":131,"rank_change":0,"symbol":"NVDA","percent":2.5,"current":141.22,"chg":3.45,"exchange":"NASDAQ","stock_type":0},' +
-    '{"type":10,"code":"00100","name":"MINIMAX-W","value":4845,"increment":-35,"rank_change":0,"symbol":"00100","percent":13.16,"current":247.6,"chg":28.8,"exchange":"HK","stock_type":30},' +
-    '{"type":10,"code":"SH603360","name":"百傲化学","value":4184,"increment":-16,"rank_change":0,"symbol":"SH603360","percent":9.97,"current":13.13,"chg":1.19,"exchange":"SH","stock_type":11},' +
-    '{"code":"","name":"坏行"}' +
-    '],"page":undefined,"isLogin":undefined}};</script>';
-  const items = normalizeXq(html);
-  assert.equal(items.length, 3, '空 symbol 的行被剔除');
-  assert.equal(items[0].symbol, 'NVDA', '美股 ticker 原样');
-  assert.equal(items[1].symbol, 'HK00100', '5 位数字补 HK 前缀');
-  assert.equal(items[2].symbol, 'SH603360', 'A 股已带前缀保留');
-  assert.equal(items[1].exchange, 'HK');
-  assert.equal(items[1].changePct, 13.16);
-  assert.equal(items[1].price, 247.6);
-  assert.equal(items[1].heat, 4845);
-  assert.equal(items[1].heatChange, -35);
-  assert.equal(items[0].rank, 1);
-});
-
-t('normalizeXq：结构变了 / 没有 initStore / JSON 坏 → 空数组（保留旧快照的语义）', () => {
-  assert.deepEqual(normalizeXq('<html>页面改版</html>'), []);
-  assert.deepEqual(normalizeXq(''), []);
-  assert.deepEqual(normalizeXq('<script id="initStore">window.__INITIAL_STORE__ = {坏 JSON};</script>'), []);
-});
-
-t('xqPrefixedSymbol：SZ / 纯数字 5 位 / 空', () => {
-  assert.equal(xqPrefixedSymbol('SZ300308', 'SZ'), 'SZ300308');
-  assert.equal(xqPrefixedSymbol('300308', 'SZ'), '300308', '非 5 位数字不臆造前缀');
-  assert.equal(xqPrefixedSymbol('09888', 'HK'), 'HK09888');
-});
-
-t('flattenStockXq：拼雪球行情页链接（xueqiu.com/S/<symbol>）', () => {
-  const rows = flattenStockXq(snap([{ rank: 1, name: 'MINIMAX-W', symbol: 'HK00100', exchange: 'HK', changePct: 13.16, price: 247.6, heat: 4845, heatChange: -35, rankChg: 0 }]));
-  assert.equal(rows.length, 1);
-  assert.equal(rows[0].url, 'https://xueqiu.com/S/HK00100');
-  assert.equal(rows[0].heatChange, -35);
-});
-
 t('flattenStockEm：sc → quote.eastmoney 链接', () => {
   const rows = flattenStockEm(snap([{ rank: 1, sc: 'SH601360', code: '601360', name: '三六零', changePct: 10.05, price: 8.76 }]));
   assert.equal(rows[0].url, 'https://quote.eastmoney.com/sh601360.html');
 });
 
-t('flattenStockBaidu：market 前缀进链接（ab/hk/us）', () => {
-  const it = { rank: 1, code: '09888', name: '百度集团-W', changePct: 4.24, heat: 951000, blockName: '媒体及娱乐' };
-  assert.equal(flattenStockBaidu(snap([it]), 'ab')[0].url, 'https://gushitong.baidu.com/stock/ab-09888');
-  assert.equal(flattenStockBaidu(snap([it]), 'hk')[0].url, 'https://gushitong.baidu.com/stock/hk-09888');
-  assert.equal(flattenStockBaidu(snap([it]), 'us')[0].url, 'https://gushitong.baidu.com/stock/us-09888');
+t('flattenStockBaidu：A 股前缀进链接（ab）', () => {
+  const it = { rank: 1, code: '601288', name: '农业银行', changePct: 1.78, heat: 3146287, blockName: '国有大型银行Ⅱ' };
+  assert.equal(flattenStockBaidu(snap([it]), 'ab')[0].url, 'https://gushitong.baidu.com/stock/ab-601288');
 });
 
 t('★ stockDelta：涨跌用颜色 + 箭头双通道，空值不冒充', () => {
@@ -175,16 +131,28 @@ t('★ stockDelta：涨跌用颜色 + 箭头双通道，空值不冒充', () => 
 
 /* ---------------- Panel list alignment ---------------- */
 
-t('★ 九张股票财经榜都有：id / topic=stock / 来源 / 图标 / 快照 key', () => {
+t('★ 六张股票财经榜都有：id / topic=stock / 来源 / 图标 / 快照 key', () => {
   const stockIds = BOARD_IDS.filter((id) => BOARD_TAGS[id]?.topic === 'stock');
-  assert.deepEqual(stockIds, ['stockXq', 'stockThs', 'stockEm', 'stockBaiduCn', 'stockBaiduHk', 'stockBaiduUs', 'stockLhb', 'stockZt', 'financeFlash']);
+  assert.deepEqual(stockIds, ['stockThs', 'stockEm', 'stockBaiduCn', 'stockLhb', 'stockZt', 'financeFlash']);
   assert.ok(TOPIC_SLUGS.includes('stock'), "TOPIC_SLUGS 缺 'stock'");
-  for (const s of ['ths', 'eastmoney', 'baidugushitong', 'xueqiu']) {
+  for (const s of ['ths', 'eastmoney', 'baidugushitong']) {
     assert.ok(SOURCE_SLUGS.includes(s), `SOURCE_SLUGS 缺 '${s}'`);
   }
   assert.ok(!SOURCE_SLUGS.includes('baidu') || SOURCE_SLUGS.indexOf('baidugushitong') !== SOURCE_SLUGS.indexOf('baidu'), 'baidugushitong 与 baidu 是两个 slug');
   for (const id of stockIds) assert.ok(BOARD_ICONS[id], `${id} 缺图标`);
-  assert.deepEqual(STOCK_BOARDS.map((b) => b.key), ['stock-xq', 'stock-ths', 'stock-em', 'stock-baidu-cn', 'stock-baidu-hk', 'stock-baidu-us', 'stock-lhb', 'stock-zt']);
+  assert.deepEqual(STOCK_BOARDS.map((b) => b.key), ['stock-ths', 'stock-em', 'stock-baidu-cn', 'stock-lhb', 'stock-zt']);
+});
+
+t('★ 已移除：雪球热股榜与百度港股/美股热搜（id/标签/来源/图标/i18n/快照）', () => {
+  for (const id of ['stockXq', 'stockBaiduHk', 'stockBaiduUs']) {
+    assert.ok(!BOARD_IDS.includes(id), `${id} 仍在 BOARD_IDS`);
+    assert.ok(!Object.prototype.hasOwnProperty.call(BOARD_TAGS, id), `${id} 仍在 BOARD_TAGS`);
+    assert.ok(!Object.prototype.hasOwnProperty.call(BOARD_ICONS, id), `${id} 仍在 BOARD_ICONS`);
+  }
+  assert.ok(!SOURCE_SLUGS.includes('xueqiu'), 'xueqiu 来源标签应已移除');
+  const i18n = readFileSync(new URL('./i18n.js', import.meta.url), 'utf8');
+  assert.ok(!i18n.includes('stockXq') && !i18n.includes('stockBaiduHk') && !i18n.includes('stockBaiduUs'), 'i18n.js 里还有被移除榜的文案');
+  assert.ok(!i18n.includes('雪球热股榜') && !i18n.includes('百度股市通港股热搜') && !i18n.includes('百度股市通美股热搜'));
 });
 
 t('aaBench 已全部移除（id / 标签 / 图标 / i18n）', () => {
