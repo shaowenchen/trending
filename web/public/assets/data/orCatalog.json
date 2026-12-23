@@ -1,7 +1,7 @@
 {
  "key": "orCatalog",
  "name": "orCatalog",
- "fetchedAt": "2026-12-23T00:55:00.448Z",
+ "fetchedAt": "2026-12-23T02:56:43.108Z",
  "payload": {
   "data": [
    {
@@ -1626,94 +1626,13 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.00000015",
-     "completion": "0.0000006",
-     "input_cache_read": "0.000000003",
-     "overrides": [
-      {
-       "utc_days": [
-        "saturday",
-        "sunday"
-       ],
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 0,
-       "utc_end": 100,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 100,
-       "utc_end": 400,
-       "prompt": "0.0000003",
-       "completion": "0.0000012",
-       "input_cache_read": "0.000000006"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 400,
-       "utc_end": 600,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 600,
-       "utc_end": 1000,
-       "prompt": "0.0000003",
-       "completion": "0.0000012",
-       "input_cache_read": "0.000000006"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 1000,
-       "utc_end": 0,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      }
-     ]
+     "prompt": "0.000000034",
+     "completion": "0.00000046",
+     "input_cache_read": "0.000000012"
     },
     "top_provider": {
      "context_length": 1048576,
-     "max_completion_tokens": 393216,
+     "max_completion_tokens": 943718,
      "is_moderated": false
     },
     "per_request_limits": null,
@@ -1865,8 +1784,8 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.000000043",
-     "completion": "0.000000163",
+     "prompt": "0.000000039",
+     "completion": "0.000000149",
      "input_cache_read": "0.000000002"
     },
     "top_provider": {
@@ -2592,6 +2511,91 @@
      "/api/v1/messages",
      "/api/v1/responses",
      "/api/v1/images"
+    ],
+    "benchmarks": {
+     "design_arena": [
+      {
+       "arena": "models",
+       "category": "image",
+       "elo": 1372,
+       "win_rate": 61.6,
+       "rank": 4
+      },
+      {
+       "arena": "models",
+       "category": "imageediting",
+       "elo": 1387,
+       "win_rate": 67,
+       "rank": 1
+      }
+     ]
+    },
+    "reasoning": {
+     "mandatory": false,
+     "default_enabled": true,
+     "supported_efforts": [
+      "high",
+      "minimal",
+      "none"
+     ],
+     "default_effort": "minimal"
+    }
+   },
+   {
+    "id": "google/gemini-nano-banana-3:batch",
+    "canonical_slug": "google/gemini-nano-banana-3-20261208",
+    "hugging_face_id": null,
+    "is_open_weight": false,
+    "name": "Google: Nano Banana 3 (batch)",
+    "created": 1796749366,
+    "description": "Nano Banana 3 (Gemini Nano Banana 3) is Google's image generation and editing model, succeeding Nano Banana 2.1. It accepts text and image inputs and returns images with optional text....",
+    "context_length": 131072,
+    "architecture": {
+     "modality": "text+image->text+image",
+     "input_modalities": [
+      "image",
+      "text"
+     ],
+     "output_modalities": [
+      "image",
+      "text"
+     ],
+     "tokenizer": "Gemini",
+     "instruct_type": null
+    },
+    "pricing": {
+     "prompt": "0.00000075",
+     "completion": "0.00000375",
+     "image_output": "0.000015",
+     "web_search": "0.014",
+     "input_cache_read": "0.000000075",
+     "input_cache_write": "0"
+    },
+    "top_provider": {
+     "context_length": 131072,
+     "max_completion_tokens": 65536,
+     "is_moderated": false
+    },
+    "per_request_limits": null,
+    "supported_parameters": [
+     "include_reasoning",
+     "reasoning",
+     "reasoning_effort",
+     "seed",
+     "temperature",
+     "tool_choice",
+     "tools",
+     "top_p"
+    ],
+    "default_parameters": {},
+    "supported_voices": null,
+    "knowledge_cutoff": null,
+    "expiration_date": null,
+    "links": {
+     "details": "/api/v1/models/google/gemini-nano-banana-3-20261208/endpoints"
+    },
+    "endpoints": [
+     "/api/v1/batches"
     ],
     "benchmarks": {
      "design_arena": [
@@ -10522,9 +10526,9 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.000000075",
-     "completion": "0.0000003",
-     "input_cache_read": "0.0000000075",
+     "prompt": "0.00000015",
+     "completion": "0.0000006",
+     "input_cache_read": "0.000000015",
      "overrides": [
       {
        "utc_start": 1500,
@@ -17223,9 +17227,9 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.00000066",
-     "completion": "0.00000198",
-     "input_cache_read": "0.000000022",
+     "prompt": "0.00000132",
+     "completion": "0.00000396",
+     "input_cache_read": "0.000000044",
      "overrides": [
       {
        "utc_days": [
@@ -17390,94 +17394,13 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.00000015",
-     "completion": "0.0000006",
-     "input_cache_read": "0.000000003",
-     "overrides": [
-      {
-       "utc_days": [
-        "saturday",
-        "sunday"
-       ],
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 0,
-       "utc_end": 100,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 100,
-       "utc_end": 400,
-       "prompt": "0.0000003",
-       "completion": "0.0000012",
-       "input_cache_read": "0.000000006"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 400,
-       "utc_end": 600,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 600,
-       "utc_end": 1000,
-       "prompt": "0.0000003",
-       "completion": "0.0000012",
-       "input_cache_read": "0.000000006"
-      },
-      {
-       "utc_days": [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday"
-       ],
-       "utc_start": 1000,
-       "utc_end": 0,
-       "prompt": "0.00000015",
-       "completion": "0.0000006",
-       "input_cache_read": "0.000000003"
-      }
-     ]
+     "prompt": "0.000000034",
+     "completion": "0.00000046",
+     "input_cache_read": "0.000000012"
     },
     "top_provider": {
      "context_length": 1048576,
-     "max_completion_tokens": 393216,
+     "max_completion_tokens": 943718,
      "is_moderated": false
     },
     "per_request_limits": null,
@@ -23013,9 +22936,9 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.00000066",
-     "completion": "0.00000198",
-     "input_cache_read": "0.000000022",
+     "prompt": "0.00000132",
+     "completion": "0.00000396",
+     "input_cache_read": "0.000000044",
      "overrides": [
       {
        "utc_days": [
@@ -29730,13 +29653,13 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.00000061306",
-     "completion": "0.00000192676",
-     "input_cache_read": "0.000000113854"
+     "prompt": "0.00000062",
+     "completion": "0.00000242",
+     "input_cache_read": "0.00000014"
     },
     "top_provider": {
-     "context_length": 1024000,
-     "max_completion_tokens": 128000,
+     "context_length": 1048576,
+     "max_completion_tokens": 943718,
      "is_moderated": false
     },
     "per_request_limits": null,
@@ -36029,7 +35952,7 @@
     },
     "pricing": {
      "prompt": "0.000000888188",
-     "completion": "0.0000015816",
+     "completion": "0.0000015082",
      "input_cache_read": "0.0000002"
     },
     "top_provider": {
@@ -56716,7 +56639,7 @@
     ]
    }
   ],
-  "total_count": 487,
+  "total_count": 488,
   "links": {
    "next": null
   }
