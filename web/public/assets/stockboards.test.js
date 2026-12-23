@@ -25,7 +25,7 @@ console.log('\n股票榜解析器测试（2026-12-21）');
 
 /* ---------------- Tonghuashun ---------------- */
 
-t('★ normalizeThs：真实响应 → 条目（rise_and_fall 百分数 / rate 字符串人气）', () => {
+t('★ normalizeThs：真实响应 → 条目（只保留人气/概念，丢弃易缺失的涨跌幅）', () => {
   const json = {
     status_code: 0,
     data: {
@@ -39,10 +39,9 @@ t('★ normalizeThs：真实响应 → 条目（rise_and_fall 百分数 / rate �
   const items = normalizeThs(json);
   assert.equal(items.length, 2);
   assert.equal(items[0].rank, 1);
-  assert.equal(items[0].changePct, 7.54, '百分数四舍五入到 2 位');
   assert.equal(items[0].hot, 681644, '字符串人气值转数字');
   assert.deepEqual(items[0].concepts, ['数字货币', '跨境支付(CIPS)']);
-  assert.equal(items[1].changePct, -6.94);
+  assert.ok(!('changePct' in items[0]), '涨跌幅字段已去掉');
 });
 
 t('normalizeThs：空输入不炸、上限 50 条', () => {
@@ -81,7 +80,7 @@ t('★ normalizeEm：行情接口失败时名字留空、涨跌幅 null（不冒
 
 /* ---------------- Baidu Stock ---------------- */
 
-t('★ normalizeBaidu：真实响应 → 条目（"+10.20%" 文本 → 数字，rank 自排）', () => {
+t('★ normalizeBaidu：真实响应 → 条目（只保留热度/行业，丢弃易缺失的涨跌幅）', () => {
   const json = { ResultCode: '0', Result: { list: { headers: [], body: [
     { name: '江淮汽车', pxChangeRate: '-0.72%', heat: '1938000', blockName: '商用车', code: '600418', exchange: 'SH' },
     { name: '协鑫集成', pxChangeRate: '+10.20%', heat: '1269000', blockName: '光伏设备', code: '002506', exchange: 'SZ' },
@@ -90,8 +89,7 @@ t('★ normalizeBaidu：真实响应 → 条目（"+10.20%" 文本 → 数字，
   const items = normalizeBaidu(json);
   assert.equal(items.length, 2);
   assert.equal(items[0].rank, 1, 'rank 按返回顺序自排');
-  assert.equal(items[0].changePct, -0.72);
-  assert.equal(items[1].changePct, 10.2);
+  assert.ok(!('changePct' in items[0]), '涨跌幅字段已去掉');
   assert.equal(items[0].heat, 1938000);
   assert.equal(items[1].blockName, '光伏设备');
 });
@@ -110,6 +108,7 @@ t('flattenStockThs：拼同花顺行情页链接', () => {
   assert.equal(rows.length, 1);
   assert.equal(rows[0].url, 'https://stockpage.10jqka.com.cn/002268/');
   assert.deepEqual(rows[0].concepts, ['数字货币']);
+  assert.ok(!('changePct' in rows[0]), '涨跌幅字段已去掉');
 });
 
 t('flattenStockEm：sc → quote.eastmoney 链接', () => {
@@ -117,9 +116,12 @@ t('flattenStockEm：sc → quote.eastmoney 链接', () => {
   assert.equal(rows[0].url, 'https://quote.eastmoney.com/sh601360.html');
 });
 
-t('flattenStockBaidu：A 股前缀进链接（ab）', () => {
-  const it = { rank: 1, code: '601288', name: '农业银行', changePct: 1.78, heat: 3146287, blockName: '国有大型银行Ⅱ' };
-  assert.equal(flattenStockBaidu(snap([it]), 'ab')[0].url, 'https://gushitong.baidu.com/stock/ab-601288');
+t('flattenStockBaidu：A 股前缀进链接（ab），无涨跌幅字段', () => {
+  const it = { rank: 1, code: '601288', name: '农业银行', heat: 3146287, blockName: '国有大型银行Ⅱ' };
+  const row = flattenStockBaidu(snap([it]), 'ab')[0];
+  assert.equal(row.url, 'https://gushitong.baidu.com/stock/ab-601288');
+  assert.equal(row.heat, 3146287);
+  assert.ok(!('changePct' in row));
 });
 
 t('★ stockDelta：涨跌用颜色 + 箭头双通道，空值不冒充', () => {

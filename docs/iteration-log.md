@@ -1342,3 +1342,9 @@ owner 令："你在研究下各种股票金融数据和热点，让这个版本�
 - `boards.js` 全部挂 `stock`（股票财经）分类；新增来源 `chinamoney`；`i18n.js` 补榜名/列名/来源文案；
   `trend.js` 新增 flatten + `fmtYi` / `rateDelta`，复用快照面板与红涨绿跌配色。
 - `build-site.mjs` 发布白名单、`run-snapshots.mjs` slow/all 接入；`docs/trend-sources.md` §18、测试 `financeboards.test.js` / `stockboards.test.js` 更新。
+
+## 2026-12-23（续）· 去掉热度榜缺失的涨跌幅字段
+
+- `stockThs` / `stockBaiduCn` 为热度榜，开盘前快照的涨跌幅恒为 0.00%（缺失）；按 owner 反馈去掉这两榜的 `changePct` 字段：
+  `fetch-stock-boards.mjs` 的 `normalizeThs` / `normalizeBaidu` 不再输出 `changePct`；`trend.js` 对应 flatten/面板主值改用
+  `hot`（人气）/ `heat`（热度），`stockBaiduCard` 以热度为主值 + 行业标签；更新快照与测试。

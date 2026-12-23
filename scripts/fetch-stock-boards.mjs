@@ -59,9 +59,9 @@ export function normalizeThs(json) {
       rank: Number.isFinite(Number(s?.order)) ? Number(s.order) : null,
       code,
       name,
-            // rise_and_fall is a percentage (7.5444 = +7.54%)
-      changePct: Number.isFinite(Number(s?.rise_and_fall)) ? Math.round(Number(s.rise_and_fall) * 100) / 100 : null,
-            // rate is the popularity value (string "681644.0")
+      // rise_and_fall is omitted on purpose: the hot-list snapshot is taken before the open
+      // and reports 0.00% for every row; this board shows popularity (rate) instead.
+      // rate is the popularity value (string "681644.0")
       hot: Number.isFinite(Number(s?.rate)) ? Number(s.rate) : null,
       rankChg: Number.isFinite(Number(s?.hot_rank_chg)) ? Number(s.hot_rank_chg) : null,
       concepts: Array.isArray(s?.tag?.concept_tag) ? s.tag.concept_tag.map(String) : [],
@@ -159,12 +159,12 @@ export function normalizeBaidu(json) {
     const code = String(s?.code ?? '').trim();
     if (!name || !code) continue;
         // pxChangeRate is signed text "+10.20%" / "-0.72%"
-    const pct = parseFloat(String(s?.pxChangeRate ?? '').replace('%', ''));
     out.push({
       rank: out.length + 1,
       name,
       code,
-      changePct: Number.isFinite(pct) ? Math.round(pct * 100) / 100 : null,
+      // pxChangeRate is omitted on purpose: the hot-search snapshot is taken before the open
+      // and reports 0.00% for every row; this board shows heat + sector instead.
       heat: Number.isFinite(Number(s?.heat)) ? Number(s.heat) : null,
       blockName: String(s?.blockName ?? '').trim(),
       exchange: String(s?.exchange ?? '').trim(),

@@ -3171,7 +3171,6 @@ export function flattenStockThs(snap) {
       rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
       name: String(x.name),
       code: String(x.code),
-      changePct: Number.isFinite(Number(x.changePct)) ? Number(x.changePct) : null,
       hot: Number.isFinite(Number(x.hot)) ? Number(x.hot) : null,
       rankChg: Number.isFinite(Number(x.rankChg)) ? Number(x.rankChg) : null,
       concepts: Array.isArray(x.concepts) ? x.concepts : [],
@@ -3204,7 +3203,6 @@ export function flattenStockBaidu(snap, market) {
       rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
       name: String(x.name),
       code: String(x.code),
-      changePct: Number.isFinite(Number(x.changePct)) ? Number(x.changePct) : null,
       heat: Number.isFinite(Number(x.heat)) ? Number(x.heat) : null,
       blockName: String(x.blockName || ''),
       url: `https://gushitong.baidu.com/stock/${market}-${x.code}`,
@@ -3395,10 +3393,8 @@ function stockCols(hotField, hotLabel) {
 function stockBaiduCard() {
   return {
     title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
-    value: (r) => stockDelta(r.changePct),
-    meta: (r) =>
-      (r.blockName ? `<span class="tag">${esc(r.blockName)}</span>` : '') +
-      (r.heat ? `<span class="tag">${compact(r.heat)} ${L('col.hot')}</span>` : ''),
+    value: (r) => `<span class="v-num">${compact(r.heat) ?? '—'}</span> <span class="v-unit">${L('col.hot')}</span>`,
+    meta: (r) => (r.blockName ? `<span class="tag">${esc(r.blockName)}</span>` : ''),
     link: (r) => r.url,
   };
 }
@@ -3740,13 +3736,15 @@ const BOARD_LOADERS = {
     key: 'stock-ths',
     url: STOCK_THS_SNAP_URL,
     rows: flattenStockThs,
-    cols: stockCols('hot', L('col.popularity')),
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.title'), field: 'name', cell: (r) => (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} <span class="tag">${esc(r.code)}</span></a>` : esc(r.name)) },
+      { label: L('col.popularity'), num: true, field: 'hot', cell: (r) => (compact(r.hot) ?? '—') },
+    ],
     card: {
       title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
-      value: (r) => stockDelta(r.changePct),
-      meta: (r) =>
-        r.concepts.slice(0, 2).map((c) => `<span class="tag">${esc(c)}</span>`).join('') +
-        (r.hot ? `<span class="tag">${compact(r.hot)} ${L('col.popularity')}</span>` : ''),
+      value: (r) => `<span class="v-num">${compact(r.hot) ?? '—'}</span> <span class="v-unit">${L('col.popularity')}</span>`,
+      meta: (r) => r.concepts.slice(0, 2).map((c) => `<span class="tag">${esc(c)}</span>`).join(''),
       link: (r) => r.url,
     },
   }),
@@ -3770,7 +3768,12 @@ const BOARD_LOADERS = {
     key: 'stock-baidu-cn',
     url: STOCK_BAIDU_CN_SNAP_URL,
     rows: (snap) => flattenStockBaidu(snap, 'ab'),
-    cols: stockCols('heat', L('col.hot')),
+    cols: [
+      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
+      { label: L('col.title'), field: 'name', cell: (r) => (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} <span class="tag">${esc(r.code)}</span></a>` : esc(r.name)) },
+      { label: L('col.hot'), num: true, field: 'heat', cell: (r) => (compact(r.heat) ?? '—') },
+      { label: L('col.genre'), cls: 'col-2', field: 'blockName', cell: (r) => esc(r.blockName || '—') },
+    ],
     card: stockBaiduCard(),
   }),
   // ── 2026-12-23: LHB / limit-up pool / finance flash; all build-time snapshots (same pipeline) ──
