@@ -7,4 +7,4 @@
 - 构建/测试：`npm test`、`npm run build`
 - 部署：推送到 `dev` 触发 GitHub Actions 构建并发布到 `pages` 分支（GitHub Pages）
 
-金融榜（2026-12-23 新增）：东方财富 7×24 财经快讯（`financeFlash`，fast 组 15 分钟档）、东方财富龙虎榜（`stockLhb`）、东方财富涨停连板池（`stockZt`）。
+股票财经分类（2026-12-23 新增，同一分类「股票财经」/「Stocks and Finance」）：东方财富 7×24 财经快讯（`financeFlash`，fast 组 15 分钟档）、东方财富龙虎榜（`stockLhb`）、东方财富涨停连板池（`stockZt`）。

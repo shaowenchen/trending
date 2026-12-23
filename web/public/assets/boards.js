@@ -207,8 +207,8 @@ export const BOARD_TAGS = {
   stockBaiduUs: { topic: 'stock', source: 'baidugushitong' },
   stockLhb: { topic: 'stock', source: 'eastmoney' },
   stockZt: { topic: 'stock', source: 'eastmoney' },
-  // 2026-12-23: financial news flash (Eastmoney 7x24); new `finance` topic
-  financeFlash: { topic: 'finance', source: 'eastmoney' },
+  // 2026-12-23: financial news flash (Eastmoney 7x24) lives in the same `stock` topic as the stock boards
+  financeFlash: { topic: 'stock', source: 'eastmoney' },
 };
 
 /**
@@ -217,7 +217,7 @@ export const BOARD_TAGS = {
  * board lands in exactly one: the first four are AI-related, the last two are
  * news and Chinese hot lists.
  */
-export const TOPIC_SLUGS = ['models', 'benchmarks', 'ecosystem', 'platform', 'news', 'cn-hot', 'stock', 'finance'];
+export const TOPIC_SLUGS = ['models', 'benchmarks', 'ecosystem', 'platform', 'news', 'cn-hot', 'stock'];
 
 /**
  * Data sources -- order is display order: first the AI board sources, then the

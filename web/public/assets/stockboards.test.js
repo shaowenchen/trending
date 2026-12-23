@@ -175,9 +175,9 @@ t('★ stockDelta：涨跌用颜色 + 箭头双通道，空值不冒充', () => 
 
 /* ---------------- Panel list alignment ---------------- */
 
-t('★ 八张股票榜都有：id / topic=stock / 来源 / 图标 / 快照 key', () => {
+t('★ 九张股票财经榜都有：id / topic=stock / 来源 / 图标 / 快照 key', () => {
   const stockIds = BOARD_IDS.filter((id) => BOARD_TAGS[id]?.topic === 'stock');
-  assert.deepEqual(stockIds, ['stockXq', 'stockThs', 'stockEm', 'stockBaiduCn', 'stockBaiduHk', 'stockBaiduUs', 'stockLhb', 'stockZt']);
+  assert.deepEqual(stockIds, ['stockXq', 'stockThs', 'stockEm', 'stockBaiduCn', 'stockBaiduHk', 'stockBaiduUs', 'stockLhb', 'stockZt', 'financeFlash']);
   assert.ok(TOPIC_SLUGS.includes('stock'), "TOPIC_SLUGS 缺 'stock'");
   for (const s of ['ths', 'eastmoney', 'baidugushitong', 'xueqiu']) {
     assert.ok(SOURCE_SLUGS.includes(s), `SOURCE_SLUGS 缺 '${s}'`);

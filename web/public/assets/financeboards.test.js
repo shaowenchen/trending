@@ -159,14 +159,14 @@ t('flattenStockZt：拼东方财富行情链接', () => {
 
 /* ---------------- Wiring ---------------- */
 
-t('★ 新榜注册：stockLhb/stockZt 挂 stock，financeFlash 挂 finance，图标/标签齐全', () => {
+t('★ 新榜注册：三个新榜统一挂 stock 分类（股票财经），图标/标签齐全', () => {
   assert.ok(TOPIC_SLUGS.includes('stock'));
-  assert.ok(TOPIC_SLUGS.includes('finance'));
+  assert.ok(!TOPIC_SLUGS.includes('finance'), '股票与财经数据放同一分类，不再单独建 finance 主题');
   assert.ok(SOURCE_SLUGS.includes('eastmoney'));
   assert.equal(BOARD_TAGS.stockLhb.topic, 'stock');
   assert.equal(BOARD_TAGS.stockLhb.source, 'eastmoney');
   assert.equal(BOARD_TAGS.stockZt.topic, 'stock');
-  assert.equal(BOARD_TAGS.financeFlash.topic, 'finance');
+  assert.equal(BOARD_TAGS.financeFlash.topic, 'stock');
   assert.equal(BOARD_TAGS.financeFlash.source, 'eastmoney');
   for (const id of ['stockLhb', 'stockZt', 'financeFlash']) {
     assert.ok(BOARD_IDS.includes(id), `${id} 未登记`);

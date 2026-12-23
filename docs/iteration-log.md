@@ -1318,7 +1318,7 @@ vvhan / tenapi / oioweb / cenguigui / xingzhige / 52vmy / pearktrue 等第三方
 
 owner 令："把你推荐的金融数据源加吧"（先做 3 个）。
 
-- 新增 `financeFlash`（东财 7×24 快讯，新 `finance` 主题）：`scripts/fetch-finance-flash.mjs` 独立抓取，写入 `finance-flash.json`；进入 fast 高频组（`run-snapshots.mjs` / `snapshot-age.mjs`），不进 slow；摘要去掉重复标题前缀后截断 100 字，时间归一 +08:00 ISO，带来源与原文外链。
+- 新增 `financeFlash`（东财 7×24 快讯，挂 `stock` 股票财经分类）：`scripts/fetch-finance-flash.mjs` 独立抓取，写入 `finance-flash.json`；进入 fast 高频组（`run-snapshots.mjs` / `snapshot-age.mjs`），不进 slow；摘要去掉重复标题前缀后截断 100 字，时间归一 +08:00 ISO，带来源与原文外链。
 - 新增 `stockLhb`（东财龙虎榜）与 `stockZt`（东财涨停连板池）：并入 `scripts/fetch-stock-boards.mjs`（8 榜）。LHB 先查最近交易日再按日期过滤 + `BILLBOARD_NET_AMT` 排序，带 UA/Referer；ZT 按北京时间交易日传 `date`，非交易日无数据即保留旧快照。
-- `boards.js` / `i18n.js` / `trend.js`：新增 `finance` 主题与 3 个面板、字段与列文案、`fmtCny` 金额格式化；复用快照面板与红涨绿跌 `stockDelta`。
+- `boards.js` / `i18n.js` / `trend.js`：3 个面板统一挂 `stock` 分类（展示名「股票财经」/「Stocks and Finance」），后续按用户令把股票与财经数据放同一分类，不单独建 `finance` 主题；复用快照面板与红涨绿跌 `stockDelta`。
 - `build-site.mjs` 白名单、`docs/trend-sources.md` §17、README 更新；新增 `financeboards.test.js`，更新 `stockboards.test.js` / `new5boards.test.js`。

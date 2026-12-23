@@ -525,7 +525,7 @@ top.json 拦截、VentureBeat 稳定 429、smol.ai /rss 404。
 
 ## 17. 2026-12-23 金融扩展：7×24 财经快讯、龙虎榜、涨停连板池
 
-新增 3 个榜：`financeFlash`（topic `finance`，来源 eastmoney）、`stockLhb` / `stockZt`（topic `stock`，来源 eastmoney）。
+新增 3 个榜：`financeFlash`、`stockLhb`、`stockZt` 均挂在同一 `stock` 分类（展示名「股票财经」/「Stocks and Finance」，来源 eastmoney）。
 均为**构建期快照**、免 key；前端复用现有快照面板与涨红跌绿配色（`stockDelta`）。
 
 | 榜 | 端点 | 实测 | 口径与坑 |
@@ -538,5 +538,5 @@ top.json 拦截、VentureBeat 稳定 429、smol.ai /rss 404。
 - `scripts/fetch-stock-boards.mjs`：`STOCK_BOARDS` 增 `stock-lhb` / `stock-zt`（单榜失败保留旧快照，全部失败才非零）；
 - `scripts/fetch-finance-flash.mjs`：独立快讯抓取（`npm run snap:finance-flash`），写 `web/public/assets/data/finance-flash.json`；
 - `scripts/build-site.mjs` 发布白名单增 3 个快照；`scripts/snapshot-age.mjs` fast 组增 `finance-flash.json`（fast 阈值 10 分钟，配合 15 分钟兜底 dispatch ≈15 分钟刷新）；`scripts/run-snapshots.mjs` fast/all 增 `snap:finance-flash`，slow 不含；
-- 新主题 `finance`（zh 财经 / en Finance）；`stockLhb`/`stockZt` 挂 `stock` 主题；前端 `flattenStockLhb`/`flattenStockZt`/`flattenFinanceFlash` + `fmtCny` 格式化金额。
+- 股票与财经数据统一放 `stock` 分类（zh「股票财经」/ en「Stocks and Finance」），不单独建 `finance` 主题；`financeFlash`、`stockLhb`、`stockZt` 均挂 `stock`；前端 `flattenStockLhb`/`flattenStockZt`/`flattenFinanceFlash` + `fmtCny` 格式化金额。
 
