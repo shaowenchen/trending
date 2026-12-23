@@ -101,7 +101,6 @@ export const BOARD_IDS = [
   'financeFlash',      // Eastmoney 7x24 finance flash (fast refresh group)
   'globalIndices',     // Eastmoney major global indices (13 rows)
   'commoditiesFx',     // Eastmoney commodities + USDCNH + dollar index (7 rows)
-  'fundEtf',           // TTJJ index fund ranking (50 rows)
   'financeNews',       // Eastmoney finance headlines (30 rows)
   // Baidu Gushitong
   'stockBaiduCn',      // Baidu Stock A-share hot searches
@@ -216,7 +215,6 @@ export const BOARD_TAGS = {
   stockConceptFlow: { topic: 'stock', source: 'ths' },
   globalIndices: { topic: 'stock', source: 'eastmoney' },
   commoditiesFx: { topic: 'stock', source: 'eastmoney' },
-  fundEtf: { topic: 'stock', source: 'eastmoney' },
   financeNews: { topic: 'stock', source: 'eastmoney' },
 };
 
@@ -415,7 +413,6 @@ export const BOARD_ICONS = {
   stockConceptFlow: 'layers',
   globalIndices: 'trending',
   commoditiesFx: 'box',
-  fundEtf: 'star',
   financeNews: 'file',
 };
 

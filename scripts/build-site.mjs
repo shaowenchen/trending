@@ -149,12 +149,11 @@ export const SITE_FILES = [
   'assets/data/finance-flash.json',
   'assets/data/stock-lhb.json',
   'assets/data/stock-zt.json',
-    // 2026-12-23: extended finance boards (fund flows / global indices / commodities+FX / funds / news)
+    // 2026-12-23: extended finance boards (fund flows / global indices / commodities+FX / news)
   'assets/data/stock-industry-flow.json',
   'assets/data/stock-concept-flow.json',
   'assets/data/global-indices.json',
   'assets/data/commodities-fx.json',
-  'assets/data/fund-etf.json',
   'assets/data/finance-news.json',
 ];
 

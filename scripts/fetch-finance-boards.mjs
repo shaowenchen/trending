@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 /**
- * Extended finance snapshots (topic `stock`, 股票财经) — 6 files:
+ * Extended finance snapshots (topic `stock`, 股票财经) — 5 files:
  *   stock-industry-flow.json / stock-concept-flow.json  (THS fund flow, 50 rows each)
  *   global-indices.json                                  (Eastmoney major indices, 13 rows)
  *   commodities-fx.json                                  (Eastmoney commodities + USDCNH + dollar index, 7 rows)
- *   fund-etf.json                                        (Eastmoney/TTJJ index fund ranking, 50 rows)
  *   finance-news.json                                    (Eastmoney finance headlines, 30 rows)
  *
  * All sources are public/keyless and fetched as build-time snapshots. One board failing keeps its
@@ -51,10 +50,6 @@ function round2(v) {
   return Number.isFinite(v) ? Math.round(v * 100) / 100 : null;
 }
 
-function cstDate(offsetDays = 0, d = new Date()) {
-  const ms = d.getTime() + 8 * 3600_000 - offsetDays * 86400_000;
-  return new Date(ms).toISOString().slice(0, 10);
-}
 
 function normalizeBeijingTime(s) {
   const raw = String(s || '').trim();
@@ -145,45 +140,6 @@ async function fetchQuotes(secids) {
   );
 }
 
-/* ---------------- Fund ranking (Eastmoney / TTJJ index funds) ---------------- */
-
-export function normalizeFundEtfRank(text) {
-  const m = String(text || '').match(/var\s+rankData\s*=\s*\{[\s\S]*?datas:\s*\[([\s\S]*?)\],\s*allRecords:/);
-  if (!m) return [];
-  const tokens = m[1].match(/"(?:\\.|[^"\\])*"/g) || [];
-  const out = [];
-  for (const token of tokens) {
-    let row;
-    try {
-      row = JSON.parse(token).split(',');
-    } catch {
-      continue;
-    }
-    const code = String(row[0] || '').trim();
-    const name = String(row[1] || '').trim();
-    if (!code || !name) continue;
-    out.push({
-      rank: out.length + 1,
-      code,
-      name,
-      date: String(row[3] || '').trim(),
-      nav: numOrNull(row[4]),
-      dailyPct: round2(numOrNull(row[6])),
-      return1m: round2(numOrNull(row[8])),
-      return1y: round2(numOrNull(row[11])),
-    });
-  }
-  return out.slice(0, 50);
-}
-
-async function fetchFundEtf() {
-  const url =
-    'https://fund.eastmoney.com/data/rankhandler.aspx?op=ph&dt=kf&ft=zs&rs=&gs=0&sc=1nzf&st=desc' +
-    `&sd=${cstDate(30)}&ed=${cstDate(0)}&qdii=&tabSubtype=,,,,,&pi=1&pn=50&dx=1&v=0.123`;
-  const text = await fetchText(url, { referer: 'https://fund.eastmoney.com/data/fundranking.html' });
-  return normalizeFundEtfRank(text);
-}
-
 /* ---------------- Eastmoney finance headlines ---------------- */
 
 export function normalizeFinanceNews(json) {
@@ -224,7 +180,6 @@ export const FINANCE_BOARDS = [
   { key: 'stock-concept-flow', name: 'ths-concept-flow', fetch: () => fetchThsFundFlow('concept') },
   { key: 'global-indices', name: 'eastmoney-indices', fetch: () => fetchQuotes(GLOBAL_INDEX_SECIDS) },
   { key: 'commodities-fx', name: 'eastmoney-commodities-fx', fetch: () => fetchQuotes(COMMODITY_FX_SECIDS) },
-  { key: 'fund-etf', name: 'ttjj-fund-rank', fetch: fetchFundEtf },
   { key: 'finance-news', name: 'eastmoney-news', fetch: fetchFinanceNews },
 ];
 

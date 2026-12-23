@@ -1360,3 +1360,8 @@ owner 令："另外，需要根据来源分一下类，同一个来源的放在�
 
 owner 令："Shibor 利率 移除"。删除 `rates` 面板、`chinamoney` 来源/图标/i18n、`trend.js` 的 `flattenRates`/`rateDelta`、
 `fetch-finance-boards.mjs` 的 Shibor 抓取与 `rates.json` 快照，并同步 `build-site.mjs` 白名单、测试与文档；股票财经分类剩 12 榜。
+
+## 2026-12-23（续）· 移除指数基金排行
+
+owner 令："指数基金排行 移除"。删除 `fundEtf` 面板、`trend.js` 的 `flattenFundEtf`、`fetch-finance-boards.mjs` 的基金排行抓取、
+`fund-etf.json` 快照、i18n 文案/列名与测试；股票财经分类剩 11 榜（同花顺 3 / 东方财富 7 / 百度股市通 1）。

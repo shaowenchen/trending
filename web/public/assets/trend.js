@@ -3059,7 +3059,6 @@ const STOCK_INDUSTRY_FLOW_SNAP_URL = new URL('./data/stock-industry-flow.json', 
 const STOCK_CONCEPT_FLOW_SNAP_URL = new URL('./data/stock-concept-flow.json', import.meta.url).href;
 const GLOBAL_INDICES_SNAP_URL = new URL('./data/global-indices.json', import.meta.url).href;
 const COMMODITIES_FX_SNAP_URL = new URL('./data/commodities-fx.json', import.meta.url).href;
-const FUND_ETF_SNAP_URL = new URL('./data/fund-etf.json', import.meta.url).href;
 const FINANCE_NEWS_SNAP_URL = new URL('./data/finance-news.json', import.meta.url).href;
 
 /** LMArena direct URL (datasets-server echoes Origin, so the browser can fetch directly) */
@@ -3300,25 +3299,6 @@ export function flattenMarketQuotes(snap) {
       changePct: numOrNull(x.changePct),
       change: numOrNull(x.change),
       url: '',
-    }));
-}
-
-/** TTJJ index fund ranking snapshot → panel rows */
-export function flattenFundEtf(snap) {
-  const items = Array.isArray(snap?.items) ? snap.items : [];
-  const numOrNull = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
-  return items
-    .filter((x) => x?.name && x?.code)
-    .map((x, i) => ({
-      rank: Number.isFinite(Number(x.rank)) ? Number(x.rank) : i + 1,
-      code: String(x.code),
-      name: String(x.name),
-      date: String(x.date || ''),
-      nav: numOrNull(x.nav),
-      dailyPct: numOrNull(x.dailyPct),
-      return1m: numOrNull(x.return1m),
-      return1y: numOrNull(x.return1y),
-      url: `https://fund.eastmoney.com/${x.code}.html`,
     }));
 }
 
@@ -3923,29 +3903,6 @@ const BOARD_LOADERS = {
       title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
       value: (r) => stockDelta(r.changePct),
       meta: (r) => (r.price !== null ? `<span class="tag">${L('col.last')} ${num(r.price, Math.abs(r.price) < 10 ? 3 : 2)}</span>` : ''),
-    },
-  }),
-  fundEtf: mountSnapshotPanel({
-    id: 'fundEtf',
-    iconName: 'star',
-    key: 'fund-etf',
-    url: FUND_ETF_SNAP_URL,
-    rows: flattenFundEtf,
-    limit: 50,
-    cols: [
-      { label: '#', sortable: false, cell: (r) => rankBadge(r.__rank) },
-      { label: L('col.title'), field: 'name', cell: (r) => esc(r.name) },
-      { label: L('col.nav'), num: true, field: 'nav', cell: (r) => num(r.nav, 4) ?? '—' },
-      { label: L('col.change'), num: true, field: 'dailyPct', cell: (r) => stockDelta(r.dailyPct) },
-      { label: L('col.return1y'), num: true, cls: 'col-2', field: 'return1y', cell: (r) => (r.return1y !== null ? `${r.return1y > 0 ? '+' : ''}${num(r.return1y, 2)}%` : '—') },
-    ],
-    card: {
-      title: (r) => `${esc(r.name)} <span class="tag">${esc(r.code)}</span>`,
-      value: (r) => stockDelta(r.dailyPct),
-      meta: (r) =>
-        (r.nav !== null ? `<span class="tag">${L('col.nav')} ${num(r.nav, 4)}</span>` : '') +
-        (r.return1y !== null ? `<span class="tag">${L('col.return1y')} ${r.return1y > 0 ? '+' : ''}${num(r.return1y, 2)}%</span>` : ''),
-      link: (r) => r.url,
     },
   }),
   financeNews: mountSnapshotPanel({

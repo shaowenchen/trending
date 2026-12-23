@@ -102,7 +102,6 @@ const zh = {
   'p.stockConceptFlow.title': '同花顺概念资金流',
   'p.globalIndices.title': '全球主要指数',
   'p.commoditiesFx.title': '大宗商品与汇率',
-  'p.fundEtf.title': '指数基金排行',
   'p.financeNews.title': '东方财富财经要闻',
   'p.ghTrending.title': 'GitHub Trending',
   'p.newmodels.title': '最新发布的模型',
@@ -262,9 +261,6 @@ const zh = {
   'col.companies': '公司家数',
   'col.leader': '领涨股',
   'col.leaderChange': '领涨股涨幅',
-  'col.nav': '单位净值',
-  'col.return1m': '近1月',
-  'col.return1y': '近1年',
 
   // -- Interactive controls --
   'ui.search': '搜索…',
@@ -442,7 +438,6 @@ const en = {
   'p.stockConceptFlow.title': 'THS concept fund flow',
   'p.globalIndices.title': 'Global market indices',
   'p.commoditiesFx.title': 'Commodities and FX',
-  'p.fundEtf.title': 'Index fund ranking',
   'p.financeNews.title': 'Eastmoney finance headlines',
   'p.ghTrending.title': 'GitHub Trending',
   'p.newmodels.title': 'Latest model releases',
@@ -593,9 +588,6 @@ const en = {
   'col.companies': 'Companies',
   'col.leader': 'Leader',
   'col.leaderChange': 'Leader chg',
-  'col.nav': 'NAV',
-  'col.return1m': '1M',
-  'col.return1y': '1Y',
 
   'ui.search': 'Search…',
   'ui.searchModels': 'Search models…',
