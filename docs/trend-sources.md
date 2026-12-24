@@ -33,7 +33,8 @@
 | 📣 AI 官方要闻（8 家一手） | openai.com/news 等 7 家 RSS | 全 200 | 无（快照） | 📸 **构建期快照**（见 §10）；The Decoder ❌ 域名挂牌出售（观察项） |
 | 🔥 科技热榜 | `momoyu.cc/api/hot/list`（8 榜子集） | 200 JSON | **无** | ❌ 无 CORS → **构建期快照**（见 §9） |
 | 🀄 中文热榜 | `momoyu.cc/api/hot/list`（4 榜子集） | 200 JSON | **无** | ❌ 无 CORS → **构建期快照**（见 §9） |
-| 📰 Hacker News 首页 | `hn.algolia.com/api/v1/search?tags=front_page` | 200 JSON | ✅ 回显 Origin | ✅ 可直连；**仍走构建期快照**（见 §11，理由不是 CORS） |
+| 📰 Hacker News 首页 | `hacker-news.firebaseio.com/v0/topstories.json` + `/item/<id>.json`（2026-12-24 切到官方 API） | 200 JSON | `*` | ✅ 构建期快照（见 §11） |
+| 📰 Hacker News AI 讨论 | `hnrss.org/newest?q=AI+OR+LLM+OR+Agent&count=30` | 200 RSS | 无 | 📸 构建期快照（`hnAI`，见 §11） |
 | 👀 维基百科 AI 关注度 | `wikimedia.org/api/rest_v1/metrics/pageviews/{top,per-article}/…` | 200 JSON | `*` | ⚠️ CORS 通，但要求带联系方式的 **User-Agent**（浏览器设不了这个 forbidden header，无 UA 实测 403）→ **构建期快照**（见 §12） |
 | 🔍 Google 搜索趋势 | `trends.google.com/trending/rss?geo=<区域>` | 200 **RSS** | **无** | ❌ 无 CORS（且 `cross-origin-resource-policy: same-site`）→ **构建期快照**（见 §13） |
 | ❌ LMArena 官方榜 | 无可用的公开 JSON；`lmarena.ai/*` | — | **无** | ❌ **做不了**（见 §3） |
@@ -354,9 +355,14 @@ top.json 拦截、VentureBeat 稳定 429、smol.ai /rss 404。
 
 ---
 
-## 11. Hacker News 首页（2026-10-16 新增，构建期快照）
+## 11. Hacker News 首页 / AI 讨论（2026-10-16 新增；2026-12-24 切到官方 API + 新增 hnrss AI 榜）
 
-`hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=50` —— HN 官方首页。
+**2026-12-24 更新**：`hnTop` 数据源从 Algolia 镜像切到 **HN 官方 Firebase API**：
+`https://hacker-news.firebaseio.com/v0/topstories.json` 取前 30 个 story id，再并发取 `/v0/item/<id>.json`；
+官方 API `CORS: *`、免 key，字段 score/descendants/by/time/url 直接对应快照；仍走构建期快照（30 个详情请求放 CI 一次完成，
+不给访客浏览器添负担）。原 Algolia 说明保留如下供参考。
+
+~~`hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=50`~~ —— 旧 Algolia 首页源。
 
 - **CORS 实测是通的**（`access-control-allow-origin` 回显 Origin）。之所以仍然
   走构建期快照，**不是为了绕过 CORS**，而是三条工程理由：
@@ -576,3 +582,13 @@ owner 反馈："财经数据，有部分缺失，比如涨跌幅度，这些可�
 
 按 owner 令移除 `fundEtf`（指数基金排行）：删除面板/图标/i18n 文案（`p.fundEtf.title`、`col.nav`/`col.return1m`/`col.return1y`）、
 `flattenFundEtf`、`fetch-finance-boards.mjs` 的基金抓取、快照 `fund-etf.json` 与发布白名单、相关测试；股票财经分类保留 11 榜。
+
+### 2026-12-24 新增：Hacker News AI 讨论（`hnAI`）与 Reddit 实测
+
+- `hnAI`（topic `news`，来源 hackernews）用 `https://hnrss.org/newest?q=AI+OR+LLM+OR+Agent&count=30`（hnrss 过滤 RSS）：
+  实测 200，30 条；解析 title/link/comments/description(Points/# Comments)/pubDate/dc:creator，快照形状与 `hn-top.json` 相同
+  （`title/url/external/hnUrl/points/comments/author/time/rank`），前端复用 `flattenHnTop` 与同一面板；抓取带 3 次重试，失败保留旧快照。
+- hnRSS `?q=` 直接带 `+` 组合关键词；hnrss.org 偶发 502，重试可恢复（实测一次 502 后 200）。
+- **Reddit RSS 实测不可用**：`www.reddit.com/r/LocalLLaMA/hot/.rss`、`/r/MachineLearning/hot/.rss` 从本机与 GitHub Actions 均返回
+  404（rss.reddit.com Not Found）/429 / 403 Blocked / 超时；old.reddit、api.reddit.com、reddit JSON、常见代理也均失败。
+  因此本次不接入 Reddit（避免定时快照持续失败/空榜）；若后续有可用 RSShub 自建或 Reddit OAuth 凭据再补。

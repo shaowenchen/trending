@@ -21,6 +21,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalizeHn } from '../../../scripts/fetch-hn-top.mjs';
+import { normalizeHnRss, RSS_URL as HN_AI_RSS_URL } from '../../../scripts/fetch-hn-ai.mjs';
 import { AI_ARTICLES, PROJECTS, isAiArticle, wikiTitle, wikiUrl } from '../../../scripts/fetch-wiki-attention.mjs';
 import { REGIONS, parseTrendsRss } from '../../../scripts/fetch-google-trends.mjs';
 import { flattenHnTop, flattenWikiAttention, flattenGoogleTrends } from './trend.js';
@@ -42,14 +43,15 @@ console.log('\n新榜抓取器测试（2026-10-16）');
 
 /* ---------------- HN front page ---------------- */
 
-/** Real response fragment (captured 2026-10-16; field names kept verbatim) */
+/** Real official Firebase item shape (2026-12-24; fields kept verbatim) */
 const HN_HIT = {
-  title: 'Muse Spark Open', url: 'https://research.meta.ai/blog/muse-spark-open',
-  points: 631, num_comments: 360, created_at: '2026-10-15T17:47:39Z', objectID: '50107379', author: 'bigwheels',
+  id: 50107379, type: 'story', title: 'Muse Spark Open',
+  url: 'https://research.meta.ai/blog/muse-spark-open',
+  score: 631, descendants: 360, by: 'bigwheels', time: 1792086459,
 };
 
-t('★ normalizeHn：真实命中 —— 外链、分数、评论、作者都取到', () => {
-  const rows = normalizeHn({ hits: [HN_HIT] });
+t('★ normalizeHn：官方 Firebase item —— 外链、分数、评论、作者都取到', () => {
+  const rows = normalizeHn([HN_HIT]);
   assert.equal(rows.length, 1);
   const r = rows[0];
   assert.equal(r.title, 'Muse Spark Open');
@@ -57,30 +59,64 @@ t('★ normalizeHn：真实命中 —— 外链、分数、评论、作者都取
   assert.equal(r.points, 631);
   assert.equal(r.comments, 360);
   assert.equal(r.author, 'bigwheels');
+  assert.equal(r.time, '2026-10-15T17:47:39.000Z');
   assert.equal(r.rank, 1, '名次从 1 开始');
 });
 
-t('★ normalizeHn：自帖（url 为 null）回落到 HN 讨论页，不产出空链接', () => {
-  const ask = { title: 'Ask HN: how do you test this?', url: null, points: null, num_comments: 12, objectID: '50100000', author: 'someone' };
-  const rows = normalizeHn({ hits: [ask] });
+t('★ normalizeHn：自帖（无 url）回落到 HN 讨论页，不产出空链接', () => {
+  const ask = { id: 50100000, type: 'story', title: 'Ask HN: how do you test this?', by: 'someone', descendants: 12, time: 1792086459 };
+  const rows = normalizeHn([ask]);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].url, 'https://news.ycombinator.com/item?id=50100000');
   assert.equal(rows[0].external, '', 'external 是空的（页面据此标"讨论"）');
-  // ★ Keep null when points is null -- 0 points and "not counted yet" are two different things
   assert.equal(rows[0].points, null, '缺失的分数不能被当成 0');
 });
 
-t('normalizeHn：没有标题的条目剔除；连讨论页地址都凑不出的也剔除', () => {
-  const rows = normalizeHn({ hits: [
-    { title: null, url: 'https://x.example/1', objectID: '1' },
-    { title: '有标题但什么都没有', url: null, objectID: null },
-  ] });
+t('normalizeHn：没有标题的条目剔除；连讨论页地址都凑不出的也剔除；非 story 剔除', () => {
+  const rows = normalizeHn([
+    { title: null, url: 'https://x.example/1', id: 1 },
+    { title: '有标题但什么都没有', id: null },
+    { id: 2, type: 'comment', title: 'comment', by: 'a' },
+  ]);
   assert.equal(rows.length, 0);
 });
 
-t('normalizeHn：坏输入不炸（null / 非数组 hits）', () => {
+t('normalizeHn：坏输入不炸（null / 非数组）', () => {
   assert.deepEqual(normalizeHn(null), []);
+  assert.deepEqual(normalizeHn('nope'), []);
   assert.deepEqual(normalizeHn({ hits: 'nope' }), []);
+});
+
+t('★ normalizeHnRss：hnrss newest 过滤源 → 同形条目（外链/讨论页/分数/评论/作者/时间）', () => {
+  const xml = `<rss><channel>
+  <item><title><![CDATA[Solar-powered Tesla V100 AI API]]></title>
+    <link>https://thelogygames.com/ai/</link>
+    <comments>https://news.ycombinator.com/item?id=51032192</comments>
+    <description><![CDATA[<p>Article URL: <a href="https://thelogygames.com/ai/">x</a></p><p>Points: 12</p><p># Comments: 3</p>]]></description>
+    <pubDate>Thu, 24 Dec 2026 02:22:09 +0000</pubDate><dc:creator>MisterWiFi</dc:creator>
+  </item>
+  <item><title><![CDATA[Ask HN: self post]]></title>
+    <link>https://news.ycombinator.com/item?id=51000000</link>
+    <comments>https://news.ycombinator.com/item?id=51000000</comments>
+    <description><![CDATA[Points: 1 # Comments: 0]]></description>
+    <pubDate>Thu, 24 Dec 2026 01:00:00 +0000</pubDate><dc:creator>asker</dc:creator>
+  </item>
+  </channel></rss>`;
+  const rows = normalizeHnRss(xml);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].title, 'Solar-powered Tesla V100 AI API');
+  assert.equal(rows[0].url, 'https://thelogygames.com/ai/');
+  assert.equal(rows[0].external, 'https://thelogygames.com/ai/');
+  assert.equal(rows[0].hnUrl, 'https://news.ycombinator.com/item?id=51032192');
+  assert.equal(rows[0].points, 12);
+  assert.equal(rows[0].comments, 3);
+  assert.equal(rows[0].author, 'MisterWiFi');
+  assert.equal(rows[0].time, '2026-12-24T02:22:09.000Z');
+  assert.equal(rows[1].external, '', 'HN 自帖没有外链');
+  assert.equal(rows[1].url, 'https://news.ycombinator.com/item?id=51000000');
+  assert.match(HN_AI_RSS_URL, /hnrss\.org\/newest\?q=AI\+OR\+LLM\+OR\+Agent/);
+  assert.deepEqual(normalizeHnRss(''), []);
+  assert.deepEqual(normalizeHnRss(null), []);
 });
 
 t('★ flattenHnTop（trend.js 侧）：按 HN 名次排，不依赖数组顺序', () => {
@@ -302,7 +338,7 @@ t('★ BOARDS：key 与 boards.js 的来源 slug 对齐（面板/标签/索引�
 /* ---------------- Gates ---------------- */
 
 t('★ 新抓取脚本都有直跑守卫（import 不产生网络副作用）', () => {
-  for (const f of ['fetch-hn-top.mjs', 'fetch-wiki-attention.mjs', 'fetch-google-trends.mjs', 'fetch-video-boards.mjs']) {
+  for (const f of ['fetch-hn-top.mjs', 'fetch-hn-ai.mjs', 'fetch-wiki-attention.mjs', 'fetch-google-trends.mjs', 'fetch-video-boards.mjs']) {
     assert.match(
       readFileSync(new URL(`../../../scripts/${f}`, import.meta.url), 'utf8'),
       /if \(isMain\)/,

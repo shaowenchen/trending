@@ -1365,3 +1365,14 @@ owner 令："Shibor 利率 移除"。删除 `rates` 面板、`chinamoney` 来源
 
 owner 令："指数基金排行 移除"。删除 `fundEtf` 面板、`trend.js` 的 `flattenFundEtf`、`fetch-finance-boards.mjs` 的基金排行抓取、
 `fund-etf.json` 快照、i18n 文案/列名与测试；股票财经分类剩 11 榜（同花顺 3 / 东方财富 7 / 百度股市通 1）。
+
+## 2026-12-24 · HN 官方 API + hnrss AI 讨论榜；Reddit 实测不可用
+
+owner 提供 HN Firebase API / hnrss / Reddit RSS 清单，要求评估能否接入。
+
+- `hnTop` 抓取源从 Algolia 切到 HN 官方 Firebase API（`topstories.json` + 并发 `/item/<id>.json`，CORS `*`，无 key）；
+  快照形状不变（title/url/external/hnUrl/points/comments/author/time/rank），文档 §1/§11 更新；`newboards.test.js` 同步改 fixture。
+- 新增 `hnAI`（Hacker News AI 讨论，topic `news`，来源 hackernews）：`scripts/fetch-hn-ai.mjs` 抓
+  `hnrss.org/newest?q=AI+OR+LLM+OR+Agent&count=30`（30 条，3 次重试，旧快照兜底），写 `hn-ai.json`；
+  挂 `snap:hn-ai`（slow/all）、发布白名单、面板复用 `mountHnPanel`/`flattenHnTop`。
+- Reddit RSS 本机与 GitHub Actions 探针（临时分支已删）均 404/429/403/超时，旧版/JSON/代理也不通 → 不接入，记录在 docs §11。

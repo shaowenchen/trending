@@ -2,24 +2,19 @@
 /**
  * Hacker News front page snapshot — `web/public/assets/data/hn-top.json`.
  *
- * ## What this board is (different from the site's aiNews HN source)
- * The `aiNews` panel already has an HN source, but it is **searched by AI keywords**
- * (`search_by_date?query=AI OR LLM OR GPT`). This one is `tags=front_page`
- * — what HN's **whole front page** is upvoting right now. They overlap, but are not the same thing:
- * the former answers "what is the AI crowd talking about"; the latter answers "what is the tech community talking about today" (which often includes
- * things unrelated to AI that are well worth a look — that is its value).
+ * ## Data source (2026-12-24: switched to the official Firebase API)
+ * `https://hacker-news.firebaseio.com/v0/topstories.json` returns the ranked front-page story IDs;
+ * each item is then read from `https://hacker-news.firebaseio.com/v0/item/<id>.json`.
+ * The official API has open CORS (`*`) and no key/rate-limit issues for a build-time snapshot.
+ * The earlier Algolia mirror (`hn.algolia.com/api/v1/search?tags=front_page`) was replaced because the
+ * official feed is the cleanest source for HN's own rank order and avoids dependence on a third party.
  *
- * ## Why snapshots (there is CORS anyway)
- * `hn.algolia.com` measured to echo Origin in `access-control-allow-origin`; the browser **can** fetch it directly.
- * It is still a snapshot to keep the same measure as other "community heat" panels on the site:
- *   · one build-time request, friendliest to Algolia (it's their public test endpoint and shouldn't be hit by every visitor);
- *   · the "fetched at …" label matches other snapshots;
- *   · front-page rank changes slowly (tens of minutes), and an up-to-24h lag is labelled honestly.
- * To switch to a direct fetch later, delete this script and let `trend.js` fetch that URL directly —
- * the endpoint is the same, and CORS is measured as working.
+ * ## Scope (different from the site's aiNews HN source)
+ * `aiNews` searches HN by AI keywords (`search_by_date?query=AI OR LLM OR GPT`), while this board is the
+ * **whole front page** — what HN's tech community is upvoting right now (often includes non-AI posts).
  *
  * ## Failure semantics
- * Cannot fetch / fewer than 5 hits → non-zero exit, **no file written**, old snapshot kept as-is.
+ * Cannot fetch / fewer than 5 valid stories → non-zero exit, **no file written**, old snapshot kept as-is.
  *
  * ## Run manually
  *   npm run snap:hn
@@ -35,67 +30,85 @@ const OUT_PATH = path.resolve(
   '../web/public/assets/data/hn-top.json'
 );
 
-/** Fetch a full 50 front-page items at once — the front page itself has about 30; the surplus covers items that get dropped */
-const API_URL = 'https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=50';
-
+const TOP_URL = 'https://hacker-news.firebaseio.com/v0/topstories.json';
+const ITEM_URL = (id) => `https://hacker-news.firebaseio.com/v0/item/${id}.json`;
 const UA = 'trend-snapshot/1.0 (https://github.com/shaowenchen/trending; mail@chenshaowen.com)';
+const LIMIT = 30;
+const MIN_ITEMS = 5;
 
-const MIN_ITEMS = 5;  // Below this count = structure changed / truncated data; refuse to produce
+function toIso(unixSeconds) {
+  const n = Number(unixSeconds);
+  return Number.isFinite(n) && n > 0 ? new Date(n * 1000).toISOString() : '';
+}
 
 /**
- * Algolia hit → snapshot entry.
+ * Official HN item objects → snapshot entries (exported for tests).
  *
- * ★ Three things that must be handled (all verified against real responses):
- *   1. `url` may be null (Ask HN / Show HN **self-posts** have no external link) —
- *      the correct address for these is the HN discussion page, not an empty string. And the page
- *      should not show a link that "looks clickable and jumps back to this page".
- *   2. `title` may be null (a very few items only have `story_title`) — drop untitled items.
- *   3. `points` / `num_comments` may be null (new items not computed yet) —
- *      keep them null rather than pretending with 0 (0 points and "not counted yet" are two different things on a board).
+ * ★ Self posts (Ask HN / Show HN) have no `url`; their correct address is the HN discussion page
+ *   (`news.ycombinator.com/item?id=<id>`). Keep `external` empty for them so the page marks "discussion".
+ * ★ `score` / `descendants` may be missing/null on brand-new items: keep null instead of pretending 0.
  */
-export function normalizeHn(json) {
-  const hits = Array.isArray(json?.hits) ? json.hits : [];
+export function normalizeHn(items) {
+  const list = Array.isArray(items) ? items : [];
   const out = [];
-  for (const h of hits) {
-    const title = String(h?.title || h?.story_title || '').trim();
+  for (const h of list) {
+    if (!h || (h.type && h.type !== 'story')) continue;
+    const title = String(h?.title || '').trim();
     if (!title) continue;
-    const objectID = String(h?.objectID || '').trim();
-        // Self-post (no url) → point to the HN discussion page; items with neither have nowhere to go, so drop them
+    const id = h?.id === null || h?.id === undefined ? '' : String(h.id).trim();
+    const hnUrl = id ? `https://news.ycombinator.com/item?id=${id}` : '';
     const external = String(h?.url || '').trim();
-    const hnUrl = objectID ? `https://news.ycombinator.com/item?id=${objectID}` : '';
     const url = external || hnUrl;
     if (!url) continue;
-    const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
-    const points = num(h?.points);
-    const comments = num(h?.num_comments);
+    const rawPoints = h?.score;
+    const rawComments = h?.descendants;
+    const points = rawPoints === null || rawPoints === undefined || rawPoints === '' ? null : Number(rawPoints);
+    const comments = rawComments === null || rawComments === undefined || rawComments === '' ? null : Number(rawComments);
     out.push({
       title,
       url,
-            // Original URL (empty for self-posts) — the page uses it to distinguish "external link" from "discussion"
       external,
       hnUrl,
       points: Number.isFinite(points) ? points : null,
       comments: Number.isFinite(comments) ? comments : null,
-      author: String(h?.author || ''),
-      time: String(h?.created_at || ''),
-            // Algolia's default order **is** front-page rank; passing an explicit index is more stable than relying on array order
+      author: String(h?.by || ''),
+      time: toIso(h?.time),
       rank: out.length + 1,
     });
   }
   return out;
 }
 
+async function fetchItem(id) {
+  try {
+    const res = await fetch(ITEM_URL(id), {
+      headers: { accept: 'application/json', 'user-agent': UA },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
-  const res = await fetch(API_URL, {
+  const res = await fetch(TOP_URL, {
     headers: { accept: 'application/json', 'user-agent': UA },
-    signal: AbortSignal.timeout(25000),
+    signal: AbortSignal.timeout(20000),
   });
   if (!res.ok) {
     console.error(`✗ 抓取失败：HTTP ${res.status}（旧快照保留，不写文件）`);
     process.exit(1);
   }
-  const json = await res.json();
-  const items = normalizeHn(json);
+  const ids = await res.json();
+  if (!Array.isArray(ids)) {
+    console.error('✗ topstories 不是数组（结构变了）—— 旧快照保留');
+    process.exit(1);
+  }
+  const topIds = ids.slice(0, LIMIT);
+  const itemObjs = await Promise.all(topIds.map((id) => fetchItem(String(id))));
+  const items = normalizeHn(itemObjs);
   if (items.length < MIN_ITEMS) {
     console.error(`✗ 只解析出 ${items.length} 条（< ${MIN_ITEMS}，疑似结构变了）—— 旧快照保留`);
     process.exit(1);
@@ -103,7 +116,9 @@ async function main() {
   const snapshot = { fetchedAt: new Date().toISOString(), items };
   await fs.mkdir(path.dirname(OUT_PATH), { recursive: true });
   await fs.writeFile(OUT_PATH, JSON.stringify(snapshot, null, 1) + '\n');
-  console.log(`✓ ${items.length} 条 · 榜首「${items[0].title.slice(0, 40)}」(${items[0].points} 分) · 写入 ${path.relative(process.cwd(), OUT_PATH)}`);
+  console.log(
+    `✓ ${items.length} 条 · 榜首「${items[0].title.slice(0, 40)}」(${items[0].points} 分) · 写入 ${path.relative(process.cwd(), OUT_PATH)}`
+  );
 }
 
 if (isMain) await main();

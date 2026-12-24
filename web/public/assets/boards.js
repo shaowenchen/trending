@@ -64,7 +64,8 @@ export const BOARD_IDS = [
   // Each is deliberately placed at the **end** of its topic section: they are
   // supplementary dimensions and should not push existing boards down (keeping
   // the order readers already know).
-  'hnTop',         // News: HN front page live (different scope from the HN source in aiNews; see trend.js)
+  'hnTop',         // News: HN front page live (official Firebase API snapshot)
+  'hnAI',          // News: HN newest AI/LLM/Agent discussions via hnrss.org
   'wikiAttention', // Platform insights: public attention for Wikipedia AI articles (the only public-attention metric)
   'googleTrends',  // Platform insights: Google daily search trends (by region)
   // -- 2026-10-16 (evening): two new video/lifestyle boards --
@@ -170,6 +171,7 @@ export const BOARD_TAGS = {
   // HN front page live: single source (Hacker News itself), so the source is
   // it, not 'aggregator' (the label for multi-source platters like aiNews/aiPress)
   hnTop: { topic: 'news', source: 'hackernews' },
+  hnAI: { topic: 'news', source: 'hackernews' },
   // The two public-attention boards: source is each platform itself
   wikiAttention: { topic: 'platform', source: 'wikipedia' },
   googleTrends: { topic: 'platform', source: 'google' },
@@ -378,6 +380,7 @@ export const BOARD_ICONS = {
   // header link); reusing it for a panel icon would make the globe symbol mean
   // two things at once.
   hnTop: 'trending',
+  hnAI: 'file',
   wikiAttention: 'file',
   googleTrends: 'trending',
   // Video/lifestyle hot lists: douyin uses 'bolt' (the "fast" of short video) --

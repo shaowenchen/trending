@@ -92,6 +92,7 @@ export const SITE_FILES = [
   'assets/data/cn-hot.json',
     // 2026-10-16: snapshots for three new boards
   'assets/data/hn-top.json',
+  'assets/data/hn-ai.json',
   'assets/data/wiki-attention.json',
   'assets/data/google-trends.json',
     // Video/lifestyle hot-board snapshots (Douyin/Xiaohongshu via the uapis mirror, see fetch-video-boards.mjs)

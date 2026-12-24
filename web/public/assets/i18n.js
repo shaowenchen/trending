@@ -124,6 +124,7 @@ const zh = {
 
   // -- 2026-10-16: three new boards --
   'p.hnTop.title': 'Hacker News 首页',
+  'p.hnAI.title': 'Hacker News AI 讨论',
   'p.wikiAttention.title': '维基百科 AI 词条关注度',
   'p.googleTrends.title': 'Google 搜索趋势',
 
@@ -460,6 +461,7 @@ const en = {
 
   // ── Three boards added 2026-10-16 ──
   'p.hnTop.title': 'Hacker News front page',
+  'p.hnAI.title': 'Hacker News AI discussions',
   'p.wikiAttention.title': 'Wikipedia attention on AI topics',
   'p.googleTrends.title': 'Google search trends',
 

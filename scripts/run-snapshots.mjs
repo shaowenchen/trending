@@ -23,13 +23,13 @@ import { pathToFileURL } from 'node:url';
 export const SNAPSHOT_GROUPS = {
   fast: ['snap:momoyu', 'snap:video', 'snap:finance-flash'],
   slow: [
-    'snap:gh-trending', 'snap:ai-news', 'snap:ai-press', 'snap:hn', 'snap:wiki',
+    'snap:gh-trending', 'snap:ai-news', 'snap:ai-press', 'snap:hn', 'snap:hn-ai', 'snap:wiki',
     'snap:trends', 'snap:onthisday', 'snap:live', 'snap:lma', 'snap:wiki-top',
     'snap:appstore', 'snap:tbench', 'snap:producthunt', 'snap:stock',
     'snap:finance-boards',
   ],
   all: [
-    'snap:gh-trending', 'snap:ai-news', 'snap:ai-press', 'snap:momoyu', 'snap:hn',
+    'snap:gh-trending', 'snap:ai-news', 'snap:ai-press', 'snap:momoyu', 'snap:hn', 'snap:hn-ai',
     'snap:wiki', 'snap:trends', 'snap:video', 'snap:onthisday', 'snap:live',
     'snap:lma', 'snap:wiki-top', 'snap:appstore', 'snap:tbench', 'snap:producthunt',
     'snap:stock', 'snap:finance-boards', 'snap:finance-flash',

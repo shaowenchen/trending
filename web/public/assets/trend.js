@@ -1885,9 +1885,8 @@ async function loadHotList(key, snapUrl = CN_HOT_SNAP_URL, cacheKey = `cn-hot-${
 /*  · googleTrends  -- Google daily search trends, by region (build-time snapshot)          */
 /*                                                                     */
 /* All three use **build-time snapshots**, but for different reasons (not "too lazy to fetch directly"):             */
-/*  · hnTop: hn.algolia.com's CORS is **open**, measured; the browser can fetch directly. It still     */
-/*    uses a snapshot to keep the same scope as the site's other community heat boards (one fetch is friendliest to Algolia,     */
-/*    and the labeling stays consistent). To switch to direct fetch, just delete the snapshot and fetch the same URL here.         */
+/*  · hnTop / hnAI: HN official Firebase API has open CORS (*); hnrss.org has no CORS. Both use      */
+/*    build-time snapshots to keep the same scope/labeling as the site's other community boards.      */
 /*  · wikiAttention: wikimedia requires a **User-Agent** with contact info,       */
 /*    and `User-Agent` is a forbidden header in browsers (can't be set in fetch) --      */
 /*    without a UA, measured 403. So direct browser fetch is **dead**; it can only be captured at build time.        */
@@ -1897,6 +1896,7 @@ async function loadHotList(key, snapUrl = CN_HOT_SNAP_URL, cacheKey = `cn-hot-${
 /* ================================================================== */
 
 const HN_TOP_SNAP_URL = new URL('./data/hn-top.json', import.meta.url).href;
+const HN_AI_SNAP_URL = new URL('./data/hn-ai.json', import.meta.url).href;
 const WIKI_SNAP_URL = new URL('./data/wiki-attention.json', import.meta.url).href;
 const GOOGLE_TRENDS_SNAP_URL = new URL('./data/google-trends.json', import.meta.url).href;
 
@@ -1934,11 +1934,12 @@ export function flattenHnTop(snap) {
     .sort((a, b) => a.rank - b.rank);
 }
 
-/** Panel: Hacker News front page live (build-time snapshot, 30 entries at a time) */
-async function loadHnTop() {
-  const p = ensurePanel(shellMeta('hnTop'));
+/** Shared HN snapshot panel (front page / AI filtered newest); same item shape and rendering */
+function mountHnPanel(id, cacheKey, snapUrl) {
+  return async function load() {
+  const p = ensurePanel(shellMeta(id));
   try {
-    const snap = await cachedJson('hn-top', HN_TOP_SNAP_URL);
+    const snap = await cachedJson(cacheKey, snapUrl);
     const fetchedAt = Date.parse(snap?.fetchedAt);
     const rows = flattenHnTop(snap);
     if (!rows.length) throw new Error(L('err.noNews'));
@@ -1980,7 +1981,11 @@ async function loadHnTop() {
     p.status(L('st.failed', { msg: e.message }), 'err');
     p.body('');
   }
+  };
 }
+
+const loadHnTop = () => mountHnPanel('hnTop', 'hn-top', HN_TOP_SNAP_URL);
+const loadHnAI = () => mountHnPanel('hnAI', 'hn-ai', HN_AI_SNAP_URL);
 
 /**
  * Wiki snapshot → panel rows. The snapshot is split into blocks by language (`sources`), one block per language.
@@ -3611,6 +3616,7 @@ const BOARD_LOADERS = {
   swebench: () => loadSweBench(),
   // Three boards added 2026-10-16 (all three use build-time snapshots for different reasons; see each comment block)
   hnTop: () => loadHnTop(),
+  hnAI: () => loadHnAI(),
   wikiAttention: () => loadWikiAttention(),
   googleTrends: () => loadGoogleTrends(),
   // Video/lifestyle hot lists: same loader as the 13 Chinese hot lists, reading separate mirror snapshots
