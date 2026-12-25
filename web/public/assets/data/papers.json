@@ -1,8 +1,74 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-25T11:52:19.995Z",
+ "fetchedAt": "2026-12-25T13:54:27.031Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2612.38130",
+    "authors": [
+     {
+      "_id": "6b2d2caaf90a61e7fbe02f40",
+      "user": {
+       "_id": "66be0eb8c55655c715dd82e4",
+       "avatarUrl": "/avatars/66be0eb8c55655c715dd82e4.svg",
+       "isPro": false,
+       "fullname": "Maxim Divilkovskiy",
+       "user": "sizzziy",
+       "type": "user",
+       "name": "sizzziy"
+      },
+      "name": "Maxim Divilkovskiy",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-24T16:44:26.078Z",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/66be0eb8c55655c715dd82e4/1dsz0FnM00jCcK-ELm6vi.gif"
+    ],
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-25T00:00:00.000Z",
+    "title": "Adaptive Gradient Descent Breaks the Silver Rate",
+    "submittedOnDailyBy": {
+     "_id": "66be0eb8c55655c715dd82e4",
+     "avatarUrl": "/avatars/66be0eb8c55655c715dd82e4.svg",
+     "isPro": false,
+     "fullname": "Maxim Divilkovskiy",
+     "user": "sizzziy",
+     "type": "user",
+     "name": "sizzziy"
+    },
+    "summary": "Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the optimal worst-case rate Θ(T^{-s}) among deterministic schedules fixed in advance, where s=log_2(1+2)approx 1.2716. We construct a deterministic adaptive stepsize policy that achieves a last-iterate objective error of O(T^{-51/40}) uniformly over all dimensions and horizons, using one first-order oracle evaluation per iteration. Since 51/40=1.275>s, this establishes a polynomial separation in worst-case oracle complexity between adaptive and predetermined deterministic gradient descent. Our recursive composition framework also yields a randomized schedule that is sampled before optimization begins and attains the same exponent in expectation for every fixed objective. We further improve the dependence on the condition number for strongly convex minimization and quantify the acceleration achievable with a limited number of function-value evaluations.",
+    "upvotes": 4,
+    "discussionId": "6b2d2caaf90a61e7fbe02f41",
+    "githubRepo": "https://github.com/sizzziy/adaptive-gd-break-silver",
+    "githubRepoAddedBy": "user",
+    "githubStars": 0
+   },
+   "publishedAt": "2026-12-22T19:00:00.000Z",
+   "title": "Adaptive Gradient Descent Breaks the Silver Rate",
+   "summary": "Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the optimal worst-case rate Θ(T^{-s}) among deterministic schedules fixed in advance, where s=log_2(1+2)approx 1.2716. We construct a deterministic adaptive stepsize policy that achieves a last-iterate objective error of O(T^{-51/40}) uniformly over all dimensions and horizons, using one first-order oracle evaluation per iteration. Since 51/40=1.275>s, this establishes a polynomial separation in worst-case oracle complexity between adaptive and predetermined deterministic gradient descent. Our recursive composition framework also yields a randomized schedule that is sampled before optimization begins and attains the same exponent in expectation for every fixed objective. We further improve the dependence on the condition number for strongly convex minimization and quantify the acceleration achievable with a limited number of function-value evaluations.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/66be0eb8c55655c715dd82e4/1dsz0FnM00jCcK-ELm6vi.gif"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.38130.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "66be0eb8c55655c715dd82e4",
+    "avatarUrl": "/avatars/66be0eb8c55655c715dd82e4.svg",
+    "fullname": "Maxim Divilkovskiy",
+    "name": "sizzziy",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 1,
+    "isUserFollowing": false
+   },
+   "isAuthorParticipating": true
+  },
   {
    "paper": {
     "id": "2612.41450",
@@ -331,7 +397,7 @@
      "name": "AgPerry"
     },
     "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
-    "upvotes": 12,
+    "upvotes": 19,
     "discussionId": "6b2e3105f90a61e7fbe03670",
     "projectPage": "https://rsigym.org/",
     "githubRepo": "https://github.com/AgentExams/RSIBench",
@@ -351,6 +417,7 @@
      "RSIBench"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 9,
     "organization": {
      "_id": "69d62cbdf7867b1e118f3eae",
      "name": "NAIL-Group",
@@ -985,7 +1052,7 @@
      "name": "SeanDF"
     },
     "summary": "Dark matter direct-detection experiments reconstruct rare particle interactions from faint optical signals. In the PandaX-4T detector, the transverse position of an interaction is encoded in a secondary-scintillation (S2) light pattern that is sparsely and irregularly sampled by 169 top-array photomultiplier tubes, with inactive channels and incomplete coverage further degrading reconstruction near the detector wall. We introduce BambooSR, which formulates this readout as a continuous-field super-resolution problem. Rather than mapping sensor counts directly to a position, BambooSR reconstructs an event-conditioned light field over the readout plane, guided by physics priors on direct propagation and boundary reflection, and integrates it over finite sensor footprints to produce readouts on a denser virtual layout, including responses at non-operational sensors. To enable supervised training and evaluation, we construct the first signal super-resolution benchmark for a large liquid-xenon time-projection chamber, comprising 112,890 paired low- and high-resolution readouts from photon-level simulation, together with 5,583 real PandaX-4T Run 2 wall events for downstream evaluation. BambooSR outperforms implicit neural representation and geometric baselines, with the largest gains near the detector wall and around the inactive sensor. On real PandaX-4T wall events, BambooSR improves calibrated position-reconstruction resolution by 39.6%. We plan to release the code and dataset.",
-    "upvotes": 2,
+    "upvotes": 5,
     "discussionId": "6b2c940bb0b8ed91d38cb41d",
     "projectPage": "https://seandf333.github.io/BambooSR",
     "githubRepo": "https://github.com/SeanDF333/BambooSR",
@@ -1166,7 +1233,7 @@
      "name": "mx-mx"
     },
     "summary": "In LLM-based multi-agent systems, the well-studied problem of prompt injection escalates since a single injected payload can propagate through routine inter-agent messages. This phenomenon is known as prompt infection. By exploiting inter-agent trust, prompt infection can lead to data exfiltration and unauthorized actions. So far, architecture-level defenses, such as FIDES and CaMeL, are limited to enforcing information-flow control (IFC) within one agent. We show that such single-agent IFC breaks down in multi-agent systems. FIDES blocks an attack within a single agent, but the same attack succeeds across two agents because the data loses its untrusted label as it passes between them. Treating all inter-agent messages as untrusted, in contrast, blocks the attack at the expense of severely limiting legitimate agent collaboration. We resolve this dilemma with MASIF, which extends IFC from single-agent to multi-agent settings through (i) a global variable store that lets agents exchange untrusted content as opaque references, (ii) global taint tracking with attribute-based access control, and (iii) trust-differentiated communication, where trusted agents forward references and untrusted agents interact only through a schema-enforcing boundary. Together, these mechanisms prevent free-form attacker-controlled text from reaching the privileged context of any trusted agent, independent of the model. To evaluate defenses against prompt infection, we introduce Massette. This new benchmark transforms AgentDojo to support multi-agent settings with three suites, including a clinical decision-support suite and injection tasks that propagate across up to four agent boundaries. Across three open-weight models, MASIF reduces the attack-success rate to at most 0.6%, and to zero with an additional per-tool argument rule.",
-    "upvotes": 0,
+    "upvotes": 1,
     "discussionId": "6b2d0d3cf90a61e7fbe02ead",
     "projectPage": "https://www.comsys.rwth-aachen.de/publication/2026/2026_flueh_prompt-infection/",
     "ai_summary": "A multi-agent information-flow-control defense prevents prompt infection by keeping untrusted content as opaque references and restricting untrusted agents to schema-enforced communication, evaluated with a new multi-agent benchmark.",
@@ -1308,7 +1375,7 @@
      "name": "zzzzzzzzzzhao"
     },
     "summary": "Your electricity meter may know when you leave home. Your snack bag may remember the music playing nearby. Even the rhythm of an AI's reply may reveal which deployment it came from. Extracting information from such side channels has traditionally required specialized expertise, and someone who knows how to read a meter may not know how to listen to a snack bag. Can one general-purpose coding agent do it all? We introduce BenchImpossible, a benchmark of 60 inference tasks across five real-world settings. Given recorded observations and a single user prompt, agents must independently devise and implement a method to recover hidden information. Among 15 agent configurations, GPT-6.3 Astra achieves a 77.2 percent average pass rate and solves 51 of 60 tasks at least once in three attempts. Even rejected answers can reveal substantial information. On a household occupancy task, all seven audited submissions correctly identified at least 46 of 48 hours despite receiving zero credit. The data has not changed. The observer has.",
-    "upvotes": 8,
+    "upvotes": 10,
     "discussionId": "6b2c9a73b0b8ed91d38cb468",
     "ai_summary": "A benchmark of 60 inference tasks across five real-world settings demonstrates that a general-purpose coding agent can recover hidden information from side channels, with GPT-6.3 Astra achieving a 77.2% average pass rate and solving 51 of 60 tasks at least once.",
     "ai_keywords": [
@@ -1498,7 +1565,7 @@
      "name": "HongjianZhou"
     },
     "summary": "A safety monitor may need to check the same conversation for several behaviours, including some that are hard to infer from the reply alone. SafeJev-9B compresses a frozen language model's activations once and scores a batch of trained yes/no questions over the resulting vectors. Across six detection tasks on Llama-3.3-70B, it achieves a mean AUROC of 0.768 versus 0.692 for a prompted probe. The gain comes from detecting knowledge denial (0.873 versus 0.378). Without that task the means are 0.748 and 0.755, and SafeJev-9B performs near chance on the related forced-choice task (0.541). Multilayer perceptron heads nearly match the reader's mean (0.764), but none of twelve linear or neural classifier checkpoints exceeds 0.75 on knowledge denial. At 90% test recall on three smaller targets, the reader raises fewer off-target alarms than a linear probe trained with the same labels. Scoring five questions together takes 69.7 ms versus 320.9 ms in separate passes. Capture and transfer add 1.2 ms to the 70B target's 59.5 ms forward pass. These results identify when a shared reader helps and what it costs to run several trained checks.",
-    "upvotes": 3,
+    "upvotes": 5,
     "discussionId": "6b2e2eb9f90a61e7fbe03617",
     "ai_summary": "A shared activation-based reader can score multiple safety behaviours from a frozen language model’s activations, improving knowledge-denial detection while adding modest latency and reducing off-target alarms.",
     "ai_keywords": [
@@ -1677,7 +1744,7 @@
      "name": "ahmedheakl"
     },
     "summary": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.",
-    "upvotes": 4,
+    "upvotes": 5,
     "discussionId": "6b2e25c6f90a61e7fbe03522",
     "projectPage": "https://mbzuai-oryx.github.io/LoopedWSP/",
     "githubRepo": "https://github.com/mbzuai-oryx/LoopedWSP",
@@ -2215,7 +2282,7 @@
      "name": "xyh110sym"
     },
     "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
-    "upvotes": 30,
+    "upvotes": 38,
     "discussionId": "6b2e27adf90a61e7fbe03589",
     "projectPage": "https://3dgameagentbench.github.io/",
     "githubRepo": "https://github.com/suyoumo/3DGameAgentBench",
@@ -2422,7 +2489,7 @@
      "name": "lyhisme"
     },
     "summary": "Previous spatial understanding approaches typically rely on vision-language models (VLMs) to generate spatial answers either directly from video or with the aid of geometric features and tools. However, we observe that these methods often give different answers to semantically equivalent questions about the same scene, revealing an inconsistency between their predictions and the geometry of the referenced objects that is a key bottleneck for their performance. In this paper, we propose SpaceNeXt, a new framework that explicitly establishes language-geometry consistency by identifying each referenced instance and lifting its observations into a shared 3D space. We show that this strategy can unify diverse spatial tasks by focusing the VLM on instance identification for geometric computation instead of learning task-specific answer mappings or tool-use policies. With a frozen 27B VLM, SpaceNeXt achieves an average score of 85.9 on ReVSI-1K, outperforming GPT-6-Astra and the evaluated spatial agents. Trained on only 17K examples, SpaceNeXt-4B achieves 76.5 on full ReVSI and 86.5 on VSTI-Bench, surpassing the strongest open-source baseline on both. It also outperforms evaluated baselines on OST-Bench, OVO-S-Bench, and OSI-Bench.",
-    "upvotes": 4,
+    "upvotes": 5,
     "discussionId": "6b28dd24268fff30d90dc5b1",
     "projectPage": "https://spacenext-si.github.io/",
     "githubRepo": "https://github.com/HVision-NKU/SpaceNeXt",
@@ -2575,7 +2642,7 @@
      "name": "Kling-Keye-Official"
     },
     "summary": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - Prompt, Plan, Tool, Memory, and Compact - per task via a bounded Generate to Analyze to Evolve loop. Second, Scale aggregates 1,000+ open-source Model Context Protocol (MCP) services into the verifiable RSI-Task Galaxy (10,000+ tasks) and grows a combinatorially diverse RSI-Harness Galaxy. Third, Internalize performs train-time harness distillation, converting diverse, high-efficiency passing traces - including hard cases unreachable by static retries - into one general agent via supervised fine-tuning. At test time on DeepSeek-V4.1-Flash-1017, plug-and-play evolution atop ReAct lifts AutomationBench (+6.33 pp), MCPMark Verified (+5.51 pp), and SkillsBench (+4.79 pp), and reproduces gains on Codex (avg. +4.48 pp), concentrated on non-Easy tasks. At collection scale, bounded evolution lifts training-pool coverage from 52.4% at h_0 to 79.5% (+27.1 pp across h_1--h_5, vs. 47.8% for static harness pass@4; 65.4% on 0/4 hard cases), cutting median turns 1.67times (40 to 24) and SFT length (155.9k to 126.6k). Internalized into Qwen3.6-27B, task-by-harness scaling beats Static Pass@4 across all three benchmarks - MCPMark 79.53 (vs. 73.23), AutomationBench 52.33 (vs. 47.17), and SkillsBench 62.92 (vs. 49.26; avg. 64.93 vs. 56.55) - under native harnesses.",
-    "upvotes": 27,
+    "upvotes": 29,
     "discussionId": "6b2e1245f90a61e7fbe03461",
     "projectPage": "https://rsi-galaxy.github.io/index.html",
     "organization": {
@@ -2898,7 +2965,7 @@
      "name": "BanmaXM"
     },
     "summary": "LLM agents build on prior work, whether resuming their own tasks or collaborating with others. Natural language offers a flexible way to carry working state across stages. Yet even an agent with a perfect understanding of the past must decide what to carry forward before it knows what will matter next. Each handoff selects, compresses, and reorganizes information for the work ahead. Once the original records fall out of view, one stage's interpretation can become the evidence on which the next acts. Across 360 tasks from six public corpora, handoffs filter out noise but can also discard critical context. We detect unwarranted shifts in claim status in 16.8% of single-step handoffs. A requirement may become a suggestion, or an open question a conclusion. Even when all queried topics remain recoverable, agents reverse 32.7% of their full-record decisions. Across 15 controlled variations spanning four categories of natural-language interaction, we examine both what writers convey and how readers act on it. With the handoff text held fixed, readers follow a plan more often when it is presented as a commitment, yet overall accuracy barely changes. A handoff that supports a correct decision to wait can leave readers waiting even after the evidence warrants action. In structured handoffs, highlighting unresolved issues can help agents uphold restrictions but also discourage warranted action. Taken together, our findings show how natural language allows agents to carry work forward by reorganizing information and, in doing so, reshapes the very state on which future work depends.",
-    "upvotes": 6,
+    "upvotes": 7,
     "discussionId": "6b2df7c6f90a61e7fbe033ce",
     "ai_summary": "LLM agents that pass work through natural-language handoffs can filter noise but also discard critical context, causing unwarranted shifts in claim status and reversals of decisions, with presentation and highlighting affecting subsequent action.",
     "ai_keywords": [
@@ -3559,7 +3626,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 24,
+    "followerCount": 25,
     "isUserFollowing": false
    },
    "organization": {
@@ -4631,7 +4698,7 @@
      "name": "Blue-Giant"
     },
     "summary": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles. While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits. Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls. We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs. Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced. Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge.",
-    "upvotes": 65,
+    "upvotes": 68,
     "discussionId": "6b2ddb3cf90a61e7fbe032e8",
     "githubRepo": "https://github.com/NoetixAI/awesome-org-agi",
     "githubRepoAddedBy": "user",
@@ -4877,7 +4944,7 @@
      "name": "ooff123"
     },
     "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared sink key and a non-zero sink value. Carrying either short-convolution or recurrent state across an eviction seam erases this trigger and strips the boundary sink across layers. Because downstream recurrent layers also depend on that non-zero sink value, zero-value virtual sinks that work on pure Transformers still induce state drift in hybrid models. This diagnosis leads directly to ReSink, a training-free rule that evaluates only the boundary token from a zero linear state while passing prefix states to all subsequent tokens. ReSink uses no extra KV slots or special tokens, avoids RoPE drift on pinned sinks, and adds under 0.7% latency overhead. Across seven KV eviction policies, three sparse routers, long-video QA, and mid-CoT reasoning, ReSink consistently outperforms prior sink remedies without extra KV slots. It maintains stable perplexity and loop-free generation up to 1M tokens, and integrates directly into unmodified vLLM and SGLang to substantially improve valid goodput.",
-    "upvotes": 57,
+    "upvotes": 69,
     "discussionId": "6b2d3e8ef90a61e7fbe02f73"
    },
    "publishedAt": "2026-12-18T19:00:00.000Z",
@@ -5126,7 +5193,7 @@
      "name": "yiyexy"
     },
     "summary": "High-frame-rate visual perception is important for computer-use agents and embodied AI. For example, GPT-6.3 Astra can perceive motion directly from video and revisit key moments at a higher frame rate. This requires efficient encoding of dense visual inputs and continuous perception during response generation. To this end, we present LLaVA-OneVision-2.5 (OV2.5), a family of 4B and 9B multimodal models that unify offline and streaming video understanding with shared weights and support full-frame-rate streaming at up to 30 fps through codec-based tokenization. Specifically, Adaptive Peak-Canvas (APC) uses coding costs from the video bitstream to select the most active block at each spatial location across frames, ensuring full spatial coverage within a fixed visual token budget. During streaming inference, fork-and-commit duplex inference architecture allows the parent stream to continuously process incoming frames while a forked decoder generates a response, which is then committed to the parent stream's memory. With codec-based tokenization, OV2.5-9B outperforms Qwen3.5-9B with uniform frame sampling on 22 of 23 offline video benchmarks. On 10 benchmarks, it matches or exceeds Qwen3.5-9B's best score with a 2.3--24.1times reduction in visual token count. For streaming video understanding, OV2.5-9B achieves an overall score of 72.0 on OVO-Bench, outperforming MOSS-VL-11B (70.2). On RefSpatial-Bench, a spatial referring benchmark for robotics, OV2.5-9B surpasses Qwen3.5-9B by 21.4 points (61.4 vs. 40.0). At an input rate of 1 fps, fork-and-commit reduces peak frame delay during 2,048-token responses from 25.2s to 187ms. We release our code, data, and model weights to facilitate future research.",
-    "upvotes": 25,
+    "upvotes": 27,
     "discussionId": "6b2dce7bf90a61e7fbe032b1",
     "projectPage": "https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/",
     "githubRepo": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
@@ -5270,7 +5337,7 @@
      "name": "Yuppie1204"
     },
     "summary": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes. View-based models synthesize separated views without guaranteeing trajectory smoothness, whereas trajectory-based video models waste computation on transition frames and weaken consistency across routes and revisits. We introduce WorldVerse, a versatile video-diffusion world model unifying precise camera control, flexible view organization, and consistent cross-view synthesis through three designs. First, frame-wise VAE latents and bidirectional joint attention decouple views from sequential clips to compose discrete, continuous, and hybrid layouts in one pass. Second, Rank-Based Rotary Positional Encoding (RankRoPE) replaces frame indices with pose ranks for trajectory smoothness, permutation invariance, and spatial memory across revisits. Third, unified 3D rendering guidance injects point-cloud or 3D Gaussian Splatting (3DGS) priors alongside Plücker rays and camera-only training to preserve generative priors across unobserved and corrupted regions. We further adapt WorldVerse into a 4-step autoregressive variant for streaming, long-horizon exploration. Experiments show that WorldVerse excels in single-image exploration with precise camera control and spatial memory, sparse-view novel view synthesis, and 3DGS enhancement. Our project page is available at https://world-verse.github.io.",
-    "upvotes": 34,
+    "upvotes": 35,
     "discussionId": "6b2d2691f90a61e7fbe02f35",
     "projectPage": "https://world-verse.github.io",
     "githubRepo": "https://github.com/YuxueYang1204/WorldVerse",
@@ -5503,7 +5570,7 @@
      "name": "scofield7419"
     },
     "summary": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine. Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters. Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks.",
-    "upvotes": 5,
+    "upvotes": 30,
     "discussionId": "6b2b862c2fd4a7dd673a47ee",
     "projectPage": "https://omni-verses.github.io/Omni-Agent",
     "githubRepo": "https://github.com/Omni-Verses/Omni-Agent",
@@ -6535,94 +6602,6 @@
     "isHfAdmin": false,
     "isMod": false,
     "isUserFollowing": false
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.33904",
-    "authors": [
-     {
-      "_id": "6b2ca33fb0b8ed91d38cb4de",
-      "name": "Jinwoo Lee",
-      "hidden": false
-     },
-     {
-      "_id": "6b2ca33fb0b8ed91d38cb4df",
-      "user": {
-       "_id": "64ed91ebd1a2dafe5517c4ff",
-       "avatarUrl": "/avatars/64ed91ebd1a2dafe5517c4ff.svg",
-       "isPro": false,
-       "fullname": "suinlee",
-       "user": "adios42",
-       "type": "user",
-       "name": "adios42"
-      },
-      "name": "Suin Lee",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-24T08:45:03.888Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b2ca33fb0b8ed91d38cb4e0",
-      "name": "Hyunjung Shim",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/64ed91ebd1a2dafe5517c4ff/WzWWHuWxbybh9CSwclN-h.mp4"
-    ],
-    "publishedAt": "2026-12-21T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-24T00:00:00.000Z",
-    "title": "The Geometry of Identity: Geometry-Anchored Instance Segmentation for Every Gaussian",
-    "submittedOnDailyBy": {
-     "_id": "64ed91ebd1a2dafe5517c4ff",
-     "avatarUrl": "/avatars/64ed91ebd1a2dafe5517c4ff.svg",
-     "isPro": false,
-     "fullname": "suinlee",
-     "user": "adios42",
-     "type": "user",
-     "name": "adios42"
-    },
-    "summary": "3D Gaussian Splatting delivers real-time, high-fidelity view synthesis but lacks explicit object-level decomposition, limiting its use in interactive applications requiring object manipulation. Existing methods address this by attaching learnable identity features to Gaussians and optimizing them through rendered 2D masks. However, this rendering-based formulation ties object identity to image-space supervision rather than complete 3D object structure, leaving occluded, partially visible and interior Gaussians poorly constrained. We introduce GAIN-GS (Geometry-Anchored INstance segmentation for Gaussian Splatting), a framework that reformulates 3D instance segmentation as a direct, in-scene Gaussian classification problem. First, a median-depth pixel-to-Gaussian correspondence anchors 2D mask evidence to the object surface. Second, the explicit Gaussians serve as cross-view anchors that align inconsistent mask identities and accumulate multi-view support into per-Gaussian labels. Finally, an in-scene classifier infers consistent identities for under constrained Gaussians. To directly evaluate 3D volumetric completeness, we score instance identities at the Gaussian level rather than only through rendered masks. Across challenging benchmarks, our method achieves superior per-Gaussian classification while also improving conventional mIoU and Panoptic Quality.",
-    "upvotes": 1,
-    "discussionId": "6b2ca33fb0b8ed91d38cb4e1",
-    "projectPage": "https://adios42.github.io/The_Geometry_of_Identity_AAAI27-/",
-    "githubRepo": "https://github.com/SaintExup3ry/GAIN-GS",
-    "githubRepoAddedBy": "user",
-    "githubStars": 5,
-    "organization": {
-     "_id": "6475760c33192631bad2bb38",
-     "name": "kaist-ai",
-     "fullname": "KAIST AI",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6469949654873f0043b09c22/aaZFiyXe1qR-Dmy_xq67m.png"
-    }
-   },
-   "publishedAt": "2026-12-20T19:00:00.000Z",
-   "title": "The Geometry of Identity: Geometry-Anchored Instance Segmentation for Every Gaussian",
-   "summary": "3D Gaussian Splatting delivers real-time, high-fidelity view synthesis but lacks explicit object-level decomposition, limiting its use in interactive applications requiring object manipulation. Existing methods address this by attaching learnable identity features to Gaussians and optimizing them through rendered 2D masks. However, this rendering-based formulation ties object identity to image-space supervision rather than complete 3D object structure, leaving occluded, partially visible and interior Gaussians poorly constrained. We introduce GAIN-GS (Geometry-Anchored INstance segmentation for Gaussian Splatting), a framework that reformulates 3D instance segmentation as a direct, in-scene Gaussian classification problem. First, a median-depth pixel-to-Gaussian correspondence anchors 2D mask evidence to the object surface. Second, the explicit Gaussians serve as cross-view anchors that align inconsistent mask identities and accumulate multi-view support into per-Gaussian labels. Finally, an in-scene classifier infers consistent identities for under constrained Gaussians. To directly evaluate 3D volumetric completeness, we score instance identities at the Gaussian level rather than only through rendered masks. Across challenging benchmarks, our method achieves superior per-Gaussian classification while also improving conventional mIoU and Panoptic Quality.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/64ed91ebd1a2dafe5517c4ff/WzWWHuWxbybh9CSwclN-h.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.33904.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "64ed91ebd1a2dafe5517c4ff",
-    "avatarUrl": "/avatars/64ed91ebd1a2dafe5517c4ff.svg",
-    "fullname": "suinlee",
-    "name": "adios42",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "6475760c33192631bad2bb38",
-    "name": "kaist-ai",
-    "fullname": "KAIST AI",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6469949654873f0043b09c22/aaZFiyXe1qR-Dmy_xq67m.png"
    },
    "isAuthorParticipating": true
   }
