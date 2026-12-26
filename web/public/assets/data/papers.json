@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-26T06:10:39.742Z",
+ "fetchedAt": "2026-12-26T08:18:05.688Z",
  "payload": [
   {
    "paper": {
@@ -555,7 +555,7 @@
      "name": "AgPerry"
     },
     "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
-    "upvotes": 103,
+    "upvotes": 106,
     "discussionId": "6b2e3105f90a61e7fbe03670",
     "projectPage": "https://rsigym.org/",
     "githubRepo": "https://github.com/AgentExams/RSIBench",
@@ -1243,7 +1243,7 @@
      "name": "SeanDF"
     },
     "summary": "Dark matter direct-detection experiments reconstruct rare particle interactions from faint optical signals. In the PandaX-4T detector, the transverse position of an interaction is encoded in a secondary-scintillation (S2) light pattern that is sparsely and irregularly sampled by 169 top-array photomultiplier tubes, with inactive channels and incomplete coverage further degrading reconstruction near the detector wall. We introduce BambooSR, which formulates this readout as a continuous-field super-resolution problem. Rather than mapping sensor counts directly to a position, BambooSR reconstructs an event-conditioned light field over the readout plane, guided by physics priors on direct propagation and boundary reflection, and integrates it over finite sensor footprints to produce readouts on a denser virtual layout, including responses at non-operational sensors. To enable supervised training and evaluation, we construct the first signal super-resolution benchmark for a large liquid-xenon time-projection chamber, comprising 112,890 paired low- and high-resolution readouts from photon-level simulation, together with 5,583 real PandaX-4T Run 2 wall events for downstream evaluation. BambooSR outperforms implicit neural representation and geometric baselines, with the largest gains near the detector wall and around the inactive sensor. On real PandaX-4T wall events, BambooSR improves calibrated position-reconstruction resolution by 39.6%. We plan to release the code and dataset.",
-    "upvotes": 8,
+    "upvotes": 9,
     "discussionId": "6b2c940bb0b8ed91d38cb41d",
     "projectPage": "https://seandf333.github.io/BambooSR",
     "githubRepo": "https://github.com/SeanDF333/BambooSR",
@@ -1862,7 +1862,7 @@
      "name": "lucianbicsi"
     },
     "summary": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.",
-    "upvotes": 10,
+    "upvotes": 11,
     "discussionId": "6b2e1d1af90a61e7fbe034c6",
     "githubRepo": "https://github.com/hashgrid-labs/kvbits",
     "githubRepoAddedBy": "user",
@@ -1875,7 +1875,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/68bf07b8dec59c87bff2e512/a0MyP83zI71qvlN3xfPkX.gif"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40502.png",
-   "numComments": 3,
+   "numComments": 4,
    "submittedBy": {
     "_id": "68bf07b8dec59c87bff2e512",
     "avatarUrl": "/avatars/68bf07b8dec59c87bff2e512.svg",
@@ -2610,7 +2610,7 @@
      "name": "xyh110sym"
     },
     "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
-    "upvotes": 134,
+    "upvotes": 135,
     "discussionId": "6b2e27adf90a61e7fbe03589",
     "projectPage": "https://3dgameagentbench.github.io/",
     "githubRepo": "https://github.com/suyoumo/3DGameAgentBench",
@@ -3211,7 +3211,7 @@
      "frontier (M)LLMs"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 8,
+    "githubStars": 10,
     "organization": {
      "_id": "64c8b5837fe12ecd0a7e92eb",
      "name": "Qwen",
@@ -3296,7 +3296,7 @@
      "name": "BanmaXM"
     },
     "summary": "LLM agents build on prior work, whether resuming their own tasks or collaborating with others. Natural language offers a flexible way to carry working state across stages. Yet even an agent with a perfect understanding of the past must decide what to carry forward before it knows what will matter next. Each handoff selects, compresses, and reorganizes information for the work ahead. Once the original records fall out of view, one stage's interpretation can become the evidence on which the next acts. Across 360 tasks from six public corpora, handoffs filter out noise but can also discard critical context. We detect unwarranted shifts in claim status in 16.8% of single-step handoffs. A requirement may become a suggestion, or an open question a conclusion. Even when all queried topics remain recoverable, agents reverse 32.7% of their full-record decisions. Across 15 controlled variations spanning four categories of natural-language interaction, we examine both what writers convey and how readers act on it. With the handoff text held fixed, readers follow a plan more often when it is presented as a commitment, yet overall accuracy barely changes. A handoff that supports a correct decision to wait can leave readers waiting even after the evidence warrants action. In structured handoffs, highlighting unresolved issues can help agents uphold restrictions but also discourage warranted action. Taken together, our findings show how natural language allows agents to carry work forward by reorganizing information and, in doing so, reshapes the very state on which future work depends.",
-    "upvotes": 9,
+    "upvotes": 10,
     "discussionId": "6b2df7c6f90a61e7fbe033ce",
     "ai_summary": "LLM agents that pass work through natural-language handoffs can filter noise but also discard critical context, causing unwarranted shifts in claim status and reversals of decisions, with presentation and highlighting affecting subsequent action.",
     "ai_keywords": [
@@ -3442,7 +3442,7 @@
     "projectPage": "https://retakebench.cvmlgroup.web.illinois.edu/",
     "githubRepo": "https://github.com/VVeiCao/RetakeBench",
     "githubRepoAddedBy": "user",
-    "githubStars": 16,
+    "githubStars": 18,
     "organization": {
      "_id": "6abf6036b4dcdb66f3096abc",
      "name": "cvml-illinois",
@@ -3571,7 +3571,7 @@
     "discussionId": "6b2df620f90a61e7fbe033b8",
     "githubRepo": "https://github.com/iPPLab/WAM-vs-VLA",
     "githubRepoAddedBy": "user",
-    "githubStars": 15,
+    "githubStars": 17,
     "organization": {
      "_id": "68def522f7fa0b3cc3db7dd1",
      "name": "ipplab",
@@ -3586,7 +3586,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6ad9694fb026b17ffc5a9801/4MDkf9RW8a6qzWKilSheE.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41454.png",
-   "numComments": 3,
+   "numComments": 4,
    "submittedBy": {
     "_id": "6ad9694fb026b17ffc5a9801",
     "avatarUrl": "/avatars/6ad9694fb026b17ffc5a9801.svg",
@@ -3789,7 +3789,7 @@
     "projectPage": "https://www.inclusion-ai.org/SingVL/",
     "githubRepo": "https://github.com/inclusionAI/SingVL",
     "githubRepoAddedBy": "user",
-    "githubStars": 10,
+    "githubStars": 11,
     "organization": {
      "_id": "67c1d682826160b28f778510",
      "name": "antgroup",
@@ -3931,7 +3931,7 @@
      "geometry-conflict control"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 55,
+    "githubStars": 73,
     "organization": {
      "_id": "63a553c4ce5763e06f78669c",
      "name": "showlab",
@@ -5275,7 +5275,7 @@
      "name": "ooff123"
     },
     "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared sink key and a non-zero sink value. Carrying either short-convolution or recurrent state across an eviction seam erases this trigger and strips the boundary sink across layers. Because downstream recurrent layers also depend on that non-zero sink value, zero-value virtual sinks that work on pure Transformers still induce state drift in hybrid models. This diagnosis leads directly to ReSink, a training-free rule that evaluates only the boundary token from a zero linear state while passing prefix states to all subsequent tokens. ReSink uses no extra KV slots or special tokens, avoids RoPE drift on pinned sinks, and adds under 0.7% latency overhead. Across seven KV eviction policies, three sparse routers, long-video QA, and mid-CoT reasoning, ReSink consistently outperforms prior sink remedies without extra KV slots. It maintains stable perplexity and loop-free generation up to 1M tokens, and integrates directly into unmodified vLLM and SGLang to substantially improve valid goodput.",
-    "upvotes": 72,
+    "upvotes": 74,
     "discussionId": "6b2d3e8ef90a61e7fbe02f73"
    },
    "publishedAt": "2026-12-18T19:00:00.000Z",
@@ -5912,7 +5912,7 @@
      "name": "scofield7419"
     },
     "summary": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine. Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters. Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks.",
-    "upvotes": 41,
+    "upvotes": 53,
     "discussionId": "6b2b862c2fd4a7dd673a47ee",
     "projectPage": "https://omni-verses.github.io/Omni-Agent",
     "githubRepo": "https://github.com/Omni-Verses/Omni-Agent",
@@ -6252,7 +6252,7 @@
      "post-training"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 8,
+    "githubStars": 9,
     "organization": {
      "_id": "637ae802806b18943e4aff5e",
      "name": "gatech",
