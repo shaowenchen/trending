@@ -1,7 +1,7 @@
 {
  "key": "orCatalog",
  "name": "orCatalog",
- "fetchedAt": "2026-12-26T14:18:17.460Z",
+ "fetchedAt": "2026-12-26T16:20:41.703Z",
  "payload": {
   "data": [
    {
@@ -2239,8 +2239,8 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.000000027",
-     "completion": "0.00000016",
+     "prompt": "0.000000031",
+     "completion": "0.000000184",
      "input_cache_read": "0.000000001"
     },
     "top_provider": {
@@ -4047,8 +4047,8 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.000000485",
-     "completion": "0.000001466",
+     "prompt": "0.0000005",
+     "completion": "0.000001286",
      "input_cache_read": "0.000000015"
     },
     "top_provider": {
@@ -4531,27 +4531,35 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.000004",
-     "completion": "0.00002",
-     "input_cache_read": "0.0000004"
+     "prompt": "0.000002",
+     "completion": "0.00001",
+     "input_cache_read": "0.0000002"
     },
     "top_provider": {
      "context_length": 1048576,
-     "max_completion_tokens": 943718,
+     "max_completion_tokens": 65535,
      "is_moderated": false
     },
     "per_request_limits": null,
     "supported_parameters": [
+     "frequency_penalty",
      "include_reasoning",
      "logprobs",
      "max_tokens",
+     "presence_penalty",
      "reasoning",
      "reasoning_effort",
+     "repetition_penalty",
      "response_format",
+     "seed",
+     "stop",
      "structured_outputs",
+     "temperature",
      "tool_choice",
      "tools",
-     "top_logprobs"
+     "top_k",
+     "top_logprobs",
+     "top_p"
     ],
     "default_parameters": {
      "top_p": 0.95
@@ -10830,27 +10838,35 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.000004",
-     "completion": "0.00002",
-     "input_cache_read": "0.0000004"
+     "prompt": "0.000002",
+     "completion": "0.00001",
+     "input_cache_read": "0.0000002"
     },
     "top_provider": {
      "context_length": 1048576,
-     "max_completion_tokens": 943718,
+     "max_completion_tokens": 65535,
      "is_moderated": false
     },
     "per_request_limits": null,
     "supported_parameters": [
+     "frequency_penalty",
      "include_reasoning",
      "logprobs",
      "max_tokens",
+     "presence_penalty",
      "reasoning",
      "reasoning_effort",
+     "repetition_penalty",
      "response_format",
+     "seed",
+     "stop",
      "structured_outputs",
+     "temperature",
      "tool_choice",
      "tools",
-     "top_logprobs"
+     "top_k",
+     "top_logprobs",
+     "top_p"
     ],
     "default_parameters": {
      "top_p": 0.95
@@ -11041,9 +11057,9 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.00000015",
-     "completion": "0.0000006",
-     "input_cache_read": "0.000000015",
+     "prompt": "0.000000075",
+     "completion": "0.0000003",
+     "input_cache_read": "0.0000000075",
      "overrides": [
       {
        "utc_start": 1500,
@@ -43750,6 +43766,91 @@
     }
    },
    {
+    "id": "qwen/qwen3-coder-next:tee",
+    "canonical_slug": "qwen/qwen3-coder-next-2025-02-03",
+    "hugging_face_id": "Qwen/Qwen3-Coder-Next",
+    "is_open_weight": true,
+    "name": "Qwen: Qwen3 Coder Next (TEE)",
+    "created": 1770164101,
+    "description": "Qwen3-Coder-Next is an open-weight causal language model optimized for coding agents and local development workflows. It uses a sparse MoE design with 80B total parameters and only 3B activated per...",
+    "context_length": 262144,
+    "architecture": {
+     "modality": "text->text",
+     "input_modalities": [
+      "text"
+     ],
+     "output_modalities": [
+      "text"
+     ],
+     "tokenizer": "Qwen",
+     "instruct_type": null
+    },
+    "pricing": {
+     "prompt": "0.00000011",
+     "completion": "0.0000008",
+     "input_cache_read": "0.0000000495"
+    },
+    "top_provider": {
+     "context_length": 262144,
+     "max_completion_tokens": 65536,
+     "is_moderated": false
+    },
+    "per_request_limits": null,
+    "supported_parameters": [
+     "frequency_penalty",
+     "logprobs",
+     "max_tokens",
+     "presence_penalty",
+     "repetition_penalty",
+     "response_format",
+     "seed",
+     "stop",
+     "structured_outputs",
+     "temperature",
+     "tool_choice",
+     "tools",
+     "top_k",
+     "top_logprobs",
+     "top_p"
+    ],
+    "default_parameters": {
+     "temperature": 1,
+     "top_p": 0.95,
+     "frequency_penalty": null
+    },
+    "supported_voices": null,
+    "knowledge_cutoff": null,
+    "expiration_date": null,
+    "links": {
+     "details": "/api/v1/models/qwen/qwen3-coder-next-2025-02-03/endpoints"
+    },
+    "endpoints": [
+     "/api/v1/chat/completions",
+     "/api/v1/completions",
+     "/api/v1/messages",
+     "/api/v1/responses"
+    ],
+    "benchmarks": {
+     "design_arena": [],
+     "artificial_analysis": {
+      "intelligence_index": null,
+      "coding_index": null,
+      "agentic_index": null,
+      "finance_and_accounting_index": null,
+      "strategy_and_ops_index": null,
+      "legal_index": null,
+      "healthcare_and_medical_index": null,
+      "engineering_index": null,
+      "economics_index": null,
+      "cyber_index": null,
+      "openness_index": 42,
+      "multilingual_index": 79,
+      "decision_index": null,
+      "coding_agent_index": null
+     }
+    }
+   },
+   {
     "id": "moonshotai/kimi-k2.5",
     "canonical_slug": "moonshotai/kimi-k2.5-0127",
     "hugging_face_id": "moonshotai/Kimi-K2.5",
@@ -51150,6 +51251,87 @@
     }
    },
    {
+    "id": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+    "canonical_slug": "qwen/qwen3-30b-a3b-instruct-2507",
+    "hugging_face_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "is_open_weight": true,
+    "name": "Qwen: Qwen3 30B A3B Instruct 2507 (TEE)",
+    "created": 1753806965,
+    "description": "Qwen3-30B-A3B-Instruct-2507 is a 30.5B-parameter mixture-of-experts language model from Qwen, with 3.3B active parameters per inference. It operates in non-thinking mode and is designed for high-quality instruction following, multilingual understanding, and...",
+    "context_length": 262144,
+    "architecture": {
+     "modality": "text->text",
+     "input_modalities": [
+      "text"
+     ],
+     "output_modalities": [
+      "text"
+     ],
+     "tokenizer": "Qwen3",
+     "instruct_type": null
+    },
+    "pricing": {
+     "prompt": "0.0000001",
+     "completion": "0.00000032",
+     "input_cache_read": "0.00000005"
+    },
+    "top_provider": {
+     "context_length": 262144,
+     "max_completion_tokens": 65536,
+     "is_moderated": false
+    },
+    "per_request_limits": null,
+    "supported_parameters": [
+     "frequency_penalty",
+     "logprobs",
+     "max_tokens",
+     "presence_penalty",
+     "repetition_penalty",
+     "response_format",
+     "seed",
+     "stop",
+     "structured_outputs",
+     "temperature",
+     "tool_choice",
+     "tools",
+     "top_k",
+     "top_logprobs",
+     "top_p"
+    ],
+    "default_parameters": {},
+    "supported_voices": null,
+    "knowledge_cutoff": "2025-06-30",
+    "expiration_date": null,
+    "links": {
+     "details": "/api/v1/models/qwen/qwen3-30b-a3b-instruct-2507/endpoints"
+    },
+    "endpoints": [
+     "/api/v1/chat/completions",
+     "/api/v1/completions",
+     "/api/v1/messages",
+     "/api/v1/responses"
+    ],
+    "benchmarks": {
+     "design_arena": [],
+     "artificial_analysis": {
+      "intelligence_index": null,
+      "coding_index": null,
+      "agentic_index": null,
+      "finance_and_accounting_index": null,
+      "strategy_and_ops_index": null,
+      "legal_index": null,
+      "healthcare_and_medical_index": null,
+      "engineering_index": null,
+      "economics_index": null,
+      "cyber_index": null,
+      "openness_index": 44,
+      "multilingual_index": 72,
+      "decision_index": null,
+      "coding_agent_index": null
+     }
+    }
+   },
+   {
     "id": "z-ai/glm-4.5-air",
     "canonical_slug": "z-ai/glm-4.5-air",
     "hugging_face_id": "zai-org/GLM-4.5-Air",
@@ -56930,7 +57112,7 @@
     ]
    }
   ],
-  "total_count": 491,
+  "total_count": 493,
   "links": {
    "next": null
   }
