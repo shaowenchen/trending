@@ -1,0 +1,1554 @@
+/* trend — the trending-site stylesheet
+ *
+ * Only one page type (the data dashboard), so it is deliberately kept small: theme variables + layout + panels + tables + a few special cases.
+ * Zero dependencies, no build step — consistent with the site's overall approach.
+ *
+ * ── Direction: the look of that momoyu.cc version (since 2026-10-12; the same day, round 8 switched to flat row lists) ──
+ * **Dark is the default**; panels float on "one step brighter than the page background" (`--surface` #1f2025 over `--bg`
+ * #18191e), not on outlines — outlines would chop up the layout at this density, so panels have **no border**,
+ * and the corner radius gets its own step (`--radius-panel` 20px, larger than `--radius` 10px, see below).
+ * Sizes are tightened one step overall, because this version wants "as many rows as possible at a glance", not for every row to fill your view.
+ * Accent color is #409eff (blue), matching that version; shared by the Chinese and English sites.
+ *
+ * The list is a **single-column borderless list** (`.card-list` / `.li`): one row = rank / title / value,
+ * row gap 12px, the row spacing itself is the separator (no row dividers, no row background).
+ *
+ * ── Layout: **masonry-like multi-column inside each theme section** (since the evening of 2026-10-16) ──
+ * 39 panels stacked in one column meant scrolling a dozen screens; the "whole board at a glance" look never emerged — so we moved to
+ * CSS multi-column (`columns`) inside each theme section: 3 columns on wide screens, 2 on medium, auto 1 on narrow.
+ * Panels use `break-inside: avoid` to keep a block from being split. Column order is "vertical first, then horizontal",
+ * which actually reads more naturally for scanning hot lists (scanning a column top to bottom) than row-major order.
+ * Panel background is still `--surface` floating over `--bg`, not an outline — outlines fragment the layout at this density.
+ *
+ * ── Theme: dark by default, follows the system, plus a three-state toggle button in the header (since 2026-10-16) ──
+ * From 2026-09-23 it once was "follow system / light / dark" three states + one toggle button in the header; the button was later removed,
+ * leaving only "follow system". **On 2026-10-16 it was added back at the owner's request** — during the period it was gone,
+ * readers whose system preferred light saw a whole dark page and had no way to change it.
+ *
+ * The current division of labor (this is the key to no flash):
+ *   · **Dark is declared on `:root`** (default), **light is overridden by `prefers-color-scheme: light`**
+ *     — this part is still pure CSS, no JS involved;
+ *   · **The manual choice** is expressed by `<html data-theme>`: `light` takes the explicit rule below,
+ *     while `dark` / unset (follow system) both land on the `:root` dark values, with the media query yielding via `:not()`.
+ *   · ★ **"Manual dark" needs no new rule** — all it has to do is "prevent the media query from taking over",
+ *     and `:root:not([data-theme])` already does that. Leaving out a `:root[data-theme='dark']`
+ *     avoids a second source of truth that would drift later.
+ *   · The state lands on the DOM **before the first paint**: a synchronous inline script in the head does it
+ *     (`src/site/theme-boot.js`, whose body comes from `bootSnippet()` in `assets/theme.js`),
+ *     otherwise a reader who chose light would see a dark frame on every load.
+ *     That script **must not** be `type="module"` (defer semantics = later than paint),
+ *     and **must** come before the stylesheet — both comments are written in the page and in `theme-boot.js`.
+ *
+ * ── Why two complete color definitions instead of one set plus a filter ──
+ * Inverting with `filter: invert()` would also invert colors, badges, and images in upstream cards,
+ * and would blur the purple of "visited links" together with the body text. Here we explicitly redefine semantic variables.
+ *
+ * ── Contrast (both sets are picked for body text ≥4.5:1) ──
+ * Dark `--ink` #e8e8ea on #18191e ≈ 14:1; `--muted` #9b9ba3 ≈ 5.6:1.
+ * Light `--accent` is deliberately darker than the dark theme's #409eff (#1667c8): #409eff on a white background
+ * is only about 2.6:1, which is unreadable as link text — the same color value cannot work in both themes,
+ * which is exactly why two sets are needed.
+ */
+
+:root {
+  /* ── Dark (default) ── */
+  --ink: #e8e8ea;
+  --muted: #9b9ba3;
+  --line: #2a2d34;
+  --bg: #18191e;
+  --surface: #1f2025;
+  --accent: #409eff;
+  --accent-2: #6cb2ff;
+  --accent-soft: #16283c;
+  --ok: #4ad07a;
+  --warn: #f0b429;
+  --err: #ff6b6b;
+  /* Stock board up/down colors (A-share convention: red = up, green = down); both about 5:1 on #1f2025 */
+  --stock-up: #ff6b6b;
+  --stock-down: #4ad07a;
+  --gold: #f0b429;
+  --silver: #9aa4b2;
+  --bronze: #c98a54;
+  /* **Text colors** for the top three (the rank numbers in the list).
+     ★ Why not use the --gold/--silver/--bronze above directly: those three are for "filled background + dark text";
+     used as **text** on this theme's card background, the light-theme set drops to 3.2:1 (see below) and becomes unreadable.
+     The same color value cannot serve as a row background and as text — that is exactly why two variable sets are needed. */
+  --rank-1: #f0b429; /* On #1f2025 ≈ 8.7:1 */
+  --rank-2: #9aa4b2; /* ≈ 6.5:1 */
+  --rank-3: #c98a54; /* ≈ 5.6:1 */
+  /* The "mouse over it" step cannot reuse --bg: in dark mode --bg is **darker** than the card,
+     so using it for hover makes the card "sink", looking pressed rather than hovered.
+     Hence a separate variable, which in both themes is "one step brighter/deeper than the card". */
+  --hover: #262932;
+  /* The panel hover lift step: a little brighter than --surface (not the same use as --hover: that one is row-level hover, this one is whole-panel hover). */
+  --surface-hover: #23252b;
+  --radius: 10px;
+  /* Panel radius is separated from small controls like .btn-sm: panels are large surfaces, and a larger radius reads softer (momoyu.cc's panels are 20px), while small controls use 10px so they don't look bloated. */
+  --radius-panel: 20px;
+  /* In dark mode cards float by background contrast, no shadow (shadows are nearly invisible on dark, yet make edges look gray) */
+  --shadow: none;
+  --skeleton: linear-gradient(90deg, #23252b 25%, #2b2e35 50%, #23252b 75%);
+  /* Make native controls (scrollbars, forms, time pickers) follow the theme */
+  color-scheme: dark;
+}
+
+/* Light — explicitly set (lands here when the header button is switched to "light") */
+:root[data-theme='light'] {
+  --ink: #1a1a1c;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --accent: #1667c8;
+  --accent-2: #4f46e5;
+  --accent-soft: #e8f1fd;
+  --ok: #15803d;
+  --warn: #b45309;
+  --err: #b91c1c;
+  /* Stock board up/down colors (A-share convention: red = up, green = down); on #ffffff ≈ 5.9:1 / 5.0:1 */
+  --stock-up: #b91c1c;
+  --stock-down: #15803d;
+  --gold: #d97706;
+  --silver: #64748b;
+  --bronze: #92400e;
+  /* In light mode the top-three text colors must be deeper: #d97706 on white is only 3.2:1 (only enough as a background fill + dark text) */
+  --rank-1: #b45309; /* On #ffffff ≈ 5.0:1 */
+  --rank-2: #64748b; /* ≈ 4.8:1 */
+  --rank-3: #92400e; /* ≈ 7.1:1 */
+  --hover: #f2f4f7;
+  --surface-hover: #fbfbfc;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  --skeleton: linear-gradient(90deg, #ececef 25%, #f5f5f7 50%, #ececef 75%);
+  color-scheme: light;
+}
+
+/* Light system preference → light palette (**only applies in "follow system"**: once light/dark is chosen manually,
+   `data-theme` is set, and `:not()` blocks this rule — which is exactly what makes the three states work) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --ink: #1a1a1c;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --accent: #1667c8;
+    --accent-2: #4f46e5;
+    --accent-soft: #e8f1fd;
+    --ok: #15803d;
+    --warn: #b45309;
+  --err: #b91c1c;
+  --stock-up: #b91c1c;
+  --stock-down: #15803d;
+  --gold: #d97706;
+    --silver: #64748b;
+    --bronze: #92400e;
+    --rank-1: #b45309;
+    --rank-2: #64748b;
+    --rank-3: #92400e;
+    --hover: #f2f4f7;
+    --surface-hover: #fbfbfc;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .04);
+    --skeleton: linear-gradient(90deg, #ececef 25%, #f5f5f7 50%, #ececef 75%);
+    color-scheme: light;
+  }
+}
+
+/* The card background is "white over gray" in light and "gray over black" in dark — both hold,
+   so components below always use `--surface` as the card background and `--bg` as the "nested block inside the card" background. */
+
+* { box-sizing: border-box; }
+
+/* Fallback icon size.
+ * icon() produces an svg with only a viewBox, **no width/height**, so anywhere without an explicit size limit
+ * it falls back to the default 300×150 — showing up as a giant graphic on the page.
+ * This rule gives every icon a sensible default; specific places then override it with more specific selectors.
+ * (2026-09-23: the three home cards' icons hit this bug — the container was an inline element,
+ *   so width/height were set but had no effect, and the svg ballooned to 300×150.) */
+svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  vertical-align: -0.15em; /* Align icons with adjacent text on the visual baseline */
+}
+
+/* Icons in small-text contexts get an explicit size — there 1.15em is only about 13px,
+ * which looks lighter than the surrounding text and doesn't read as an icon. */
+th svg,
+.tag svg,
+.rank svg { width: 12px; height: 12px; }
+
+/* Anchor jumps deliberately **do not** use smooth scrolling (removed after testing on the evening of 2026-10-16):
+   `html { scroll-behavior: smooth }` turns scrollIntoView into an animation — and headless
+   rendering produces no animation frames, so scrolling never advances and lazy-load observers never see panels enter the viewport,
+   distorting this project's verification method (headless testing) for the whole page. The benefit of smooth scrolling (nicer anchor jumps)
+   doesn't outweigh "the page's own lazy loading dies in headless" — if we want that
+   "there's a process to the jump" feel, we can revisit with JS-driven frame-by-frame scrolling later. */
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.7 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  /* A short transition on theme switch to avoid a hard jump; disabled under reduced-motion (see the end of the file) */
+  transition: background-color .18s ease, color .18s ease;
+}
+
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+
+.wrap {
+  /* 1320: the masonry layout must fit 3 panel columns side by side (3×~400 + two column gaps).
+     The whole column is **centered** (`margin: 0 auto`), while panels and headings inside it stay **left-aligned** —
+     on wide screens the content neither hugs the left edge nor stretches to full width; panels don't need to get wider just because the screen is wide. */
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right));
+}
+
+/* Visually hidden but readable by screen readers (used for the text labels of icon buttons) */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------- Header / Footer ---------------- */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface); /* Base value: browsers without backdrop-filter fall back here */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* Don't let the header bounce along when scrolling on mobile */
+  transition: background-color .18s ease, border-color .18s ease;
+}
+/* The header uses the same "floating layer" language as the index strip: translucency + backdrop blur. The solid color earlier in the cascade is the natural fallback —
+   if color-mix fails to parse or blur is unsupported, the rule above still applies and the header won't go transparent. */
+@supports (backdrop-filter: blur(8px)) and (background: color-mix(in srgb, red 50%, transparent)) {
+  .site-header {
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(10px) saturate(1.4);
+    -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  }
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  /* The header's two elements sit in place: h1.nav-home (brand name) on the left, .site-nav on the right.
+     Both are direct children of header-inner, so this one rule handles "one left, one right";
+     no CSS patches like `margin-left: auto` are needed for the language switch. */
+  justify-content: space-between;
+  gap: 12px;
+  height: 52px;
+}
+
+/* ── Header navigation ──────────────────────────────────────────────
+ * Generated at build time (`renderNav` in `src/site/nav.js` writes into the page's nav placeholder),
+ * not hand-written on every page.
+ *
+ * Two things: the brand name on the left (`h1.nav-home` "Trending Dashboard", also the page's only h1), and the language
+ * switch on the right — the 39 boards don't go in the header, they're on the home page (left column category bar), and listing them again would be
+ * the same directory's second appearance. Finding a board is the left column's job.
+ * The header's two children are placed by `header-inner`'s `space-between`.
+ *
+ * Both link blocks share `--nav-h` for height: inconsistent heights are the most common cause of "this row looks misaligned",
+ * and once it's a variable, changing one place updates everything.
+ */
+.site-nav {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 14px;
+  --nav-h: 36px;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  height: var(--nav-h);
+  padding: 0 11px;
+  border-radius: 9px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.site-nav a:hover { color: var(--ink); background: var(--hover); }
+
+/* Brand name: the item on the left of the header (since the evening of 2026-10-20 it is a `<h1>`, **not a link** — on this flat site
+   every page is the home page, so a jump to itself is pointless, and the content area no longer repeats the title).
+   It is the page's only h1, so it is typeset with h1 responsibility: suppress the browser's default 2em/vertical
+   margins, font size level with the header row, heaviest weight — it is the lead of this row.
+   Gradient text keeps the visual language of the original `.home-title` (falls back to ink color if clip:text fails). */
+.nav-home {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .nav-home {
+    background: linear-gradient(100deg, var(--ink) 30%, var(--accent-2) 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* ── Language switch ──────────────────────────────────────────────
+ * It sits in the same row as "Home", but **is not the same kind of control**: Home navigates within this site,
+ * while this one changes language and goes to another URL. So the styling speaks for itself:
+ *
+ *   · a vertical separator before it, visually separating "Home" from "Switch";
+ *   · a globe icon — the site already has inline SVG (ui.js), the same visual language,
+ *     saves space compared with an "EN" abbreviation, and avoids having to invent an abbreviation for each language;
+ *   · collapsed into a "quiet" look: not full height, lifts only on hover, doesn't compete with Home for attention.
+ *
+ * The separator is drawn with ::before rather than an empty <span> in the HTML: it is purely decorative
+ * and should not appear in the accessibility tree (a screen reader announcing "vertical bar" is meaningless).
+ */
+.site-nav .lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* One size smaller than nav items: it is "quieter", yet still above the 24px minimum tap size */
+  height: 28px;
+  margin-left: 10px;
+  padding: 0 10px 0 12px;
+  position: relative;
+  white-space: nowrap;
+}
+.site-nav .lang::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+.site-nav .lang .ic { display: inline-flex; color: currentColor; }
+.site-nav .lang .ic svg { width: 15px; height: 15px; display: block; }
+/* The "Tags" item also carries an icon (same visual language as the language switch), and its size is reduced one step too */
+.site-nav .nav-tags .ic { display: inline-flex; color: currentColor; }
+.site-nav .nav-tags .ic svg { width: 15px; height: 15px; display: block; }
+
+/* Icon buttons (theme toggle / refresh): ★ touch target no smaller than 44×44, easier to hit on phones */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+.icon-btn:hover { color: var(--ink); border-color: var(--muted); background: var(--hover); }
+.icon-btn:active { transform: scale(.96); }
+.icon-btn svg { width: 19px; height: 19px; display: block; }
+/* Keyboard accessibility: show the focus ring only on keyboard focus */
+.icon-btn:focus-visible,
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The theme toggle button in the header — reduced one step.
+ *
+ * `.icon-btn`'s 44×44 is the **touch target** spec (easier to hit on phones), but the header is only 52px tall
+ * (54px on phones), and a 44 box in that row would fill the line height and push the neighboring language switch aside.
+ * So it is reduced to 36×36 here, aligned with `.site-nav`'s `--nav-h` — visually one member of the row,
+ * not a jarring oversized button.
+ *
+ * ★ But it **must still be big enough on phones**: the `@media (max-width: 720px)` below enlarges it to 40,
+ * and `.icon-btn`'s own 44 spec is kept for "standalone icon buttons" (the refresh in the index strip).
+ * 36 being small on phones is a real trade-off — hence the extra step there, rather than pretending "it looks about right". */
+.site-nav .theme-btn {
+  width: var(--nav-h);
+  height: var(--nav-h);
+  border-color: transparent;
+  color: var(--muted);
+}
+.site-nav .theme-btn:hover { border-color: var(--line); }
+.site-nav .theme-btn svg { width: 18px; height: 18px; }
+
+/* The source-line footer at the bottom of the page has been removed: the brand is in the header, and "jumping between boards" is handled by the sticky
+   index strip on the home page (`.board-index`). Leaving an empty rule would make it look like there is still a footer to maintain. */
+
+/* The hero (`hero-compact`) and "links between panel pages" (`.board-links`) styles are both removed:
+   the former went away with the dashboard page, the latter with "one panel per page" (the flat site only has the home page). */
+
+/* ---------------- Home category bar (left column of the two-column layout) ----------------
+ *
+ * Once 39 panels fit on one page, "how do I find a specific one" must be answered first — the category bar is the answer.
+ * Changed to a **two-column layout** at the owner's request on 2026-10-20:
+ *   · Wide screens (≥1024px): left column fixed, scrolls on its own, **not collapsible** (categories stay visible,
+ *     no "open then choose"); right column is the content, showing one board at a time.
+ *     The left column **does not follow the page scroll**: it is sticky below the header, while the right column scrolls on its own.
+ *   · Narrow screens (<1024px): fall back to the original stacked layout — a collapsible
+ *     "current board ▾" index strip below the header (`wireMobileIndex` in `trend.js` injects the button).
+ *
+ * Form: six theme groups stacked vertically, each with a group name (left color bar + theme name) plus that group's boards.
+ * 39 chips in a 240px-wide column are a vertical list — easier to scan than the previous six horizontal rows.
+ */
+.home-layout {
+  display: block; /* Narrow screens: stacked layout (the index strip = that collapsible horizontal bar) */
+  margin-top: 6px;
+}
+.home-main { min-width: 0; } /* Tables in the right column can scroll horizontally without blowing out the grid */
+
+.board-index {
+  position: sticky;
+  top: 52px; /* = header height (54px on narrow screens, see below); wide screens use the left column, see the two-column block at the end of the file */
+  z-index: 9;
+  margin: 12px 0 0;
+  padding: 7px 0 6px;
+  background: var(--bg); /* Base value: solid color without backdrop blur (no loss of readability) */
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/* Directly below the sticky strip is the scrolling panel: translucency + backdrop blur make it "float" over the content,
+   rather than a solid color band covering it. Fallback follows the same path as the header (see there). */
+@supports (backdrop-filter: blur(8px)) and (background: color-mix(in srgb, red 50%, transparent)) {
+  .board-index {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px) saturate(1.4);
+    -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  }
+}
+/* 39 boards: **compact tags grouped by theme** (six rows, group name on the left, that group's boards on the right).
+ *
+ * Why groups instead of one flat row of chips: with 39 names flat, the reader has to hunt through one block for
+ * "Weibo under Chinese hot lists"; grouped, they scan six theme names on the left first, then that row, a much shorter path.
+ * Group names use a fixed column width (`--idx-label-w`), so six rows read as a tidy vertical line on the left. */
+.idx-groups {
+  --idx-label-w: 62px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.idx-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 1px 0;
+}
+/* Group name + board count (evening of 2026-10-20, the number is derived and written by nav.js).
+   ★ In the narrow layout this wrapper is `display: contents`: the group name still participates in `.idx-group`'s flex with its original
+   geometry (the 62px column alignment line is unchanged), and the count is not shown — an extra number in the horizontal strip is
+   just noise. The count appears only in the wide-screen left column (≥1024), see the end of the file. */
+/* ── Top-level categories are collapsible (2026-10-22) ──
+ * The group header is a button (click to collapse that category). The collapsed state is stored in localStorage by trend.js,
+ * and this only handles visuals: hide the group's chips when .collapsed.
+ * ★ Collapsing only works in the two "vertical" forms (PC left column, mobile expanded panel); in the 561–1023 horizontal
+ *   strip the group header is display:contents and pointer-events:none — collapsing there would leave
+ *   only a lonely group name, which is meaningless. */
+.idx-group.collapsed .idx-group-items { display: none; }
+.idx-group-head { display: contents; }
+.idx-group-n { display: none; }
+/* In the vertical form the group header is a clickable row: full width, brightens on hover */
+.idx-group-head {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  padding: 0;
+}
+.idx-group-head:hover .idx-group-label { color: var(--ink); }
+/* Collapse arrow (vertical form) */
+.idx-group-head::after {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform .15s ease;
+  opacity: .55;
+}
+.idx-group.collapsed .idx-group-head::after { transform: rotate(-45deg) translate(-1px, 1px); }
+@media (min-width: 561px) and (max-width: 1023px) {
+  /* Horizontal strip: group headers don't collapse (no arrow when display:contents either) */
+  .idx-group-head { pointer-events: none; }
+  .idx-group-head::after { display: none; }
+}
+.idx-group-label {
+  flex: none;
+  width: var(--idx-label-w);
+  padding-top: 3px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  opacity: .72;
+}
+.idx-group-n {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.idx-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 2px;
+  min-width: 0;
+}
+
+/* Chips: icon + name. **No outline** — 39 boxes at once in the sticky strip would fragment the layout
+ * even more than the panels, and runs against the site-wide "flat, frame-less" direction (see the top of the file).
+ * Names truncate to one line (the full name is in `title`), so long names can't push the row height up. */
+.idx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 2px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-align: left;
+  cursor: pointer;
+  transition: color .15s ease, background-color .15s ease;
+}
+.idx-chip:hover { color: var(--ink); background: var(--hover); }
+/* Keyboard accessibility: chips are buttons, so they must be visible when tabbed to */
+.idx-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Selected state: background + accent color + bold, not color alone (so visitors with color-vision deficiency can tell which is selected) */
+.idx-chip.on {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.idx-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.idx-ic {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  color: var(--src, var(--muted));
+}
+.idx-ic > svg { width: 100%; height: 100%; }
+
+/* Medium-narrow screens (≤1023px): **the whole strip compresses into one horizontally scrolling row**.
+ *
+ * Wide screens use the two-column layout (fixed category bar on the left, see the `min-width: 1024px` block at the end of the file);
+ * this range has no room for the left column, so it falls back to the stacked layout with the index strip sticky below the header.
+ * With six theme rows, at 768px it wraps to 280px tall; and since the strip must also be **sticky**
+ * (the owner requires the top selector to stay available), that would permanently eat a good half of the screen. So here
+ * the six groups merge into one row: group names sit between boards as separators (the `::before` vertical bar),
+ * height about 45px — when sticky it only takes a thin edge, and "switch a board" is always available.
+ * A right-edge fade hints "there's more to the right". */
+@media (max-width: 1023px) {
+  .board-index {
+    top: 52px; /* The header is still 52px in this range (54px only at ≤560px, see the rule below) */
+    padding: 6px 0;
+  }
+  .idx-groups {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    gap: 4px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  }
+  .idx-groups::-webkit-scrollbar { display: none; }
+  .idx-group {
+    flex: none;
+    padding: 0;
+    gap: 2px;
+  }
+  .idx-group + .idx-group .idx-group-label::before {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 11px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    background: var(--line);
+  }
+  .idx-group-label {
+    width: auto;
+    padding-top: 0;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .idx-group-items {
+    flex-wrap: nowrap;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .idx-chip { flex: none; font-size: 11.5px; padding: 6px 6px; }
+}
+
+/* Phones get one more font-size step (★ 2026-10-19 mobile adaptation: no longer pushing font size down — small screens need it enlarged to
+   the readability floor. Index chips / units / tags rise to 12px+ at ≤560, and touch targets stay 28px+) */
+@media (max-width: 560px) {
+  .board-index { top: 54px; } /* Aligned with .header-inner's mobile breakpoint */
+  .idx-group-label { font-size: 11px; }
+  .idx-chip { font-size: 12.5px; padding: 8px 8px; min-height: 28px; }
+  .idx-chip .idx-ic { width: 14px; height: 14px; }
+  /* The index strip already has a right-edge fade (900 mask); on small screens add a symmetric left-edge fade + a thin bottom scrollbar hint,
+     so "you can scroll sideways" is visible (previously the scrollbar was hidden and only the right edge faded, so users didn't know they could scroll) */
+  .idx-groups {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 20px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 20px), transparent 100%);
+  }
+  /* List row touch targets: on phones row height must not drop below 44px (Apple HIG minimum) */
+  .card-list li { min-height: 44px; }
+}
+
+/* ---------------- Panels ---------------- */
+
+/* Outer container of the flat page: #panels holds six theme sections (`.topic`), not panels directly.
+   Panel spacing therefore lives on `.topic-grid` (see below), and a larger gap is given between theme sections. */
+#panels { margin-top: 18px; }
+
+/* One theme section (model boards / benchmark boards / …): a small heading + a set of masonry columns.
+   `scroll-margin-top` keeps the `#panel-<id>` anchor from **landing under the sticky index strip** —
+   without it, clicking an index item to jump would show the heading covered by the strip. */
+.topic { scroll-margin-top: 96px; }
+.topic + .topic { margin-top: 30px; }
+/* Title row: only the section heading (the "Refresh" on the right of each theme heading was removed at the owner's request on 2026-10-20;
+   data is refreshed in a site-wide snapshot by a scheduled job every 2 hours, so the page needs no refetch entry). */
+/* Section heading: a small section accent bar on the left — when switching boards in the right column, this 3px bar lines up with
+   the panel heading below, so readers see at a glance which board in this category is current. */
+.topic-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.topic-head::before {
+  content: '';
+  width: 3px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--accent);
+  flex: none;
+}
+
+/* ── In-section masonry: CSS multi-column (evening of 2026-10-16) ──
+ * `columns: 3 340px` = "want 3 columns, each no narrower than 340px": 3 columns on wide screens,
+ * 2 on medium, auto 1 on narrow, with no breakpoints needed — the column count is decided by **available width**,
+ * regardless of how tall each of the 39 panels is.
+ * `break-inside: avoid` on panels keeps a block from splitting across two columns; vertical spacing inside columns uses `.panel`'s
+ * margin-bottom (in multi-column, `gap` only handles column gaps; row gaps must be given explicitly).
+ * Known trade-off: column order is "vertical first, then horizontal", reading a column top to bottom — for scanning hot lists
+ * (top ranks at the top of a column) this reads naturally; anchor jumps are unaffected (scroll-margin still works).
+ */
+.topic-grid { columns: 3 360px; column-gap: 16px; }
+
+/* ── When viewing a single board (the normal state after picking from the index strip, 2026-10-19) ──
+ * When only one panel is left in the masonry, it **sticks to the leftmost column**: on wide screens a narrow card floats on
+ * the left with a large empty area to its right, looking "misaligned". Single-board mode therefore pulls the theme section into a
+ * centered fixed-width column — the title row and panel left edge stay aligned, and the panel isn't stretched to full width.
+ * (`applyFilter` in `trend.js` adds/removes `is-single` on `#panels`.) */
+#panels.is-single .topic {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  /* 2026-10-22: single-board mode shows only one topic, but its preceding hidden siblings still trigger
+     the 30px top margin of `.topic + .topic` — leaving a large empty area at the top right; zeroed here. */
+  margin-top: 0;
+}
+#panels.is-single .topic-grid { columns: 1; column-gap: 0; }
+
+/* Panel: **no outline** — one brightness step from the page's `--bg` is enough separation (`--surface`).
+   In the masonry, blocks are separated by margin-bottom (multi-column `gap` doesn't cover vertical spacing).
+   Hover raises brightness one step (`--surface-hover`); with 39 panels densely packed, it is the lightest hint that
+   "this block can be viewed"; no movement (transform would cause reflow jitter in multi-column). */
+.panel {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  break-inside: avoid;      /* Masonry: never split a whole block across two columns */
+  margin-bottom: 14px;      /* Vertical spacing inside a column */
+  transition: background-color .15s ease;
+  /* Don't sit flush against the sticky strip when an anchor jumps here */
+  scroll-margin-top: 96px;
+}
+.panel:hover { background: var(--surface-hover); }
+
+/* No divider under the heading: the panel header is layered enough by "heading heavier than body" and the whitespace below;
+   a full-width horizontal line, with 34 panels densely packed, would make every line compete with the neighboring panel's heading
+   (momoyu.cc's panel header is empty below too). */
+.panel-head { padding: 12px 16px 8px; }
+/* ★ `:is(h1, h2, h3)` is not a casual catch-all: the single-panel page (`data-board`) uses `<h1>` for
+ * the panel title, while the flat page uses `<h3>` (the page h1 is the site name, the theme section is h2) — both halves must accept these
+ * tags, otherwise the title falls back to the browser's default `2em` + vertical margins, a size larger than everything below it.
+ * (The `SINGLE_BOARD ? 'h1' : 'h3'` in `panel()` of `trend.js` is that other half of the truth.) */
+.panel-head :is(h1, h2, h3) {
+  margin: 0;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Panel icon: SVG, not emoji (emoji look completely different on Windows/Android/iOS,
+ * which is a defect for "consistent across platforms"). Icons use currentColor, so they follow the theme automatically. */
+.panel-icon {
+  color: var(--src, var(--accent));
+  width: 17px;
+  height: 17px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.panel-icon svg { width: 100%; height: 100%; display: block; }
+
+/* ── 13 Chinese hot lists: each with its own source color (2026-10-12) ──
+ * In that momoyu.cc version every source wears its own color (Zhihu blue, Weibo red, Douban green…),
+ * recognizable at a glance as "which platform this is", more informative than one shared accent.
+ *
+ * The colors come from the `icon_color` field the site owner provided in that version (see the source notes in the comments of
+ * `scripts/fetch-momoyu-hot.mjs`), not picked by us — each platform's brand color is its identity.
+ *
+ * ## Why colors go into `--src` instead of tinting `.panel-icon` / `.idx-ic` directly
+ * The same board has two icon spots to tint: the **panel header** (`#panel-<id>`, placed on the section by `panel()` in
+ * `trend.js`) and the **flat chips in the index strip** (`.idx-ic` inside `button.idx-chip[data-jump="<id>"]`,
+ * placed at build time by `src/site/nav.js`). Rather than writing two rule sets and missing one spot when a board is added later,
+ * **one declaration with two selectors** lets each spot read the same value:
+ *      the icon rules write `color: var(--src, var(--accent))` (falls back to the accent when no color is set).
+ *
+ * ## One exception
+ * Ifanr's site gives `#fff` — a white icon is as good as absent in the light theme, so a readable gray is used instead.
+ *
+ * Only **icons** are tinted, not titles or values: when there is too much color on a page, nobody reads the body text. */
+#panel-zhihu, .idx-chip[data-jump="zhihu"] { --src: #0177d7; }
+#panel-douban, .idx-chip[data-jump="douban"] { --src: #2e963d; }
+#panel-weibo, .idx-chip[data-jump="weibo"] { --src: #e30e24; }
+#panel-toutiao, .idx-chip[data-jump="toutiao"] { --src: #ff2f49; }
+#panel-hupu, .idx-chip[data-jump="hupu"] { --src: #c50100; }
+#panel-bilibili, .idx-chip[data-jump="bilibili"] { --src: #0ea2e2; }
+#panel-itzhijia, .idx-chip[data-jump="itzhijia"] { --src: #d22222; }
+#panel-zhongguancun, .idx-chip[data-jump="zhongguancun"] { --src: #2764bd; }
+#panel-aifaner, .idx-chip[data-jump="aifaner"] { --src: #6c7a89; }
+#panel-csdn, .idx-chip[data-jump="csdn"] { --src: #fc5531; }
+#panel-huxiu, .idx-chip[data-jump="huxiu"] { --src: #a3a3a3; }
+#panel-zhidemai, .idx-chip[data-jump="zhidemai"] { --src: #f04848; }
+#panel-juejin, .idx-chip[data-jump="juejin"] { --src: #006cff; }
+/* Video/lifestyle hot lists (2026-10-16): Douyin's brand black is "no color" in both themes,
+   so use its Douyin red #FE2C55; Xiaohongshu is simply brand red #FF2442 (enough contrast on both card backgrounds). */
+#panel-douyin, .idx-chip[data-jump="douyin"] { --src: #fe2c55; }
+#panel-xiaohongshu, .idx-chip[data-jump="xiaohongshu"] { --src: #ff2442; }
+
+
+.panel-status {
+  margin: 0;
+  padding: 9px 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-status[hidden] { display: none; }
+/* The `\n` in status lines must actually break the line (see err.unknownBoard: that message has two paragraphs,
+   the second telling the reader "what to do"). Without `white-space`, they would run together into one line. */
+.panel-status { white-space: pre-line; }
+.panel-status.ok { color: var(--ok); }
+.panel-status.warn { color: var(--warn); }
+.panel-status.err { color: var(--err); }
+/* Loading: a spinning circle before the status line says "still working" better than text alone */
+.panel-status.loading::before {
+  content: '';
+  width: 12px; height: 12px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  flex: none;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------------- Tables (★ the focus of cross-platform adaptation) ----------------
+ * The benchmark boards have 9 columns. On narrow screens the approach is not to squash the columns (numbers become unreadable), but:
+ *   1. allow horizontal scrolling, 2. **keep the first column (model name) and the header stuck** — otherwise after scrolling right two screens
+ *   you no longer know which model you're looking at. This is the key to reading multi-column tables on mobile.
+ *   3. collapse secondary columns on narrow screens (`.col-2`, see the breakpoints at the end), because a horizontal swipe gesture
+ *   and vertical page scrolling feel disjointed on phones.
+ */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain; /* Don't drag the whole page along when scrolling to the end of a table */
+}
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+
+th, td {
+  padding: 7px 12px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-weight: 600;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 3;
+}
+
+/* First column sticks to the left (including its header cell, hence the higher z) */
+th:first-child, td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  z-index: 2;
+}
+th:first-child { z-index: 4; }
+/* A divider shadow to the right of the sticky first column, so scrolling shows "this column floats above" */
+td:first-child, th:first-child { box-shadow: 1px 0 0 var(--line); }
+
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover td { background: var(--hover); }
+tbody tr:hover td:first-child { background: var(--hover); }
+tbody tr:last-child td { border-bottom: 0; }
+
+/* Rank badge: medal colors for the top three, plain numbers for the rest.
+ * Size reduced to 20px, radius back to 6px — at this density it is only a "which rank" marker,
+ * and shouldn't be more eye-catching than the content to its right. */
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  color: var(--muted);
+}
+.rank.r1 { background: var(--gold); color: #241a02; }
+.rank.r2 { background: var(--silver); color: #10151c; }
+.rank.r3 { background: var(--bronze); color: #241206; }
+
+/* Mini bar chart: shows differences at a glance. The width is relative to **the maximum among the rows currently shown**,
+ * so it expresses "relative height", not an absolute score scale (this is explained in the README). */
+.bar {
+  display: inline-block;
+  vertical-align: middle;
+  width: 50px;
+  height: 5px;
+  margin-right: 7px;
+  border-radius: 3px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  width: var(--w, 0%);
+  border-radius: 3px;
+  background: var(--accent);
+  /* On entry, grow from 0 to the target width, so the "comparison" becomes visible */
+  animation: grow .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes grow { from { width: 0; } to { width: var(--w, 0%); } }
+
+/* Task tags */
+.tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Direction arrow: up/down expressed in two channels, color + shape (not color alone, usable with color blindness) */
+.delta { font-size: 12px; margin-left: 5px; }
+.delta.up { color: var(--ok); }
+.delta.down { color: var(--err); }
+
+/* Up/down colors specific to the stock boards (stock-*): A-share convention — up red, down green, flat neutral gray.
+   Applied only to .stock-delta, without affecting .delta in other categories (which keep the ok/err semantics).
+   The colors get their own variables instead of reusing --err/--ok: --err/--ok mean "error/success",
+   different semantics, so tuning one later won't spill into the stock boards. */
+.delta.stock-delta.up { color: var(--stock-up); }
+.delta.stock-delta.down { color: var(--stock-down); }
+.delta.stock-delta.flat { color: var(--muted); }
+
+.empty { padding: 16px; color: var(--muted); font-size: 13.5px; margin: 0; }
+
+/* Skeleton screen: while loading, lay out a few gray bars first, so people know "content will be here" and roughly its structure */
+.skeleton { padding: 6px 0; }
+.skeleton span {
+  display: block;
+  height: 12px;
+  margin: 10px 16px;
+  border-radius: 6px;
+  background: var(--skeleton);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ---------------- Ads and consent banners: none ---------------- */
+
+/* ==================================================================
+ * Cross-platform adaptation: breakpoints
+ * ================================================================== */
+
+/* Tablet / small laptop: collapse the benchmark boards' secondary columns, prioritizing "model name + average score" readability */
+@media (max-width: 860px) {
+  .col-2 { display: none; }
+}
+
+/* Phone: collapse more columns and tighten padding (20px of whitespace takes too large a share on narrow screens) */
+@media (max-width: 560px) {
+  .wrap { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  .header-inner { height: 54px; gap: 8px; }
+  .site-nav { gap: 0; font-size: 13.5px; --nav-h: 34px; }
+  .site-nav a { padding: 0 8px; }
+  /* On narrow screens, turn the divider's whitespace into real space */
+  .site-nav .lang { margin-left: 6px; padding: 0 4px 0 9px; gap: 4px; }
+  /* Theme button: enlarged to 40 on narrow screens too — on touch screens a finger is tapping, and 36 is small */
+  .site-nav .theme-btn { width: 40px; height: 40px; }
+  .site-nav .theme-btn svg { width: 19px; height: 19px; }
+  th, td { padding: 8px 11px; font-size: 12.5px; }
+  .bar { width: 34px; }
+  .panel-head, .panel-status { padding-left: 14px; padding-right: 14px; }
+  .skeleton span { margin-left: 14px; margin-right: 14px; }
+}
+
+/* Touch devices: hover effects are meaningless and "stick" (the style stays after a tap) */
+@media (hover: none) {
+  tbody tr:hover td { background: transparent; }
+  tbody tr:hover td:first-child { background: var(--surface); }
+  .icon-btn:hover { color: var(--muted); border-color: var(--line); background: transparent; }
+  .site-nav a:hover { color: var(--muted); background: transparent; }
+  a.li:hover { background: transparent; }
+}
+
+/* ★ Respect the system's "reduce motion" setting.
+ * This is not optional: users sensitive to vestibular motion get dizzy/nauseous from continuous animation.
+ * A trending page that moves everywhere is unusable for them, not just less pretty. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  /* Bar charts no longer "grow", they just show the final width */
+  .bar > i { width: var(--w, 0%); }
+}
+
+/* Print: drop decoration and sticky positioning, keep only the data.
+   Masonry makes no sense on paper (columns would split one board across two pages), so print returns to a single column. */
+@media print {
+  .site-header, .ad, .icon-btn { display: none; }
+  /* The index strip is an on-screen navigation control, meaningless on paper; and horizontal scroll / sticky get cut to a single strip on paper anyway */
+  .board-index { display: none; }
+  .panel { break-inside: avoid; box-shadow: none; }
+  .topic-grid { columns: 1; }
+  /* On screen a full-row link is body-colored with no box (hover hints clickability); paper has no hover —
+     an underline is the only thing left that still says "this is a link". */
+  a.li { text-decoration: underline; }
+  th, td { position: static !important; }
+}
+
+/* ---------------- Action buttons (`.btn-sm` / `.btn-ghost`) ----------------
+ * The refresh button now lives in the board page footer (generated by trend.js), not in the "hero actions",
+   so the `.hero-actions` wrapper has no caller anymore. */
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 9px 16px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Small action button (the "Refresh data" on the hero).
+ * It is a secondary action and shouldn't compete with the main heading — the size is reduced to near body text,
+ * while keeping the 40px minimum touch height (still easy to tap on phones). */
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+.btn-sm:hover { color: var(--ink); border-color: var(--muted); background: var(--surface); }
+.btn-sm:disabled { opacity: .55; cursor: default; }
+.btn-sm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn-sm .ic { display: inline-flex; color: currentColor; }
+.btn-sm .ic svg { width: 14px; height: 14px; display: block; }
+/* Spin the icon while refreshing, for a "working on it" feedback */
+.btn-sm:disabled .ic svg { animation: spin .8s linear infinite; }
+.btn-ghost:hover { border-color: var(--muted); background: var(--surface); }
+.btn-ghost:disabled { opacity: .55; cursor: default; }
+.btn-ghost .ic { display: inline-flex; color: var(--accent); }
+.btn-ghost .ic svg { width: 16px; height: 16px; display: block; }
+/* Spin the icon while refreshing, for a "working on it" feedback */
+.btn-ghost:disabled .ic svg { animation: spin .8s linear infinite; }
+
+/* ==================================================================
+ * Board list (first 20 rows)
+ * ==================================================================
+ * One row per item, following momoyu.cc's form: **no row dividers, no row background, no per-row cards**,
+ * only the three columns "rank / title / value" with 12px row spacing — the row spacing itself is the separator.
+ *
+ * Layout uses grid rather than flex: a row has two layers (rank + title/value, with the tag row full-width below),
+ * and a flex row would squeeze the tags into a narrow column on the right. The rank spans two rows (`rank` occupies both rows),
+ * so it aligns with the first line of the title, and the tag row doesn't indent past the rank.
+ *
+ * ## When a row is clickable
+ * Boards with a URL use a whole-row `<a class="li">` (brightens on hover, keyboard-focusable); those without use
+ * `<span class="li">` — the **geometry is completely identical**, differing only in interaction and cursor.
+ * Looking the same on screen matters: a non-clickable row shouldn't look like a button.
+ */
+
+.card-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 16px 14px;
+}
+.card-list li { margin-top: 12px; }
+.card-list li:first-child { margin-top: 0; }
+
+.li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  /* The tag row runs full-width under the title; when a row has no tags the second row collapses naturally (takes no height) */
+  grid-template-areas:
+    'rank title value'
+    'rank meta meta';
+  column-gap: 9px;
+  align-items: start;
+  padding: 3px 7px;
+  /* Negative margin offsets the padding: the hover background thus extends a ring beyond the text, but the row's **position** is unchanged,
+     so adding padding doesn't misalign the title with the row above. */
+  margin: -3px -7px;
+  border-radius: 8px;
+  color: inherit; /* Override the global a{color:var(--accent)} — a whole-row link shouldn't be blue */
+  text-decoration: none;
+}
+/* Visited rows also stay body-colored: purple would make a whole column of "seen boards" change color and look broken
+   (same reason as "no filter inversion" in the file header: link purple blurs into the body text) */
+a.li:visited { color: inherit; }
+a.li:hover { background: var(--hover); }
+a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Rank: in the list it is a **backgroundless** tinted number (momoyu.cc's form).
+   The `.rank` in tables (the full list) is still a filled pill — rows there are packed together, where a fill locates better than a number. */
+.card-list .rank {
+  grid-area: rank;
+  background: transparent;
+  min-width: 0;
+  height: auto;
+  padding: 0 3px 0 0;
+  border-radius: 0;
+  font-size: 13.1px;
+  margin-top: 1px;
+}
+.card-list .rank.r1 { color: var(--rank-1); }
+.card-list .rank.r2 { color: var(--rank-2); }
+.card-list .rank.r3 { color: var(--rank-3); }
+
+/* Titles truncate after at most two lines.
+ * ★ It used to be one line of `white-space: nowrap` — on Chinese hot lists that was an **invisible loss**:
+ * the list is meant to be "a glance at who is at the top", but a Chinese title fits only a dozen or so characters per line,
+ * so eight of ten entries start almost identically ("How should we view…" / "Why…"),
+ * and readers couldn't tell them apart. At two lines, titles actually become informative.
+ * That momoyu.cc version used two to three lines too. */
+.li-title {
+  grid-area: title;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.45;
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Value + unit: right-aligned, no wrap (wrapping makes the numbers jump around in a row, exactly what makes a board hardest to scan) */
+.li-val {
+  grid-area: value;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding-left: 10px;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+.li-val .v-num {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.li-val .v-unit { font-size: 11.2px; }
+
+/* Tag row: no outline, no background — it is a row footnote and shouldn't grow into little buttons again.
+   (The `.tag` in tables is still an outlined pill and left alone: there each tag is an independent readable unit.) */
+.li-meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 3px;
+  min-width: 0;
+}
+.li-meta .tag {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.li-meta .tag svg { width: 11px; height: 11px; }
+
+/* The board data block's update-time line (2026-12-22 request): moved from the bottom of the list to the **top of the panel** —
+   below the title (panel-head's h1/h2/h3) and above the data list, right-aligned.
+   The time comes from that board's own snapshot fetchedAt (the `st.updated` message), not a page-level time.
+   On phones `white-space: nowrap` keeps it on one line without wrapping misalignment; right-aligned with padding matching the list width,
+   it won't cover the title (it is a separate line **below** the title). Color/size follow the `--muted` theme variable,
+   tracking dark/light. */
+.board-updated {
+  margin: 0;
+  padding: 0 16px 8px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* The detail layer (`<dialog>`) was removed entirely along with "cards → lists": list rows go straight to the source,
+   with no "open to view details" step anymore (2026-10-12, round 8). The sortable full table was also removed
+   on 2026-10-19 along with the collapsed section — each panel now gives a fixed first 20 rows (some boards 30–60 rows). */
+
+@media (max-width: 560px) {
+  .card-list { padding: 6px 14px 12px; }
+  .board-updated { padding-left: 13px; padding-right: 13px; font-size: 11px; }
+}
+
+/* ═══ 2026-10-19 mobile readability wrap-up (placed at the end of the file to ensure cascade priority) ═══
+   The base .li-val .v-unit / .li-meta .tag definitions live 1100+ lines above; writing the override into
+   an earlier 560px media block would be outranked by later rules of equal specificity — so phone-tier font-size fixes all go here. */
+@media (max-width: 560px) {
+  .li-val .v-unit { font-size: 12px; }
+  .li-meta .tag { font-size: 12px; }
+  .li-meta .tag svg { width: 12px; height: 12px; }
+  .tag { font-size: 12px; }
+}
+
+/* ═══ 2026-10-19 mobile collapsible index (paired with trend.js wireMobileIndex) ═══
+   With 39 board chips, only 2 fit across a phone screen, needing about 13 screens of horizontal scroll — a horizontal index is unusable on phones.
+   ≤560px: the index strip defaults to a single row, the "current board ▾" button (.idx-current, injected by JS),
+   opening into a full-width wrapping panel (split by group, chips wrap within each group, internal scroll up to 62vh).
+   ≥561px: the button is display:none, and desktop/tablet behavior is exactly as before. */
+@media (max-width: 560px) {
+  .board-index { padding: 0; }
+  .board-index .idx-groups {
+    display: none;                 /* Collapsed by default (overrides the 900-tier horizontal-scroll layout) */
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-y: auto;
+    max-height: min(62vh, 520px);
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px 16px;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, .42);
+  }
+  .board-index.idx-open .idx-groups { display: flex; }
+  .idx-group { flex: none; }
+  .idx-group-head { display: flex; align-items: baseline; gap: 8px; }
+  .idx-group-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    overflow: visible;
+  }
+  .idx-chip { font-size: 13px; padding: 9px 12px; min-height: 36px; }
+  .idx-current {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 16px;
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14.5px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .idx-current .cur-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .idx-current .cur-arrow { flex: none; color: var(--muted); transition: transform .2s ease; }
+  .board-index.idx-open .idx-current .cur-arrow { transform: rotate(180deg); }
+  /* When the panel is expanded, the sticky strip itself no longer needs an independent scroll lock (sticky elements cap automatically when exceeding the viewport) */
+}
+/* Desktop (≥561px) also collapses into "current board ▾" — this tier applies only at 561–1023px (wide screens
+   ≥1024px use the two-column layout, with the category bar always visible, see the end of the file; a higher-priority rule hides the button there).
+   Note: the core .idx-current styles were originally only written in the ≤560 block; here they are copied and tightened. */
+@media (min-width: 561px) and (max-width: 1023px) {
+  .idx-current {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 11px 20px;
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .idx-current .cur-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .idx-current .cur-arrow { flex: none; color: var(--muted); transition: transform .2s ease; }
+  .board-index.idx-open .idx-current .cur-arrow { transform: rotate(180deg); }
+
+  .board-index { padding: 0; margin-top: 8px; }
+  /* Collapsed state hides the six flat rows; expanded = card-style two-column grid (about 1/2.5 of the original height),
+     width capped at 1020px centered, instead of the former full-width 1225px row. */
+  .board-index .idx-groups {
+    display: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 6px 34px;
+    width: 100%;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 14px 20px 18px;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, .34);
+    overflow: visible;
+    max-height: none;
+  }
+  .board-index.idx-open .idx-groups { display: flex; }
+  .idx-group { flex-direction: column; align-items: flex-start; gap: 6px; flex: 1 1 44%; min-width: 0; }
+  .idx-group-label { width: auto; padding-top: 0; font-size: 11.5px; }
+  .idx-group-items { gap: 4px 6px; }
+  .idx-chip { font-size: 12.5px; padding: 5px 9px; }
+}
+
+/* ═══ 2026-10-19 daily view (#daily): the landing spot when **nothing is selected** ═══
+   (Since 2026-10-20 Weibo is selected by default, so it is normally hidden.)
+   Its left edge aligns with the right-column panel (after the split it shares `.home-main` with panels): only an upper width limit is given,
+   **not** `margin: 0 auto` — centering would indent it further right than the panel on the left. */
+.daily {
+  max-width: 860px;
+  margin: 0 0 20px;
+}
+.daily-h2 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.daily-quote {
+  padding: 26px 26px 22px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  border-radius: 0 14px 14px 0;
+}
+.daily-quote-text {
+  margin: 0 0 14px;
+  font-size: clamp(19px, 2.6vw, 26px);
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.daily-quote-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.daily-quote-author { color: var(--muted); font-size: 14px; }
+.daily-next {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease;
+}
+.daily-next:hover { color: var(--ink); border-color: var(--muted); }
+.daily-history { margin-top: 30px; }
+.daily-history-note { margin: -8px 0 16px; color: var(--muted); font-size: 12.5px; }
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.daily-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.daily-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.daily-card-img {
+  width: 100%;
+  height: 128px;
+  object-fit: cover;
+  display: block;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.daily-card-body { padding: 12px 14px 14px; }
+.daily-card-year { color: var(--accent); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.daily-card-text {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 560px) {
+  .daily { margin: 22px auto 12px; padding: 0 16px; }
+  .daily-quote { padding: 20px 18px 16px; }
+  .daily-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .daily-card-img { height: 96px; }
+}
+
+/* ═══ 2026-10-20 two-column layout (PC) ═══
+ * Owner's decision: **left category bar fixed, not collapsible, doesn't follow page scroll; right side is the content**.
+ * This block is at the end of the file because it must override the narrow-screen rules above for "sticky index strip / collapse button / horizontal scroll"
+ * — at equal specificity the later rule wins, and wide screens only need to turn that whole set off and switch to a two-column grid.
+ *
+ *   · `.home-layout`: two columns. Left column 240–280px (`clamp`, adjusting with screen width), right column takes the rest.
+ *   · `.board-index`: `position: sticky; top: header height` — it **doesn't scroll on its own** (not collapsible,
+ *     no expansion needed); when the left column exceeds the viewport, it scrolls within the column (`overflow:auto`), so when 39 boards
+ *     don't fit on one screen, it is this column that scrolls, not the whole page.
+ *   · `.idx-current` (the collapse button) is entirely `display:none`: it is a narrow-screen interaction, not wanted on PC.
+ *   · Right column `#panels` is capped in width (`max-width: 860px`): one board per page shouldn't be stretched to full width.
+ */
+@media (min-width: 1024px) {
+  .home-layout {
+    display: grid;
+    grid-template-columns: clamp(228px, 20vw, 272px) minmax(0, 1fr);
+    gap: 28px;
+    /* ★ Equal heights left/right (evening of 2026-10-20): the grid defaults to stretch — the left column goes from "as tall as its content"
+       to **full-height** with the right column, and the divider on the right is drawn all the way to the content bottom,
+       no longer a "short left, long right" half column. */
+    align-items: stretch;
+  }
+
+  /* ── Left column: always-visible category bar (full height, equal) ──
+   * The column itself is no longer sticky — it is now **equal height** with the right column, with the right border spanning the page content;
+   * Sticking is handed to `.idx-groups` inside it: when scrolling, the group list pins below the header until the column's own scroll ends.
+   * Thus both "the bar visually reaches the bottom" and "the menu stays available" hold at once. */
+  .board-index {
+    position: static;                /* No longer sticky itself (sticking moved to .idx-groups) */
+    z-index: auto;
+    margin: 0;
+    padding: 2px 0 14px 4px;
+    max-height: none;
+    overflow: visible;
+    background: transparent;         /* No longer a horizontal band pressed over the content */
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  /* The column scrolls and the group list is what sticks: it is shorter than the viewport (scrolls only on overflow),
+     and the scrollbar belongs to it — made narrow (Chrome/Safari don't understand scrollbar-width).
+     padding-right leaves room for the scrollbar so it doesn't cover board names. */
+  .board-index .idx-groups {
+    display: flex;                   /* Always expanded (overrides the 561–1023 display:none) */
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 18px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0 12px 0 0;
+    /* Sticky + in-column scroll: on scroll the group list pins below the header, and what exceeds the viewport scrolls within the column */
+    position: sticky;
+    top: 52px;
+    max-height: calc(100vh - 52px - 24px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .board-index .idx-groups::-webkit-scrollbar { width: 6px; }
+  .board-index .idx-groups::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+  .board-index .idx-groups::-webkit-scrollbar-track { background: transparent; }
+  /* Overrides `.idx-groups`' backdrop blur at the narrow-screen tier (same-specificity @supports rules will follow;
+     here it only turns the effect off, introducing no new color values). */
+  @supports (backdrop-filter: blur(8px)) {
+    .board-index .idx-groups { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  }
+  /* The collapse button is only useful on narrow screens; the PC category bar is open anyway */
+  .idx-current { display: none !important; }
+
+  /* Group header: group name + board count (the number appears only on wide screens, see display:none in the base block) */
+  .idx-group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    border-radius: 6px;
+  }
+  .idx-group-n {
+    display: inline;
+    font-size: 10.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .idx-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    flex: none;
+    min-width: 0;
+    padding: 0;
+  }
+  .idx-group-label {
+    width: auto;
+    padding: 0 6px;
+    font-size: 11px;
+    color: var(--muted);             /* Group names step back: the board name column is the star of this bar */
+    opacity: 1;
+  }
+  .idx-group + .idx-group .idx-group-label::before { content: none; }
+  .idx-group-items {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 1px;
+    overflow: visible;
+  }
+  .idx-chip {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    font-size: 13px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    white-space: normal;             /* Names in the category bar can wrap instead of truncating */
+  }
+  .idx-chip.on { background: var(--accent-soft); }
+  .idx-name { overflow: visible; text-overflow: clip; }
+
+  /* ── Right column: content ── */
+  .home-main { min-width: 0; }
+  /* A single board is also capped at 860px: when the right column is wider, it shouldn't stretch tables/lists to full width */
+  #panels { margin-top: 0; max-width: 860px; }
+  #panels.is-single .topic { max-width: none; margin-left: 0; margin-right: 0; }
+  #panels.is-single .topic-grid { columns: 1; }
+  /* Daily view (when nothing is selected): same left edge and same column width as panels (860px, see `.daily` above) */
+  .daily { margin: 0 0 20px; }
+}

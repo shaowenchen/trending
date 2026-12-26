@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- ★ 2026-10-19 mobile tab adaptation: full favicon set (SVG vector + PNG fallback + iOS home-screen icon)
+     + PWA manifest + dual theme-color (the mobile browser's UI bar follows the site theme, dark is the default).
+     All paths are relative (the site may be mounted under a subpath); the en/ page uses the ../ prefix (the build doesn't rewrite them; each copy writes its own). -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#18191e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<!-- ★ The title tag is the brand word (long descriptions removed on 2026-10-22 at owner's request). -->
+<title>趋势大盘</title>
+<meta name="description" content="趋势大盘：把各家平台的模型榜单、开源生态与 AI 资讯收进一个页面。">
+<!--
+  Single-page site: all 39 boards are laid out on this one page (split into six topic sections); there are no second-level pages.
+
+  The page deliberately has **no** canonical / og:url / site verification tags: their addresses must be
+  **absolute URLs**, and this site doesn't hard-code a domain (all paths are relative, see below). GTM is different —
+  the container ID is independent of the deployment address, so it **does** have one, resolved at build time (see `src/site/gtm.js`).
+
+  All paths are **relative** (`site.css` rather than `/site.css`): the site may be mounted under
+  `https://<username>.github.io/<repo>/` or at the root of a custom domain;
+  relative paths work for both, so no BASE_PATH config is needed, and there is no "change the domain and the whole site goes blank".
+  The base tag below pins these relative paths to **this file's directory**, regardless of how the address is written
+  (without it, addresses like `/index.html` and `/index.html/` resolve to different directories).
+
+  Two placeholders are resolved at build time (`src/site/nav.js`):
+    · the index bar placeholder (39 boards grouped by topic)
+    · the topic section placeholder (the skeleton of six topic sections; panels are mounted by trend.js)
+  Both sources of truth live only in `assets/boards.js` (panel/topic lists) and `assets/i18n.js` (copy).
+  (The placeholder literals are deliberately not written here: injection is naive string replacement, so even in a comment they would be expanded.)
+-->
+<base href="./">
+<!-- ★ Theme bootstrap: must come **before the stylesheet**, and be a synchronous inline script (not a module).
+     Placed after the stylesheet it would first paint one frame in the default dark theme then flip to light — that is where the "white then black" flash comes from.
+     The body is resolved at build time (src/site/theme-boot.js → bootSnippet() in assets/theme.js),
+     so the localStorage key and the "what counts as a valid value" rules have one source of truth. -->
+<script>try{var t=localStorage.getItem("trend-theme");if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="site.css?v=1798316623">
+<!-- Data version (resolved by build-site to the millisecond timestamp of the newest snapshot fetchedAt):
+     trend.js appends ?v= to in-site assets/data/*.json references to bust browser/CDN caches;
+     data unchanged = version unchanged; data updated = URL necessarily changes. -->
+<script>window.__TREND_DATA_V__="1798316633334";</script>
+<!-- Google Tag Manager: the container ID's sole source is src/site/gtm.js, resolved at build time.
+     Placed early in head (reporting starts before page paint), matching Google's recommendation. -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MTW4XNQ');</script>
+</head>
+<body>
+<!-- GTM's noscript fallback, position required by Google: right after the opening <body> tag -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MTW4XNQ" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <h1 class="nav-home">趋势大盘</h1>
+    <nav class="site-nav" aria-label="站点导航">
+      <button class="icon-btn theme-btn" type="button" id="theme-toggle" aria-label="主题" title="主题"><span class="ic" data-icon="monitor"></span></button>
+      <a class="lang" href="en/" hreflang="en" lang="en"><span class="ic" data-icon="globe"><span class="sr-only">切换语言：</span></span>English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- The h1 at the header's left (emitted by nav.js) is the site name; the body starts straight at the columns
+       (the description line under the heading was removed on 2026-10-22 at owner's request).
+       The hierarchy is still three levels: h1 site name (in the header) / h2 topic section / h3 panel (rendered by trend.js). -->
+
+  <!-- Two-column layout (2026-10-20): the left column is a **fixed category bar** (39 boards grouped by topic;
+       click one to see only it; not collapsible, not scrolling with the page), and the right column is the main content (the selected board /
+       the daily view when nothing is selected). Narrow screens (<1024px) fall back to a stacked layout: the category bar becomes
+       the collapsible index bar below the header (see the breakpoints in site.css). -->
+  <div class="home-layout">
+  <nav class="board-index" id="board-index" aria-label="榜单索引">
+    <div class="idx-groups"><div class="idx-group" role="group" data-topic="models" aria-label="模型榜">
+      <button class="idx-group-head" type="button" data-idx-toggle aria-expanded="true"><span class="idx-group-label">模型榜</span><span class="idx-group-n">6</span></button>
+      <div class="idx-group-items"><button class="idx-chip" type="button" data-jump="trending" aria-pressed="false" title="正在流行的模型"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">正在流行的模型</span></button><button class="idx-chip" type="button" data-jump="liked" aria-pressed="false" title="最受喜欢的模型"><span class="idx-ic" data-icon="heart"></span><span class="idx-name">最受喜欢的模型</span></button><button class="idx-chip" type="button" data-jump="downloaded" aria-pressed="false" title="下载最多的模型"><span class="idx-ic" data-icon="download"></span><span class="idx-name">下载最多的模型</span></button><button class="idx-chip" type="button" data-jump="newmodels" aria-pressed="false" title="最新发布的模型"><span class="idx-ic" data-icon="box"></span><span class="idx-name">最新发布的模型</span></button><button class="idx-chip" type="button" data-jump="openrouter" aria-pressed="false" title="OpenRouter 模型用量榜"><span class="idx-ic" data-icon="bolt"></span><span class="idx-name">OpenRouter 模型用量榜</span></button><button class="idx-chip" type="button" data-jump="orCatalog" aria-pressed="false" title="OpenRouter 模型库"><span class="idx-ic" data-icon="database"></span><span class="idx-name">OpenRouter 模型库</span></button></div>
+    </div>
+    <div class="idx-group" role="group" data-topic="benchmarks" aria-label="评测榜">
+      <button class="idx-group-head" type="button" data-idx-toggle aria-expanded="true"><span class="idx-group-label">评测榜</span><span class="idx-group-n">5</span></button>
+      <div class="idx-group-items"><button class="idx-chip" type="button" data-jump="eval" aria-pressed="false" title="开源模型评测榜"><span class="idx-ic" data-icon="trophy"></span><span class="idx-name">开源模型评测榜</span></button><button class="idx-chip" type="button" data-jump="aider" aria-pressed="false" title="编程能力榜"><span class="idx-ic" data-icon="code"></span><span class="idx-name">编程能力榜</span></button><button class="idx-chip" type="button" data-jump="swebench" aria-pressed="false" title="SWE-bench"><span class="idx-ic" data-icon="code"></span><span class="idx-name">SWE-bench</span></button><button class="idx-chip" type="button" data-jump="lmarena" aria-pressed="false" title="LMArena 竞技场榜"><span class="idx-ic" data-icon="trophy"></span><span class="idx-name">LMArena 竞技场榜</span></button><button class="idx-chip" type="button" data-jump="tbench" aria-pressed="false" title="Terminal-Bench 终端任务榜"><span class="idx-ic" data-icon="code"></span><span class="idx-name">Terminal-Bench 终端任务榜</span></button></div>
+    </div>
+    <div class="idx-group" role="group" data-topic="ecosystem" aria-label="社区生态">
+      <button class="idx-group-head" type="button" data-idx-toggle aria-expanded="true"><span class="idx-group-label">社区生态</span><span class="idx-group-n">6</span></button>
+      <div class="idx-group-items"><button class="idx-chip" type="button" data-jump="spaces" aria-pressed="false" title="正在流行的 AI 应用"><span class="idx-ic" data-icon="cube"></span><span class="idx-name">正在流行的 AI 应用</span></button><button class="idx-chip" type="button" data-jump="datasets" aria-pressed="false" title="正在流行的数据集"><span class="idx-ic" data-icon="layers"></span><span class="idx-name">正在流行的数据集</span></button><button class="idx-chip" type="button" data-jump="papers" aria-pressed="false" title="每日论文热榜"><span class="idx-ic" data-icon="file"></span><span class="idx-name">每日论文热榜</span></button><button class="idx-chip" type="button" data-jump="repos" aria-pressed="false" title="高星 AI 开源项目"><span class="idx-ic" data-icon="star"></span><span class="idx-name">高星 AI 开源项目</span></button><button class="idx-chip" type="button" data-jump="ghTrending" aria-pressed="false" title="GitHub Trending"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">GitHub Trending</span></button><button class="idx-chip" type="button" data-jump="productHunt" aria-pressed="false" title="Product Hunt 今日新品"><span class="idx-ic" data-icon="star"></span><span class="idx-name">Product Hunt 今日新品</span></button></div>
+    </div>
+    <div class="idx-group" role="group" data-topic="platform" aria-label="平台洞察">
+      <button class="idx-group-head" type="button" data-idx-toggle aria-expanded="true"><span class="idx-group-label">平台洞察</span><span class="idx-group-n">8</span></button>
+      <div class="idx-group-items"><button class="idx-chip" type="button" data-jump="orTrends" aria-pressed="false" title="OpenRouter 上升榜"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">OpenRouter 上升榜</span></button><button class="idx-chip" type="button" data-jump="orAuthors" aria-pressed="false" title="OpenRouter 厂商份额"><span class="idx-ic" data-icon="database"></span><span class="idx-name">OpenRouter 厂商份额</span></button><button class="idx-chip" type="button" data-jump="orPerf" aria-pressed="false" title="OpenRouter 性能榜"><span class="idx-ic" data-icon="bolt"></span><span class="idx-name">OpenRouter 性能榜</span></button><button class="idx-chip" type="button" data-jump="orApps" aria-pressed="false" title="OpenRouter 应用榜"><span class="idx-ic" data-icon="cube"></span><span class="idx-name">OpenRouter 应用榜</span></button><button class="idx-chip" type="button" data-jump="wikiAttention" aria-pressed="false" title="维基百科 AI 词条关注度"><span class="idx-ic" data-icon="file"></span><span class="idx-name">维基百科 AI 词条关注度</span></button><button class="idx-chip" type="button" data-jump="googleTrends" aria-pressed="false" title="Google 搜索趋势"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">Google 搜索趋势</span></button><button class="idx-chip" type="button" data-jump="wikiTop" aria-pressed="false" title="维基百科全球热词"><span class="idx-ic" data-icon="file"></span><span class="idx-name">维基百科全球热词</span></button><button class="idx-chip" type="button" data-jump="appStore" aria-pressed="false" title="App Store 中国区免费榜"><span class="idx-ic" data-icon="download"></span><span class="idx-name">App Store 中国区免费榜</span></button></div>
+    </div>
+    <div class="idx-group" role="group" data-topic="news" aria-label="资讯">
+      <button class="idx-group-head" type="button" data-idx-toggle aria-expanded="true"><span class="idx-group-label">资讯</span><span class="idx-group-n">4</span></button>
+      <div class="idx-group-items"><button class="idx-chip" type="button" data-jump="aiNews" aria-pressed="false" title="AI 新闻热点"><span class="idx-ic" data-icon="file"></span><span class="idx-name">AI 新闻热点</span></button><button class="idx-chip" type="button" data-jump="aiPress" aria-pressed="false" title="AI 官方要闻"><span class="idx-ic" data-icon="file"></span><span class="idx-name">AI 官方要闻</span></button><button class="idx-chip" type="button" data-jump="hnTop" aria-pressed="false" title="Hacker News 首页"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">Hacker News 首页</span></button><button class="idx-chip" type="button" data-jump="hnAI" aria-pressed="false" title="Hacker News AI 讨论"><span class="idx-ic" data-icon="file"></span><span class="idx-name">Hacker News AI 讨论</span></button></div>
+    </div>
+    <div class="idx-group" role="group" data-topic="cn-hot" aria-label="中文热榜">
+      <button class="idx-group-head" type="button" data-idx-toggle aria-expanded="true"><span class="idx-group-label">中文热榜</span><span class="idx-group-n">19</span></button>
+      <div class="idx-group-items"><button class="idx-chip" type="button" data-jump="zhihu" aria-pressed="false" title="知乎热榜"><span class="idx-ic" data-icon="file"></span><span class="idx-name">知乎热榜</span></button><button class="idx-chip" type="button" data-jump="csdn" aria-pressed="false" title="CSDN 热榜"><span class="idx-ic" data-icon="code"></span><span class="idx-name">CSDN 热榜</span></button><button class="idx-chip" type="button" data-jump="juejin" aria-pressed="false" title="掘金热榜"><span class="idx-ic" data-icon="code"></span><span class="idx-name">掘金热榜</span></button><button class="idx-chip" type="button" data-jump="itzhijia" aria-pressed="false" title="IT之家热榜"><span class="idx-ic" data-icon="monitor"></span><span class="idx-name">IT之家热榜</span></button><button class="idx-chip" type="button" data-jump="huxiu" aria-pressed="false" title="虎嗅热榜"><span class="idx-ic" data-icon="file"></span><span class="idx-name">虎嗅热榜</span></button><button class="idx-chip" type="button" data-jump="aifaner" aria-pressed="false" title="爱范儿热榜"><span class="idx-ic" data-icon="monitor"></span><span class="idx-name">爱范儿热榜</span></button><button class="idx-chip" type="button" data-jump="zhongguancun" aria-pressed="false" title="中关村在线热榜"><span class="idx-ic" data-icon="monitor"></span><span class="idx-name">中关村在线热榜</span></button><button class="idx-chip" type="button" data-jump="bilibili" aria-pressed="false" title="B站热榜"><span class="idx-ic" data-icon="monitor"></span><span class="idx-name">B站热榜</span></button><button class="idx-chip" type="button" data-jump="weibo" aria-pressed="false" title="微博热搜"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">微博热搜</span></button><button class="idx-chip" type="button" data-jump="toutiao" aria-pressed="false" title="今日头条热榜"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">今日头条热榜</span></button><button class="idx-chip" type="button" data-jump="hupu" aria-pressed="false" title="虎扑步行街热榜"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">虎扑步行街热榜</span></button><button class="idx-chip" type="button" data-jump="douban" aria-pressed="false" title="豆瓣热话"><span class="idx-ic" data-icon="star"></span><span class="idx-name">豆瓣热话</span></button><button class="idx-chip" type="button" data-jump="zhidemai" aria-pressed="false" title="值得买热榜"><span class="idx-ic" data-icon="star"></span><span class="idx-name">值得买热榜</span></button><button class="idx-chip" type="button" data-jump="douyin" aria-pressed="false" title="抖音热榜"><span class="idx-ic" data-icon="bolt"></span><span class="idx-name">抖音热榜</span></button><button class="idx-chip" type="button" data-jump="xiaohongshu" aria-pressed="false" title="小红书热榜"><span class="idx-ic" data-icon="heart"></span><span class="idx-name">小红书热榜</span></button><button class="idx-chip" type="button" data-jump="baidu" aria-pressed="false" title="百度热搜"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">百度热搜</span></button><button class="idx-chip" type="button" data-jump="v2ex" aria-pressed="false" title="V2EX 热帖"><span class="idx-ic" data-icon="code"></span><span class="idx-name">V2EX 热帖</span></button><button class="idx-chip" type="button" data-jump="qqnews" aria-pressed="false" title="腾讯新闻热点"><span class="idx-ic" data-icon="monitor"></span><span class="idx-name">腾讯新闻热点</span></button><button class="idx-chip" type="button" data-jump="kuaishou" aria-pressed="false" title="快手热榜"><span class="idx-ic" data-icon="bolt"></span><span class="idx-name">快手热榜</span></button></div>
+    </div>
+    <div class="idx-group" role="group" data-topic="stock" aria-label="股票财经">
+      <button class="idx-group-head" type="button" data-idx-toggle aria-expanded="true"><span class="idx-group-label">股票财经</span><span class="idx-group-n">11</span></button>
+      <div class="idx-group-items"><button class="idx-chip" type="button" data-jump="stockThs" aria-pressed="false" title="同花顺 A 股热榜"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">同花顺 A 股热榜</span></button><button class="idx-chip" type="button" data-jump="stockIndustryFlow" aria-pressed="false" title="同花顺行业资金流"><span class="idx-ic" data-icon="database"></span><span class="idx-name">同花顺行业资金流</span></button><button class="idx-chip" type="button" data-jump="stockConceptFlow" aria-pressed="false" title="同花顺概念资金流"><span class="idx-ic" data-icon="layers"></span><span class="idx-name">同花顺概念资金流</span></button><button class="idx-chip" type="button" data-jump="stockEm" aria-pressed="false" title="东方财富 A 股人气榜"><span class="idx-ic" data-icon="bolt"></span><span class="idx-name">东方财富 A 股人气榜</span></button><button class="idx-chip" type="button" data-jump="stockLhb" aria-pressed="false" title="东方财富龙虎榜"><span class="idx-ic" data-icon="trophy"></span><span class="idx-name">东方财富龙虎榜</span></button><button class="idx-chip" type="button" data-jump="stockZt" aria-pressed="false" title="东方财富涨停连板池"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">东方财富涨停连板池</span></button><button class="idx-chip" type="button" data-jump="financeFlash" aria-pressed="false" title="东方财富 7×24 快讯"><span class="idx-ic" data-icon="bolt"></span><span class="idx-name">东方财富 7×24 快讯</span></button><button class="idx-chip" type="button" data-jump="globalIndices" aria-pressed="false" title="全球主要指数"><span class="idx-ic" data-icon="trending"></span><span class="idx-name">全球主要指数</span></button><button class="idx-chip" type="button" data-jump="commoditiesFx" aria-pressed="false" title="大宗商品与汇率"><span class="idx-ic" data-icon="box"></span><span class="idx-name">大宗商品与汇率</span></button><button class="idx-chip" type="button" data-jump="financeNews" aria-pressed="false" title="东方财富财经要闻"><span class="idx-ic" data-icon="file"></span><span class="idx-name">东方财富财经要闻</span></button><button class="idx-chip" type="button" data-jump="stockBaiduCn" aria-pressed="false" title="百度股市通 A 股热搜"><span class="idx-ic" data-icon="monitor"></span><span class="idx-name">百度股市通 A 股热搜</span></button></div>
+    </div></div>
+  </nav>
+
+  <div class="home-main">
+  <!-- Daily view (2026-10-19): **where you land when no board is selected** — a random quote +
+       an on-this-day text-and-image card. "Weibo hot search" is selected by default, so it is normally hidden;
+       click the selected chip again (deselect) to reveal it.
+       Content is filled by trend.js's mountDaily(); the skeleton here exists only for SSR shape and no-JS fallback. -->
+  <section id="daily" class="daily" hidden>
+    <div class="daily-quote">
+      <h2 class="daily-h2" data-daily-quote-title></h2>
+      <blockquote class="daily-quote-text" data-daily-quote></blockquote>
+      <div class="daily-quote-meta"><span class="daily-quote-author" data-daily-author></span>
+        <button class="daily-next" type="button" data-daily-next></button></div>
+    </div>
+    <div class="daily-history">
+      <h2 class="daily-h2" data-daily-history-title></h2>
+      <p class="daily-history-note" data-daily-note></p>
+      <div class="daily-grid" data-daily-grid></div>
+    </div>
+  </section>
+
+  <!-- Six topic sections (model boards / eval boards / community ecosystem / platform insights / news / Chinese hot boards).
+       The panels in each section are built at runtime by trend.js and lazy-loaded: upstream data is fetched only as you scroll near the viewport,
+       otherwise entering the page would open a dozen sources at once (three of them 4MB+ heavy boards). -->
+  <div id="panels">
+  <section class="topic" id="topic-models">
+    <h2 class="topic-head">模型榜</h2>
+    <div class="topic-grid" data-panels></div>
+  </section>
+  <section class="topic" id="topic-benchmarks">
+    <h2 class="topic-head">评测榜</h2>
+    <div class="topic-grid" data-panels></div>
+  </section>
+  <section class="topic" id="topic-ecosystem">
+    <h2 class="topic-head">社区生态</h2>
+    <div class="topic-grid" data-panels></div>
+  </section>
+  <section class="topic" id="topic-platform">
+    <h2 class="topic-head">平台洞察</h2>
+    <div class="topic-grid" data-panels></div>
+  </section>
+  <section class="topic" id="topic-news">
+    <h2 class="topic-head">资讯</h2>
+    <div class="topic-grid" data-panels></div>
+  </section>
+  <section class="topic" id="topic-cn-hot">
+    <h2 class="topic-head">中文热榜</h2>
+    <div class="topic-grid" data-panels></div>
+  </section>
+  <section class="topic" id="topic-stock">
+    <h2 class="topic-head">股票财经</h2>
+    <div class="topic-grid" data-panels></div>
+  </section>
+  </div>
+  </div>
+  </div>
+</main>
+<script src="assets/trend.js" type="module"></script>
+<script src="assets/ui.js" type="module"></script>
+<script src="assets/theme.js" type="module"></script>
+</body>
+</html>
