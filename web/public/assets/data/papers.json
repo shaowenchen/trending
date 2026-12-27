@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-27T02:31:19.253Z",
+ "fetchedAt": "2026-12-27T05:33:46.973Z",
  "payload": [
   {
    "paper": {
@@ -140,7 +140,7 @@
      "CC3M"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 7
+    "githubStars": 9
    },
    "publishedAt": "2026-12-23T19:00:00.000Z",
    "title": "Knowledge Distillation as Conditional Generation",
@@ -2622,7 +2622,7 @@
      "name": "xyh110sym"
     },
     "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
-    "upvotes": 142,
+    "upvotes": 157,
     "discussionId": "6b2e27adf90a61e7fbe03589",
     "projectPage": "https://3dgameagentbench.github.io/",
     "githubRepo": "https://github.com/suyoumo/3DGameAgentBench",
@@ -4053,7 +4053,7 @@
      "name": "lingjie23"
     },
     "summary": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In this regime, widely used algorithms such as GRPO and Score Centering variants suffer severe instability: task accuracy collapses while general-text perplexity drifts substantially. To maximize task-specific gains while keeping general capability intact, we propose Nesterov Policy Optimization (NPO), an off-policy RL algorithm derived from Policy Mirror Descent with a Nesterov-updated anchor policy. This anchor uses slow parameter averaging to damp short-term drift and lookahead to track the current policy. By regularizing updates toward this moving anchor, our ratio-free mirror-descent objective stabilizes learning from stale, mismatched rollouts. Across reasoning and multi-environment agentic RL benchmarks under FP4 asynchronous training, NPO prevents collapse, substantially improves task accuracy over strong off-policy baselines, and keeps general-text perplexity close to the base model, offering a simple, principled path to high-reward, low-forgetting LLM RL in realistic off-policy settings. Code is available at https://github.com/callsys/NPO.",
-    "upvotes": 13,
+    "upvotes": 14,
     "discussionId": "6b2dec56f90a61e7fbe03379",
     "githubRepo": "https://github.com/callsys/NPO",
     "githubRepoAddedBy": "user",
@@ -4728,7 +4728,7 @@
      "name": "roysun2006"
     },
     "summary": "Human understanding ranges from reading subtle changes in expression and posture to interpreting behavior in complex social settings. Multimodal large language models can describe an event in considerable detail yet struggle to give a coherent account of each participant's actions. We address this gap with Identity-Aware Human Understanding, a framework that takes the individual as its unit of analysis and relates a person's enduring identity to their changing appearance and behavior. Its five interrelated dimensions capture a person's appearance and state at each moment, trace the course of their actions, and describe how they interact with other people and their surroundings. These observations help explain a person's intentions in context. Building on this framework, we develop Human-Venus, a human-centric multimodal large language model for fine-grained understanding of individuals in images and videos. We link annotations from diverse sources into person-specific evidence chains, yielding over 620,000 training examples at multiple levels of detail. During multitask supervised fine-tuning, shared low-rank adaptation and multimodally conditioned sparse expert routing enable joint learning across all five dimensions. To evaluate these capabilities, we introduce Individua, a multimodal benchmark with 5,000 questions across 18 subtasks. The questions and reference answers link each person's actions and role in an event to their intentions and circumstances. In comparisons with 14 open-source models and three leading closed-source models, GPT-5.6-Sol, Gemini-3.7-Flash, and Qwen3.8-Max, Human-Venus ranks first overall on Individua and on seven of eight public human-centric benchmarks. These results establish its leading performance across human-centric tasks. Human-Venus also outperforms its base model on all three general video benchmarks, demonstrating strong cross-task generalization.",
-    "upvotes": 10,
+    "upvotes": 11,
     "discussionId": "6b2cd104b0b8ed91d38cb6ee",
     "organization": {
      "_id": "67c1d682826160b28f778510",
@@ -5561,7 +5561,7 @@
      "spatial referring benchmark"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 1334,
+    "githubStars": 1336,
     "organization": {
      "_id": "6583eb89bed3689928f5d845",
      "name": "lmms-lab",
@@ -5685,7 +5685,7 @@
     "projectPage": "https://world-verse.github.io",
     "githubRepo": "https://github.com/YuxueYang1204/WorldVerse",
     "githubRepoAddedBy": "user",
-    "githubStars": 31,
+    "githubStars": 32,
     "organization": {
      "_id": "640a887796aae649741a586f",
      "name": "CASIA",
@@ -5935,12 +5935,12 @@
      "name": "scofield7419"
     },
     "summary": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine. Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters. Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks.",
-    "upvotes": 65,
+    "upvotes": 66,
     "discussionId": "6b2b862c2fd4a7dd673a47ee",
     "projectPage": "https://omni-verses.github.io/Omni-Agent",
     "githubRepo": "https://github.com/Omni-Verses/Omni-Agent",
     "githubRepoAddedBy": "user",
-    "githubStars": 16,
+    "githubStars": 19,
     "organization": {
      "_id": "6b246646fade70c88d811725",
      "name": "Omni-Verses",
@@ -6734,7 +6734,7 @@
     "discussionId": "6b2bbf7cdd67d81b6afb052e",
     "githubRepo": "https://github.com/Infraste03/B2B-Parts-Rec",
     "githubRepoAddedBy": "user",
-    "githubStars": 3
+    "githubStars": 4
    },
    "publishedAt": "2026-12-21T19:00:00.000Z",
    "title": "B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems",
