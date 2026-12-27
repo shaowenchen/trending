@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-26T23:27:25.460Z",
+ "fetchedAt": "2026-12-27T02:31:19.253Z",
  "payload": [
   {
    "paper": {
@@ -202,7 +202,7 @@
     "discussionId": "6b2d2caaf90a61e7fbe02f41",
     "githubRepo": "https://github.com/sizzziy/adaptive-gd-break-silver",
     "githubRepoAddedBy": "user",
-    "githubStars": 0
+    "githubStars": 1
    },
    "publishedAt": "2026-12-22T19:00:00.000Z",
    "title": "Adaptive Gradient Descent Breaks the Silver Rate",
@@ -555,7 +555,7 @@
      "name": "AgPerry"
     },
     "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
-    "upvotes": 180,
+    "upvotes": 181,
     "discussionId": "6b2e3105f90a61e7fbe03670",
     "projectPage": "https://rsigym.org/",
     "githubRepo": "https://github.com/AgentExams/RSIBench",
@@ -575,7 +575,7 @@
      "RSIBench"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 32,
+    "githubStars": 47,
     "organization": {
      "_id": "69d62cbdf7867b1e118f3eae",
      "name": "NAIL-Group",
@@ -5181,7 +5181,7 @@
      "name": "kaixuChen"
     },
     "summary": "Recent advances in 3D generation have enabled high-quality object synthesis, yet most generated assets remain static, limiting their use in physical simulation and embodied learning. A simulation-ready articulated asset must specify not only its geometry and appearance, but also how its components are organized, how they move, and which physical properties govern their interactions. Existing approaches often recover articulation after geometry generation or represent geometric parts and kinematic links at the same granularity, making it difficult to preserve fine details while maintaining a compact physical structure. We present a bottom-up autoregressive framework that models fine-grained geometric components and rigid kinematic links as distinct but connected levels, enabling the unified generation of geometry, articulation, and simulation-relevant physical attributes, including joint dynamics. To address the scarcity of fully annotated articulated data, we develop a scalable data pipeline and co-train the model using large-scale part-aware geometry and simulation-ready assets. Experiments demonstrate state-of-the-art performance in geometric fidelity, articulation accuracy, and simulation executability. Furthermore, manipulation policies trained on trajectories collected from our generated assets transfer successfully to real-world objects, demonstrating their value for sim-to-real robot learning.",
-    "upvotes": 9,
+    "upvotes": 10,
     "discussionId": "6b2dddcbf90a61e7fbe03305",
     "ai_summary": "A bottom-up autoregressive model jointly generates geometry, articulation, and physical attributes for simulation-ready articulated 3D assets, with co-training on part-aware and simulation data, achieving state-of-the-art fidelity and enabling sim-to-real robot learning.",
     "ai_keywords": [
@@ -5287,7 +5287,7 @@
      "name": "ooff123"
     },
     "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared sink key and a non-zero sink value. Carrying either short-convolution or recurrent state across an eviction seam erases this trigger and strips the boundary sink across layers. Because downstream recurrent layers also depend on that non-zero sink value, zero-value virtual sinks that work on pure Transformers still induce state drift in hybrid models. This diagnosis leads directly to ReSink, a training-free rule that evaluates only the boundary token from a zero linear state while passing prefix states to all subsequent tokens. ReSink uses no extra KV slots or special tokens, avoids RoPE drift on pinned sinks, and adds under 0.7% latency overhead. Across seven KV eviction policies, three sparse routers, long-video QA, and mid-CoT reasoning, ReSink consistently outperforms prior sink remedies without extra KV slots. It maintains stable perplexity and loop-free generation up to 1M tokens, and integrates directly into unmodified vLLM and SGLang to substantially improve valid goodput.",
-    "upvotes": 76,
+    "upvotes": 77,
     "discussionId": "6b2d3e8ef90a61e7fbe02f73"
    },
    "publishedAt": "2026-12-18T19:00:00.000Z",
@@ -5868,7 +5868,18 @@
     "authors": [
      {
       "_id": "6b2b862c2fd4a7dd673a47e9",
+      "user": {
+       "_id": "647773a1168cb428e00e9a8f",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/647773a1168cb428e00e9a8f/NiRR3ScY6Plzjibfwy1hC.jpeg",
+       "isPro": false,
+       "fullname": "Hao Fei",
+       "user": "scofield7419",
+       "type": "user",
+       "name": "scofield7419"
+      },
       "name": "Hao Fei",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-27T00:45:03.447Z",
       "hidden": false
      },
      {
@@ -5969,7 +5980,7 @@
     "fullname": "Omni Verses",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/647773a1168cb428e00e9a8f/eGgLIq3dv7raYy4502HVS.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
