@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-27T15:43:39.464Z",
+ "fetchedAt": "2026-12-27T18:46:29.579Z",
  "payload": [
   {
    "paper": {
@@ -140,7 +140,7 @@
      "CC3M"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 9
+    "githubStars": 10
    },
    "publishedAt": "2026-12-23T19:00:00.000Z",
    "title": "Knowledge Distillation as Conditional Generation",
@@ -555,7 +555,7 @@
      "name": "AgPerry"
     },
     "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
-    "upvotes": 185,
+    "upvotes": 186,
     "discussionId": "6b2e3105f90a61e7fbe03670",
     "projectPage": "https://rsigym.org/",
     "githubRepo": "https://github.com/AgentExams/RSIBench",
@@ -1266,7 +1266,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 1,
+    "followerCount": 2,
     "isUserFollowing": false
    },
    "isAuthorParticipating": true
@@ -1329,7 +1329,7 @@
      "name": "zzzzzzzzzzhao"
     },
     "summary": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably improve reasoning and can even degrade performance. To understand the underlying mechanism of OPSD, we systematically examine how different forms of privileged context affect training performance. Intriguingly, we uncover the Epistemic Contrast Law: the difference in the level of reflection between teacher and student, measured before training, strongly predicts the student's performance after training. This shows that reflection contrast, rather than solution content, governs the effectiveness of OPSD, while single-context distillation remains capped by the teacher. Building on this, we propose Epistemic Contrastive Self-Distillation (EpiC), which contrasts a frozen model under deliberative and direct contexts to form a static target without reference solutions or verifiers. Within a unified optimization framework, we theoretically show that EpiC preserves strict convexity with a unique optimum beyond a single teacher, and that its closed-form target avoids iterative repulsive drift. Across 14 configurations spanning six models, three families, and four regimes, EpiC consistently improves over base models and outperforms standard OPSD, surpassing native thinking baselines on competition math in cross-mode distillation while generalizing across reasoning domains.",
-    "upvotes": 8,
+    "upvotes": 9,
     "discussionId": "6b2e3780f90a61e7fbe0368a"
    },
    "publishedAt": "2026-12-23T19:00:00.000Z",
@@ -1475,6 +1475,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
+    "followerCount": 1,
     "isUserFollowing": false
    },
    "isAuthorParticipating": true
@@ -2521,7 +2522,18 @@
      },
      {
       "_id": "6b2e27acf90a61e7fbe0357a",
+      "user": {
+       "_id": "648e9e59647108e27206a83e",
+       "avatarUrl": "/avatars/648e9e59647108e27206a83e.svg",
+       "isPro": false,
+       "fullname": "Chenyue Wang",
+       "user": "hflserdaniel",
+       "type": "user",
+       "name": "hflserdaniel"
+      },
       "name": "Chenyue Wang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-27T16:45:03.857Z",
       "hidden": false
      },
      {
@@ -2622,7 +2634,7 @@
      "name": "xyh110sym"
     },
     "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
-    "upvotes": 227,
+    "upvotes": 229,
     "discussionId": "6b2e27adf90a61e7fbe03589",
     "projectPage": "https://3dgameagentbench.github.io/",
     "githubRepo": "https://github.com/suyoumo/3DGameAgentBench",
@@ -2642,7 +2654,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/65fd457ee5dc5b0ec1dfd845/XYasmXfI5TD1rqUj9FpCz.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41291.png",
-   "numComments": 7,
+   "numComments": 8,
    "submittedBy": {
     "_id": "65fd457ee5dc5b0ec1dfd845",
     "avatarUrl": "/avatars/65fd457ee5dc5b0ec1dfd845.svg",
@@ -3210,7 +3222,7 @@
      "name": "YuchiWang"
     },
     "summary": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use while providing explicit constraints for reliable evaluation. However, existing CAD benchmarks largely focus on simple parts and isolated operations, leaving complete professional workflows underexplored. We therefore introduce CADFlow, a benchmark of 130 professional CAD assignments spanning five domains, from mechanical design and architecture to circuit and PCB design. Each assignment pairs a detailed engineering brief with heterogeneous materials, such as drawings, specifications, and existing native CAD projects, requiring agents to coordinate interdependent operations in native CAD environments to deliver a coherent design. To evaluate these open-ended deliverables, we combine programmatic checks of explicit constraints with independent agent inspection, scoring functional correctness, engineering quality, and visual quality separately. Experiments across twelve frontier (M)LLMs show that even the strongest agent reaches only 71.93 out of 100, and most score below 50. While current models can often construct plausible basic geometry, they struggle to maintain coherence across long-horizon workflows and satisfy professional assembly and manufacturing requirements.",
-    "upvotes": 10,
+    "upvotes": 11,
     "discussionId": "6b2dfe83f90a61e7fbe0342e",
     "projectPage": "https://cadflowbench.github.io/",
     "githubRepo": "https://github.com/wangyuchi369/CADFlow_Bench",
@@ -3235,7 +3247,7 @@
    "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
    "summary": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use while providing explicit constraints for reliable evaluation. However, existing CAD benchmarks largely focus on simple parts and isolated operations, leaving complete professional workflows underexplored. We therefore introduce CADFlow, a benchmark of 130 professional CAD assignments spanning five domains, from mechanical design and architecture to circuit and PCB design. Each assignment pairs a detailed engineering brief with heterogeneous materials, such as drawings, specifications, and existing native CAD projects, requiring agents to coordinate interdependent operations in native CAD environments to deliver a coherent design. To evaluate these open-ended deliverables, we combine programmatic checks of explicit constraints with independent agent inspection, scoring functional correctness, engineering quality, and visual quality separately. Experiments across twelve frontier (M)LLMs show that even the strongest agent reaches only 71.93 out of 100, and most score below 50. While current models can often construct plausible basic geometry, they struggle to maintain coherence across long-horizon workflows and satisfy professional assembly and manufacturing requirements.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41332.png",
-   "numComments": 3,
+   "numComments": 4,
    "submittedBy": {
     "_id": "622842e296588dd1a2594746",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/622842e296588dd1a2594746/bGQI84-VLEFamixi7Q5-I.jpeg",
@@ -3921,7 +3933,7 @@
      "name": "Enderfga"
     },
     "summary": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.",
-    "upvotes": 34,
+    "upvotes": 35,
     "discussionId": "6b2deb5df90a61e7fbe03360",
     "projectPage": "https://enderfga.cn/PixRenderer/",
     "githubRepo": "https://github.com/Enderfga/PixRenderer",
@@ -3970,7 +3982,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 28,
+    "followerCount": 29,
     "isUserFollowing": false
    },
    "organization": {
@@ -5042,7 +5054,7 @@
      "name": "Blue-Giant"
     },
     "summary": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles. While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits. Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls. We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs. Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced. Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge.",
-    "upvotes": 59,
+    "upvotes": 61,
     "discussionId": "6b2ddb3cf90a61e7fbe032e8",
     "githubRepo": "https://github.com/NoetixAI/awesome-org-agi",
     "githubRepoAddedBy": "user",
@@ -5573,7 +5585,7 @@
      "spatial referring benchmark"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 1336,
+    "githubStars": 1338,
     "organization": {
      "_id": "6583eb89bed3689928f5d845",
      "name": "lmms-lab",
@@ -5697,7 +5709,7 @@
     "projectPage": "https://world-verse.github.io",
     "githubRepo": "https://github.com/YuxueYang1204/WorldVerse",
     "githubRepoAddedBy": "user",
-    "githubStars": 32,
+    "githubStars": 34,
     "organization": {
      "_id": "640a887796aae649741a586f",
      "name": "CASIA",
@@ -5952,7 +5964,7 @@
     "projectPage": "https://omni-verses.github.io/Omni-Agent",
     "githubRepo": "https://github.com/Omni-Verses/Omni-Agent",
     "githubRepoAddedBy": "user",
-    "githubStars": 19,
+    "githubStars": 33,
     "organization": {
      "_id": "6b246646fade70c88d811725",
      "name": "Omni-Verses",
@@ -5972,7 +5984,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/647773a1168cb428e00e9a8f/lOvIb1EY8h7gdelH-tezh.png"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.35524.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "647773a1168cb428e00e9a8f",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/647773a1168cb428e00e9a8f/NiRR3ScY6Plzjibfwy1hC.jpeg",
