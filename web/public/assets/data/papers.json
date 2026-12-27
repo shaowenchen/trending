@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-27T05:33:46.973Z",
+ "fetchedAt": "2026-12-27T08:36:34.027Z",
  "payload": [
   {
    "paper": {
@@ -921,7 +921,7 @@
      "name": "DrChiZhang"
     },
     "summary": "Video world models leverage video diffusion models to generate dynamic and interactive virtual worlds, yet struggle to maintain persistent world states and causal consistency. Code World Models (CWMs) address these challenges through executable code and explicit 3D proxies. However, their reliance on detailed geometric proxies makes complex dynamics costly to model and often reduces video models to passive renderers. We introduce World2Code, a framework that integrates coarse-conditioned or freely generated video with inverse code world modeling to achieve both world controllability and generative flexibility. Our key idea is to leverage video models for world creation and dynamic event generation, while using executable code to maintain persistent states and govern causal interactions. Starting from a real-world, coarse-conditioned, or freely generated video, World2Code recovers an executable world with editable physical properties, interaction rules, and autonomous agent policies through geometric reconstruction, semantic reasoning, and physics-based verification. During world evolution, we introduce coarse-grained event proxies that allow video models to synthesize complex motions, interactions, and secondary effects without explicitly modeling every detail. Inspired by recursive self-improvement (RSI), we establish a feedback loop between video generation and inverse world modeling, progressively converting generated content into explicitly controllable world states. Qualitative results across diverse scenes demonstrate that World2Code transforms monocular videos into interactive 3D worlds supporting free exploration, causal interventions, and rich dynamic generation.",
-    "upvotes": 2,
+    "upvotes": 3,
     "discussionId": "6b2e4325f90a61e7fbe036ac",
     "projectPage": "https://kevinwang363.github.io/World2Code/",
     "ai_summary": "World2Code integrates video diffusion generation with inverse code world modeling to produce controllable, causally consistent interactive 3D worlds from monocular or generated videos.",
@@ -2004,7 +2004,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 76,
+    "followerCount": 77,
     "isUserFollowing": false
    },
    "organization": {
@@ -2622,7 +2622,7 @@
      "name": "xyh110sym"
     },
     "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
-    "upvotes": 157,
+    "upvotes": 219,
     "discussionId": "6b2e27adf90a61e7fbe03589",
     "projectPage": "https://3dgameagentbench.github.io/",
     "githubRepo": "https://github.com/suyoumo/3DGameAgentBench",
@@ -3223,7 +3223,7 @@
      "frontier (M)LLMs"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 13,
+    "githubStars": 14,
     "organization": {
      "_id": "64c8b5837fe12ecd0a7e92eb",
      "name": "Qwen",
@@ -3246,7 +3246,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 2,
+    "followerCount": 3,
     "isUserFollowing": false
    },
    "organization": {
@@ -3920,7 +3920,7 @@
      "name": "Enderfga"
     },
     "summary": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.",
-    "upvotes": 32,
+    "upvotes": 33,
     "discussionId": "6b2deb5df90a61e7fbe03360",
     "projectPage": "https://enderfga.cn/PixRenderer/",
     "githubRepo": "https://github.com/Enderfga/PixRenderer",
@@ -3943,7 +3943,7 @@
      "geometry-conflict control"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 124,
+    "githubStars": 170,
     "organization": {
      "_id": "63a553c4ce5763e06f78669c",
      "name": "showlab",
@@ -4080,7 +4080,7 @@
      "LLM RL"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 11,
+    "githubStars": 12,
     "organization": {
      "_id": "68151d0f51add3813f3f7d1b",
      "name": "MicrosoftResearch",
@@ -4196,7 +4196,7 @@
     "projectPage": "https://biuboomc.github.io/multivac-rsi-site",
     "githubRepo": "https://github.com/biuboomc/Multivac-RSI",
     "githubRepoAddedBy": "user",
-    "githubStars": 41,
+    "githubStars": 44,
     "organization": {
      "_id": "6a4fb75a1c66dbf208e7ddb6",
      "name": "Shanghai-AI-Laboratory",
@@ -4326,7 +4326,7 @@
      "CalibFlow"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 38,
+    "githubStars": 41,
     "organization": {
      "_id": "67c1d682826160b28f778510",
      "name": "antgroup",
@@ -4600,7 +4600,7 @@
      "fine-tuned policies"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 21,
+    "githubStars": 22,
     "organization": {
      "_id": "696734f01053fc18e0b3c580",
      "name": "morphi-ai",

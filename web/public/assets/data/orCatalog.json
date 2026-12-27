@@ -1,7 +1,7 @@
 {
  "key": "orCatalog",
  "name": "orCatalog",
- "fetchedAt": "2026-12-27T05:33:48.461Z",
+ "fetchedAt": "2026-12-27T08:36:35.652Z",
  "payload": {
   "data": [
    {
@@ -140,6 +140,7 @@
      "max_completion_tokens",
      "max_tokens",
      "min_p",
+     "parallel_tool_calls",
      "presence_penalty",
      "reasoning",
      "reasoning_effort",
@@ -1067,13 +1068,13 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.0000003",
+     "prompt": "0.00000029",
      "completion": "0.0000012",
-     "input_cache_read": "0.00000004"
+     "input_cache_read": "0.000000039"
     },
     "top_provider": {
-     "context_length": 1048576,
-     "max_completion_tokens": 943718,
+     "context_length": 262144,
+     "max_completion_tokens": 65536,
      "is_moderated": false
     },
     "per_request_limits": null,
@@ -1086,6 +1087,135 @@
      "max_tokens",
      "min_p",
      "parallel_tool_calls",
+     "presence_penalty",
+     "reasoning",
+     "reasoning_effort",
+     "repetition_penalty",
+     "response_format",
+     "seed",
+     "stop",
+     "structured_outputs",
+     "temperature",
+     "tool_choice",
+     "tools",
+     "top_k",
+     "top_logprobs",
+     "top_p"
+    ],
+    "default_parameters": {
+     "temperature": 1,
+     "top_p": 0.95,
+     "top_k": 64
+    },
+    "supported_voices": null,
+    "knowledge_cutoff": "2026-02-28",
+    "expiration_date": null,
+    "links": {
+     "details": "/api/v1/models/meta/muse-glimmer-1.5-20261218/endpoints"
+    },
+    "endpoints": [
+     "/api/v1/chat/completions",
+     "/api/v1/completions",
+     "/api/v1/messages",
+     "/api/v1/responses"
+    ],
+    "benchmarks": {
+     "design_arena": [
+      {
+       "arena": "models",
+       "category": "3d",
+       "elo": 1258,
+       "win_rate": 46.4,
+       "rank": 31
+      },
+      {
+       "arena": "models",
+       "category": "codecategories",
+       "elo": 1362,
+       "win_rate": 49.7,
+       "rank": 25
+      },
+      {
+       "arena": "models",
+       "category": "gamedev",
+       "elo": 1256,
+       "win_rate": 47.9,
+       "rank": 32
+      },
+      {
+       "arena": "models",
+       "category": "website",
+       "elo": 1366,
+       "win_rate": 52.9,
+       "rank": 14
+      }
+     ],
+     "artificial_analysis": {
+      "intelligence_index": 31,
+      "coding_index": null,
+      "agentic_index": null,
+      "finance_and_accounting_index": 43,
+      "strategy_and_ops_index": 46,
+      "legal_index": 38,
+      "healthcare_and_medical_index": 37,
+      "engineering_index": 36,
+      "economics_index": 44,
+      "cyber_index": 55,
+      "openness_index": 44,
+      "multilingual_index": null,
+      "decision_index": null,
+      "coding_agent_index": 36
+     }
+    },
+    "reasoning": {
+     "mandatory": true,
+     "supported_efforts": [
+      "xhigh",
+      "high",
+      "medium",
+      "low"
+     ],
+     "default_effort": "medium"
+    }
+   },
+   {
+    "id": "meta/muse-glimmer-1.5:tee",
+    "canonical_slug": "meta/muse-glimmer-1.5-20261218",
+    "hugging_face_id": "meta-models/Muse-Glimmer-1.5-30B",
+    "is_open_weight": true,
+    "name": "Meta: Muse Glimmer 1.5 (TEE)",
+    "created": 1797630757,
+    "description": "Muse Glimmer 1.5 is a 30B dense, open-weight multimodal model from Meta Superintelligence Labs, built for agentic and coding workflows that run locally on a single consumer GPU. Compared with...",
+    "context_length": 1048576,
+    "architecture": {
+     "modality": "text+image+video->text",
+     "input_modalities": [
+      "text",
+      "image",
+      "video"
+     ],
+     "output_modalities": [
+      "text"
+     ],
+     "tokenizer": "Other",
+     "instruct_type": null
+    },
+    "pricing": {
+     "prompt": "0.0000003",
+     "completion": "0.0000012",
+     "input_cache_read": "0.000000039"
+    },
+    "top_provider": {
+     "context_length": 1048576,
+     "max_completion_tokens": 65536,
+     "is_moderated": false
+    },
+    "per_request_limits": null,
+    "supported_parameters": [
+     "frequency_penalty",
+     "include_reasoning",
+     "logprobs",
+     "max_tokens",
      "presence_penalty",
      "reasoning",
      "reasoning_effort",
@@ -2268,8 +2398,8 @@
      "instruct_type": null
     },
     "pricing": {
-     "prompt": "0.000000023",
-     "completion": "0.000000135",
+     "prompt": "0.00000002",
+     "completion": "0.000000119",
      "input_cache_read": "0.000000001"
     },
     "top_provider": {
@@ -13390,6 +13520,7 @@
      "include_reasoning",
      "max_completion_tokens",
      "max_tokens",
+     "parallel_tool_calls",
      "reasoning",
      "reasoning_effort",
      "response_format",
@@ -20675,6 +20806,7 @@
      "logprobs",
      "max_tokens",
      "min_p",
+     "parallel_tool_calls",
      "presence_penalty",
      "reasoning",
      "reasoning_effort",
@@ -21175,6 +21307,7 @@
      "logprobs",
      "max_tokens",
      "min_p",
+     "parallel_tool_calls",
      "presence_penalty",
      "reasoning",
      "reasoning_effort",
@@ -34413,6 +34546,7 @@
      "include_reasoning",
      "max_completion_tokens",
      "max_tokens",
+     "parallel_tool_calls",
      "reasoning",
      "reasoning_effort",
      "response_format",
@@ -57295,7 +57429,7 @@
     ]
    }
   ],
-  "total_count": 495,
+  "total_count": 496,
   "links": {
    "next": null
   }
