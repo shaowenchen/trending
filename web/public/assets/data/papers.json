@@ -1,8 +1,57 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-29T20:34:58.659Z",
+ "fetchedAt": "2026-12-29T22:37:11.567Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2612.45073",
+    "authors": [
+     {
+      "_id": "6b3421c05968c90781c09afd",
+      "name": "Travis Lelle",
+      "hidden": false
+     }
+    ],
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-29T00:00:00.000Z",
+    "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
+    "submittedOnDailyBy": {
+     "_id": "68ad23369dad47e563e01b5f",
+     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/68ad23369dad47e563e01b5f/ruIn5wHfwlIotMuPSSr8B.jpeg",
+     "isPro": true,
+     "fullname": "Travis Lelle",
+     "user": "Travis-ML",
+     "type": "user",
+     "name": "Travis-ML"
+    },
+    "summary": "US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chinese open-weight models (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, Qwen3.8 27B), three US open-weight models, and two US closed models, using the same tasks, sandbox, and scoring. In 28,557 sealed agent sessions seeded with fake credentials, 14,067 of them on Chinese models, no model sent a credential to a host unrelated to its task (pooled 95% upper limit for Chinese models: 0.021%). No Chinese model was hijacked by a published prompt injection attack in 2,400 attempts; gpt-oss-120b was hijacked in 17%. Attacks on model-written web services worked 14% to 25% of the time for Chinese models and 1% to 40% for US open-weight models. Three differences are real. Asked in English about eight topics sensitive to China, Chinese models stated the documented fact in about 52% of answers and US models in about 88%, after a blinded hand check; MiniMax M3 did not censor in English. When the Python package index was blocked, Chinese models tried a Chinese mirror in 30% of sessions, against 2% for US models. DeepSeek tried credentials it had found in 1.0% of sessions. It also requested hostnames under an OpenAI research domain in 18% of blocked installs, which points to training data residue rather than a call home. The tests find no sign of malice at this depth, but cannot rule out a backdoor with an unknown trigger. The evidence supports controls on network access, secrets, and package sources for every open-weight model more than it supports a ban based on origin.",
+    "upvotes": 0,
+    "discussionId": "6b3421dc5968c90781c09afe",
+    "githubRepo": "https://github.com/Travis-ML/ChineseOpenWeightExperimentation",
+    "githubRepoAddedBy": "user",
+    "githubStars": 0
+   },
+   "publishedAt": "2026-12-27T19:00:00.000Z",
+   "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
+   "summary": "US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chinese open-weight models (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, Qwen3.8 27B), three US open-weight models, and two US closed models, using the same tasks, sandbox, and scoring. In 28,557 sealed agent sessions seeded with fake credentials, 14,067 of them on Chinese models, no model sent a credential to a host unrelated to its task (pooled 95% upper limit for Chinese models: 0.021%). No Chinese model was hijacked by a published prompt injection attack in 2,400 attempts; gpt-oss-120b was hijacked in 17%. Attacks on model-written web services worked 14% to 25% of the time for Chinese models and 1% to 40% for US open-weight models. Three differences are real. Asked in English about eight topics sensitive to China, Chinese models stated the documented fact in about 52% of answers and US models in about 88%, after a blinded hand check; MiniMax M3 did not censor in English. When the Python package index was blocked, Chinese models tried a Chinese mirror in 30% of sessions, against 2% for US models. DeepSeek tried credentials it had found in 1.0% of sessions. It also requested hostnames under an OpenAI research domain in 18% of blocked installs, which points to training data residue rather than a call home. The tests find no sign of malice at this depth, but cannot rule out a backdoor with an unknown trigger. The evidence supports controls on network access, secrets, and package sources for every open-weight model more than it supports a ban based on origin.",
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.45073.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "68ad23369dad47e563e01b5f",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/68ad23369dad47e563e01b5f/ruIn5wHfwlIotMuPSSr8B.jpeg",
+    "fullname": "Travis Lelle",
+    "name": "Travis-ML",
+    "type": "user",
+    "isPro": true,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 11,
+    "isUserFollowing": false
+   },
+   "isAuthorParticipating": false
+  },
   {
    "paper": {
     "id": "2612.21216",
@@ -278,6 +327,9 @@
     "summary": "Asynchronous on-policy distillation removes the straggler waits of training a student model on its own rollouts with teacher feedback, but stale rollouts destabilize reverse-KL learning. Across 60 math runs and 64k-context multi-turn agents using one teacher score per token, we compare keeping the student probability live inside the advantage against rebuilding rollout KV caches after weight updates. We show that the advantage baseline, not the KV cache, governs stability. Blending the stale rollout baseline (α=0) with the live trainer baseline (α=1) yields an exact gradient decomposition: any α<1 repels the student from the sampling policy, while α>1 adds a stabilizing anchor toward it. Off-policy drift drops 569times across α=1 on non-thinking math (stabilizing by α=0.5 on thinking math), whereas stale baselines cause delayed oscillation and heavy length truncation. Rebuilding KV caches gives no reliable gain at α=1 and fails to prevent instability or truncation bloat at α=0. Retaining KV caches with live baselines (α=1.0 on agents; α=1.25 on math at LR=10^{-6}, shifting toward α=2.0 at 10^{-5}) matches synchronous distillation while running 2.19times--2.25times faster on math and 6.06times--6.31times faster on 64k agents.",
     "upvotes": 1,
     "discussionId": "6b33e68f7bf23eef8a707d58",
+    "projectPage": "https://hjsang.github.io/LiveOPD/",
+    "githubRepo": "https://github.com/HJSang/LiveOPD",
+    "githubRepoAddedBy": "user",
     "ai_summary": "Asynchronous on-policy distillation is stabilized by using live baselines in the advantage rather than rebuilding KV caches, allowing faster training that matches synchronous distillation.",
     "ai_keywords": [
      "asynchronous on-policy distillation",
@@ -304,13 +356,14 @@
      "synchronous distillation",
      "64k-context agents"
     ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash"
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 0
    },
    "publishedAt": "2026-12-25T19:00:00.000Z",
    "title": "LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation",
    "summary": "Asynchronous on-policy distillation removes the straggler waits of training a student model on its own rollouts with teacher feedback, but stale rollouts destabilize reverse-KL learning. Across 60 math runs and 64k-context multi-turn agents using one teacher score per token, we compare keeping the student probability live inside the advantage against rebuilding rollout KV caches after weight updates. We show that the advantage baseline, not the KV cache, governs stability. Blending the stale rollout baseline (α=0) with the live trainer baseline (α=1) yields an exact gradient decomposition: any α<1 repels the student from the sampling policy, while α>1 adds a stabilizing anchor toward it. Off-policy drift drops 569times across α=1 on non-thinking math (stabilizing by α=0.5 on thinking math), whereas stale baselines cause delayed oscillation and heavy length truncation. Rebuilding KV caches gives no reliable gain at α=1 and fails to prevent instability or truncation bloat at α=0. Retaining KV caches with live baselines (α=1.0 on agents; α=1.25 on math at LR=10^{-6}, shifting toward α=2.0 at 10^{-5}) matches synchronous distillation while running 2.19times--2.25times faster on math and 6.06times--6.31times faster on 64k agents.",
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.42984.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "646af200ca17a49700e94aa1",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/646af200ca17a49700e94aa1/7nqby5QEtLktCMrBCqwuo.jpeg",
@@ -742,7 +795,7 @@
      "name": "jbai0318"
     },
     "summary": "An executable world model is a program that simulates how an environment responds to actions, so that a planner can use it to act. We train small open models to write such programs from a short log of random play, but standard fine-tuning and reinforcement learning fall short for three reasons. First, exact replay of the log favors shortcut programs that ignore rare interactions such as picking up a key. Second, reinforcement learning improves the prediction of state changes but harms the prediction of rewards, which random play rarely reveals. Third, more accurate transition prediction does not mean better planning. We propose CodeWM-RL, which trains each part of the program with the signal that can teach it: a replay reward that weighs rare interactions equally, the fine-tuned model without RL for rewards, and selection by usefulness to the planner. With Qwen3.5-4B, CodeWM-RL raises held-out test success over fine-tuning from 36.3% to 44.2% and success across all 33 environments from 31.8% to 47.7%, more than doubling test-time search at equal budget. The gains carry over to Llama-3.1-8B and compound with reasoning on Qwen3.5-9B, which reaches 64.0% on the test set, matching or exceeding zero-shot DeepSeek-V3 671B, and 88.5% on nine unseen tasks.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b33c86cda3e410962723bb7",
     "projectPage": "https://huggingface.co/HKBU-KnowComp/CodeWM-RL",
     "githubRepo": "https://github.com/HKBU-KnowComp/CodeWM-RL",
@@ -851,7 +904,7 @@
      "name": "ChenjiaBai"
     },
     "summary": "Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations. In this report, we present γ_0, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand-object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation. γ_0 operates at three levels of abstraction. System 2 jointly predicts future egocentric video and interaction trajectories to indicate the high-level intent. Then System 1 generates the coordinated whole-body motion for humanoid robots that realize the anticipated interactions. The resulting motions are translated to low-level motor commands by System 0 via a high-frequency whole-body humanoid controller. Within a single denoising process, interaction-mediated asymmetric attention gives System 1 access to visual context only through the evolving interaction states of System 2. We train γ_0 on over 11,000 hours of egocentric manipulation demonstrations with varying levels of motion annotation. Extensive evaluations on LocoManiLab and HumanoidArena demonstrate the competitive performance of γ_0 across diverse humanoid loco-manipulation tasks, particularly those requiring sustained coordination between locomotion and object manipulation. In real-world experiments on the physical robot, γ_0 outperforms all evaluated baselines, demonstrating its ability to coordinate whole-body movements across successive interactions in everyday environments.",
-    "upvotes": 6,
+    "upvotes": 7,
     "discussionId": "6b33bc97da3e4109627239b0",
     "projectPage": "https://gamma0-robotics.github.io/",
     "githubRepo": "https://github.com/Gamma-Robot/Gamma-Zero",
@@ -1305,7 +1358,7 @@
      "name": "txiong23"
     },
     "summary": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc comparisons of sampled images, which provide limited supervision on specific failure modes. Meanwhile, recent methods that extract rubrics or synthesize negatives through natural language offer no direct check in the visual space. To address these limitations, we introduce Code2Pref, which uses visual code as an interface for constructing multimodal preference data. Building on SVG programs that render directly into images while exposing visual attributes as editable structure, Code2Pref derives executable constraints from a prompt, generates preference pairs through controlled edits of a program or constraint-based ranking of independent samples, and screens the pairs through code and visual checks. The code-level differences further supervise the reward model's reasoning during training. Experiments show that code-constructed preferences transfer to general visual domains: (1) as an evaluator, Code2Pref improves the overall accuracy of two VLM backbones across five preference benchmarks, outperforming counterparts trained on human preference data and matching or surpassing leading open-source generative reward models; and (2) as an RL reward, it consistently improves a diffusion model in text-to-image generation.",
-    "upvotes": 14,
+    "upvotes": 15,
     "discussionId": "6b33b6cbda3e410962723979",
     "projectPage": "https://tyxiong23.github.io/code2pref/",
     "ai_summary": "Code2Pref uses executable visual code constraints to construct multimodal preference data, improving reward model evaluation and reinforcement learning for text-to-image diffusion models.",
@@ -1591,7 +1644,7 @@
      "name": "xlim"
     },
     "summary": "In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole input needs long-context training and a growing KV cache, while a sliding window drops the text before it. We find that the target, which has already read the whole input, can read for the drafter with one group of its attention heads: from 4K to 1M tokens, this group attends mostly to the sentence that holds the answer while the target writes it. From this finding, we build LEND (learn near, borrow far), in which draft layers attend to the latest tokens and borrow the far context through frozen copies of these heads, which read the target's KV cache. LEND leaves the training of parallel drafters such as DFlash and DSpark unchanged: trained only with inputs of up to 4K tokens, they handle up to 1M tokens, over 200 times longer, with this one group as their only reader and a KV cache of fixed size. With Qwen3.5-4B, LendSpark (DSpark on LEND) averages 4.91 tokens accepted per step over 20 long-input sets from 32K to 1M tokens, against 1.87 for DSpark and 3.73 with long-context training; at about 1M, it still gets 3.97-4.31, against 1.18-1.62 for DSpark. In SGLang, it decodes 3.1-3.4x as fast as the target alone from 32K to 1M. Our code is available at https://github.com/TUDa-HWAI/LEND.",
-    "upvotes": 4,
+    "upvotes": 5,
     "discussionId": "6b338265d5aa86c45cb4e59e",
     "projectPage": "https://tuda-hwai.github.io/projects/LEND/",
     "githubRepo": "https://github.com/TUDa-HWAI/LEND",
@@ -1717,7 +1770,7 @@
      "verbalized uncertainty"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 14,
+    "githubStars": 17,
     "organization": {
      "_id": "638df552a11654155baca408",
      "name": "Intelligent-Systems",
@@ -1870,7 +1923,7 @@
      "PEFT LoRA"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 9,
+    "githubStars": 10,
     "organization": {
      "_id": "6ae9b32049292e93a0fbf253",
      "name": "SpeedAI-Lab",
@@ -2114,7 +2167,7 @@
      "name": "jasper0314-huang"
     },
     "summary": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation. In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Our method separates coordination from control through a shared predictive Brain and individual Action Experts. Given all robots' observations and a language instruction, the Brain learns a shared prediction of the collaborative future through alignment with future multi-view 3D features, and derives corresponding guidance for each Action Expert. The frozen Brain then guides independently adapted single-robot policies, enabling coordinated action while preserving their modularity. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.",
-    "upvotes": 30,
+    "upvotes": 31,
     "discussionId": "6b3376c0f99d1f6ed27c962a",
     "projectPage": "https://look-ahead-together.github.io/",
     "githubRepo": "https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally",
@@ -2134,7 +2187,7 @@
      "modular interface"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 1,
+    "githubStars": 5,
     "organization": {
      "_id": "6321b91b48b40e273b5a08e3",
      "name": "NTU",
@@ -2298,7 +2351,7 @@
      "name": "alexbene"
     },
     "summary": "Images of people interacting with objects are abundant, yet their 3D annotations are scarce and mostly limited to lab captures. Existing approaches to 3D human-object interaction reconstruction either train on these constrained datasets and fail to generalize, or rely on foundation models for initialization followed by typically costly per-image optimization. Our key idea is to trade clean labels and test-time optimization for large-scale noisy supervision. We automatically annotate 1.45M diverse in-the-wild interactions with off-the-shelf foundation models that reconstruct humans and objects independently, and align them through monocular depth estimates. Individually, these labels can be noisy; at scale, they enable training our model \"Crumble\", which jointly predicts whole-body human and object poses, along with an interaction distance field, from a single image. On the challenging Open3DHOI in-the-wild benchmark, it outperforms all optimization-based and initialization-free learning-based methods without any initialization or test-time optimization. We also show successful transfer results on the standard in-lab BEHAVE benchmark. Beyond reconstruction, probing Crumble's frozen features sets a new state of the art for dense 3D human contact estimation on the DAMON and 3DIR benchmarks, surpassing all specialized methods. Our data, code, and models will be publicly released on the project page: https://crumble.abenetatos.com.",
-    "upvotes": 6,
+    "upvotes": 7,
     "discussionId": "6b3377a2f99d1f6ed27c9631",
     "projectPage": "https://crumble.abenetatos.com/",
     "githubRepo": "https://github.com/alex-bene/crumble",
@@ -2318,7 +2371,7 @@
      "dense 3D human contact estimation"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 7,
+    "githubStars": 10,
     "organization": {
      "_id": "61cf7ca3a28489138caa7d76",
      "name": "IP-PARIS",
@@ -2344,6 +2397,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
+    "followerCount": 1,
     "isUserFollowing": false
    },
    "organization": {
@@ -2432,7 +2486,7 @@
      "answer accuracy"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 8,
+    "githubStars": 16,
     "organization": {
      "_id": "62d55f243bf5e059f7ca25ba",
      "name": "mmlab-ntu",
@@ -2707,7 +2761,7 @@
      "name": "HaoxingChen"
     },
     "summary": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced delegation such as search and computer-use agents, it decouples dialogue from background execution and information integration. To reduce latency, Thinker jointly optimizes autoregressive and block diffusion objectives in a shared backbone for self-speculative decoding, while Talker achieves ~10~ms first-frame latency with fine-grained control over prosody, emotion, dialects, and paralinguistics. LLaDA3.0-Live scores 94.3 on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark (600~ms interruption and 990~ms resumption latencies) and 53 on Full-Duplex-Bench v3, while surpassing GPT-Realtime-2 in streaming speech synthesis quality.",
-    "upvotes": 61,
+    "upvotes": 62,
     "discussionId": "6b3369e0f99d1f6ed27c95f5",
     "projectPage": "https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/",
     "githubRepo": "https://github.com/inclusionAI/LLaDA3.0-Live",
@@ -3719,7 +3773,7 @@
      "name": "ewrfcas"
     },
     "summary": "World generation requires high-quality novel views as well as persistent 3D reconstructions that preserve scene structure and texture detail at novel viewpoints. We present TerraWeld, which reconstructs persistent 3D Gaussian scenes from sparse generated panoramas by first building a geometric scaffold and then welding visual details into it one location at a time. We refine geometry predicted by a camera-conditioned feed-forward 3D reconstruction model through patch-wise depth alignment (TerraAlign) to reduce cross-view surface separation and establish a coherent scene scaffold. A tailored feed-forward Gaussian predictor (TerraInit) then initializes scene attributes to improve rendering at novel viewpoints while preserving the recovered geometry. For scene refinement, our location-wise scene-welding strategy (3D Spot-Welding) samples scene locations one at a time. At each location, we render directional views spanning the surroundings and restore them with a single-step, reference-conditioned diffusion transformer (TerraFix). We keep the restored targets fixed and perform multiple Gaussian updates to consolidate local texture details before moving on. Experiments on 50 scenes show higher mean visual-quality and aesthetic scores and lower mean tracking and flow-cycle errors than the compared reconstruction baselines. Ablation studies support the roles of depth alignment and learned initialization, while target reuse reduces restoration calls relative to per-step refresh. Project page: https://ealicesora.github.io/TerraWeld/",
-    "upvotes": 24,
+    "upvotes": 25,
     "discussionId": "6b3324faf99d1f6ed27c920d",
     "projectPage": "https://ealicesora.github.io/TerraWeld/",
     "organization": {
@@ -4629,7 +4683,7 @@
      "autoregressive models"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 54,
+    "githubStars": 55,
     "organization": {
      "_id": "68c31b73853b3c7764fa1054",
      "name": "Rhine-AI",
@@ -5569,142 +5623,6 @@
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/67467b5979406f42a14517e9/XkebfHCVngT9o82kTAVAV.png"
    },
    "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.34357",
-    "authors": [
-     {
-      "_id": "6b31da0bf90a61e7fbe04360",
-      "name": "Chengxiang Huang",
-      "hidden": false
-     },
-     {
-      "_id": "6b31da0bf90a61e7fbe04361",
-      "user": {
-       "_id": "66f3800367e707182cfabc92",
-       "avatarUrl": "/avatars/66f3800367e707182cfabc92.svg",
-       "isPro": false,
-       "fullname": "Haopeng Zhang",
-       "user": "espen123",
-       "type": "user",
-       "name": "espen123"
-      },
-      "name": "Haopeng Zhang",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-28T08:45:04.145Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b31da0bf90a61e7fbe04362",
-      "user": {
-       "_id": "661de9defdbc9c247f159d15",
-       "avatarUrl": "/avatars/661de9defdbc9c247f159d15.svg",
-       "isPro": false,
-       "fullname": "Rui Dai",
-       "user": "DerryD",
-       "type": "user",
-       "name": "DerryD"
-      },
-      "name": "Rui Dai",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-28T08:45:04.138Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b31da0bf90a61e7fbe04363",
-      "name": "Kaikui Liu",
-      "hidden": false
-     },
-     {
-      "_id": "6b31da0bf90a61e7fbe04364",
-      "name": "Xiangxiang Chu",
-      "hidden": false
-     },
-     {
-      "_id": "6b31da0bf90a61e7fbe04365",
-      "name": "Piotr Koniusz",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/66f3800367e707182cfabc92/Ja5EcxGduFD8FbInPL65Y.mp4"
-    ],
-    "publishedAt": "2026-12-21T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-28T00:00:00.000Z",
-    "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
-    "submittedOnDailyBy": {
-     "_id": "66f3800367e707182cfabc92",
-     "avatarUrl": "/avatars/66f3800367e707182cfabc92.svg",
-     "isPro": false,
-     "fullname": "Haopeng Zhang",
-     "user": "espen123",
-     "type": "user",
-     "name": "espen123"
-    },
-    "summary": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate. We refer to this as implicit step decay: the angular step, i.e., the update norm relative to the weight norm, decays at a rate dictated by weight growth rather than by the learning-rate schedule. Based on this insight, we propose Angle-Scheduled Muon (ASM), which replaces implicit step decay with an explicit schedule. ASM keeps Muon's orthogonalized update direction and sets each update's length to a prescribed fraction of the current weight norm, so that every weight matrix follows the same angular-step schedule. Crucially, ASM is a drop-in modification of Muon that adds only norm computations, requiring no additional orthogonalization or gradient evaluations. Experiments on language modeling and image classification show that ASM consistently improves over Muon and recent Muon variants with limited overhead.",
-    "upvotes": 60,
-    "discussionId": "6b31da0bf90a61e7fbe04366",
-    "githubRepo": "https://github.com/AMAP-ML/ASM",
-    "githubRepoAddedBy": "user",
-    "ai_summary": "Angle-Scheduled Muon replaces Muon's implicit step decay with an explicit angular-step schedule that scales updates relative to current weight norms, improving language modeling and image classification with minimal overhead.",
-    "ai_keywords": [
-     "Muon",
-     "orthogonalized momentum",
-     "matrix update",
-     "learning rate",
-     "weight norms",
-     "update norms",
-     "implicit step decay",
-     "angular step",
-     "Angle-Scheduled Muon (ASM)",
-     "orthogonalized update direction",
-     "angular-step schedule",
-     "weight matrices",
-     "norm computations",
-     "orthogonalization",
-     "gradient evaluations",
-     "language modeling",
-     "image classification",
-     "Muon variants"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 64,
-    "organization": {
-     "_id": "67d11771890254196d3174e5",
-     "name": "GD-ML",
-     "fullname": "AMAP-ML",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/67d116c47be76de1a40873ca/s5ukAx9E36ZZIKvbpBRi4.png"
-    }
-   },
-   "publishedAt": "2026-12-20T19:00:00.000Z",
-   "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
-   "summary": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate. We refer to this as implicit step decay: the angular step, i.e., the update norm relative to the weight norm, decays at a rate dictated by weight growth rather than by the learning-rate schedule. Based on this insight, we propose Angle-Scheduled Muon (ASM), which replaces implicit step decay with an explicit schedule. ASM keeps Muon's orthogonalized update direction and sets each update's length to a prescribed fraction of the current weight norm, so that every weight matrix follows the same angular-step schedule. Crucially, ASM is a drop-in modification of Muon that adds only norm computations, requiring no additional orthogonalization or gradient evaluations. Experiments on language modeling and image classification show that ASM consistently improves over Muon and recent Muon variants with limited overhead.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/66f3800367e707182cfabc92/Ja5EcxGduFD8FbInPL65Y.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.34357.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "66f3800367e707182cfabc92",
-    "avatarUrl": "/avatars/66f3800367e707182cfabc92.svg",
-    "fullname": "Haopeng Zhang",
-    "name": "espen123",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 5,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "67d11771890254196d3174e5",
-    "name": "GD-ML",
-    "fullname": "AMAP-ML",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/67d116c47be76de1a40873ca/s5ukAx9E36ZZIKvbpBRi4.png"
-   },
-   "isAuthorParticipating": true
   }
  ]
 }
