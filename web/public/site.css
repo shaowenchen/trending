@@ -567,7 +567,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
  * A right-edge fade hints "there's more to the right". */
 @media (max-width: 1023px) {
   .board-index {
-    top: 52px; /* The header is still 52px in this range (54px only at ≤560px, see the rule below) */
+    top: 53px; /* header is 52px + 1px border in this range */
     padding: 6px 0;
   }
   .idx-groups {
@@ -614,7 +614,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Phones get one more font-size step (★ 2026-10-19 mobile adaptation: no longer pushing font size down — small screens need it enlarged to
    the readability floor. Index chips / units / tags rise to 12px+ at ≤560, and touch targets stay 28px+) */
 @media (max-width: 560px) {
-  .board-index { top: 54px; } /* Aligned with .header-inner's mobile breakpoint */
+  .board-index { top: 55px; } /* header is 54px + 1px border on phones */
   .idx-group-label { font-size: 11px; }
   .idx-chip { font-size: 12.5px; padding: 8px 8px; min-height: 28px; }
   .idx-chip .idx-ic { width: 14px; height: 14px; }
@@ -626,6 +626,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   }
   /* List row touch targets: on phones row height must not drop below 44px (Apple HIG minimum) */
   .card-list li { min-height: 44px; }
+  .card-list .li { min-height: 44px; }
 }
 
 /* ---------------- Panels ---------------- */
@@ -985,6 +986,27 @@ tbody tr:last-child td { border-bottom: 0; }
   .bar > i { width: var(--w, 0%); }
 }
 
+/* Tablet / iPad portrait rows: fill the 44px touch target even when the browser reports a fine pointer (e.g. iPad + trackpad). */
+@media (max-width: 1023px) {
+  .card-list li { min-height: 44px; }
+  .card-list .li { min-height: 44px; }
+}
+
+/* Touch devices (iPad / phones): keep tappable targets comfortable without bloating the visual layout.
+   - Index chips in the desktop-width iPad landscape sidebar get 36px height;
+   - Card rows fill their 44px touch feedback area (outer li already reserves 44px on phones, anchor = full row).
+   Use pointer: coarse so desktop mouse users keep the compact dense rows. */
+@media (pointer: coarse) {
+  .idx-chip { min-height: 36px; }
+  .site-nav .theme-btn { width: 40px; height: 40px; }
+  .site-nav .lang { height: 36px; }
+  .card-list li { min-height: 44px; }
+  .card-list .li { min-height: 44px; }
+}
+@media (min-width: 1024px) and (pointer: coarse) {
+  .idx-chip { font-size: 13.5px; padding: 8px 10px; min-height: 38px; }
+}
+
 /* Print: drop decoration and sticky positioning, keep only the data.
    Masonry makes no sense on paper (columns would split one board across two pages), so print returns to a single column. */
 @media print {
@@ -1219,6 +1241,7 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     mask-image: none;
     overflow-y: auto;
     max-height: min(62vh, 520px);
+    max-height: min(62dvh, 520px);
     flex-direction: column;
     gap: 10px;
     padding: 12px 14px 16px;
@@ -1312,14 +1335,21 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     box-shadow: 0 22px 48px rgba(0, 0, 0, .34);
-    overflow: visible;
-    max-height: none;
+    /* 2026-12-30 iPad/tablet: expanded list can be taller than a tablet/landscape viewport;
+       scroll inside the panel instead of pushing content off-screen. */
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    max-height: min(68vh, 520px);
+    max-height: min(68dvh, 520px);
   }
   .board-index.idx-open .idx-groups { display: flex; }
   .idx-group { flex-direction: column; align-items: flex-start; gap: 6px; flex: 1 1 44%; min-width: 0; }
   .idx-group-label { width: auto; padding-top: 0; font-size: 11.5px; }
-  .idx-group-items { gap: 4px 6px; }
-  .idx-chip { font-size: 12.5px; padding: 5px 9px; }
+  /* Restore wrapping for the expanded tablet index (the ≤1023 strip set nowrap for the old horizontal row) */
+  .idx-group-items { flex-wrap: wrap; overflow: visible; gap: 4px 6px; }
+  .idx-chip { font-size: 13px; padding: 7px 10px; min-height: 36px; }
 }
 
 /* ═══ 2026-10-19 daily view (#daily): the landing spot when **nothing is selected** ═══
@@ -1468,8 +1498,9 @@ a.li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     padding: 0 12px 0 0;
     /* Sticky + in-column scroll: on scroll the group list pins below the header, and what exceeds the viewport scrolls within the column */
     position: sticky;
-    top: 52px;
-    max-height: calc(100vh - 52px - 24px);
+    top: 53px;
+    max-height: calc(100vh - 53px - 24px);
+    max-height: calc(100dvh - 53px - 24px);
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;

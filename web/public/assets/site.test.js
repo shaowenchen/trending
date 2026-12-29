@@ -733,6 +733,15 @@ await test('★ 每榜更新时间行：site.css 提供 .board-updated（右对�
   assert.ok(!css.includes('.list-note'), '旧 .list-note 底部行样式应随退役一起删掉');
 });
 
+await test('★ 移动端/iPad 适配：平板展开索引换行 + 内部滚动，触控行高 44px，手机索引 dvh 上限', async () => {
+  const css = await distRead('site.css');
+  assert.match(css, /\.idx-group-items\s*\{[^}]*flex-wrap:\s*wrap/, '平板展开索引的 chips 必须恢复换行（避免整页横向溢出）');
+  assert.match(css, /overflow-y:\s*auto;\s*-webkit-overflow-scrolling:\s*touch;[\s\S]*?max-height:\s*min\(68dvh,\s*520px\)/, '平板展开索引需独立滚动并限制高度');
+  assert.match(css, /max-height:\s*min\(62dvh,\s*520px\)/, '手机展开索引需用 dvh 限高');
+  assert.match(css, /\.card-list \.li\s*\{\s*min-height:\s*44px/, '触控设备列表行需达到 44px 点击高度');
+  assert.match(css, /\.idx-chip\s*\{[^}]*min-height:\s*36px/, '平板/iPad 索引 chip 需放大触控高度');
+});
+
 await test('★ 构建拒绝把产物目录设成仓库根或其祖先（否则会删掉源码）', () => {
   const root = path.resolve('/repo');
   assert.equal(assertSafeOutDir('/repo/dist', root), path.resolve('/repo/dist'));

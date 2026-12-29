@@ -1984,8 +1984,8 @@ function mountHnPanel(id, cacheKey, snapUrl) {
   };
 }
 
-const loadHnTop = () => mountHnPanel('hnTop', 'hn-top', HN_TOP_SNAP_URL);
-const loadHnAI = () => mountHnPanel('hnAI', 'hn-ai', HN_AI_SNAP_URL);
+const loadHnTop = mountHnPanel('hnTop', 'hn-top', HN_TOP_SNAP_URL);
+const loadHnAI = mountHnPanel('hnAI', 'hn-ai', HN_AI_SNAP_URL);
 
 /**
  * Wiki snapshot → panel rows. The snapshot is split into blocks by language (`sources`), one block per language.

@@ -1376,3 +1376,14 @@ owner 提供 HN Firebase API / hnrss / Reddit RSS 清单，要求评估能否接
   `hnrss.org/newest?q=AI+OR+LLM+OR+Agent&count=30`（30 条，3 次重试，旧快照兜底），写 `hn-ai.json`；
   挂 `snap:hn-ai`（slow/all）、发布白名单、面板复用 `mountHnPanel`/`flattenHnTop`。
 - Reddit RSS 本机与 GitHub Actions 探针（临时分支已删）均 404/429/403/超时，旧版/JSON/代理也不通 → 不接入，记录在 docs §11。
+
+## 2026-12-30 · 移动端 / iPad 适配
+
+- 修复 iPad / 平板（561–1023px）展开索引仍沿用横向 `nowrap` 导致整页横向溢出的问题（实测 `docScrollW` 从 2337px 降回视口宽度）：
+  平板展开态 `.idx-group-items` 恢复换行、`.board-index .idx-groups` 限高 `min(68dvh, 520px)` + 内部纵向滚动；
+  手机展开索引增加 `dvh` 上限（兼容 iOS Safari 动态地址栏）。
+- 触控适配：列表行 `.card-list .li` 实测 44px 点击高度；平板/iPad 索引 chip 36px（≥1024 粗指针 38px）；
+  页头主题按钮 40px、语言切换 35px；sticky 偏移与 1px header 边框对齐；桌面左侧索引 sticky 高度改用 `dvh`。
+- 同步修复上一轮 HN 面板重构的 loader 返回值问题（`mountHnPanel` 直接返回 async loader），`hnTop` / `hnAI` 恢复渲染。
+- 实测 viewport 320/360/390/844（横屏）/768/820/1024/1180：无横向溢出；索引展开在手机/平板内部滚动；
+  全部 52 个面板在 390/768/1024 下无内容溢出。测试与构建通过。
