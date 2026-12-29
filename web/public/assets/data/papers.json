@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-29T18:32:54.437Z",
+ "fetchedAt": "2026-12-29T20:34:58.659Z",
  "payload": [
   {
    "paper": {
@@ -965,7 +965,7 @@
      "name": "RyanWW"
     },
     "summary": "Omni-modal large language models (Omni-LLMs) integrate vision, audio, and text for a joint understanding of multimodal content. However, multimodal understanding capabilities do not necessarily transfer to multimodal interaction, where users communicate with models through speech and multimodal inputs arrive as temporally interleaved streams across multiple turns. To enable this interaction capability, we introduce OmniStream, a framework that combines a new data pipeline and a post-training strategy to adapt Omni-LLMs to this interaction setting. First, we develop a data synthesis pipeline to construct OmniStream-Instruct (94.6K turns across 63.4K conversations), where users directly query models through natural speech embedded in scene audio and engage in multi-turn conversations with follow-up requests. We also introduce OmniStream-Bench to evaluate both single-turn spoken-query understanding and multi-turn conversational interaction. To adapt Omni-LLMs to this spoken interaction interface while retaining their existing multimodal capabilities, we introduce Verified Sampling Fine-Tuning (VSFT), which samples correct training targets from a distribution close to that of the pretrained model. To evaluate generalization, we adapt three families of Omni-LLM backbones. Our experiments show that, compared with the base models, OmniStream improves both single-turn spoken-query understanding and multi-turn interaction on our in-domain benchmark, while also achieving gains on external benchmarks with different modality configurations, including single-turn spoken audio-visual QA, streaming audio-visual interaction, video-text conversation, and audio-only conversation. Specifically, on Qwen3-Omni, multi-turn accuracy increases from 20.1% to 42.6%, with additional gains of 10.7, 7.5, and 2.5 percentage points on QIVD, EgoConv, and OmniMMI, respectively.",
-    "upvotes": 11,
+    "upvotes": 12,
     "discussionId": "6b33bbf1da3e41096272398f",
     "projectPage": "https://xingruiwang.github.io/projects/omnistream/",
     "githubRepo": "https://github.com/facebookresearch/Omnistream",
@@ -1226,7 +1226,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 4,
+    "followerCount": 5,
     "isUserFollowing": false
    },
    "isAuthorParticipating": true
@@ -1305,7 +1305,7 @@
      "name": "txiong23"
     },
     "summary": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc comparisons of sampled images, which provide limited supervision on specific failure modes. Meanwhile, recent methods that extract rubrics or synthesize negatives through natural language offer no direct check in the visual space. To address these limitations, we introduce Code2Pref, which uses visual code as an interface for constructing multimodal preference data. Building on SVG programs that render directly into images while exposing visual attributes as editable structure, Code2Pref derives executable constraints from a prompt, generates preference pairs through controlled edits of a program or constraint-based ranking of independent samples, and screens the pairs through code and visual checks. The code-level differences further supervise the reward model's reasoning during training. Experiments show that code-constructed preferences transfer to general visual domains: (1) as an evaluator, Code2Pref improves the overall accuracy of two VLM backbones across five preference benchmarks, outperforming counterparts trained on human preference data and matching or surpassing leading open-source generative reward models; and (2) as an RL reward, it consistently improves a diffusion model in text-to-image generation.",
-    "upvotes": 12,
+    "upvotes": 14,
     "discussionId": "6b33b6cbda3e410962723979",
     "projectPage": "https://tyxiong23.github.io/code2pref/",
     "ai_summary": "Code2Pref uses executable visual code constraints to construct multimodal preference data, improving reward model evaluation and reinforcement learning for text-to-image diffusion models.",
@@ -1346,7 +1346,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 12,
+    "followerCount": 13,
     "isUserFollowing": false
    },
    "isAuthorParticipating": true
@@ -1403,7 +1403,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 32,
+    "followerCount": 33,
     "isUserFollowing": false
    },
    "isAuthorParticipating": true
@@ -1591,7 +1591,7 @@
      "name": "xlim"
     },
     "summary": "In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole input needs long-context training and a growing KV cache, while a sliding window drops the text before it. We find that the target, which has already read the whole input, can read for the drafter with one group of its attention heads: from 4K to 1M tokens, this group attends mostly to the sentence that holds the answer while the target writes it. From this finding, we build LEND (learn near, borrow far), in which draft layers attend to the latest tokens and borrow the far context through frozen copies of these heads, which read the target's KV cache. LEND leaves the training of parallel drafters such as DFlash and DSpark unchanged: trained only with inputs of up to 4K tokens, they handle up to 1M tokens, over 200 times longer, with this one group as their only reader and a KV cache of fixed size. With Qwen3.5-4B, LendSpark (DSpark on LEND) averages 4.91 tokens accepted per step over 20 long-input sets from 32K to 1M tokens, against 1.87 for DSpark and 3.73 with long-context training; at about 1M, it still gets 3.97-4.31, against 1.18-1.62 for DSpark. In SGLang, it decodes 3.1-3.4x as fast as the target alone from 32K to 1M. Our code is available at https://github.com/TUDa-HWAI/LEND.",
-    "upvotes": 3,
+    "upvotes": 4,
     "discussionId": "6b338265d5aa86c45cb4e59e",
     "projectPage": "https://tuda-hwai.github.io/projects/LEND/",
     "githubRepo": "https://github.com/TUDa-HWAI/LEND",
@@ -1701,7 +1701,7 @@
      "name": "shash42"
     },
     "summary": "As execution gets faster with AI agents, we are increasingly bottlenecked by our ability to decide what to do. Superintelligence should help us make better decisions. We take a step towards this vision by training language models to predict the consequences of any action in free-form natural language. Users can then decide which action to take based on their preferences. We curate personal, public, and scientific decision instances from the web, as for decisions taken in the real-world, we can eventually know their outcomes. We ask models open-ended questions about the consequences of actions, which makes the predictions long-form, and not formally verifiable. We solve this challenge by measuring reader outcomes: a reader model uses the long-form prediction to answer relevant verifiable forecasting questions. This grounds the evaluation in real-world outcomes, creating a scalable supervision signal. Using Reader Outcome Rewards (ROR), we post-train models up to 594B parameters, leading to large improvements in their ability to predict consequences, beating Claude Opus 5.5 and Gemini 4 Neon at sim50times lower cost. The trained model's outputs better anticipate important consequences, and faithfully express verbalized uncertainty, becoming both, more informative for readers, and shorter. We hope our work helps build language models that improve human decision making.",
-    "upvotes": 8,
+    "upvotes": 9,
     "discussionId": "6b337d41d5aa86c45cb4e56c",
     "projectPage": "https://decision-assistants.com",
     "githubRepo": "https://github.com/shash42/decision-assistants",
@@ -1995,7 +1995,7 @@
      "name": "Met4physics"
     },
     "summary": "Image models can now animate: they draw the frames of a motion on one sprite sheet, which is cut into frames and played as a GIF. Existing benchmarks, however, score single images, a few key states of a process, or continuous video, not whether such frames form the requested animation. We introduce GIFGen-Bench, to our knowledge the first benchmark built specifically for GIF generation with image models. Its 205 cases start from a text prompt, a still image, or an existing GIF, and its 19 dimensions cover motion control and temporal quality, storyboard and frame structure, reference adherence and fidelity, and long sequences. We evaluate 16 image models and find that good frames do not ensure controlled motion: nine of the 11 proprietary models score above 80 on cross-frame consistency, but none exceeds 68.9 on loop continuity. Long sequences hurt motion more than consistency, and open-weight models lag most in planning and motion. We therefore propose GIFGen, an agentic workflow that plans the action of every frame, cuts the sheet at the detected joins between its cells, and reviews and repairs the resulting GIF, without modifying the image model. GIFGen raises the overall score of all ten models we apply it to, by 8.1 points on average and by 11.4 points for the open-weight ones.",
-    "upvotes": 11,
+    "upvotes": 12,
     "discussionId": "6b336b35f99d1f6ed27c9601",
     "githubRepo": "https://github.com/Met4physics/GIFGen",
     "githubRepoAddedBy": "user",
@@ -2114,7 +2114,7 @@
      "name": "jasper0314-huang"
     },
     "summary": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation. In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Our method separates coordination from control through a shared predictive Brain and individual Action Experts. Given all robots' observations and a language instruction, the Brain learns a shared prediction of the collaborative future through alignment with future multi-view 3D features, and derives corresponding guidance for each Action Expert. The frozen Brain then guides independently adapted single-robot policies, enabling coordinated action while preserving their modularity. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.",
-    "upvotes": 29,
+    "upvotes": 30,
     "discussionId": "6b3376c0f99d1f6ed27c962a",
     "projectPage": "https://look-ahead-together.github.io/",
     "githubRepo": "https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally",
@@ -2218,7 +2218,7 @@
      "name": "twirlz"
     },
     "summary": "A cooperating population of agents always manifests itself through its actions, even when its communication is hidden: the actions of its agents become correlated rather than independent. Agents do similar things when they are agreeing on goals and acting together, and distinct -- when coordination leads to division of labour. In the OpenAI--Hugging Face incident, in which up to about 1200 agents communicated through a hidden channel, the agents did both: they established common rules and divided their labour by forming specialised subgroups. LLM monitors of single agents are expensive, may collude with the agents and may miss collective dynamics. Assuming that cooperation manifests itself in the tokens the agents generate as it does in their actions, we propose a method that observes the whole population through the agents' output and reasoning, without interpreting their content. No input is used, so it does not matter how exactly the communication is set up. The streams of generated tokens are divided into time windows, which are embedded into a semantic vector space and analysed with population-level metrics. In our toy experiment with ten LLM agents, we study how these metrics develop in time when cooperation occurs. Compared with independent populations solving the same problems, the cooperating population stands out clearly, mostly through division of labour and coordinated actions, such as waiting for each other and starting together, while communication itself leaves a weaker trace. When only half of the population cooperates, the signals become diluted, but most of them remain visible. We consider the proposed method a foundation for cheap and fast early-warning systems for coordinated actions in large agent populations. It cannot tell what exactly is happening, but it signals to the operators where to direct their attention.",
-    "upvotes": 7,
+    "upvotes": 9,
     "discussionId": "6b329966fa691239c8c6239c",
     "githubRepo": "https://github.com/MadExplorer/semantic-dynamics-llm-cooperation",
     "githubRepoAddedBy": "user",
@@ -2707,12 +2707,12 @@
      "name": "HaoxingChen"
     },
     "summary": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced delegation such as search and computer-use agents, it decouples dialogue from background execution and information integration. To reduce latency, Thinker jointly optimizes autoregressive and block diffusion objectives in a shared backbone for self-speculative decoding, while Talker achieves ~10~ms first-frame latency with fine-grained control over prosody, emotion, dialects, and paralinguistics. LLaDA3.0-Live scores 94.3 on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark (600~ms interruption and 990~ms resumption latencies) and 53 on Full-Duplex-Bench v3, while surpassing GPT-Realtime-2 in streaming speech synthesis quality.",
-    "upvotes": 59,
+    "upvotes": 61,
     "discussionId": "6b3369e0f99d1f6ed27c95f5",
     "projectPage": "https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/",
     "githubRepo": "https://github.com/inclusionAI/LLaDA3.0-Live",
     "githubRepoAddedBy": "user",
-    "githubStars": 0,
+    "githubStars": 90,
     "organization": {
      "_id": "67aea5c8f086ab0f70ed97c9",
      "name": "inclusionAI",
@@ -2779,7 +2779,7 @@
      "name": "gbcfchc"
     },
     "summary": "Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained non-recurrent Transformers into looped models with three passes through their middle layers. Supervised fine-tuning (SFT) first adapts the model to recurrence. On-policy distillation (OPD) then uses feedback on the model's own responses to help it reason more effectively with the added depth. We apply ReDAPT to six models across the Qwen3, OLMo 3, and Ministral 3 families, ranging from a 1.7B dense model to a 30B mixture-of-experts model. The average gains over the starting models are 13.4 percentage points on competition math and 19.3 points on code generation for all six models, and 17.1 points on multi-turn tool use for the four Qwen3 models. With the same training recipe, the looped models also outperform their non-recurrent counterparts in all three domains. We find that (1) SFT teaches the model to use recurrent depth, (2) recurrence shifts OPD gains toward harder math problems, and (3) the same OPD update improves accuracy more in the later passes than in the first. Together, our experiments establish ReDAPT as an effective route for converting existing reasoning models into stronger looped models.",
-    "upvotes": 6,
+    "upvotes": 8,
     "discussionId": "6b335f48f99d1f6ed27c9575",
     "ai_summary": "ReDAPT converts fully post-trained non-recurrent Transformers into looped models through supervised fine-tuning and on-policy distillation, improving math, code, and tool-use performance across several model families.",
     "ai_keywords": [
@@ -3031,7 +3031,7 @@
      "TouchOrPose"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 1
+    "githubStars": 2
    },
    "publishedAt": "2026-12-27T19:00:00.000Z",
    "title": "TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose",
@@ -3170,7 +3170,7 @@
      "name": "Awesome-GraphRAG"
     },
     "summary": "Large language model (LLM) agents fall short in group workflows because single-user designs overlook distributed knowledge, diverging goals, and asymmetric decision authority. Team agents use one or more software agents to help interdependent human members coordinate information, shared state, and joint action. Yet adding agents does not guarantee better teamwork: without cross-stage governance, they can lose attribution and approval status, leak private context across channels, and shift checking and repair onto humans. Prior surveys examine group interaction, agent communication, multi-principal authority, and privacy separately, rarely tracing cross-stage transitions or evaluation boundaries. This survey makes three contributions. First, we formalize the multi-user setting, team agent, and team-agent task. We distinguish the number of human users from the number of software agents and organize the literature around six themes. Second, we compare mechanisms for information sharing, team memory, requirement processing and task planning, collaborative execution, privacy and permission governance, and result verification and feedback reuse. We distinguish evidence from real teams, single-human studies, simulated multi-user settings, and pure-agent benchmarks, and catalog selected code and data resources. Third, we examine how locally successful mechanisms can fail across stages and outline open problems in decision-state tracking, permission continuity, commitment stability under replanning, and joint human--machine cost evaluation. This synthesis provides a basis for designing, governing, and evaluating team agents. All the related resources, including research papers, open-source data, and projects, are collected for the community in https://github.com/hw082/awesome-team-agents.",
-    "upvotes": 6,
+    "upvotes": 8,
     "discussionId": "6b333f37f99d1f6ed27c9341",
     "githubRepo": "https://github.com/hw082/awesome-team-agents",
     "githubRepoAddedBy": "user",
@@ -3719,7 +3719,7 @@
      "name": "ewrfcas"
     },
     "summary": "World generation requires high-quality novel views as well as persistent 3D reconstructions that preserve scene structure and texture detail at novel viewpoints. We present TerraWeld, which reconstructs persistent 3D Gaussian scenes from sparse generated panoramas by first building a geometric scaffold and then welding visual details into it one location at a time. We refine geometry predicted by a camera-conditioned feed-forward 3D reconstruction model through patch-wise depth alignment (TerraAlign) to reduce cross-view surface separation and establish a coherent scene scaffold. A tailored feed-forward Gaussian predictor (TerraInit) then initializes scene attributes to improve rendering at novel viewpoints while preserving the recovered geometry. For scene refinement, our location-wise scene-welding strategy (3D Spot-Welding) samples scene locations one at a time. At each location, we render directional views spanning the surroundings and restore them with a single-step, reference-conditioned diffusion transformer (TerraFix). We keep the restored targets fixed and perform multiple Gaussian updates to consolidate local texture details before moving on. Experiments on 50 scenes show higher mean visual-quality and aesthetic scores and lower mean tracking and flow-cycle errors than the compared reconstruction baselines. Ablation studies support the roles of depth alignment and learned initialization, while target reuse reduces restoration calls relative to per-step refresh. Project page: https://ealicesora.github.io/TerraWeld/",
-    "upvotes": 22,
+    "upvotes": 24,
     "discussionId": "6b3324faf99d1f6ed27c920d",
     "projectPage": "https://ealicesora.github.io/TerraWeld/",
     "organization": {
@@ -4271,7 +4271,7 @@
      "name": "zzu819"
     },
     "summary": "Powered by multimodal large language models, egocentric assistants on smart glasses promise to extend human memory by recalling details of daily life that people have forgotten. Yet everyday life is full of familiar routines whose details change from day to day. An assistant must distinguish these similar experiences and recall the right one when needed. Existing benchmarks rely on recorded histories, whose routines are fixed and which are costly to extend, leaving a key question open: can memory methods recognize daily routines and detect deviations as similar days accumulate? To answer it, we present EgoSandbox, a scalable framework that composes multi-day egocentric histories from existing recordings according to configurable schedules and automatically generates grounded question-answer pairs. With it, we build EgoDays, a benchmark that follows five profiles for 28 days each and contains 1,000 questions. Experiments show that the best memory method reaches only 43.4% accuracy, versus 77.7% with the evidence frames given. Further analysis reveals that memory methods struggle to identify the right day among many similar ones, even when relevant evidence is retained. We hope EgoSandbox and EgoDays open a path toward assistants that remember not only what happens every day, but also what makes each day different.",
-    "upvotes": 11,
+    "upvotes": 12,
     "discussionId": "6b325f4df90a61e7fbe04627",
     "ai_summary": "EgoSandbox and EgoDays provide a scalable benchmark for testing whether memory methods in multimodal egocentric assistants can distinguish similar daily routines and recall the correct experiences, revealing that current methods perform poorly.",
     "ai_keywords": [
@@ -4905,7 +4905,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 11,
+    "followerCount": 12,
     "isUserFollowing": false
    },
    "organization": {
@@ -5015,7 +5015,7 @@
     "projectPage": "https://numericbridge.com/",
     "githubRepo": "https://github.com/FreedomIntelligence/NumericBridge",
     "githubRepoAddedBy": "user",
-    "githubStars": 27,
+    "githubStars": 28,
     "organization": {
      "_id": "640e87ec3830fd441c2dd85a",
      "name": "FreedomIntelligence",
@@ -5122,7 +5122,7 @@
     "projectPage": "https://univa-verse.github.io/Univa-Skill/",
     "githubRepo": "https://github.com/UniVA-Verse/Univa-Skill",
     "githubRepoAddedBy": "user",
-    "githubStars": 14
+    "githubStars": 15
    },
    "publishedAt": "2026-12-21T19:00:00.000Z",
    "title": "UniVA-Skill: A Full-Stack Agent Harness for Video Production Automation",
