@@ -1,8 +1,87 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2026-12-31T18:19:47.217Z",
+ "fetchedAt": "2026-12-31T21:22:15.872Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2612.47693",
+    "authors": [
+     {
+      "_id": "6b36a0a6d86ee6ddbc9d5f8a",
+      "name": "Daniel Sungho Jung",
+      "hidden": false
+     },
+     {
+      "_id": "6b36a0a6d86ee6ddbc9d5f8b",
+      "name": "Kyoung Mu Lee",
+      "hidden": false
+     }
+    ],
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "submittedOnDailyAt": "2026-12-31T00:00:00.000Z",
+    "title": "ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?",
+    "submittedOnDailyBy": {
+     "_id": "65601c6ee23401f82005e361",
+     "avatarUrl": "/avatars/65601c6ee23401f82005e361.svg",
+     "isPro": false,
+     "fullname": "Daniel Sungho Jung",
+     "user": "dqj5182",
+     "type": "user",
+     "name": "dqj5182"
+    },
+    "summary": "Hand pose estimation enables users to interact with wearable devices such as smart glasses through gestures. As more vision tasks run locally on these devices, the storage available to each task becomes limited. While compact networks reduce the number of learned parameters, the space required to decode the weights and compute a prediction can itself account for a substantial fraction of a small model. We propose ByteHand, a method for 2D hand pose estimation from a single 64 X 64 RGB hand image. ByteHand predicts 21 joint locations under a shared storage budget for code and weights. To represent many hand orientations with few parameters, we reuse each appearance filter across rotations and reflections through circular correlation. We then score fingers individually and refine joint locations in local bone coordinates. On FreiHAND, PCK@0.1 measures the percentage of joints localized within 10% of the crop width. ByteHand scores 33.07% in 1,017 bytes and 55.44% in 16,374 bytes.",
+    "upvotes": 0,
+    "discussionId": "6b36a0a6d86ee6ddbc9d5f8c",
+    "projectPage": "https://bytehand-release.github.io/",
+    "githubRepo": "https://github.com/dqj5182/ByteHand_RELEASE",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "ByteHand estimates 2D hand joint locations from small RGB images while fitting code and weights within a shared byte budget, using rotation- and reflection-reused filters and local bone-coordinate refinement.",
+    "ai_keywords": [
+     "2D hand pose estimation",
+     "compact networks",
+     "circular correlation",
+     "appearance filter",
+     "joint locations",
+     "local bone coordinates",
+     "PCK@0.1",
+     "shared storage budget for code and weights",
+     "ByteHand"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 6,
+    "organization": {
+     "_id": "66d54dc8033492801db2bf5a",
+     "name": "SeoulNatlUniv",
+     "fullname": "Seoul National University",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/659ccc9d18897eb6594e897f/_-0BM-1UyM-d-lRiahFnf.png"
+    }
+   },
+   "publishedAt": "2026-12-29T19:00:00.000Z",
+   "title": "ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?",
+   "summary": "Hand pose estimation enables users to interact with wearable devices such as smart glasses through gestures. As more vision tasks run locally on these devices, the storage available to each task becomes limited. While compact networks reduce the number of learned parameters, the space required to decode the weights and compute a prediction can itself account for a substantial fraction of a small model. We propose ByteHand, a method for 2D hand pose estimation from a single 64 X 64 RGB hand image. ByteHand predicts 21 joint locations under a shared storage budget for code and weights. To represent many hand orientations with few parameters, we reuse each appearance filter across rotations and reflections through circular correlation. We then score fingers individually and refine joint locations in local bone coordinates. On FreiHAND, PCK@0.1 measures the percentage of joints localized within 10% of the crop width. ByteHand scores 33.07% in 1,017 bytes and 55.44% in 16,374 bytes.",
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.47693.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "65601c6ee23401f82005e361",
+    "avatarUrl": "/avatars/65601c6ee23401f82005e361.svg",
+    "fullname": "Daniel Sungho Jung",
+    "name": "dqj5182",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "66d54dc8033492801db2bf5a",
+    "name": "SeoulNatlUniv",
+    "fullname": "Seoul National University",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/659ccc9d18897eb6594e897f/_-0BM-1UyM-d-lRiahFnf.png"
+   },
+   "isAuthorParticipating": false
+  },
   {
    "paper": {
     "id": "2612.49042",
@@ -55,7 +134,8 @@
      "fixed answer rates",
      "user simulator"
     ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash"
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 0
    },
    "publishedAt": "2026-12-29T19:00:00.000Z",
    "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
@@ -1063,7 +1143,7 @@
      "name": "ahmedehabb"
     },
     "summary": "Recent work on Weight-Space Programming (WSP) asks frontier LLMs to read, edit, or write neural network weights directly as if they were code. Because this relies on closed-source models iterating over repeated rollouts, the process is opaque, expensive, and carries no formal guarantees. We introduce wsp-compiler, an open-source framework for deterministic weight-space programming that separates writing readable Python logic from generating PyTorch weights, using neither gradient descent nor LLM-written floats. From a compilation perspective, the main WSP tasks reduce to simple deterministic operations: splicing, fingerprinting, AST lowering, and pruning. On eight WeightBench tasks, wsp-compiler reaches a 0.962 mean score with zero interference and zero forward passes, outperforming frontier LLM baselines, while matching or exceeding prior baselines across six control and game benchmarks. Beyond existing benchmarks, the compiler produces formally verified looped Transformers (including exact A* search, plain Python programs, and a 3-layer RISC CPU) whose compiled FFN rules can be symbolically decompiled back into readable form. It further bridges compilation with gradient-based learning in both directions: backpropagating through frozen compiled planners so a small vision network learns obstacles and terrain without terrain labels, and compiling nonlinear backpropagation with momentum itself into a frozen Transformer's forward pass. Finally, extending splicing to a pretrained LLM (Qwen2.5-0.5B) yields a single-neuron safety LoRA that refuses 99% of unseen biosecurity prompts while leaving normal text generation intact.",
-    "upvotes": 2,
+    "upvotes": 4,
     "discussionId": "6b34e3adb5ef14026370092b",
     "projectPage": "https://ahmedehabb.github.io/blog/2026/weight-space-programming-as-compilation/",
     "githubRepo": "https://github.com/ahmedehabb/wsp-compiler",
@@ -2048,7 +2128,7 @@
      "quality-compute-parameter trade-off"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 1,
+    "githubStars": 4,
     "organization": {
      "_id": "6475760c33192631bad2bb38",
      "name": "kaist-ai",
@@ -2314,7 +2394,7 @@
      "name": "zhixiangwei"
     },
     "summary": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone. Large language models are increasingly asked not only to answer questions but to operate computers, and existing efforts follow two routes: CLI-oriented agents act through shells, scripts, and command-line tools, whereas GUI-oriented agents perceive the screen and act with a mouse and keyboard. We pursue the GUI route because it requires nothing beyond the interface software already offers to humans, while placing the agent on a shared screen that the user can watch, interrupt, and correct. Open models, however, still trail closed systems under GUI-only control, and their strongest published results often rely on shells or application APIs, which leaves open how far the screen alone can take an open model. We build tasks whose outcome a program can check, and apply supervised fine-tuning to selected turns of verified demonstrations, progressing from short to long contexts. We train on live desktops with reinforcement learning and use prefix trees to assign credit to individual turns. One harness drives data collection, training, and evaluation through the same interaction loop. Under GUI-only evaluation, Youtu-VL-GUI delivers competitive performance across all three desktop platforms while activating a small fraction of the parameters used by the strongest open-source agents. On macOS, it leads the open-source models in our comparison with scores of 75.0% on MacAgentBench and 89.6% on MacArena. On Ubuntu, it records the strongest GUI-only score in that comparison on the long-horizon workflows of OSWorld2.1 (56.1%), and on Windows it reaches 67.5% on Windows Agent Arena, remaining competitive with open-source models an order of magnitude larger.",
-    "upvotes": 41,
+    "upvotes": 42,
     "discussionId": "6b3606eac2d31692f7a7169c",
     "projectPage": "https://tencentcloudadp.github.io/youtu-vl/",
     "organization": {
@@ -2447,7 +2527,7 @@
     "projectPage": "https://noeflandre.github.io/PAMPA/",
     "githubRepo": "https://github.com/NoeFlandre/PAMPA",
     "githubRepoAddedBy": "user",
-    "githubStars": 0,
+    "githubStars": 2,
     "organization": {
      "_id": "65c38a0b3da1c95279966f18",
      "name": "INRIA",
@@ -2645,12 +2725,12 @@
      "name": "Gnonymous"
     },
     "summary": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass. Second, we distill a slow teacher's pre-action hidden state into the fast action slot so the fast policy can act without generating a rationale. Third, fast-slow collaboration routes difficult steps to the frozen model to act and leave a short plan for subsequent fast steps. SkyCUA reduces response times on reactive tasks and in real-time games. Across desktop, web, and mobile web tasks, it consistently reduces inference time and outperforms native reasoning on most multi-step benchmarks.",
-    "upvotes": 47,
+    "upvotes": 49,
     "discussionId": "6b35f601c2d31692f7a715e3",
     "projectPage": "https://accio-org.github.io/SkyCUA",
     "githubRepo": "https://github.com/Accio-org/SkyCUA",
     "githubRepoAddedBy": "user",
-    "githubStars": 2,
+    "githubStars": 78,
     "organization": {
      "_id": "6982f8fe311b04f7b114ec7b",
      "name": "Accio-Lab",
@@ -2770,7 +2850,7 @@
     "projectPage": "https://cinelong.github.io/project",
     "githubRepo": "https://github.com/onevfall/CineLong",
     "githubRepoAddedBy": "user",
-    "githubStars": 4
+    "githubStars": 8
    },
    "publishedAt": "2026-12-29T19:00:00.000Z",
    "title": "CineLong: Consistent Long-Horizon Multi-Shot Audio-Visual Generation",
@@ -2940,7 +3020,7 @@
      "name": "lastdefiance20"
     },
     "summary": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act. It remembers evidence that is no longer visible, infers rules from the outcomes of its actions and controls the robot through Adaptive Keypose, a text-based action representation that specifies how to move and when to request feedback. Our data engine provides supervision for all three abilities by recording what an expert observes, remembers and decides throughout each demonstration. After just 401 H200 GPU-hours of supervised robot training on 26K simulated demonstrations, a single checkpoint achieves 93.1% success on RoboMME, scores 33.8 on the Mind2Act World Clean validation split and reaches 71.5% success on LIBERO-PRO. WoRV-0 uses about 1/82 of the robot training GPU-hours and 1/84 of the model time per LIBERO-PRO episode reported for PEAR. Our model weights, code, and data are available at https://worv-ai.github.io/worv-0",
-    "upvotes": 105,
+    "upvotes": 106,
     "discussionId": "6b34894e8e2cc5e7eac0b2e0",
     "projectPage": "https://worv-ai.github.io/worv-0/",
     "githubRepo": "https://github.com/worv-ai/WoRV-0",
@@ -2963,7 +3043,7 @@
      "PEAR"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 1,
+    "githubStars": 9,
     "organization": {
      "_id": "6aba5299d8c38674dbcb83bc",
      "name": "worv-ai",
@@ -3082,7 +3162,7 @@
      "camera consistency"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 6
+    "githubStars": 9
    },
    "publishedAt": "2026-12-29T19:00:00.000Z",
    "title": "Learning Motion Correspondence for Generative Line-Art Inbetweening",
@@ -3611,7 +3691,7 @@
      "name": "wang-jiahao"
     },
     "summary": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice. To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models. Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging. Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source.",
-    "upvotes": 92,
+    "upvotes": 93,
     "discussionId": "6b35e666c2d31692f7a714db",
     "projectPage": "https://nju-link.github.io/OmniALE/",
     "githubRepo": "https://github.com/NJU-LINK/OmniALE",
@@ -3893,7 +3973,7 @@
      "name": "kishanpb"
     },
     "summary": "Multi-turn reasoning agents must coordinate information gathering and action execution to complete a task. Learning from their own interactions requires preserving episode-level feedback across long histories that mix policy actions with environment observations. We introduce Multi-Turn FlowBalance and Multi-Turn FlowRL for outcome-grounded self-improvement. Both methods score only policy actions against a frozen reference, construct targets from complete episodes of the same task, and carry those targets into training segments through fixed group offsets and action-token weights. FlowRL uses terminal outcomes alone; FlowBalance adds guidance held fixed during each update. On finite interaction trees with fixed dynamics and terminal scores, we prove an exact improvement identity for the ideal outcome-only target, bound outcome degradation quadratically in residual guidance misalignment, and quantify the effects of episode segmentation. Across eight ALFWorld and AppWorld model--environment settings, a flow method leads every comparison with matched training budgets. FlowRL improves task success over group relative policy optimization (GRPO) by up to 4.69 percentage points on ALFWorld and 5.91 points on AppWorld. FlowBalance also improves on GRPO in AppWorld settings where competing baselines collapse. Focused behavioral studies show fewer state revisits with action-score normalization, successful completion of workflows left unfinished by baselines, and lower interaction cost. Together, these results support learning complete reasoning and execution strategies from agents' own outcomes.",
-    "upvotes": 7,
+    "upvotes": 8,
     "discussionId": "6b35e5e4c2d31692f7a714c0",
     "organization": {
      "_id": "6645f953c39288df638dbdd5",
@@ -3917,7 +3997,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 2,
+    "followerCount": 3,
     "isUserFollowing": false
    },
    "organization": {
@@ -4193,7 +4273,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/67247adb73d1eb17b6bfd27c/hlbd5-8MfQlahpvq7T4UE.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.45939.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "67247adb73d1eb17b6bfd27c",
     "avatarUrl": "/avatars/67247adb73d1eb17b6bfd27c.svg",
@@ -4778,7 +4858,7 @@
      "name": "kanguyen-vn"
     },
     "summary": "Reference-guided image completion uses auxiliary views of a scene to reconstruct missing image content faithfully. Existing approaches often require per-scene optimization, pairwise alignment, or a fixed number of reference images, limiting their flexibility and practical use. We introduce WEAVE, a feed-forward framework that supports variable numbers of references without per-scene fine-tuning. WEAVE uses camera poses and depths predicted by a strong frozen geometry model to reproject each reference into the target view. These projections form two complementary conditioning inputs: a merged query warp (Q-Warp) providing a target-aligned estimate, and separate reference warps (R-Warps) retaining view-specific details and disagreements that merging would discard. WEAVE combines these inputs with the original references to resolve cross-view discrepancies and synthesize the missing content. Experiments on MegaDepth and RealBench show consistent improvements with both MM-DiT and U-Net backbones. WEAVE achieves state-of-the-art reconstruction performance on both benchmarks, outperforming scene-finetuned methods on RealBench without test-time optimization.",
-    "upvotes": 5,
+    "upvotes": 7,
     "discussionId": "6b332cc8f99d1f6ed27c9232",
     "projectPage": "https://plan-lab.github.io/weave/",
     "ai_summary": "WEAVE is a feed-forward reference-guided image completion framework that uses predicted camera poses and depths to form query and reference warps, enabling variable reference inputs and state-of-the-art reconstruction without per-scene optimization.",
@@ -4825,6 +4905,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
+    "followerCount": 1,
     "isUserFollowing": false
    },
    "organization": {
@@ -4907,7 +4988,7 @@
      "name": "merrick-lei"
     },
     "summary": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video's crude appearance. This makes it difficult to handcraft a general strategy for deciding what code should explicitly control, to what extent, and how to convey these constraints to the video model. Thus, we propose Reelvolve, a framework for recursively self-evolving code-video agents. Reelvolve extends the role of code from expressing creative intent for individual scenes to supporting controlled experiments on video generation and encoding evolvable production strategies shared across tasks. This allows the division of control between code and the video model to evolve with experience. Within a hierarchical program evolution space, the agent uses evidence from its own experiments to choose the granularity of its revisions. It can refine behavioral instructions, develop reusable tools, or restructure workflows to jointly improve scene construction and video conditioning. Through dual inheritance of programs and knowledge, Reelvolve preserves both validated production capabilities and insights gained during exploration. We further introduce CVRSI-Bench to evaluate recursive self-improvement in code-video agents. Experiments show that Reelvolve improves both spatiotemporal control and video quality through evolution. Its overall score exceeds that of the initial agent by 7.1% with MiniMax H3 and 6.0% with Seedance 2.5. Project page: https://reelvolve.github.io/",
-    "upvotes": 77,
+    "upvotes": 78,
     "discussionId": "6b3393ced5aa86c45cb4e696",
     "projectPage": "https://reelvolve.github.io/",
     "githubRepo": "https://github.com/merrick-lei/reelvolve",
@@ -4935,7 +5016,7 @@
      "Seedance 2.5"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 11,
+    "githubStars": 18,
     "organization": {
      "_id": "66543b6e420092799d2f625c",
      "name": "tencent",
@@ -5466,7 +5547,7 @@
      "name": "shantanuacharya"
     },
     "summary": "We present Dory2.0, a 4B-parameter looped language model whose accuracy improves with the number of loops per token. Dory2.0 is a hybrid model that combines Gated DeltaProduct and attention layers and applies a shared recurrent block one to four times, allowing a single checkpoint to serve multiple inference compute budgets without adding parameters. Its looping mechanism includes an adaptive-delta update that learns how far each token's hidden state moves in each loop, and loop conditioning that tells the recurrent block its position within the requested loop count. We also introduce depth distillation, a post-training stage in which the model at more loops serves as a teacher for itself at fewer loops, improving the average score at every loop count, with the largest gain at one loop. Across 13 benchmarks, increasing the loop count from one to four raises Dory2.0's average score from 43.3 to 58.6, on par with a model that has almost 9x as many total parameters, while reducing output length by 44%. To improve inference efficiency, we apply last-loop KV caching, which keeps attention KV memory at its one-loop size, and self-speculative decoding, which achieves up to 1.78x the decode throughput of standard four-loop decoding using the same checkpoint. We release Dory2.0 weights in BF16, NVFP4, and GGUF formats.",
-    "upvotes": 9,
+    "upvotes": 10,
     "discussionId": "6b35c6f7c2d31692f7a71118",
     "projectPage": "https://research.nvidia.com/labs/nemotron/dory2.0/",
     "ai_summary": "A 4B-parameter looped language model, Dory2.0, improves accuracy by reusing a shared recurrent block up to four times per token, with depth distillation and inference optimizations enabling performance comparable to much larger models.",
@@ -6018,117 +6099,6 @@
     "isMod": false,
     "followerCount": 4,
     "isUserFollowing": false
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.41708",
-    "authors": [
-     {
-      "_id": "6b337eccd5aa86c45cb4e574",
-      "user": {
-       "_id": "68e6e4230b984fe3f9ad87ac",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/68e6e4230b984fe3f9ad87ac/EsiakCNa3Wjq3Annhx7Vj.jpeg",
-       "isPro": false,
-       "fullname": "Furkan Yilmaz",
-       "user": "furkanyllmz",
-       "type": "user",
-       "name": "furkanyllmz"
-      },
-      "name": "Furkan Yilmaz",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-29T16:45:04.182Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b337eccd5aa86c45cb4e575",
-      "user": {
-       "_id": "6930184261c5cfe6f2656964",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6930184261c5cfe6f2656964/xnAotUX5WJG-eEvuwIL6n.jpeg",
-       "isPro": false,
-       "fullname": "Aleyna Taşdemir",
-       "user": "aleynatasdemir",
-       "type": "user",
-       "name": "aleynatasdemir"
-      },
-      "name": "Habibe Aleyna Tasdemir",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-29T16:45:04.191Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b337eccd5aa86c45cb4e576",
-      "user": {
-       "_id": "689cf8fc7016b64e7650df7c",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/689cf8fc7016b64e7650df7c/5qra19HEwok5lI1CuLPrR.jpeg",
-       "isPro": false,
-       "fullname": "Faruk Gözay",
-       "user": "farukgozay",
-       "type": "user",
-       "name": "farukgozay"
-      },
-      "name": "Muhammed Faruk Gozay",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-29T16:45:04.200Z",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/6930184261c5cfe6f2656964/1_OQ2frJcf8Kt5xT9La2Z.gif"
-    ],
-    "publishedAt": "2026-12-25T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-30T00:00:00.000Z",
-    "title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
-    "submittedOnDailyBy": {
-     "_id": "6930184261c5cfe6f2656964",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6930184261c5cfe6f2656964/xnAotUX5WJG-eEvuwIL6n.jpeg",
-     "isPro": false,
-     "fullname": "Aleyna Taşdemir",
-     "user": "aleynatasdemir",
-     "type": "user",
-     "name": "aleynatasdemir"
-    },
-    "summary": "Open OCR models are trained mostly on English and Chinese documents, and the small ones make many errors on Turkish letters, handwriting and degraded scans. Metrics based on edit distance average these errors out. On a page of 2,000 characters, 32 wrong characters lower the score by only 1.6 points. In our data, about 41 percent of the errors on Turkish characters turn one valid word into another, which a spell checker does not catch. We present a model and a benchmark for Turkish document OCR. MoganOCR-TR is a 2B-parameter vision-language model that converts a page image into Markdown with HTML tables and LaTeX formulas. It was obtained by fine-tuning all weights of Qwen3.5-2B on 357,763 samples, 77 percent of them Turkish. TurkishOCR-Bench contains 488 difficult pages from 368 documents in 10 categories, with transcriptions checked word by word by three annotators. The benchmark score is the mean of a text, a table and a formula component. The text component combines the pass rate of automatic unit tests with an estimate of how much correction a page needs. We evaluate 18 models. GPT-6.1 Sol has the highest score (96.2). MoganOCR-TR scores 89.9, compared with 51.0 for its base model, and ranks fourth overall and second on text. Model weights, page images, unit tests and all model outputs are publicly available.",
-    "upvotes": 2,
-    "discussionId": "6b337eccd5aa86c45cb4e577",
-    "projectPage": "https://moganai.com/modeller/moganocr-tr-1-5",
-    "githubRepo": "https://github.com/moganai/TurkishOCR-Bench",
-    "githubRepoAddedBy": "user",
-    "githubStars": 1,
-    "organization": {
-     "_id": "6a5872a8cfb46edbc840e19a",
-     "name": "moganai",
-     "fullname": "Mogan AI",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68e6e4230b984fe3f9ad87ac/WKJhpeFitIarCWmhFhHWR.png"
-    }
-   },
-   "publishedAt": "2026-12-24T19:00:00.000Z",
-   "title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
-   "summary": "Open OCR models are trained mostly on English and Chinese documents, and the small ones make many errors on Turkish letters, handwriting and degraded scans. Metrics based on edit distance average these errors out. On a page of 2,000 characters, 32 wrong characters lower the score by only 1.6 points. In our data, about 41 percent of the errors on Turkish characters turn one valid word into another, which a spell checker does not catch. We present a model and a benchmark for Turkish document OCR. MoganOCR-TR is a 2B-parameter vision-language model that converts a page image into Markdown with HTML tables and LaTeX formulas. It was obtained by fine-tuning all weights of Qwen3.5-2B on 357,763 samples, 77 percent of them Turkish. TurkishOCR-Bench contains 488 difficult pages from 368 documents in 10 categories, with transcriptions checked word by word by three annotators. The benchmark score is the mean of a text, a table and a formula component. The text component combines the pass rate of automatic unit tests with an estimate of how much correction a page needs. We evaluate 18 models. GPT-6.1 Sol has the highest score (96.2). MoganOCR-TR scores 89.9, compared with 51.0 for its base model, and ranks fourth overall and second on text. Model weights, page images, unit tests and all model outputs are publicly available.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/6930184261c5cfe6f2656964/1_OQ2frJcf8Kt5xT9La2Z.gif"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41708.png",
-   "numComments": 1,
-   "submittedBy": {
-    "_id": "6930184261c5cfe6f2656964",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6930184261c5cfe6f2656964/xnAotUX5WJG-eEvuwIL6n.jpeg",
-    "fullname": "Aleyna Taşdemir",
-    "name": "aleynatasdemir",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 7,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "6a5872a8cfb46edbc840e19a",
-    "name": "moganai",
-    "fullname": "Mogan AI",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68e6e4230b984fe3f9ad87ac/WKJhpeFitIarCWmhFhHWR.png"
    },
    "isAuthorParticipating": true
   }
