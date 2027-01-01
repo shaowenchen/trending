@@ -1,8 +1,477 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2027-01-01T02:26:59.977Z",
+ "fetchedAt": "2027-01-01T04:29:06.338Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2612.49296",
+    "authors": [
+     {
+      "_id": "6b37279430456f7af04a4900",
+      "name": "Zanwei Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b37279430456f7af04a4901",
+      "name": "Yizhen Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b37279430456f7af04a4902",
+      "name": "Xijun Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b37279430456f7af04a4903",
+      "name": "Xiaobo Shu",
+      "hidden": false
+     },
+     {
+      "_id": "6b37279430456f7af04a4904",
+      "name": "Ziheng Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b37279430456f7af04a4905",
+      "name": "Yuchi Xu",
+      "hidden": false
+     },
+     {
+      "_id": "6b37279430456f7af04a4906",
+      "name": "Wenbo Su",
+      "hidden": false
+     },
+     {
+      "_id": "6b37279430456f7af04a4907",
+      "name": "Wei Shen",
+      "hidden": false
+     },
+     {
+      "_id": "6b37279430456f7af04a4908",
+      "name": "Bo Zheng",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/656b2c240bbc114fe6e29e05/wZRV72_Vu_XPxa8eYy1pR.mp4"
+    ],
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "submittedOnDailyAt": "2027-01-01T00:00:00.000Z",
+    "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+    "submittedOnDailyBy": {
+     "_id": "656b2c240bbc114fe6e29e05",
+     "avatarUrl": "/avatars/656b2c240bbc114fe6e29e05.svg",
+     "isPro": false,
+     "fullname": "Zhou",
+     "user": "Zanwei",
+     "type": "user",
+     "name": "Zanwei"
+    },
+    "summary": "Autoregressive video generators rely on previously generated frames to maintain temporal continuity, yet this cached history also propagates generation errors into future predictions. To prevent models from over-relying on imperfect history, we introduce \\ours{}, a simple historical regularization method for long-horizon video generation. Directly dropping a fixed subset of historical key-value (KV) tokens during training fails in practice: keeping the mask fixed across denoising steps permanently excludes the same historical tokens, while removing keys alters the softmax denominator and biases attention weights. To overcome both issues,  resamples random masks at each denoising step and replaces KV dropping with unbiased historical value dropout. It keeps all keys intact in the softmax to preserve original attention weights while applying standard inverted dropout exclusively to historical values, thereby preserving the expected attention output. Furthermore, we find that a model trained this way becomes naturally robust to incomplete history, allowing us to directly drop historical KV tokens at inference to both accelerate generation and further boost performance. Across Self Forcing, Causal Forcing, and LongLive,  consistently improves visual quality, motion dynamics, and temporal stability at 60- and 240-second horizons, while reducing per-chunk inference latency by 11.1\\%.",
+    "upvotes": 2,
+    "discussionId": "6b37279530456f7af04a4909",
+    "projectPage": "https://zanue.github.io/dropout-forcing/",
+    "githubRepo": "https://github.com/Zanue/Dropout-Forcing",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "A historical regularization method that randomly resamples masks per denoising step and applies unbiased dropout to historical values improves long-horizon autoregressive video generation by making models robust to incomplete history and enabling faster inference.",
+    "ai_keywords": [
+     "autoregressive video generators",
+     "temporal continuity",
+     "cached history",
+     "historical regularization",
+     "long-horizon video generation",
+     "historical key-value (KV) tokens",
+     "denoising steps",
+     "softmax denominator",
+     "attention weights",
+     "unbiased historical value dropout",
+     "inverted dropout",
+     "expected attention output",
+     "incomplete history",
+     "historical KV tokens",
+     "Self Forcing",
+     "Causal Forcing",
+     "LongLive",
+     "temporal stability",
+     "per-chunk inference latency"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 10
+   },
+   "publishedAt": "2026-12-29T19:00:00.000Z",
+   "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+   "summary": "Autoregressive video generators rely on previously generated frames to maintain temporal continuity, yet this cached history also propagates generation errors into future predictions. To prevent models from over-relying on imperfect history, we introduce \\ours{}, a simple historical regularization method for long-horizon video generation. Directly dropping a fixed subset of historical key-value (KV) tokens during training fails in practice: keeping the mask fixed across denoising steps permanently excludes the same historical tokens, while removing keys alters the softmax denominator and biases attention weights. To overcome both issues,  resamples random masks at each denoising step and replaces KV dropping with unbiased historical value dropout. It keeps all keys intact in the softmax to preserve original attention weights while applying standard inverted dropout exclusively to historical values, thereby preserving the expected attention output. Furthermore, we find that a model trained this way becomes naturally robust to incomplete history, allowing us to directly drop historical KV tokens at inference to both accelerate generation and further boost performance. Across Self Forcing, Causal Forcing, and LongLive,  consistently improves visual quality, motion dynamics, and temporal stability at 60- and 240-second horizons, while reducing per-chunk inference latency by 11.1\\%.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/656b2c240bbc114fe6e29e05/wZRV72_Vu_XPxa8eYy1pR.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.49296.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "656b2c240bbc114fe6e29e05",
+    "avatarUrl": "/avatars/656b2c240bbc114fe6e29e05.svg",
+    "fullname": "Zhou",
+    "name": "Zanwei",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "isUserFollowing": false
+   },
+   "isAuthorParticipating": false
+  },
+  {
+   "paper": {
+    "id": "2612.44359",
+    "authors": [
+     {
+      "_id": "6b35eedbc2d31692f7a71548",
+      "user": {
+       "_id": "6667d2e2f25b1e5511abcd70",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6667d2e2f25b1e5511abcd70/7tvHCQnc5KJNvutbnj7nw.jpeg",
+       "isPro": false,
+       "fullname": "Zhang Xuanwang",
+       "user": "RAGLAB",
+       "type": "user",
+       "name": "RAGLAB"
+      },
+      "name": "Xuanwang Zhang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2026-12-31T08:45:04.369Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a71549",
+      "name": "Yuteng Han",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a7154a",
+      "name": "Xinyu Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a7154b",
+      "name": "Junze Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a7154c",
+      "name": "Kaiyuan Peng",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a7154d",
+      "name": "Yumeng Zhang",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a7154e",
+      "name": "Kunze Meng",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a7154f",
+      "name": "Yanquan Chen",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a71550",
+      "name": "Mingyu Pei",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a71551",
+      "name": "Zheng Ma",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a71552",
+      "name": "Lewei Lu",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a71553",
+      "name": "Zhen Wu",
+      "hidden": false
+     },
+     {
+      "_id": "6b35eedbc2d31692f7a71554",
+      "name": "Xinyu Dai",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/6667d2e2f25b1e5511abcd70/rY1g7M4E8uLXA5e8Iad-s.mp4"
+    ],
+    "publishedAt": "2026-12-29T00:00:00.000Z",
+    "submittedOnDailyAt": "2027-01-01T00:00:00.000Z",
+    "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+    "submittedOnDailyBy": {
+     "_id": "6667d2e2f25b1e5511abcd70",
+     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6667d2e2f25b1e5511abcd70/7tvHCQnc5KJNvutbnj7nw.jpeg",
+     "isPro": false,
+     "fullname": "Zhang Xuanwang",
+     "user": "RAGLAB",
+     "type": "user",
+     "name": "RAGLAB"
+    },
+    "summary": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Existing software-development benchmarks assess only partial aspects of this capability through requirement-driven generation and screenshot-based interface cloning. Their evaluations emphasize visual similarity, selected functional checks, or model-based judgments, leaving room for shortcut solutions that pass evaluation. To address these limitations, we introduce webProgramBench, the first execution-based benchmark for evaluating whether LLMs can reconstruct real-world live applications from scratch through black-box interaction. webProgramBench requires agents to actively explore a live reference application and reconstruct its behavior in a deployable implementation, without access to its source code. To evaluate task performance, we introduce a novel cross-layer protocol that jointly verifies interface, service, and persistence behavior, preventing frontend-only mocks from passing. The benchmark comprises 40 real-world applications spanning six domains, with reference implementations totaling 18,510,582 lines of code. To scale this evaluation, our fully automated pipeline generates 14,302 verified executable tests with 526,229 assertions. Our experiments across five leading LLMs show that frontier LLMs remain far from complete real-world application reconstruction. None of the five models reaches the 95% test pass rate required for near-complete reconstruction on any application. Together, these results establish webProgramBench as a rigorous benchmark for measuring LLM capabilities in autonomous, closed-loop software engineering.",
+    "upvotes": 9,
+    "discussionId": "6b35eedbc2d31692f7a71555",
+    "projectPage": "https://webprogrambench.com/",
+    "githubRepo": "https://github.com/NJUNLP/webProgramBench",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "A new execution-based benchmark evaluates whether large language models can reconstruct complete live applications from scratch via black-box interaction, revealing that current frontier models fall short of near-complete reconstruction.",
+    "ai_keywords": [
+     "coding agents",
+     "large language models (LLMs)",
+     "frontier LLMs"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 16,
+    "organization": {
+     "_id": "6314524a5f47a1896274d586",
+     "name": "NJU",
+     "fullname": "Nanjing University",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1662276136108-6314518e5f47a1896274d080.jpeg"
+    }
+   },
+   "publishedAt": "2026-12-28T19:00:00.000Z",
+   "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+   "summary": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Existing software-development benchmarks assess only partial aspects of this capability through requirement-driven generation and screenshot-based interface cloning. Their evaluations emphasize visual similarity, selected functional checks, or model-based judgments, leaving room for shortcut solutions that pass evaluation. To address these limitations, we introduce webProgramBench, the first execution-based benchmark for evaluating whether LLMs can reconstruct real-world live applications from scratch through black-box interaction. webProgramBench requires agents to actively explore a live reference application and reconstruct its behavior in a deployable implementation, without access to its source code. To evaluate task performance, we introduce a novel cross-layer protocol that jointly verifies interface, service, and persistence behavior, preventing frontend-only mocks from passing. The benchmark comprises 40 real-world applications spanning six domains, with reference implementations totaling 18,510,582 lines of code. To scale this evaluation, our fully automated pipeline generates 14,302 verified executable tests with 526,229 assertions. Our experiments across five leading LLMs show that frontier LLMs remain far from complete real-world application reconstruction. None of the five models reaches the 95% test pass rate required for near-complete reconstruction on any application. Together, these results establish webProgramBench as a rigorous benchmark for measuring LLM capabilities in autonomous, closed-loop software engineering.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/6667d2e2f25b1e5511abcd70/rY1g7M4E8uLXA5e8Iad-s.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.44359.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "6667d2e2f25b1e5511abcd70",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6667d2e2f25b1e5511abcd70/7tvHCQnc5KJNvutbnj7nw.jpeg",
+    "fullname": "Zhang Xuanwang",
+    "name": "RAGLAB",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 4,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "6314524a5f47a1896274d586",
+    "name": "NJU",
+    "fullname": "Nanjing University",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1662276136108-6314518e5f47a1896274d080.jpeg"
+   },
+   "isAuthorParticipating": true
+  },
+  {
+   "paper": {
+    "id": "2612.43762",
+    "authors": [
+     {
+      "_id": "6b370fd430456f7af04a48dd",
+      "name": "Dingcheng Duan",
+      "hidden": false
+     },
+     {
+      "_id": "6b370fd430456f7af04a48de",
+      "name": "Haoyang Liu",
+      "hidden": false
+     },
+     {
+      "_id": "6b370fd430456f7af04a48df",
+      "name": "Weichen Zhou",
+      "hidden": false
+     },
+     {
+      "_id": "6b370fd430456f7af04a48e0",
+      "name": "Kaijie Zhu",
+      "hidden": false
+     },
+     {
+      "_id": "6b370fd430456f7af04a48e1",
+      "name": "Yilin Xia",
+      "hidden": false
+     },
+     {
+      "_id": "6b370fd430456f7af04a48e2",
+      "name": "Nuno Vasconcelos",
+      "hidden": false
+     },
+     {
+      "_id": "6b370fd430456f7af04a48e3",
+      "name": "Yijiang Li",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/67e894cc0afe9169e8bac4aa/0wAKM37xCDyT9ToDkOeP_.gif"
+    ],
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "submittedOnDailyAt": "2027-01-01T00:00:00.000Z",
+    "title": "In Search of Lost Consistency in Dataset Distillation",
+    "submittedOnDailyBy": {
+     "_id": "67e894cc0afe9169e8bac4aa",
+     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/67e894cc0afe9169e8bac4aa/9MR5ipAuLfJWUKfS35bjS.jpeg",
+     "isPro": false,
+     "fullname": "Haoyang Liu",
+     "user": "Liu-Hy",
+     "type": "user",
+     "name": "Liu-Hy"
+    },
+    "summary": "Dataset Distillation (DD) condenses large datasets into compact synthetic ones, promising comparable performance at a fraction of the training cost. This would make hyperparameter optimization and neural architecture search feasible even for increasingly large foundation models. Recent DD methods report impressive accuracy, but does dataset distillation truly deliver on its promises? We argue that accuracy alone is insufficient. Equally crucial is consistency, the extent to which distilled data rank hyperparameters or architectures as the full dataset does. To study this, we introduce the Dataset Distillation Testbed (DataDistillBed), which spans 13 DD methods, five datasets up to ImageNet-1K, and diverse hyperparameter configurations and convolutional architectures. Our results show that DD delivers on its promises only in part. At matched training budgets, distilled data do not yet replace the full dataset. As proxies for search, however, they rank training hyperparameters largely as the full dataset does (median Spearman correlation 0.83 at 50 images per class), though architectures less faithfully (0.52). Case studies that use DD to retrace the design of ConvNeXt and EfficientNet show its practicality and limitations. We further analyze how consistency relates to accuracy, compression ratio, training cost, and individual hyperparameters. Building on these findings, we design a search strategy that uses distilled data as a cheap first stage and matches the strongest full-data baselines at about half of the simulated search-stage cost. Because accuracy depends strongly on training hyperparameters, we also propose an evaluation protocol that compares DD methods under shared, randomly drawn training configurations and reports consistency alongside accuracy. We hope that the release of DataDistillBed will catalyze more rigorous, reproducible, and practically effective DD methods.",
+    "upvotes": 1,
+    "discussionId": "6b370fd530456f7af04a48e4",
+    "projectPage": "https://namelessness5.github.io/datadistillbed/",
+    "githubRepo": "https://github.com/Namelessness5/datadistillbed",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "Dataset distillation can reduce training costs but only partially replaces full datasets, while distilled data rank hyperparameters more reliably than architectures, motivating a testbed and evaluation protocol that report consistency alongside accuracy.",
+    "ai_keywords": [
+     "Dataset Distillation",
+     "synthetic datasets",
+     "hyperparameter optimization",
+     "neural architecture search",
+     "foundation models",
+     "distilled data",
+     "hyperparameter configurations",
+     "convolutional architectures",
+     "ConvNeXt",
+     "EfficientNet",
+     "Dataset Distillation Testbed",
+     "DataDistillBed",
+     "consistency",
+     "Spearman correlation",
+     "evaluation protocol"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 2
+   },
+   "publishedAt": "2026-12-23T19:00:00.000Z",
+   "title": "In Search of Lost Consistency in Dataset Distillation",
+   "summary": "Dataset Distillation (DD) condenses large datasets into compact synthetic ones, promising comparable performance at a fraction of the training cost. This would make hyperparameter optimization and neural architecture search feasible even for increasingly large foundation models. Recent DD methods report impressive accuracy, but does dataset distillation truly deliver on its promises? We argue that accuracy alone is insufficient. Equally crucial is consistency, the extent to which distilled data rank hyperparameters or architectures as the full dataset does. To study this, we introduce the Dataset Distillation Testbed (DataDistillBed), which spans 13 DD methods, five datasets up to ImageNet-1K, and diverse hyperparameter configurations and convolutional architectures. Our results show that DD delivers on its promises only in part. At matched training budgets, distilled data do not yet replace the full dataset. As proxies for search, however, they rank training hyperparameters largely as the full dataset does (median Spearman correlation 0.83 at 50 images per class), though architectures less faithfully (0.52). Case studies that use DD to retrace the design of ConvNeXt and EfficientNet show its practicality and limitations. We further analyze how consistency relates to accuracy, compression ratio, training cost, and individual hyperparameters. Building on these findings, we design a search strategy that uses distilled data as a cheap first stage and matches the strongest full-data baselines at about half of the simulated search-stage cost. Because accuracy depends strongly on training hyperparameters, we also propose an evaluation protocol that compares DD methods under shared, randomly drawn training configurations and reports consistency alongside accuracy. We hope that the release of DataDistillBed will catalyze more rigorous, reproducible, and practically effective DD methods.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/67e894cc0afe9169e8bac4aa/0wAKM37xCDyT9ToDkOeP_.gif"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.43762.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "67e894cc0afe9169e8bac4aa",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/67e894cc0afe9169e8bac4aa/9MR5ipAuLfJWUKfS35bjS.jpeg",
+    "fullname": "Haoyang Liu",
+    "name": "Liu-Hy",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "isUserFollowing": false
+   },
+   "isAuthorParticipating": false
+  },
+  {
+   "paper": {
+    "id": "2612.48314",
+    "authors": [
+     {
+      "_id": "6b368e1bd86ee6ddbc9d5f62",
+      "name": "Yanlin Li",
+      "hidden": false
+     },
+     {
+      "_id": "6b368e1bd86ee6ddbc9d5f63",
+      "name": "Hongzhan Lin",
+      "hidden": false
+     },
+     {
+      "_id": "6b368e1bd86ee6ddbc9d5f64",
+      "name": "Meng Luo",
+      "hidden": false
+     },
+     {
+      "_id": "6b368e1bd86ee6ddbc9d5f65",
+      "name": "Mong-Li Lee",
+      "hidden": false
+     },
+     {
+      "_id": "6b368e1bd86ee6ddbc9d5f66",
+      "name": "Wynne Hsu",
+      "hidden": false
+     }
+    ],
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "submittedOnDailyAt": "2027-01-01T00:00:00.000Z",
+    "title": "Compiling Omni-Modality via Unified Programmatic Representation",
+    "submittedOnDailyBy": {
+     "_id": "66e02a3244a0a0d03316fea3",
+     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/66e02a3244a0a0d03316fea3/jOtUgjO--4cetJdpvkWgm.jpeg",
+     "isPro": false,
+     "fullname": "Yanlin Li",
+     "user": "yanlinli",
+     "type": "user",
+     "name": "yanlinli"
+    },
+    "summary": "Multimodal large language models are moving toward omni-modality, where a system comprehends and generates content across arbitrary combinations of modalities. This requires understanding and generation to work in synergy, so that content inferred from the inputs carries over into every output. However, unified models leave the two semantically misaligned, while agentic systems connect them through prompts whose unspecified details are sampled from each generator's learned distribution. To fill the gap, we introduce UniPR, a Unified Programmatic Representation that expresses omni-modal content as one executable program shared by understanding and generation. Its declarative layer specifies facts, entities, relations and timed events, which its realization layer renders in each modality through code. We build a training-free system that decompiles inputs into the program, compiles it into omni-modal outputs and revises it across turns with one pretrained multimodal model. Experiments show that UniPR matches systems with dedicated generative models in semantic quality, achieves stronger synergy than existing unified models and preserves content across modalities, turns, inputs and time. Overall, executable programs serve as a unified representation for omni-modality and make multimodal generation transparent, controllable and editable. The project website is https://Omni-Galaxies.github.io/UniPR",
+    "upvotes": 1,
+    "discussionId": "6b368e1bd86ee6ddbc9d5f67",
+    "projectPage": "https://omni-galaxies.github.io/UniPR/",
+    "githubRepo": "https://github.com/Omni-Galaxies/UniPR",
+    "githubRepoAddedBy": "user",
+    "ai_summary": "UniPR expresses omni-modal content as a shared executable program with declarative and realization layers, enabling training-free understanding and generation to remain semantically aligned across modalities, turns, inputs, and time.",
+    "ai_keywords": [
+     "multimodal large language models",
+     "omni-modality",
+     "unified programmatic representation",
+     "executable program",
+     "understanding and generation",
+     "agentic systems",
+     "training-free system",
+     "pretrained multimodal model",
+     "declarative layer",
+     "realization layer",
+     "omni-modal outputs",
+     "semantic alignment",
+     "cross-modal synergy",
+     "content preservation",
+     "multimodal generation"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 1,
+    "organization": {
+     "_id": "6508ab2b349930913196378b",
+     "name": "NationalUniversityofSingapore",
+     "fullname": "National University of Singapore",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/630ca0817dacb93b33506ce7/ZYUmpSMsa5Whihw3me2Bw.png"
+    }
+   },
+   "publishedAt": "2026-12-29T19:00:00.000Z",
+   "title": "Compiling Omni-Modality via Unified Programmatic Representation",
+   "summary": "Multimodal large language models are moving toward omni-modality, where a system comprehends and generates content across arbitrary combinations of modalities. This requires understanding and generation to work in synergy, so that content inferred from the inputs carries over into every output. However, unified models leave the two semantically misaligned, while agentic systems connect them through prompts whose unspecified details are sampled from each generator's learned distribution. To fill the gap, we introduce UniPR, a Unified Programmatic Representation that expresses omni-modal content as one executable program shared by understanding and generation. Its declarative layer specifies facts, entities, relations and timed events, which its realization layer renders in each modality through code. We build a training-free system that decompiles inputs into the program, compiles it into omni-modal outputs and revises it across turns with one pretrained multimodal model. Experiments show that UniPR matches systems with dedicated generative models in semantic quality, achieves stronger synergy than existing unified models and preserves content across modalities, turns, inputs and time. Overall, executable programs serve as a unified representation for omni-modality and make multimodal generation transparent, controllable and editable. The project website is https://Omni-Galaxies.github.io/UniPR",
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.48314.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "66e02a3244a0a0d03316fea3",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/66e02a3244a0a0d03316fea3/jOtUgjO--4cetJdpvkWgm.jpeg",
+    "fullname": "Yanlin Li",
+    "name": "yanlinli",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 2,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "6508ab2b349930913196378b",
+    "name": "NationalUniversityofSingapore",
+    "fullname": "National University of Singapore",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/630ca0817dacb93b33506ce7/ZYUmpSMsa5Whihw3me2Bw.png"
+   },
+   "isAuthorParticipating": false
+  },
   {
    "paper": {
     "id": "2612.45789",
@@ -1682,7 +2151,7 @@
      "name": "zxl1127"
     },
     "summary": "Recent advances in avatar generation have improved visual quality and motion control, but real-time deployment remains computationally expensive. To solve this problem, we present DofiAvatar, a multimodal framework that combines strong generation quality with low deployment cost. It supports audio-driven animation and text-guided motion across real humans, virtual characters, and animals, with a 4-step 14B model for offline generation and a 5B model for real-time streaming. Our training pipeline combines curated data, progressive fine-tuning, and preference optimization to improve visual fidelity and motion quality before distillation. For streaming generation, Diffusion Forcing adaptation followed by Rolling Forcing distillation enables few-step generation with self-generated history. In addition, hardware-specific training and inference optimizations on Huawei Ascend accelerators further reduce resource requirements. On a single Ascend 910B4, DofiAvatar-5B generates 832x480 video at 24 FPS with a real-time factor of 0.85 and an estimated cost of $0.005 per generated video minute. This cost is 6-34 times lower than those of the evaluated real-time configurations. Automatic and human evaluations on public and in-house datasets demonstrate strong visual quality, natural motion, and instruction following.",
-    "upvotes": 6,
+    "upvotes": 7,
     "discussionId": "6b35e0c5c2d31692f7a71496",
     "projectPage": "https://dofiavatar.github.io/",
     "githubRepo": "https://github.com/dofiavatar/dofiavatar.github.io",
@@ -2146,7 +2615,7 @@
      "name": "alex-weers"
     },
     "summary": "Reinforcement learning with verifiable rewards (RLVR) is a simple and effective recipe for improving the reasoning capabilities of large language models, but its sequence-level rewards provide only a coarse signal for credit assignment. Cheaper alternatives to process reward models and Monte Carlo sampling use the likelihood of the correct answer as a prefix-level signal, but this likelihood also reflects spurious context and answer syntax rather than reasoning progress alone. We introduce the correct-incorrect prefix score (CIPS), which uses the likelihood of plausible incorrect answers from the same rollout group as a control for these effects. A prefix counts as progress only if it raises the likelihood of correct answers relative to incorrect ones. We show that CIPS is robust to spurious prefix content, retains the prompt-difficulty information of the group-mean baseline, and additionally distinguishes rollouts within a group and along the reasoning trace. Used as a prefix-dependent baseline in place of the group mean, CIPS requires neither a learned reward model nor additional rollouts. For many model scales, two model families, and multiple reasoning tasks, CIPS consistently outperforms outcome-only training and prior dense-credit methods. Additionally, with essentially unchanged step time, it reaches the final performance of Dr. GRPO with about 25% shorter training time. The code is available at https://github.com/aweers/cips.",
-    "upvotes": 2,
+    "upvotes": 3,
     "discussionId": "6b2b91252fd4a7dd673a4838",
     "projectPage": "https://aweers.de/blog/2026/cips/",
     "githubRepo": "https://github.com/aweers/cips",
@@ -2414,7 +2883,7 @@
      "name": "cossmoss"
     },
     "summary": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost of increasingly large parameter and memory footprints. We introduce Recursive Diffusion Transformer (R-DiT), which introduces recursion depth as an additional compute-scaling axis. R-DiT repeatedly refines its hidden representation through shared Transformer blocks, increasing within-step computational depth without a proportional increase in the number of unique parameters. To make shared computation effective, we introduce recursion modulation, which conditions the denoiser jointly on diffusion time and recursion time. We further propose time-adaptive recursion, allocating different amounts of recursive computation across the denoising trajectory under a fixed compute budget. Remarkably, R-DiT achieves FIDs of 2.25 and 1.65 with only one and three Transformer blocks, respectively, on ImageNet 256times256. For text-to-image generation, scaling recursion within a single multimodal Transformer block improves GenEval from 13.46 to 81.12. Across image, language, and molecular diffusion, R-DiT consistently improves the quality-compute-parameter trade-off.",
-    "upvotes": 23,
+    "upvotes": 25,
     "discussionId": "6b35fc16c2d31692f7a7161d",
     "githubRepo": "https://github.com/cosmosjhj/R-DiT",
     "githubRepoAddedBy": "user",
@@ -3040,7 +3509,7 @@
      "name": "Gnonymous"
     },
     "summary": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass. Second, we distill a slow teacher's pre-action hidden state into the fast action slot so the fast policy can act without generating a rationale. Third, fast-slow collaboration routes difficult steps to the frozen model to act and leave a short plan for subsequent fast steps. SkyCUA reduces response times on reactive tasks and in real-time games. Across desktop, web, and mobile web tasks, it consistently reduces inference time and outperforms native reasoning on most multi-step benchmarks.",
-    "upvotes": 50,
+    "upvotes": 51,
     "discussionId": "6b35f601c2d31692f7a715e3",
     "projectPage": "https://accio-org.github.io/SkyCUA",
     "githubRepo": "https://github.com/Accio-org/SkyCUA",
@@ -4006,7 +4475,7 @@
      "name": "wang-jiahao"
     },
     "summary": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice. To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models. Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging. Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source.",
-    "upvotes": 93,
+    "upvotes": 94,
     "discussionId": "6b35e666c2d31692f7a714db",
     "projectPage": "https://nju-link.github.io/OmniALE/",
     "githubRepo": "https://github.com/NJU-LINK/OmniALE",
@@ -5532,485 +6001,6 @@
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6437eca0819f3ab20d162e14/kWv0cGlAhAG3iNWVxowkJ.png"
    },
    "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.44220",
-    "authors": [
-     {
-      "_id": "6b3384ebd5aa86c45cb4e5bc",
-      "user": {
-       "_id": "66028553eb042beb4b913deb",
-       "avatarUrl": "/avatars/66028553eb042beb4b913deb.svg",
-       "isPro": false,
-       "fullname": "Jun Chuan Chiew",
-       "user": "kyoyachuan",
-       "type": "user",
-       "name": "kyoyachuan"
-      },
-      "name": "Jun-Chuan Chiew",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-29T16:45:04.228Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b3384ebd5aa86c45cb4e5bd",
-      "name": "Ching-Chun Huang",
-      "hidden": false
-     },
-     {
-      "_id": "6b3384ebd5aa86c45cb4e5be",
-      "name": "Chien-Yi Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b3384ebd5aa86c45cb4e5bf",
-      "name": "Yi-Hsuan Tsai",
-      "hidden": false
-     },
-     {
-      "_id": "6b3384ebd5aa86c45cb4e5c0",
-      "name": "Wei-Chen Chiu",
-      "hidden": false
-     }
-    ],
-    "publishedAt": "2026-12-28T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-31T00:00:00.000Z",
-    "title": "Improving Audio Grounding in Referring Audio-Visual Segmentation via Counterfactual Audio-Text Intervention",
-    "submittedOnDailyBy": {
-     "_id": "66028553eb042beb4b913deb",
-     "avatarUrl": "/avatars/66028553eb042beb4b913deb.svg",
-     "isPro": false,
-     "fullname": "Jun Chuan Chiew",
-     "user": "kyoyachuan",
-     "type": "user",
-     "name": "kyoyachuan"
-    },
-    "summary": "Referring Audio-Visual Segmentation (Ref-AVS) aims to segment object described by natural-language expressions in audio-visual scenes. A central challenge is audio grounding: even when expressions require acoustic evidence (e.g., the loudest sounding object), models may ignore audio by simply exploiting spurious visual-text correlations. To mitigate shortcut learning in Ref-AVS, we propose CATI, a data-centric counterfactual augmentation pipeline that re-pairs acoustic states with matched expressions via Counterfactual Audio-Text Intervention with three functional stages: isolating sound sources, intervening on acoustic attributes (e.g., volume), and recombining them with matched expressions to form counterfactual training samples. This process is designed to reduce reliance on spurious visual-text shortcuts by generating intervention-inspired training samples. To learn from the intervened data without sacrificing performance on standard tasks, we propose MISA, an audio-video MLLM-based segmentation framework. MISA aligns acoustic representations with language instructions, ensuring sensitivity to subtle acoustic cues in counterfactual scenarios while preserving robust multimodal behavior. To diagnose modality reliance, we introduce C-Ref-AVSBench, which splits test expressions into Audio-Centric, AV-Grounded, and Visual-Centric subsets. Experiments show that CATI and MISA consistently improve Audio-Centric performance, indicating more reliable use of the audio modality. Because a counterfactual pair requires several concurrent separable sources, the gains concentrate in the categories where such scenes are common, without degrading the other subsets. Project page: https://kyoyachuan.github.io/CATI/.",
-    "upvotes": 2,
-    "discussionId": "6b3384ebd5aa86c45cb4e5c1",
-    "projectPage": "https://kyoyachuan.github.io/CATI/",
-    "githubRepo": "https://github.com/kyoyachuan/CATI",
-    "githubRepoAddedBy": "user",
-    "ai_summary": "A counterfactual audio-text intervention pipeline and an audio-video multimodal large language model segmentation framework reduce reliance on visual-text shortcuts and improve audio-centric referring audio-visual segmentation.",
-    "ai_keywords": [
-     "Referring Audio-Visual Segmentation (Ref-AVS)",
-     "audio grounding",
-     "shortcut learning",
-     "counterfactual augmentation",
-     "Counterfactual Audio-Text Intervention",
-     "CATI",
-     "acoustic attributes",
-     "counterfactual training samples",
-     "spurious visual-text shortcuts",
-     "MISA",
-     "audio-video MLLM-based segmentation framework",
-     "acoustic representations",
-     "language instructions",
-     "multimodal behavior",
-     "C-Ref-AVSBench",
-     "Audio-Centric",
-     "AV-Grounded",
-     "Visual-Centric",
-     "modality reliance"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 3,
-    "organization": {
-     "_id": "63e39e6499a032b1c950403d",
-     "name": "NYCU",
-     "fullname": "National Yang Ming Chiao Tung University",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/63e39df6c65f975b436bb6b8/WLWf1bSpvrXBYYKEdXbgU.png"
-    }
-   },
-   "publishedAt": "2026-12-27T19:00:00.000Z",
-   "title": "Improving Audio Grounding in Referring Audio-Visual Segmentation via Counterfactual Audio-Text Intervention",
-   "summary": "Referring Audio-Visual Segmentation (Ref-AVS) aims to segment object described by natural-language expressions in audio-visual scenes. A central challenge is audio grounding: even when expressions require acoustic evidence (e.g., the loudest sounding object), models may ignore audio by simply exploiting spurious visual-text correlations. To mitigate shortcut learning in Ref-AVS, we propose CATI, a data-centric counterfactual augmentation pipeline that re-pairs acoustic states with matched expressions via Counterfactual Audio-Text Intervention with three functional stages: isolating sound sources, intervening on acoustic attributes (e.g., volume), and recombining them with matched expressions to form counterfactual training samples. This process is designed to reduce reliance on spurious visual-text shortcuts by generating intervention-inspired training samples. To learn from the intervened data without sacrificing performance on standard tasks, we propose MISA, an audio-video MLLM-based segmentation framework. MISA aligns acoustic representations with language instructions, ensuring sensitivity to subtle acoustic cues in counterfactual scenarios while preserving robust multimodal behavior. To diagnose modality reliance, we introduce C-Ref-AVSBench, which splits test expressions into Audio-Centric, AV-Grounded, and Visual-Centric subsets. Experiments show that CATI and MISA consistently improve Audio-Centric performance, indicating more reliable use of the audio modality. Because a counterfactual pair requires several concurrent separable sources, the gains concentrate in the categories where such scenes are common, without degrading the other subsets. Project page: https://kyoyachuan.github.io/CATI/.",
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.44220.png",
-   "numComments": 3,
-   "submittedBy": {
-    "_id": "66028553eb042beb4b913deb",
-    "avatarUrl": "/avatars/66028553eb042beb4b913deb.svg",
-    "fullname": "Jun Chuan Chiew",
-    "name": "kyoyachuan",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "63e39e6499a032b1c950403d",
-    "name": "NYCU",
-    "fullname": "National Yang Ming Chiao Tung University",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/63e39df6c65f975b436bb6b8/WLWf1bSpvrXBYYKEdXbgU.png"
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.28931",
-    "authors": [
-     {
-      "_id": "6b34ecf5b5ef140263700951",
-      "user": {
-       "_id": "6751a0c07b0b23c57762b373",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/VsdJdCG2yS79n9XEss3Z0.png",
-       "isPro": false,
-       "fullname": "Jingyang Chen",
-       "user": "cjy2210",
-       "type": "user",
-       "name": "cjy2210"
-      },
-      "name": "Jingyang Chen",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-30T16:45:16.063Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b34ecf5b5ef140263700952",
-      "name": "Chao Huang",
-      "hidden": false
-     },
-     {
-      "_id": "6b34ecf5b5ef140263700953",
-      "name": "Xianming Hu",
-      "hidden": false
-     },
-     {
-      "_id": "6b34ecf5b5ef140263700954",
-      "name": "Shaojie Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b34ecf5b5ef140263700955",
-      "name": "Ruoceng Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b34ecf5b5ef140263700956",
-      "name": "Jie Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b34ecf5b5ef140263700957",
-      "name": "Kai Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b34ecf5b5ef140263700958",
-      "name": "Pei Fu",
-      "hidden": false
-     },
-     {
-      "_id": "6b34ecf5b5ef140263700959",
-      "name": "Jian Luan",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/6751a0c07b0b23c57762b373/M0cPra-Qk_YUTlo39q_VX.mp4"
-    ],
-    "publishedAt": "2026-12-19T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-31T00:00:00.000Z",
-    "title": "InMem: Your VLM Already Knows What to Remember in Streaming Video",
-    "submittedOnDailyBy": {
-     "_id": "6751a0c07b0b23c57762b373",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/VsdJdCG2yS79n9XEss3Z0.png",
-     "isPro": false,
-     "fullname": "Jingyang Chen",
-     "user": "cjy2210",
-     "type": "user",
-     "name": "cjy2210"
-    },
-    "summary": "Streaming video understanding requires retaining visual history before future queries are known and identifying relevant evidence once they arrive. We present InMem, a framework that uses a frozen answering model's forward representations to organize history and backward prediction signals to guide evidence selection. During streaming, InMem detects event transitions in decoder hidden states and groups frames into event blocks with compact low-resolution caches. At query time, integrated gradients estimate each block's contribution to answer predictions and guide selection under a fixed visual token budget. For multiple-choice queries, attribution differences across candidate answers favor blocks that distinguish competing hypotheses. The same model then revisits selected source frames at higher spatial resolution with denser temporal sampling to confirm or revise its preliminary prediction. InMem thus couples compact memory with detailed evidence processing, requiring neither auxiliary representation or retrieval models nor backbone updates. Across three streaming video benchmarks and two backbones, InMem achieves the highest overall accuracy among the evaluated training-free memory baselines on StreamArena historical retrospection and S-EMBER. Ablations support the use of decoder representations and prediction attribution for memory organization and evidence selection.",
-    "upvotes": 7,
-    "discussionId": "6b34ecf6b5ef14026370095a",
-    "projectPage": "https://inmem.pages.dev",
-    "ai_summary": "InMem uses a frozen answering model’s decoder states and integrated-gradient attribution to organize streaming video into event blocks and select evidence under a visual token budget, then revisits chosen frames at higher resolution for training-free video question answering.",
-    "ai_keywords": [
-     "streaming video understanding",
-     "frozen answering model",
-     "forward representations",
-     "backward prediction signals",
-     "decoder hidden states",
-     "event transitions",
-     "event blocks",
-     "low-resolution caches",
-     "integrated gradients",
-     "visual token budget",
-     "attribution differences",
-     "candidate answers",
-     "source frames",
-     "higher spatial resolution",
-     "denser temporal sampling",
-     "memory organization",
-     "evidence selection",
-     "training-free memory baselines",
-     "decoder representations",
-     "prediction attribution",
-     "backbone updates"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "organization": {
-     "_id": "6821ba7e5a7efab94a235406",
-     "name": "xiaomi-research",
-     "fullname": "Xiaomi Research",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/673735e4373ad40af7f81ea1/DR4m0bz2Du1l0Z8Txg351.png"
-    }
-   },
-   "publishedAt": "2026-12-18T19:00:00.000Z",
-   "title": "InMem: Your VLM Already Knows What to Remember in Streaming Video",
-   "summary": "Streaming video understanding requires retaining visual history before future queries are known and identifying relevant evidence once they arrive. We present InMem, a framework that uses a frozen answering model's forward representations to organize history and backward prediction signals to guide evidence selection. During streaming, InMem detects event transitions in decoder hidden states and groups frames into event blocks with compact low-resolution caches. At query time, integrated gradients estimate each block's contribution to answer predictions and guide selection under a fixed visual token budget. For multiple-choice queries, attribution differences across candidate answers favor blocks that distinguish competing hypotheses. The same model then revisits selected source frames at higher spatial resolution with denser temporal sampling to confirm or revise its preliminary prediction. InMem thus couples compact memory with detailed evidence processing, requiring neither auxiliary representation or retrieval models nor backbone updates. Across three streaming video benchmarks and two backbones, InMem achieves the highest overall accuracy among the evaluated training-free memory baselines on StreamArena historical retrospection and S-EMBER. Ablations support the use of decoder representations and prediction attribution for memory organization and evidence selection.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/6751a0c07b0b23c57762b373/M0cPra-Qk_YUTlo39q_VX.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28931.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "6751a0c07b0b23c57762b373",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/VsdJdCG2yS79n9XEss3Z0.png",
-    "fullname": "Jingyang Chen",
-    "name": "cjy2210",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "6821ba7e5a7efab94a235406",
-    "name": "xiaomi-research",
-    "fullname": "Xiaomi Research",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/673735e4373ad40af7f81ea1/DR4m0bz2Du1l0Z8Txg351.png"
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.47240",
-    "authors": [
-     {
-      "_id": "6b35c6f3c2d31692f7a71110",
-      "name": "Faisal Ladhak",
-      "hidden": false
-     },
-     {
-      "_id": "6b35c6f3c2d31692f7a71111",
-      "user": {
-       "_id": "626c5978f451470f86251117",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/626c5978f451470f86251117/KgtS2aFEMsSF1z79T3sob.jpeg",
-       "isPro": false,
-       "fullname": "Shantanu Acharya",
-       "user": "shantanuacharya",
-       "type": "user",
-       "name": "shantanuacharya"
-      },
-      "name": "Shantanu Acharya",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-31T08:45:04.256Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b35c6f3c2d31692f7a71112",
-      "name": "Adi Renduchintala",
-      "hidden": false
-     },
-     {
-      "_id": "6b35c6f3c2d31692f7a71113",
-      "name": "Brian Chmiel",
-      "hidden": false
-     },
-     {
-      "_id": "6b35c6f3c2d31692f7a71114",
-      "name": "Santiago Akle Serano",
-      "hidden": false
-     },
-     {
-      "_id": "6b35c6f3c2d31692f7a71115",
-      "name": "Simeng Sun",
-      "hidden": false
-     },
-     {
-      "_id": "6b35c6f3c2d31692f7a71116",
-      "name": "Krishna C Puvvada",
-      "hidden": false
-     },
-     {
-      "_id": "6b35c6f3c2d31692f7a71117",
-      "name": "Boris Ginsburg",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/626c5978f451470f86251117/RX3ldV0BHgjrIhph_f_PH.png",
-     "https://cdn-uploads.huggingface.co/production/uploads/626c5978f451470f86251117/aXnVw44COR40bEiPRCklX.png",
-     "https://cdn-uploads.huggingface.co/production/uploads/626c5978f451470f86251117/eOUL_HYIasxbXEv4HZSrA.png"
-    ],
-    "publishedAt": "2026-12-29T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-31T00:00:00.000Z",
-    "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
-    "submittedOnDailyBy": {
-     "_id": "626c5978f451470f86251117",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/626c5978f451470f86251117/KgtS2aFEMsSF1z79T3sob.jpeg",
-     "isPro": false,
-     "fullname": "Shantanu Acharya",
-     "user": "shantanuacharya",
-     "type": "user",
-     "name": "shantanuacharya"
-    },
-    "summary": "We present Dory2.0, a 4B-parameter looped language model whose accuracy improves with the number of loops per token. Dory2.0 is a hybrid model that combines Gated DeltaProduct and attention layers and applies a shared recurrent block one to four times, allowing a single checkpoint to serve multiple inference compute budgets without adding parameters. Its looping mechanism includes an adaptive-delta update that learns how far each token's hidden state moves in each loop, and loop conditioning that tells the recurrent block its position within the requested loop count. We also introduce depth distillation, a post-training stage in which the model at more loops serves as a teacher for itself at fewer loops, improving the average score at every loop count, with the largest gain at one loop. Across 13 benchmarks, increasing the loop count from one to four raises Dory2.0's average score from 43.3 to 58.6, on par with a model that has almost 9x as many total parameters, while reducing output length by 44%. To improve inference efficiency, we apply last-loop KV caching, which keeps attention KV memory at its one-loop size, and self-speculative decoding, which achieves up to 1.78x the decode throughput of standard four-loop decoding using the same checkpoint. We release Dory2.0 weights in BF16, NVFP4, and GGUF formats.",
-    "upvotes": 11,
-    "discussionId": "6b35c6f7c2d31692f7a71118",
-    "projectPage": "https://research.nvidia.com/labs/nemotron/dory2.0/",
-    "ai_summary": "A 4B-parameter looped language model, Dory2.0, improves accuracy by reusing a shared recurrent block up to four times per token, with depth distillation and inference optimizations enabling performance comparable to much larger models.",
-    "ai_keywords": [
-     "looped language model",
-     "Gated DeltaProduct",
-     "attention layers",
-     "shared recurrent block",
-     "adaptive-delta update",
-     "loop conditioning",
-     "depth distillation",
-     "last-loop KV caching",
-     "self-speculative decoding",
-     "BF16",
-     "NVFP4",
-     "GGUF"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "organization": {
-     "_id": "60262b67268c201cdc8b7d43",
-     "name": "nvidia",
-     "fullname": "NVIDIA",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png"
-    }
-   },
-   "publishedAt": "2026-12-28T19:00:00.000Z",
-   "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
-   "summary": "We present Dory2.0, a 4B-parameter looped language model whose accuracy improves with the number of loops per token. Dory2.0 is a hybrid model that combines Gated DeltaProduct and attention layers and applies a shared recurrent block one to four times, allowing a single checkpoint to serve multiple inference compute budgets without adding parameters. Its looping mechanism includes an adaptive-delta update that learns how far each token's hidden state moves in each loop, and loop conditioning that tells the recurrent block its position within the requested loop count. We also introduce depth distillation, a post-training stage in which the model at more loops serves as a teacher for itself at fewer loops, improving the average score at every loop count, with the largest gain at one loop. Across 13 benchmarks, increasing the loop count from one to four raises Dory2.0's average score from 43.3 to 58.6, on par with a model that has almost 9x as many total parameters, while reducing output length by 44%. To improve inference efficiency, we apply last-loop KV caching, which keeps attention KV memory at its one-loop size, and self-speculative decoding, which achieves up to 1.78x the decode throughput of standard four-loop decoding using the same checkpoint. We release Dory2.0 weights in BF16, NVFP4, and GGUF formats.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/626c5978f451470f86251117/RX3ldV0BHgjrIhph_f_PH.png",
-    "https://cdn-uploads.huggingface.co/production/uploads/626c5978f451470f86251117/aXnVw44COR40bEiPRCklX.png",
-    "https://cdn-uploads.huggingface.co/production/uploads/626c5978f451470f86251117/eOUL_HYIasxbXEv4HZSrA.png"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.47240.png",
-   "numComments": 3,
-   "submittedBy": {
-    "_id": "626c5978f451470f86251117",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/626c5978f451470f86251117/KgtS2aFEMsSF1z79T3sob.jpeg",
-    "fullname": "Shantanu Acharya",
-    "name": "shantanuacharya",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 9,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "60262b67268c201cdc8b7d43",
-    "name": "nvidia",
-    "fullname": "NVIDIA",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png"
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.44628",
-    "authors": [
-     {
-      "_id": "6b35c50dc2d31692f7a71105",
-      "name": "Jianlei Chang",
-      "hidden": false
-     },
-     {
-      "_id": "6b35c50dc2d31692f7a71106",
-      "name": "Weiyu Guo",
-      "hidden": false
-     },
-     {
-      "_id": "6b35c50dc2d31692f7a71107",
-      "name": "Xiangyu Xu",
-      "hidden": false
-     }
-    ],
-    "publishedAt": "2026-12-28T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-31T00:00:00.000Z",
-    "title": "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents",
-    "submittedOnDailyBy": {
-     "_id": "634e60454677a5891c0902f4",
-     "avatarUrl": "/avatars/634e60454677a5891c0902f4.svg",
-     "isPro": false,
-     "fullname": "Xiangyu Xu",
-     "user": "xjcvcvxj",
-     "type": "user",
-     "name": "xjcvcvxj"
-    },
-    "summary": "Robot-use agents (RUAs) leverage the reasoning and coding capabilities of vision-language models to perform robotic manipulation through closed-loop interactions. While online reinforcement learning (RL) has shown promise in improving RUAs, low learning efficiency and limited generalization remain key challenges. Under binary terminal rewards, group relative policy optimization (GRPO) suffers from two sources of inefficiency: all-success rollout groups waste computational resources on already-mastered layouts, while all-failure groups provide no learning signal, causing exploration to stall on challenging tasks. In this work, we systematically explore practical strategies to address these challenges and establish GoodRUA, a strong and efficient baseline for RUA post-training. Specifically, we dynamically allocate rollout budgets toward layouts that are likely to yield informative learning signals. To address the exploration cold-start problem on challenging tasks, we employ corrective on-policy distillation, in which a teacher provides corrections at intermediate states of unsuccessful student-generated trajectories to bootstrap autonomous exploration. We further incorporate group-consistent visual augmentation to improve generalization. Compared with Fast-RUA under the same model initialization and number of RL updates, GoodRUA increases the proportion of informative rollout groups from 17.9% to 51.0%, achieving a 3.37times speedup in rollout collection and a 2.42times speedup in overall online training. Meanwhile, GoodRUA achieves success rates of 98.50%, 88.12%, and 86.79% on LIBERO, LIBERO-PRO, and LIBERO-Plus, outperforming Fast-RUA by 6.50, 3.75, and 2.86 percentage points, respectively, while reaching 92% on LIBERO 5.0times faster. We hope that GoodRUA and our empirical findings will provide a strong foundation for future research on robot-use agents.",
-    "upvotes": 10,
-    "discussionId": "6b35c50ec2d31692f7a71108",
-    "ai_summary": "GoodRUA enhances robot-use agent post-training by allocating rollout budgets to informative groups, applying corrective on-policy distillation for exploration, and using group-consistent visual augmentation, achieving faster online training and higher manipulation success rates.",
-    "ai_keywords": [
-     "robot-use agents",
-     "vision-language models",
-     "robotic manipulation",
-     "closed-loop interactions",
-     "online reinforcement learning",
-     "group relative policy optimization",
-     "binary terminal rewards",
-     "rollout groups",
-     "rollout budgets",
-     "informative learning signals",
-     "post-training",
-     "exploration cold-start",
-     "corrective on-policy distillation",
-     "on-policy distillation",
-     "teacher corrections",
-     "student-generated trajectories",
-     "autonomous exploration",
-     "group-consistent visual augmentation",
-     "generalization",
-     "model initialization",
-     "RL updates"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "organization": {
-     "_id": "66a92d5a58cff488d93ab512",
-     "name": "XianJiaotongUniversity",
-     "fullname": "Xi'an Jiaotong University",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/66a92ba2f351acac61ba119c/6zLTkLwBLMbRLR1y7tfpC.png"
-    }
-   },
-   "publishedAt": "2026-12-27T19:00:00.000Z",
-   "title": "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents",
-   "summary": "Robot-use agents (RUAs) leverage the reasoning and coding capabilities of vision-language models to perform robotic manipulation through closed-loop interactions. While online reinforcement learning (RL) has shown promise in improving RUAs, low learning efficiency and limited generalization remain key challenges. Under binary terminal rewards, group relative policy optimization (GRPO) suffers from two sources of inefficiency: all-success rollout groups waste computational resources on already-mastered layouts, while all-failure groups provide no learning signal, causing exploration to stall on challenging tasks. In this work, we systematically explore practical strategies to address these challenges and establish GoodRUA, a strong and efficient baseline for RUA post-training. Specifically, we dynamically allocate rollout budgets toward layouts that are likely to yield informative learning signals. To address the exploration cold-start problem on challenging tasks, we employ corrective on-policy distillation, in which a teacher provides corrections at intermediate states of unsuccessful student-generated trajectories to bootstrap autonomous exploration. We further incorporate group-consistent visual augmentation to improve generalization. Compared with Fast-RUA under the same model initialization and number of RL updates, GoodRUA increases the proportion of informative rollout groups from 17.9% to 51.0%, achieving a 3.37times speedup in rollout collection and a 2.42times speedup in overall online training. Meanwhile, GoodRUA achieves success rates of 98.50%, 88.12%, and 86.79% on LIBERO, LIBERO-PRO, and LIBERO-Plus, outperforming Fast-RUA by 6.50, 3.75, and 2.86 percentage points, respectively, while reaching 92% on LIBERO 5.0times faster. We hope that GoodRUA and our empirical findings will provide a strong foundation for future research on robot-use agents.",
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.44628.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "634e60454677a5891c0902f4",
-    "avatarUrl": "/avatars/634e60454677a5891c0902f4.svg",
-    "fullname": "Xiangyu Xu",
-    "name": "xjcvcvxj",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 2,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "66a92d5a58cff488d93ab512",
-    "name": "XianJiaotongUniversity",
-    "fullname": "Xi'an Jiaotong University",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/66a92ba2f351acac61ba119c/6zLTkLwBLMbRLR1y7tfpC.png"
-   },
-   "isAuthorParticipating": false
   }
  ]
 }
