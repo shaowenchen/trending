@@ -1,15 +1,231 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2027-01-01T07:31:55.867Z",
+ "fetchedAt": "2027-01-01T09:33:59.686Z",
  "payload": [
+  {
+   "paper": {
+    "id": "2612.47348",
+    "authors": [
+     {
+      "_id": "6b36f2bf30456f7af04a4888",
+      "user": {
+       "_id": "642157c0e61513ec1c62619e",
+       "avatarUrl": "/avatars/642157c0e61513ec1c62619e.svg",
+       "isPro": false,
+       "fullname": "Yuen Chen",
+       "user": "chenyuen0103",
+       "type": "user",
+       "name": "chenyuen0103"
+      },
+      "name": "Yuen Chen",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2027-01-01T08:45:03.724Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b36f2bf30456f7af04a4889",
+      "name": "Hari Sundaram",
+      "hidden": false
+     },
+     {
+      "_id": "6b36f2bf30456f7af04a488a",
+      "name": "Han Zhao",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/642157c0e61513ec1c62619e/yAJeujonNiAFK9VpdZ3RO.mp4",
+     "https://cdn-uploads.huggingface.co/production/uploads/642157c0e61513ec1c62619e/u-8GF1pvIhxddJ0h9GBrD.mp4",
+     "https://cdn-uploads.huggingface.co/production/uploads/642157c0e61513ec1c62619e/RmN2ldB9-jdq2gIMJWOgV.mp4"
+    ],
+    "publishedAt": "2026-12-29T00:00:00.000Z",
+    "submittedOnDailyAt": "2027-01-01T00:00:00.000Z",
+    "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+    "submittedOnDailyBy": {
+     "_id": "642157c0e61513ec1c62619e",
+     "avatarUrl": "/avatars/642157c0e61513ec1c62619e.svg",
+     "isPro": false,
+     "fullname": "Yuen Chen",
+     "user": "chenyuen0103",
+     "type": "user",
+     "name": "chenyuen0103"
+    },
+    "summary": "Classical causal discovery methods infer structure from numerical data. Large language models (LLMs) can also draw on prior knowledge about variables and causal mechanisms. Does combining these sources improve graph recovery? When variable names and samples suggest the same graph, a correct prediction alone cannot reveal which source the model used. We formalize hybrid causal discovery as graph recovery from semantic information, numerical evidence, or both. To measure the contribution of each source, we introduce CausalMix, a simulation and evaluation suite that lets us vary one source while holding the other fixed.\n  We benchmark seven LLMs on 31 causal graphs. Adding samples to metadata raises GPT-6-Astra's mean directed-edge F_1 from 53.32% to 62.63%, above the 59.48% achieved by GIES, the strongest data-only method evaluated on every graph. On the 21 graphs where both methods use the same full sample budget, GPT-6-Astra trails GIES with metadata alone (59.18% versus 69.61%) but outperforms it with samples (74.65%). GPT-6-Astra leads on small graphs and rivals classical methods on mid-sized graphs. Its accuracy drops sharply on large graphs, where only one of 11 full-budget prompts fits its context window.\n  To understand how GPT-6-Astra uses numerical evidence, we examine its predictions when labels are hidden or misleading. With anonymous labels, interventional samples help GPT-6-Astra distinguish cause from effect. When we change causal relationships but keep variable names fixed, GPT-6-Astra rejects most obsolete edges yet recovers only 52.13% of new edges. These findings motivate four open problems in building models that can reason over large datasets and recognize when numerical evidence warrants revising prior knowledge.",
+    "upvotes": 0,
+    "discussionId": "6b36f2bf30456f7af04a488b",
+    "projectPage": "https://chenyuen0103.github.io/causalmix/",
+    "githubRepo": "https://github.com/chenyuen0103/causalmix-benchmark",
+    "githubRepoAddedBy": "user",
+    "githubStars": 0,
+    "organization": {
+     "_id": "60212a089f64108326fac7c2",
+     "name": "illinois",
+     "fullname": "University of Illinois at Urbana-Champaign",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1612786274096-6021121cfb1b47827d667074.png"
+    }
+   },
+   "publishedAt": "2026-12-28T19:00:00.000Z",
+   "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+   "summary": "Classical causal discovery methods infer structure from numerical data. Large language models (LLMs) can also draw on prior knowledge about variables and causal mechanisms. Does combining these sources improve graph recovery? When variable names and samples suggest the same graph, a correct prediction alone cannot reveal which source the model used. We formalize hybrid causal discovery as graph recovery from semantic information, numerical evidence, or both. To measure the contribution of each source, we introduce CausalMix, a simulation and evaluation suite that lets us vary one source while holding the other fixed.\n  We benchmark seven LLMs on 31 causal graphs. Adding samples to metadata raises GPT-6-Astra's mean directed-edge F_1 from 53.32% to 62.63%, above the 59.48% achieved by GIES, the strongest data-only method evaluated on every graph. On the 21 graphs where both methods use the same full sample budget, GPT-6-Astra trails GIES with metadata alone (59.18% versus 69.61%) but outperforms it with samples (74.65%). GPT-6-Astra leads on small graphs and rivals classical methods on mid-sized graphs. Its accuracy drops sharply on large graphs, where only one of 11 full-budget prompts fits its context window.\n  To understand how GPT-6-Astra uses numerical evidence, we examine its predictions when labels are hidden or misleading. With anonymous labels, interventional samples help GPT-6-Astra distinguish cause from effect. When we change causal relationships but keep variable names fixed, GPT-6-Astra rejects most obsolete edges yet recovers only 52.13% of new edges. These findings motivate four open problems in building models that can reason over large datasets and recognize when numerical evidence warrants revising prior knowledge.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/642157c0e61513ec1c62619e/yAJeujonNiAFK9VpdZ3RO.mp4",
+    "https://cdn-uploads.huggingface.co/production/uploads/642157c0e61513ec1c62619e/u-8GF1pvIhxddJ0h9GBrD.mp4",
+    "https://cdn-uploads.huggingface.co/production/uploads/642157c0e61513ec1c62619e/RmN2ldB9-jdq2gIMJWOgV.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.47348.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "642157c0e61513ec1c62619e",
+    "avatarUrl": "/avatars/642157c0e61513ec1c62619e.svg",
+    "fullname": "Yuen Chen",
+    "name": "chenyuen0103",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "followerCount": 1,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "60212a089f64108326fac7c2",
+    "name": "illinois",
+    "fullname": "University of Illinois at Urbana-Champaign",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1612786274096-6021121cfb1b47827d667074.png"
+   },
+   "isAuthorParticipating": true
+  },
+  {
+   "paper": {
+    "id": "2609.37656",
+    "authors": [
+     {
+      "_id": "6b37484830456f7af04a49c7",
+      "name": "Bowen Yuan",
+      "hidden": false
+     },
+     {
+      "_id": "6b37484830456f7af04a49c8",
+      "user": {
+       "_id": "672c3ed212ef875dbeb0be4c",
+       "avatarUrl": "/avatars/672c3ed212ef875dbeb0be4c.svg",
+       "isPro": false,
+       "fullname": "DannyWang",
+       "user": "DannyW618",
+       "type": "user",
+       "name": "DannyW618"
+      },
+      "name": "Danny Wang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2027-01-01T08:45:03.844Z",
+      "hidden": false
+     },
+     {
+      "_id": "6b37484830456f7af04a49c9",
+      "name": "Ruihong Qiu",
+      "hidden": false
+     },
+     {
+      "_id": "6b37484830456f7af04a49ca",
+      "name": "Zijian Wang",
+      "hidden": false
+     },
+     {
+      "_id": "6b37484830456f7af04a49cb",
+      "name": "Zi Huang",
+      "hidden": false
+     }
+    ],
+    "mediaUrls": [
+     "https://cdn-uploads.huggingface.co/production/uploads/672c3ed212ef875dbeb0be4c/fGpkCfoeO6CpCnx1OcFo2.mp4"
+    ],
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "submittedOnDailyAt": "2027-01-01T00:00:00.000Z",
+    "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
+    "submittedOnDailyBy": {
+     "_id": "672c3ed212ef875dbeb0be4c",
+     "avatarUrl": "/avatars/672c3ed212ef875dbeb0be4c.svg",
+     "isPro": false,
+     "fullname": "DannyWang",
+     "user": "DannyW618",
+     "type": "user",
+     "name": "DannyW618"
+    },
+    "summary": "Large vision-language models (LVLMs) exhibit strong reasoning capabilities, yet the visual and textual evidence supporting the generated responses remains difficult to identify. Faithful token attribution explains an LVLM's response by assigning scores that rank image and prompt tokens by how much the model relies on them, such that removing higher-ranked tokens causes the likelihood of the generated response to drop more rapidly. However, existing token-attribution methods have been developed mainly for text-based language models, and our empirical study reveals two challenges when complex multimodal sources are involved. First, the joint image-text attribution can underrepresent visual evidence relative to text, obscuring the image regions supporting the response. Second, visual evidence may influence the generated response through multiple intermediate reasoning paths, while existing methods trace only a limited subset of these paths, causing important visual contributions to be underestimated. Motivated by these insights, we introduce VTrace, a multimodal token-attribution framework that traces input contributions through intermediate reasoning and calibrates attribution scores across modalities. VTrace constructs pairwise attributions that highlight token-specific contributions and aggregates all forward attribution paths in closed form to account for both direct and indirect contributions. Cross-modal calibration then rescales image and text attribution scores using modality contributions estimated from response-likelihood changes, enabling a unified ranking of input tokens. Evaluations against seven baselines across six visual reasoning benchmarks demonstrate the superior attribution faithfulness. Project page: https://vtrace-attribution.github.io/.",
+    "upvotes": 1,
+    "discussionId": "6b37484830456f7af04a49cc",
+    "projectPage": "https://vtrace-attribution.github.io/",
+    "ai_summary": "VTrace is a multimodal token-attribution framework that traces all forward reasoning paths and calibrates image-text attribution scores to more faithfully rank input tokens in large vision-language models.",
+    "ai_keywords": [
+     "large vision-language models (LVLMs)",
+     "token attribution",
+     "faithful token attribution",
+     "image-text attribution",
+     "multimodal token-attribution",
+     "pairwise attributions",
+     "forward attribution paths",
+     "cross-modal calibration",
+     "modality contributions",
+     "response-likelihood changes",
+     "intermediate reasoning paths",
+     "visual reasoning benchmarks",
+     "attribution faithfulness"
+    ],
+    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "organization": {
+     "_id": "64351c487d013020da3a7301",
+     "name": "TheUniversityofQueensland",
+     "fullname": "The University of Queensland",
+     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/643518b90a3d480c6cf10e2a/nL3MCdWbtt_v9BUaGw8U0.png"
+    }
+   },
+   "publishedAt": "2026-12-29T19:00:00.000Z",
+   "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
+   "summary": "Large vision-language models (LVLMs) exhibit strong reasoning capabilities, yet the visual and textual evidence supporting the generated responses remains difficult to identify. Faithful token attribution explains an LVLM's response by assigning scores that rank image and prompt tokens by how much the model relies on them, such that removing higher-ranked tokens causes the likelihood of the generated response to drop more rapidly. However, existing token-attribution methods have been developed mainly for text-based language models, and our empirical study reveals two challenges when complex multimodal sources are involved. First, the joint image-text attribution can underrepresent visual evidence relative to text, obscuring the image regions supporting the response. Second, visual evidence may influence the generated response through multiple intermediate reasoning paths, while existing methods trace only a limited subset of these paths, causing important visual contributions to be underestimated. Motivated by these insights, we introduce VTrace, a multimodal token-attribution framework that traces input contributions through intermediate reasoning and calibrates attribution scores across modalities. VTrace constructs pairwise attributions that highlight token-specific contributions and aggregates all forward attribution paths in closed form to account for both direct and indirect contributions. Cross-modal calibration then rescales image and text attribution scores using modality contributions estimated from response-likelihood changes, enabling a unified ranking of input tokens. Evaluations against seven baselines across six visual reasoning benchmarks demonstrate the superior attribution faithfulness. Project page: https://vtrace-attribution.github.io/.",
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/672c3ed212ef875dbeb0be4c/fGpkCfoeO6CpCnx1OcFo2.mp4"
+   ],
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2609.37656.png",
+   "numComments": 1,
+   "submittedBy": {
+    "_id": "672c3ed212ef875dbeb0be4c",
+    "avatarUrl": "/avatars/672c3ed212ef875dbeb0be4c.svg",
+    "fullname": "DannyWang",
+    "name": "DannyW618",
+    "type": "user",
+    "isPro": false,
+    "isHf": false,
+    "isHfAdmin": false,
+    "isMod": false,
+    "isUserFollowing": false
+   },
+   "organization": {
+    "_id": "64351c487d013020da3a7301",
+    "name": "TheUniversityofQueensland",
+    "fullname": "The University of Queensland",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/643518b90a3d480c6cf10e2a/nL3MCdWbtt_v9BUaGw8U0.png"
+   },
+   "isAuthorParticipating": true
+  },
   {
    "paper": {
     "id": "2612.51192",
     "authors": [
      {
       "_id": "6b37406730456f7af04a49a8",
+      "user": {
+       "_id": "6719bfd07c6e6c83a388aeae",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6719bfd07c6e6c83a388aeae/jHxryk04dzHo23TX5F5sz.png",
+       "isPro": false,
+       "fullname": "Junyu Zhang",
+       "user": "jyzhang1208",
+       "type": "user",
+       "name": "jyzhang1208"
+      },
       "name": "Junyu Zhang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2027-01-01T08:45:03.827Z",
       "hidden": false
      },
      {
@@ -19,7 +235,18 @@
      },
      {
       "_id": "6b37406730456f7af04a49aa",
+      "user": {
+       "_id": "6201fc5d91d53938a6432fbf",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6201fc5d91d53938a6432fbf/ME8VMFKVVyqWlz_zi7wpX.jpeg",
+       "isPro": false,
+       "fullname": "Runpei Dong",
+       "user": "RunpeiDong",
+       "type": "user",
+       "name": "RunpeiDong"
+      },
       "name": "Runpei Dong",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2027-01-01T08:45:03.820Z",
       "hidden": false
      },
      {
@@ -64,7 +291,7 @@
      }
     ],
     "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/6201fc5d91d53938a6432fbf/srZHKMrG_tdbAMEP5noV4.mp4"
+     "https://cdn-uploads.huggingface.co/production/uploads/6201fc5d91d53938a6432fbf/KW8M0tjzeSv2phuF0zTpT.mp4"
     ],
     "publishedAt": "2026-12-31T00:00:00.000Z",
     "submittedOnDailyAt": "2027-01-01T00:00:00.000Z",
@@ -79,7 +306,7 @@
      "name": "RunpeiDong"
     },
     "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
-    "upvotes": 22,
+    "upvotes": 23,
     "discussionId": "6b37406730456f7af04a49b3",
     "projectPage": "https://projects.thelabone.org/dreamone/",
     "githubRepo": "https://github.com/jyzhang1208/DreamOne",
@@ -105,6 +332,7 @@
      "generalization to unseen tasks"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "githubStars": 0,
     "organization": {
      "_id": "68d5924a76c6b4bfe8b4ab60",
      "name": "Amazon-FAR",
@@ -116,7 +344,7 @@
    "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
    "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
    "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/6201fc5d91d53938a6432fbf/srZHKMrG_tdbAMEP5noV4.mp4"
+    "https://cdn-uploads.huggingface.co/production/uploads/6201fc5d91d53938a6432fbf/KW8M0tjzeSv2phuF0zTpT.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.51192.png",
    "numComments": 1,
@@ -139,7 +367,7 @@
     "fullname": "Amazon Frontier AI & Robotics",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68251d059667f9f347003874/YPxVjC8rCyexwo42cznvE.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -334,7 +562,7 @@
      "name": "Zanwei"
     },
     "summary": "Autoregressive video generators rely on previously generated frames to maintain temporal continuity, yet this cached history also propagates generation errors into future predictions. To prevent models from over-relying on imperfect history, we introduce \\ours{}, a simple historical regularization method for long-horizon video generation. Directly dropping a fixed subset of historical key-value (KV) tokens during training fails in practice: keeping the mask fixed across denoising steps permanently excludes the same historical tokens, while removing keys alters the softmax denominator and biases attention weights. To overcome both issues,  resamples random masks at each denoising step and replaces KV dropping with unbiased historical value dropout. It keeps all keys intact in the softmax to preserve original attention weights while applying standard inverted dropout exclusively to historical values, thereby preserving the expected attention output. Furthermore, we find that a model trained this way becomes naturally robust to incomplete history, allowing us to directly drop historical KV tokens at inference to both accelerate generation and further boost performance. Across Self Forcing, Causal Forcing, and LongLive,  consistently improves visual quality, motion dynamics, and temporal stability at 60- and 240-second horizons, while reducing per-chunk inference latency by 11.1\\%.",
-    "upvotes": 6,
+    "upvotes": 7,
     "discussionId": "6b37279530456f7af04a4909",
     "projectPage": "https://zanue.github.io/dropout-forcing/",
     "githubRepo": "https://github.com/Zanue/Dropout-Forcing",
@@ -483,7 +711,7 @@
      "name": "RAGLAB"
     },
     "summary": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Existing software-development benchmarks assess only partial aspects of this capability through requirement-driven generation and screenshot-based interface cloning. Their evaluations emphasize visual similarity, selected functional checks, or model-based judgments, leaving room for shortcut solutions that pass evaluation. To address these limitations, we introduce webProgramBench, the first execution-based benchmark for evaluating whether LLMs can reconstruct real-world live applications from scratch through black-box interaction. webProgramBench requires agents to actively explore a live reference application and reconstruct its behavior in a deployable implementation, without access to its source code. To evaluate task performance, we introduce a novel cross-layer protocol that jointly verifies interface, service, and persistence behavior, preventing frontend-only mocks from passing. The benchmark comprises 40 real-world applications spanning six domains, with reference implementations totaling 18,510,582 lines of code. To scale this evaluation, our fully automated pipeline generates 14,302 verified executable tests with 526,229 assertions. Our experiments across five leading LLMs show that frontier LLMs remain far from complete real-world application reconstruction. None of the five models reaches the 95% test pass rate required for near-complete reconstruction on any application. Together, these results establish webProgramBench as a rigorous benchmark for measuring LLM capabilities in autonomous, closed-loop software engineering.",
-    "upvotes": 11,
+    "upvotes": 16,
     "discussionId": "6b35eedbc2d31692f7a71555",
     "projectPage": "https://webprogrambench.com/",
     "githubRepo": "https://github.com/NJUNLP/webProgramBench",
@@ -510,7 +738,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6667d2e2f25b1e5511abcd70/rY1g7M4E8uLXA5e8Iad-s.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.44359.png",
-   "numComments": 2,
+   "numComments": 3,
    "submittedBy": {
     "_id": "6667d2e2f25b1e5511abcd70",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6667d2e2f25b1e5511abcd70/7tvHCQnc5KJNvutbnj7nw.jpeg",
@@ -642,7 +870,18 @@
     "authors": [
      {
       "_id": "6b368e1bd86ee6ddbc9d5f62",
+      "user": {
+       "_id": "66e02a3244a0a0d03316fea3",
+       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/66e02a3244a0a0d03316fea3/jOtUgjO--4cetJdpvkWgm.jpeg",
+       "isPro": false,
+       "fullname": "Yanlin Li",
+       "user": "yanlinli",
+       "type": "user",
+       "name": "yanlinli"
+      },
       "name": "Yanlin Li",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2027-01-01T08:45:03.708Z",
       "hidden": false
      },
      {
@@ -652,7 +891,18 @@
      },
      {
       "_id": "6b368e1bd86ee6ddbc9d5f64",
+      "user": {
+       "_id": "64ad1c0bad6218d51a07b54e",
+       "avatarUrl": "/avatars/64ad1c0bad6218d51a07b54e.svg",
+       "isPro": false,
+       "fullname": "LUO MENG",
+       "user": "Eureka-Leo",
+       "type": "user",
+       "name": "Eureka-Leo"
+      },
       "name": "Meng Luo",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2027-01-01T08:45:03.715Z",
       "hidden": false
      },
      {
@@ -679,7 +929,7 @@
      "name": "yanlinli"
     },
     "summary": "Multimodal large language models are moving toward omni-modality, where a system comprehends and generates content across arbitrary combinations of modalities. This requires understanding and generation to work in synergy, so that content inferred from the inputs carries over into every output. However, unified models leave the two semantically misaligned, while agentic systems connect them through prompts whose unspecified details are sampled from each generator's learned distribution. To fill the gap, we introduce UniPR, a Unified Programmatic Representation that expresses omni-modal content as one executable program shared by understanding and generation. Its declarative layer specifies facts, entities, relations and timed events, which its realization layer renders in each modality through code. We build a training-free system that decompiles inputs into the program, compiles it into omni-modal outputs and revises it across turns with one pretrained multimodal model. Experiments show that UniPR matches systems with dedicated generative models in semantic quality, achieves stronger synergy than existing unified models and preserves content across modalities, turns, inputs and time. Overall, executable programs serve as a unified representation for omni-modality and make multimodal generation transparent, controllable and editable. The project website is https://Omni-Galaxies.github.io/UniPR",
-    "upvotes": 4,
+    "upvotes": 5,
     "discussionId": "6b368e1bd86ee6ddbc9d5f67",
     "projectPage": "https://omni-galaxies.github.io/UniPR/",
     "githubRepo": "https://github.com/Omni-Galaxies/UniPR",
@@ -735,7 +985,7 @@
     "fullname": "National University of Singapore",
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/630ca0817dacb93b33506ce7/ZYUmpSMsa5Whihw3me2Bw.png"
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -743,7 +993,18 @@
     "authors": [
      {
       "_id": "6b37046e30456f7af04a48c1",
+      "user": {
+       "_id": "662d33dc137b728216507330",
+       "avatarUrl": "/avatars/662d33dc137b728216507330.svg",
+       "isPro": false,
+       "fullname": "Lalit Yadav",
+       "user": "lalitdv9",
+       "type": "user",
+       "name": "lalitdv9"
+      },
       "name": "Lalit Yadav",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2027-01-01T08:45:03.752Z",
       "hidden": false
      },
      {
@@ -785,7 +1046,7 @@
     "isMod": false,
     "isUserFollowing": false
    },
-   "isAuthorParticipating": false
+   "isAuthorParticipating": true
   },
   {
    "paper": {
@@ -854,7 +1115,7 @@
      "name": "littlepeachs"
     },
     "summary": "Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics remains split between slow trajectory searches and fast, structure-free barrier regressors. Here we introduce CatPass, a physics-in-the-loop generative framework trained on CatPass-239k, comprising 239,000 periodic climbing-image nudged elastic band (CI-NEB) pathways spanning 3,296 exposed intermetallic facets, four adsorption-site modes, 88 templates, and 55 elements. Extending weight-tied looping from reasoning and structural-biology transformers, CatPass-Unified (13.26M parameters) runs two flow-matching passes through one shared O(3)-equivariant (l_max = 2) Flow-DiT backbone, querying a frozen interatomic potential between passes so online forces resolve metallic geometry-energy decoupling, lowering validation median barrier error from 0.335 to 0.106 eV across passes and to 0.050 eV after single-step refinement. By pairing 3D saddle physics with ~100 ms throughput, CatPass-Unified expands the accuracy-speed Pareto frontier, achieving 0.070 eV four-domain out-of-distribution median error (44.0% lower MAE and 69.7% lower MedAE than the best direct predictor), 0.125 eV zero-shot error on external DFT pathways, and 609-fold screening speedup over historical CI-NEB production. Across 64 panels, multi-site CatPass-Unified recovers 90.2% of lowest-barrier catalysts at a 20% budget, orders multistep networks (Spearman rho = 0.926-0.980), reproduces selected literature DFT rankings, ranks Ni55Co10Fe35 first among tested oxygen-evolution alloys, and retrieves all three leading methane-cracking catalysts in the Top 50 of 783 candidates (rho = +0.850 across nine tested catalysts).",
-    "upvotes": 3,
+    "upvotes": 4,
     "discussionId": "6b36936ad86ee6ddbc9d5f71",
     "projectPage": "https://huggingface.co/littlepeachs/CatPass",
     "githubRepo": "https://github.com/littlepeachs/CatPass",
@@ -3148,7 +3409,7 @@
      "name": "cossmoss"
     },
     "summary": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost of increasingly large parameter and memory footprints. We introduce Recursive Diffusion Transformer (R-DiT), which introduces recursion depth as an additional compute-scaling axis. R-DiT repeatedly refines its hidden representation through shared Transformer blocks, increasing within-step computational depth without a proportional increase in the number of unique parameters. To make shared computation effective, we introduce recursion modulation, which conditions the denoiser jointly on diffusion time and recursion time. We further propose time-adaptive recursion, allocating different amounts of recursive computation across the denoising trajectory under a fixed compute budget. Remarkably, R-DiT achieves FIDs of 2.25 and 1.65 with only one and three Transformer blocks, respectively, on ImageNet 256times256. For text-to-image generation, scaling recursion within a single multimodal Transformer block improves GenEval from 13.46 to 81.12. Across image, language, and molecular diffusion, R-DiT consistently improves the quality-compute-parameter trade-off.",
-    "upvotes": 25,
+    "upvotes": 26,
     "discussionId": "6b35fc16c2d31692f7a7161d",
     "githubRepo": "https://github.com/cosmosjhj/R-DiT",
     "githubRepoAddedBy": "user",
@@ -3576,7 +3837,7 @@
     "projectPage": "https://noeflandre.github.io/PAMPA/",
     "githubRepo": "https://github.com/NoeFlandre/PAMPA",
     "githubRepoAddedBy": "user",
-    "githubStars": 2,
+    "githubStars": 4,
     "organization": {
      "_id": "65c38a0b3da1c95279966f18",
      "name": "INRIA",
@@ -3779,7 +4040,7 @@
     "projectPage": "https://accio-org.github.io/SkyCUA",
     "githubRepo": "https://github.com/Accio-org/SkyCUA",
     "githubRepoAddedBy": "user",
-    "githubStars": 78,
+    "githubStars": 358,
     "organization": {
      "_id": "6982f8fe311b04f7b114ec7b",
      "name": "Accio-Lab",
@@ -3899,7 +4160,7 @@
     "projectPage": "https://cinelong.github.io/project",
     "githubRepo": "https://github.com/onevfall/CineLong",
     "githubRepoAddedBy": "user",
-    "githubStars": 8
+    "githubStars": 9
    },
    "publishedAt": "2026-12-29T19:00:00.000Z",
    "title": "CineLong: Consistent Long-Horizon Multi-Shot Audio-Visual Generation",
@@ -4095,7 +4356,7 @@
      "PEAR"
     ],
     "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "githubStars": 9,
+    "githubStars": 10,
     "organization": {
      "_id": "6aba5299d8c38674dbcb83bc",
      "name": "worv-ai",
@@ -4622,7 +4883,18 @@
      },
      {
       "_id": "6b35e666c2d31692f7a714c9",
+      "user": {
+       "_id": "6a08123815d2b0652ecfe9a9",
+       "avatarUrl": "/avatars/6a08123815d2b0652ecfe9a9.svg",
+       "isPro": false,
+       "fullname": "Yize Zhang",
+       "user": "a123aA12",
+       "type": "user",
+       "name": "a123aA12"
+      },
       "name": "Yize Zhang",
+      "status": "claimed_verified",
+      "statusLastChangedAt": "2027-01-01T08:45:03.678Z",
       "hidden": false
      },
      {
@@ -5687,289 +5959,6 @@
     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6a4c9bba52fc7b4faa5f9cf6/rAygogOXHG8he11FuN_If.png"
    },
    "isAuthorParticipating": false
-  },
-  {
-   "paper": {
-    "id": "2612.43824",
-    "authors": [
-     {
-      "_id": "6b335f6ff99d1f6ed27c9578",
-      "user": {
-       "_id": "69a04978be4e0dfbcf999758",
-       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/69a04978be4e0dfbcf999758/uFAYXLPMj21t4IVnF_exk.jpeg",
-       "isPro": false,
-       "fullname": "Tianfei Ren",
-       "user": "rentianfei122",
-       "type": "user",
-       "name": "rentianfei122"
-      },
-      "name": "Tianfei Ren",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-31T08:45:04.041Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c9579",
-      "name": "Minhao Jing",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c957a",
-      "name": "Haodong Li",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c957b",
-      "name": "Yiran Zhu",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c957c",
-      "name": "Zhen Fang",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c957d",
-      "name": "Bo Zhao",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c957e",
-      "name": "Xiuyang Wu",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c957f",
-      "name": "Chenxi Sun",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c9580",
-      "name": "Hai Huang",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c9581",
-      "name": "Yan Feng",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c9582",
-      "name": "Hengyi Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c9583",
-      "name": "Xinge Peng",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c9584",
-      "name": "Yongxuan Lv",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c9585",
-      "name": "Ruibing Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c9586",
-      "name": "Yuzhu Wang",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c9587",
-      "name": "Yao Zhang",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c9588",
-      "name": "Lin Chen",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c9589",
-      "name": "Zehui Chen",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c958a",
-      "name": "Jie Huang",
-      "hidden": false
-     },
-     {
-      "_id": "6b335f6ff99d1f6ed27c958b",
-      "name": "Feng Zhao",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/69a04978be4e0dfbcf999758/XMpq_iaLJXVfgHUEX_p1I.png"
-    ],
-    "publishedAt": "2026-12-27T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-31T00:00:00.000Z",
-    "title": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
-    "submittedOnDailyBy": {
-     "_id": "69a04978be4e0dfbcf999758",
-     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/69a04978be4e0dfbcf999758/uFAYXLPMj21t4IVnF_exk.jpeg",
-     "isPro": false,
-     "fullname": "Tianfei Ren",
-     "user": "rentianfei122",
-     "type": "user",
-     "name": "rentianfei122"
-    },
-    "summary": "Multimodal coding agents can already generate plausible 3D assets and scenes in Blender, but whether they can handle real production work remains unclear. A working 3D project is far more than a convincing render: favorable camera angles can hide geometric errors, non-rigid motion, or unintended edits to intact components. We introduce BlenderWorks, a benchmark grounded in real engineering practice for end-to-end 3D work in Blender. Comprising 67 tasks curated from measured drawings, technical manuals, and patents, it spans three core workflows: from-scratch construction (Build), procedural and driven animation (Animate), and scene diagnosis and repair (Revise). To verify open-ended scenes with exact 3D precision, we propose a two-stage Bind-then-Probe protocol: a Bind stage maps custom-named objects and hierarchies to semantic parts; a Probe stage then runs 505 executable checks on 3D geometry, kinematics, baseline preservation, and orthographic form. Benchmarking 8 frontier models shows that GPT-6.2 Sol leads at 81.4%, followed by GPT-6.1 Sol (79.6%) and Kimi K3.1 Pro (71.5%). However, even the strongest models solve fewer than half of the tasks completely (49.3%), struggling with cross-view 3D coherence, rigid-body motion, and non-destructive editing. By separating plausible visuals from working deliverables, BlenderWorks offers a diagnostic testbed for reliable 3D engineering.",
-    "upvotes": 5,
-    "discussionId": "6b335f6ff99d1f6ed27c958c",
-    "projectPage": "https://nopnor.github.io/BlenderWorks/",
-    "githubRepo": "https://github.com/nopnor/BlenderWorks",
-    "githubRepoAddedBy": "user",
-    "githubStars": 5
-   },
-   "publishedAt": "2026-12-26T19:00:00.000Z",
-   "title": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
-   "summary": "Multimodal coding agents can already generate plausible 3D assets and scenes in Blender, but whether they can handle real production work remains unclear. A working 3D project is far more than a convincing render: favorable camera angles can hide geometric errors, non-rigid motion, or unintended edits to intact components. We introduce BlenderWorks, a benchmark grounded in real engineering practice for end-to-end 3D work in Blender. Comprising 67 tasks curated from measured drawings, technical manuals, and patents, it spans three core workflows: from-scratch construction (Build), procedural and driven animation (Animate), and scene diagnosis and repair (Revise). To verify open-ended scenes with exact 3D precision, we propose a two-stage Bind-then-Probe protocol: a Bind stage maps custom-named objects and hierarchies to semantic parts; a Probe stage then runs 505 executable checks on 3D geometry, kinematics, baseline preservation, and orthographic form. Benchmarking 8 frontier models shows that GPT-6.2 Sol leads at 81.4%, followed by GPT-6.1 Sol (79.6%) and Kimi K3.1 Pro (71.5%). However, even the strongest models solve fewer than half of the tasks completely (49.3%), struggling with cross-view 3D coherence, rigid-body motion, and non-destructive editing. By separating plausible visuals from working deliverables, BlenderWorks offers a diagnostic testbed for reliable 3D engineering.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/69a04978be4e0dfbcf999758/XMpq_iaLJXVfgHUEX_p1I.png"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.43824.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "69a04978be4e0dfbcf999758",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/69a04978be4e0dfbcf999758/uFAYXLPMj21t4IVnF_exk.jpeg",
-    "fullname": "Tianfei Ren",
-    "name": "rentianfei122",
-    "type": "user",
-    "isPro": false,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 1,
-    "isUserFollowing": false
-   },
-   "isAuthorParticipating": true
-  },
-  {
-   "paper": {
-    "id": "2612.31360",
-    "authors": [
-     {
-      "_id": "6b332cc8f99d1f6ed27c922e",
-      "user": {
-       "_id": "64146be7d849862eb7af2a9e",
-       "avatarUrl": "/avatars/64146be7d849862eb7af2a9e.svg",
-       "isPro": true,
-       "fullname": "Kiet A. Nguyen",
-       "user": "kanguyen-vn",
-       "type": "user",
-       "name": "kanguyen-vn"
-      },
-      "name": "Kiet A. Nguyen",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-29T08:45:03.699Z",
-      "hidden": false
-     },
-     {
-      "_id": "6b332cc8f99d1f6ed27c922f",
-      "name": "Aneesh Vartakavi",
-      "hidden": false
-     },
-     {
-      "_id": "6b332cc8f99d1f6ed27c9230",
-      "name": "Serdar Cellat",
-      "hidden": false
-     },
-     {
-      "_id": "6b332cc8f99d1f6ed27c9231",
-      "user": {
-       "_id": "678ac3b31cbaa0b4bc295885",
-       "avatarUrl": "/avatars/678ac3b31cbaa0b4bc295885.svg",
-       "isPro": false,
-       "fullname": "Ismini Lourentzou",
-       "user": "isminoula",
-       "type": "user",
-       "name": "isminoula"
-      },
-      "name": "Ismini Lourentzou",
-      "status": "claimed_verified",
-      "statusLastChangedAt": "2026-12-31T08:45:04.008Z",
-      "hidden": false
-     }
-    ],
-    "mediaUrls": [
-     "https://cdn-uploads.huggingface.co/production/uploads/64146be7d849862eb7af2a9e/SdmZtV4lkRVm3pwnzcYGr.mp4"
-    ],
-    "publishedAt": "2026-12-18T00:00:00.000Z",
-    "submittedOnDailyAt": "2026-12-31T00:00:00.000Z",
-    "title": "WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion",
-    "submittedOnDailyBy": {
-     "_id": "64146be7d849862eb7af2a9e",
-     "avatarUrl": "/avatars/64146be7d849862eb7af2a9e.svg",
-     "isPro": true,
-     "fullname": "Kiet A. Nguyen",
-     "user": "kanguyen-vn",
-     "type": "user",
-     "name": "kanguyen-vn"
-    },
-    "summary": "Reference-guided image completion uses auxiliary views of a scene to reconstruct missing image content faithfully. Existing approaches often require per-scene optimization, pairwise alignment, or a fixed number of reference images, limiting their flexibility and practical use. We introduce WEAVE, a feed-forward framework that supports variable numbers of references without per-scene fine-tuning. WEAVE uses camera poses and depths predicted by a strong frozen geometry model to reproject each reference into the target view. These projections form two complementary conditioning inputs: a merged query warp (Q-Warp) providing a target-aligned estimate, and separate reference warps (R-Warps) retaining view-specific details and disagreements that merging would discard. WEAVE combines these inputs with the original references to resolve cross-view discrepancies and synthesize the missing content. Experiments on MegaDepth and RealBench show consistent improvements with both MM-DiT and U-Net backbones. WEAVE achieves state-of-the-art reconstruction performance on both benchmarks, outperforming scene-finetuned methods on RealBench without test-time optimization.",
-    "upvotes": 8,
-    "discussionId": "6b332cc8f99d1f6ed27c9232",
-    "projectPage": "https://plan-lab.github.io/weave/",
-    "ai_summary": "WEAVE is a feed-forward reference-guided image completion framework that uses predicted camera poses and depths to form query and reference warps, enabling variable reference inputs and state-of-the-art reconstruction without per-scene optimization.",
-    "ai_keywords": [
-     "reference-guided image completion",
-     "feed-forward framework",
-     "per-scene fine-tuning",
-     "frozen geometry model",
-     "camera pose prediction",
-     "depth prediction",
-     "reprojection",
-     "query warp (Q-Warp)",
-     "reference warps (R-Warps)",
-     "conditioning inputs",
-     "cross-view discrepancies",
-     "MM-DiT",
-     "U-Net backbones",
-     "test-time optimization",
-     "scene-finetuned methods"
-    ],
-    "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "organization": {
-     "_id": "681be082cdcffc26982f55d7",
-     "name": "PLAN-Lab",
-     "fullname": "PLAN Lab @University of Illinois Urbana-Champaign",
-     "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/678ac3b31cbaa0b4bc295885/B6lcdzr22Y44SsFuyTnwH.jpeg"
-    }
-   },
-   "publishedAt": "2026-12-17T19:00:00.000Z",
-   "title": "WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion",
-   "summary": "Reference-guided image completion uses auxiliary views of a scene to reconstruct missing image content faithfully. Existing approaches often require per-scene optimization, pairwise alignment, or a fixed number of reference images, limiting their flexibility and practical use. We introduce WEAVE, a feed-forward framework that supports variable numbers of references without per-scene fine-tuning. WEAVE uses camera poses and depths predicted by a strong frozen geometry model to reproject each reference into the target view. These projections form two complementary conditioning inputs: a merged query warp (Q-Warp) providing a target-aligned estimate, and separate reference warps (R-Warps) retaining view-specific details and disagreements that merging would discard. WEAVE combines these inputs with the original references to resolve cross-view discrepancies and synthesize the missing content. Experiments on MegaDepth and RealBench show consistent improvements with both MM-DiT and U-Net backbones. WEAVE achieves state-of-the-art reconstruction performance on both benchmarks, outperforming scene-finetuned methods on RealBench without test-time optimization.",
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/64146be7d849862eb7af2a9e/SdmZtV4lkRVm3pwnzcYGr.mp4"
-   ],
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.31360.png",
-   "numComments": 2,
-   "submittedBy": {
-    "_id": "64146be7d849862eb7af2a9e",
-    "avatarUrl": "/avatars/64146be7d849862eb7af2a9e.svg",
-    "fullname": "Kiet A. Nguyen",
-    "name": "kanguyen-vn",
-    "type": "user",
-    "isPro": true,
-    "isHf": false,
-    "isHfAdmin": false,
-    "isMod": false,
-    "followerCount": 1,
-    "isUserFollowing": false
-   },
-   "organization": {
-    "_id": "681be082cdcffc26982f55d7",
-    "name": "PLAN-Lab",
-    "fullname": "PLAN Lab @University of Illinois Urbana-Champaign",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/678ac3b31cbaa0b4bc295885/B6lcdzr22Y44SsFuyTnwH.jpeg"
-   },
-   "isAuthorParticipating": true
   }
  ]
 }
