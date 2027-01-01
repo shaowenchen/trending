@@ -1,7 +1,7 @@
 {
  "key": "papers",
  "name": "papers",
- "fetchedAt": "2027-01-01T17:41:57.768Z",
+ "fetchedAt": "2027-01-01T19:44:04.654Z",
  "payload": [
   {
    "paper": {
@@ -42,7 +42,7 @@
      "name": "Skyress1"
     },
     "summary": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the distributed and heterogeneous nature of FL systems introduces critical security vulnerabilities, particularly rendering them highly susceptible to adversarial attacks. To address these threats, this study proposes a novel defense mechanism named Adaptive veRtex Mixup Federated Adversarial Training (ARM-FAT). Building upon the AVmixup algorithm, the proposed ARM-FAT method integrates a clean data representation loss and a robustness representation loss with an AVmixup loss term that is dynamically scaled by an adaptive coefficient based on cosine similarity. To validate its efficacy, ARM-FAT is extensively evaluated against state-of-the-art adversarial training methods across multiple datasets (MNIST, Fashion-MNIST, CIFAR-10, CIFAR-100), various deep learning architectures, diverse aggregation algorithms (FedAvg, FedProx), and varying client densities under both IID and non-IID settings. The experimental results demonstrate that ARM-FAT systematically outperforms or remains highly competitive with existing defense baselines against a wide spectrum of adversarial attacks. Ultimately, ARM-FAT presents a highly scalable and robust defense framework, ensuring the reliability of FL systems in real-world scenarios. The official implementation of ARM-FAT is available at https://github.com/Skyress1/ARM-FAT.",
-    "upvotes": 1,
+    "upvotes": 2,
     "discussionId": "6b3785b830456f7af04a4ac2",
     "githubRepo": "https://github.com/Skyress1/ARM-FAT",
     "githubRepoAddedBy": "user",
@@ -284,7 +284,7 @@
      "name": "wozengyi"
     },
     "summary": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points. A proactive takeover teaches prevention before the first visible error. A reactive takeover teaches recovery at error onset. We reset and replay to the selected state. In simulation, the frozen policy or a program supplies new actions. On hardware, the policy or a human takes over. We mask replayed actions and local defects, train on the remaining segments alongside demonstrations and earlier corrections, and repeat with the updated policy. Across 50 RoboTwin 2.0 tasks, two rounds raise π_{0.5} success from 70.68% to 83.28% on Clean and from 43.74% to 57.14% on Random. On five physical tasks, average success rises from 14% to 67% in Round 1 and 84% in Round 2.",
-    "upvotes": 19,
+    "upvotes": 20,
     "discussionId": "6b37288b30456f7af04a4944",
     "projectPage": "https://wozengyi.github.io/RoboITT/",
     "ai_summary": "RoboITT improves vision-language-action policies by replaying failed trials with proactive and reactive takeovers, training on masked action and defect segments to increase success in simulated and physical tasks.",
@@ -322,7 +322,7 @@
     "isHf": false,
     "isHfAdmin": false,
     "isMod": false,
-    "followerCount": 1,
+    "followerCount": 2,
     "isUserFollowing": false
    },
    "isAuthorParticipating": true
@@ -797,7 +797,7 @@
      "name": "RunpeiDong"
     },
     "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
-    "upvotes": 25,
+    "upvotes": 26,
     "discussionId": "6b37406730456f7af04a49b3",
     "projectPage": "https://projects.thelabone.org/dreamone/",
     "githubRepo": "https://github.com/jyzhang1208/DreamOne",
@@ -838,7 +838,7 @@
     "https://cdn-uploads.huggingface.co/production/uploads/6201fc5d91d53938a6432fbf/KW8M0tjzeSv2phuF0zTpT.mp4"
    ],
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.51192.png",
-   "numComments": 1,
+   "numComments": 2,
    "submittedBy": {
     "_id": "6201fc5d91d53938a6432fbf",
     "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6201fc5d91d53938a6432fbf/ME8VMFKVVyqWlz_zi7wpX.jpeg",
@@ -1202,7 +1202,7 @@
      "name": "RAGLAB"
     },
     "summary": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Existing software-development benchmarks assess only partial aspects of this capability through requirement-driven generation and screenshot-based interface cloning. Their evaluations emphasize visual similarity, selected functional checks, or model-based judgments, leaving room for shortcut solutions that pass evaluation. To address these limitations, we introduce webProgramBench, the first execution-based benchmark for evaluating whether LLMs can reconstruct real-world live applications from scratch through black-box interaction. webProgramBench requires agents to actively explore a live reference application and reconstruct its behavior in a deployable implementation, without access to its source code. To evaluate task performance, we introduce a novel cross-layer protocol that jointly verifies interface, service, and persistence behavior, preventing frontend-only mocks from passing. The benchmark comprises 40 real-world applications spanning six domains, with reference implementations totaling 18,510,582 lines of code. To scale this evaluation, our fully automated pipeline generates 14,302 verified executable tests with 526,229 assertions. Our experiments across five leading LLMs show that frontier LLMs remain far from complete real-world application reconstruction. None of the five models reaches the 95% test pass rate required for near-complete reconstruction on any application. Together, these results establish webProgramBench as a rigorous benchmark for measuring LLM capabilities in autonomous, closed-loop software engineering.",
-    "upvotes": 20,
+    "upvotes": 21,
     "discussionId": "6b35eedbc2d31692f7a71555",
     "projectPage": "https://webprogrambench.com/",
     "githubRepo": "https://github.com/NJUNLP/webProgramBench",
@@ -1423,7 +1423,7 @@
      "name": "yanlinli"
     },
     "summary": "Multimodal large language models are moving toward omni-modality, where a system comprehends and generates content across arbitrary combinations of modalities. This requires understanding and generation to work in synergy, so that content inferred from the inputs carries over into every output. However, unified models leave the two semantically misaligned, while agentic systems connect them through prompts whose unspecified details are sampled from each generator's learned distribution. To fill the gap, we introduce UniPR, a Unified Programmatic Representation that expresses omni-modal content as one executable program shared by understanding and generation. Its declarative layer specifies facts, entities, relations and timed events, which its realization layer renders in each modality through code. We build a training-free system that decompiles inputs into the program, compiles it into omni-modal outputs and revises it across turns with one pretrained multimodal model. Experiments show that UniPR matches systems with dedicated generative models in semantic quality, achieves stronger synergy than existing unified models and preserves content across modalities, turns, inputs and time. Overall, executable programs serve as a unified representation for omni-modality and make multimodal generation transparent, controllable and editable. The project website is https://Omni-Galaxies.github.io/UniPR",
-    "upvotes": 6,
+    "upvotes": 8,
     "discussionId": "6b368e1bd86ee6ddbc9d5f67",
     "projectPage": "https://omni-galaxies.github.io/UniPR/",
     "githubRepo": "https://github.com/Omni-Galaxies/UniPR",
@@ -1913,7 +1913,7 @@
      "name": "ZihanChen"
     },
     "summary": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as recommended. So is the agent asking or confirming? We study the answers to 21,289 such questions that agents put to more than 3,000 people in two public logs, SWE-chat and Agent Arena. Developers working with coding agents take the agent's first option in 59% of the questions. They answer something else in 31% and leave 10% open. For general users, the three shares are 33%, 46% and 21%. We then give a sample of the same questions to LLM-based user simulators. People often leave the menu: they type their own answer or give none. Developers do so in 17% of the sampled questions and general users in 34%. Three Claude models acting as the user do so in at most 4%, even when told how often people do. This accounts for most of their surplus of first options. Once on the menu, Claude Opus 5.6 takes the first option about as often as people. The assistant bias of simulated users looks like siding with the agent, but it is mostly a user who never walks away. Asked for probabilities instead of an answer, Opus predicts which option a person will take better than fixed answer rates do. When an agent asks several questions at once, people mostly leave or keep the menu for all of them. A user simulator should therefore decide about the menu first, mostly once for all questions asked together, and only then choose options. The probabilities also rank an agent's interruptions by how likely a different answer is. Skipping the lowest-ranked quarter keeps 91% (developers) and 85% (general users) of those with a different answer. Evaluations with simulated users should report two baselines that need no model: the first-option rule and fixed answer rates.",
-    "upvotes": 0,
+    "upvotes": 1,
     "discussionId": "6b369bcfd86ee6ddbc9d5f81",
     "githubRepo": "https://github.com/ZihanChen1995/asking-or-confirming",
     "githubRepoAddedBy": "user",
@@ -2075,7 +2075,7 @@
      "name": "adulau"
     },
     "summary": "This paper shows how analysts can use MISP, an open-source threat intelligence platform, to investigate foreign information manipulation and interference (FIMI) and disinformation. Evidence that a message circulated may tell us little about who coordinated its spread or what effect it had. The MISP standard lets analysts record these as separate questions and link each assessment to the evidence that supports or challenges it. Recent additions to MISP and its data libraries support this work from initial collection through review, correction and sharing with partners. We map guidance from the European External Action Service to MISP records and illustrate their use with examples from the Mueller report and VIGINUM's investigation of Rokh Solis. In a fictional case, we test whether a partner can trace a correction back to the original assessment and a reviewer's objection. In MISP 3.0.2, the Event JSON export preserved both source links and the link to the original assessment. The tested STIX 2.1 conversion lost all three. These results show why analysts need to check that recipients can reconstruct the reasoning behind a shared assessment.",
-    "upvotes": 0,
+    "upvotes": 1,
     "discussionId": "6b366f7cd86ee6ddbc9d5ed6",
     "projectPage": "https://misp-project.org/",
     "githubRepo": "https://github.com/adulau/fimi-misp-paper",
@@ -2936,7 +2936,7 @@
      "name": "ahmedehabb"
     },
     "summary": "Recent work on Weight-Space Programming (WSP) asks frontier LLMs to read, edit, or write neural network weights directly as if they were code. Because this relies on closed-source models iterating over repeated rollouts, the process is opaque, expensive, and carries no formal guarantees. We introduce wsp-compiler, an open-source framework for deterministic weight-space programming that separates writing readable Python logic from generating PyTorch weights, using neither gradient descent nor LLM-written floats. From a compilation perspective, the main WSP tasks reduce to simple deterministic operations: splicing, fingerprinting, AST lowering, and pruning. On eight WeightBench tasks, wsp-compiler reaches a 0.962 mean score with zero interference and zero forward passes, outperforming frontier LLM baselines, while matching or exceeding prior baselines across six control and game benchmarks. Beyond existing benchmarks, the compiler produces formally verified looped Transformers (including exact A* search, plain Python programs, and a 3-layer RISC CPU) whose compiled FFN rules can be symbolically decompiled back into readable form. It further bridges compilation with gradient-based learning in both directions: backpropagating through frozen compiled planners so a small vision network learns obstacles and terrain without terrain labels, and compiling nonlinear backpropagation with momentum itself into a frozen Transformer's forward pass. Finally, extending splicing to a pretrained LLM (Qwen2.5-0.5B) yields a single-neuron safety LoRA that refuses 99% of unseen biosecurity prompts while leaving normal text generation intact.",
-    "upvotes": 4,
+    "upvotes": 5,
     "discussionId": "6b34e3adb5ef14026370092b",
     "projectPage": "https://ahmedehabb.github.io/blog/2026/weight-space-programming-as-compilation/",
     "githubRepo": "https://github.com/ahmedehabb/wsp-compiler",
@@ -4543,7 +4543,7 @@
      "name": "Gnonymous"
     },
     "summary": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass. Second, we distill a slow teacher's pre-action hidden state into the fast action slot so the fast policy can act without generating a rationale. Third, fast-slow collaboration routes difficult steps to the frozen model to act and leave a short plan for subsequent fast steps. SkyCUA reduces response times on reactive tasks and in real-time games. Across desktop, web, and mobile web tasks, it consistently reduces inference time and outperforms native reasoning on most multi-step benchmarks.",
-    "upvotes": 60,
+    "upvotes": 61,
     "discussionId": "6b35f601c2d31692f7a715e3",
     "projectPage": "https://accio-org.github.io/SkyCUA",
     "githubRepo": "https://github.com/Accio-org/SkyCUA",
